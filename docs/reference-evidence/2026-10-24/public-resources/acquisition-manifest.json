@@ -1,0 +1,102 @@
+{
+  "acquired_utc": "2026-10-24T12:22:52.016900+00:00",
+  "method": "unauthenticated HTTPS GET of page and linked same-origin script/stylesheet URLs; no target execution",
+  "resources": [
+    {
+      "url": "https://heavyrain39.github.io/portfolio/",
+      "path": "index.html",
+      "bytes": 62662,
+      "sha256": "78ba734e34af0dccf0e467aa8e5c2fe2bc95afc606fe914a4a3504830128d492"
+    },
+    {
+      "url": "https://heavyrain39.github.io/portfolio/_next/static/chunks/2e28463fa1351f2b.css",
+      "path": "2e28463fa1351f2b.css",
+      "bytes": 41999,
+      "sha256": "291b9ac853c805730bd8eaa01ed9786fc03c4a758e301fb0080318085afd7df0"
+    },
+    {
+      "url": "https://heavyrain39.github.io/portfolio/_next/static/chunks/806bdb8e4a6a9b95.js",
+      "path": "806bdb8e4a6a9b95.js",
+      "bytes": 38872,
+      "sha256": "75dcd02f1ebada9b1e2a59092f8a4f065581c787f19f668d64533d16e3f9031a"
+    },
+    {
+      "url": "https://heavyrain39.github.io/portfolio/_next/static/chunks/aee6c7720838f8a2.js",
+      "path": "aee6c7720838f8a2.js",
+      "bytes": 224413,
+      "sha256": "fd13288643289ee2e4fb15a1b6672a675d05937de623ce52d87c0c3e247db00f"
+    },
+    {
+      "url": "https://heavyrain39.github.io/portfolio/_next/static/chunks/827a6b5726b25694.js",
+      "path": "827a6b5726b25694.js",
+      "bytes": 122136,
+      "sha256": "570d9b93d4d4d29d0ef45d0b68c2d9a38111c01c80a2c41a8898e3570cfabcc7"
+    },
+    {
+      "url": "https://heavyrain39.github.io/portfolio/_next/static/chunks/turbopack-f2c982581ff36b84.js",
+      "path": "turbopack-f2c982581ff36b84.js",
+      "bytes": 10242,
+      "sha256": "db6c6ab1902ec1b3d51d618063301cf8fae1d3dd9cc110cb424a0660e5da6911"
+    },
+    {
+      "url": "https://heavyrain39.github.io/portfolio/_next/static/chunks/210b893d45576417.js",
+      "path": "210b893d45576417.js",
+      "bytes": 3566,
+      "sha256": "c94050e246a379f5384433c503ea3e37a34c9c5a31bc875be04e7e033b584a30"
+    },
+    {
+      "url": "https://heavyrain39.github.io/portfolio/_next/static/chunks/f33a16dab28bca4b.js",
+      "path": "f33a16dab28bca4b.js",
+      "bytes": 129538,
+      "sha256": "6a79c04b52df651503f97c7134b892c62751fc751f64c974e6c9ea9a1bf4e882"
+    },
+    {
+      "url": "https://heavyrain39.github.io/portfolio/_next/static/chunks/ff1a16fafef87110.js",
+      "path": "ff1a16fafef87110.js",
+      "bytes": 282,
+      "sha256": "e9786b1305894e4119bb9811a816dac9cf576755596dd989ee15b455749fc35e"
+    },
+    {
+      "url": "https://heavyrain39.github.io/portfolio/_next/static/chunks/d2be314c3ece3fbe.js",
+      "path": "d2be314c3ece3fbe.js",
+      "bytes": 30681,
+      "sha256": "a6248517cd3ee53a8186b51c59e1e764e3dc0c512f4acbd50e818f9884663e21"
+    },
+    {
+      "url": "https://heavyrain39.github.io/portfolio/_next/static/chunks/a37a884c489ab573.js",
+      "path": "a37a884c489ab573.js",
+      "bytes": 15293,
+      "sha256": "2f25cbc086af4427f1b971608dff92dd24c0615d114f33f3871c7c4744346cf2"
+    },
+    {
+      "url": "https://heavyrain39.github.io/portfolio/_next/static/chunks/520486d1b72cdf87.js",
+      "path": "520486d1b72cdf87.js",
+      "bytes": 1231620,
+      "sha256": "5055f3a38ee3ee5e4724744f08b6a2effd4117c51b380ddaa279878db8cde17e"
+    },
+    {
+      "url": "https://heavyrain39.github.io/portfolio/_next/static/chunks/3aa76fb5c6471f7a.js",
+      "path": "3aa76fb5c6471f7a.js",
+      "bytes": 15293,
+      "sha256": "0fd70f105e8277f9d9b9d2664a441067800daebcfa8da3386e5c40421ce50906"
+    },
+    {
+      "url": "https://heavyrain39.github.io/portfolio/_next/static/chunks/212ae6002c76caba.js",
+      "path": "212ae6002c76caba.js",
+      "bytes": 114227,
+      "sha256": "dd558fa6fbde5af276d5a81dfffec25e2bae0112c2dcc47683b15dff758c6964"
+    },
+    {
+      "url": "https://heavyrain39.github.io/portfolio/_next/static/chunks/a6dad97d9634a72d.js",
+      "path": "a6dad97d9634a72d.js",
+      "bytes": 112594,
+      "sha256": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683"
+    },
+    {
+      "url": "https://heavyrain39.github.io/portfolio/_next/static/chunks/12aae8bd91c83eb6.js",
+      "path": "12aae8bd91c83eb6.js",
+      "bytes": 13503,
+      "sha256": "b059f10b952afb65efec1aed8e209b83fc1fec1ab704c71e9b90f13ebb6028cc"
+    }
+  ]
+}

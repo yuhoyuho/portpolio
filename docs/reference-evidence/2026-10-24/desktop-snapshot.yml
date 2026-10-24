@@ -1,0 +1,513 @@
+- generic [active] [ref=e1]:
+  - main [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - generic [ref=e6]: 37°33'59.0"N
+        - generic [ref=e7]: 126°58'40.6"E
+        - generic [ref=e8]: SEOUL, KR
+      - generic:
+        - generic [ref=e9]:
+          - generic [ref=e10]: PORTFOLIO.2026 ■■■■
+          - generic [ref=e11]:
+            - generic "Toggle Language" [ref=e12]:
+              - button "ENG" [ref=e13]
+              - generic [ref=e14]: /
+              - button "KOR" [ref=e15]
+            - 'button "Theme: AUTO (LOCAL TIME). Click to switch." [ref=e16]'
+        - heading "야차완 夜叉腕" [level=1] [ref=e21]:
+          - generic [ref=e22]: 야차완
+          - generic [ref=e23]: 夜叉腕
+        - paragraph [ref=e24]: 안녕하세요. 이곳은 작가, 인디 개발자, 기획자인 야차완의 포트폴리오 웹페이지입니다. 재미있게 둘러보고 가시면 좋겠습니다. 😙
+        - generic [ref=e25]:
+          - link "Threads" [ref=e26]:
+            - /url: https://www.threads.net/@yakshawan
+          - link "Twitter" [ref=e29]:
+            - /url: https://x.com/yakshawan
+          - link "GitHub" [ref=e32]:
+            - /url: https://github.com/heavyrain39
+          - link "Email" [ref=e35]:
+            - /url: mailto:ggolem@naver.com
+          - link "404 Page" [ref=e38]:
+            - /url: /portfolio/404/
+      - generic [ref=e41]:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic: MODE
+                - generic:
+                  - generic: DUAL
+                  - generic: QUAD
+              - generic: HEAT
+              - generic:
+                - generic: TARGETS TERMINATED
+                - generic: "001"
+          - generic:
+            - generic:
+              - generic: WHEEL_TO_SWITCH
+              - generic: CLICK_TO_ENGAGE
+            - button "Mute Sound" [ref=e43]
+    - generic [ref=e47]:
+      - generic [ref=e48]:
+        - generic [ref=e49]:
+          - generic [aria-hidden] [ref=e50]:
+            - generic [ref=e51]: "01"
+            - generic [ref=e52]: WORKS
+            - generic [ref=e53]: /03
+          - heading [level=2] [ref=e54]
+        - generic [ref=e57]:
+          - generic [ref=e58]: Total 22
+          - generic [ref=e59]: Indie Dev / Web / Game
+      - generic [ref=e60]:
+        - generic [ref=e63]:
+          - img "아르카나 코드 v2.0" [ref=e66]
+          - generic [ref=e67]:
+            - heading "아르카나 코드 v2.0 질문에 맞춰 카드를 읽어 주는 AI 타로 리딩" [level=3] [ref=e68]:
+              - text: 아르카나 코드 v2.0
+              - generic [ref=e69]: 질문에 맞춰 카드를 읽어 주는 AI 타로 리딩
+            - generic [ref=e70]:
+              - generic [ref=e71]: React 19
+              - generic [ref=e72]: TypeScript
+              - generic [ref=e73]: Vite
+              - generic [ref=e74]: Cloudflare Workers
+              - generic [ref=e75]: D1
+              - generic [ref=e76]: Claude API
+              - generic [ref=e77]: Gemini API
+              - generic [ref=e78]: Chrome Extension MV3
+            - paragraph [ref=e79]: 북유럽풍 일러스트 타로 78장과 AI 해석으로 마음에 걸리는 질문을 새로운 시선으로 비춰 보자. 과거·현재·미래와 켈틱 크로스 스프레드로 카드 사이의 연결을 읽고, 지금 할 수 있는 다음 한 걸음까지 짚어 준다. 본인 Gemini API 키 연결 지원. 웹과 크롬 익스텐션으로 이용 가능.
+            - generic [ref=e80]:
+              - link "사용해 보기" [ref=e81]:
+                - /url: https://arcana-code.editions.workers.dev/
+              - link "크롬 익스텐션" [ref=e86]:
+                - /url: https://chromewebstore.google.com/detail/arcana-code-tarot-reading/jcnokkodpgoeklbechglijcmheicpkol
+              - generic [ref=e91]: 2026-10-06
+        - generic [ref=e94]:
+          - img "가릉빈가" [ref=e97]
+          - generic [ref=e98]:
+            - heading "가릉빈가 끝없이 흐르는 자동 BGM 생성기" [level=3] [ref=e99]:
+              - text: 가릉빈가
+              - generic [ref=e100]: 끝없이 흐르는 자동 BGM 생성기
+            - generic [ref=e101]:
+              - generic [ref=e102]: TypeScript
+              - generic [ref=e103]: Vite
+              - generic [ref=e104]: Web Audio API
+            - paragraph [ref=e105]: 작업과 공부에 곁들일 나만의 배경 음악. 브라우저가 그때그때 새 음악을 만들고, 내 취향에 맞춘 소리가 끊임없이 흐른다. 재생을 누르고, 하던 일에 몰입하자.
+            - generic [ref=e106]:
+              - link "들으러 가기" [ref=e107]:
+                - /url: https://heavyrain39.github.io/kalavinka/
+              - generic [ref=e112]: 2026-10-04
+        - generic [ref=e115]:
+          - img "사이드암" [ref=e118]
+          - generic [ref=e119]:
+            - heading "사이드암 내 웹사이트에 작은 반동을 더하는 Framer 미니게임" [level=3] [ref=e120]:
+              - text: 사이드암
+              - generic [ref=e121]: 내 웹사이트에 작은 반동을 더하는 Framer 미니게임
+            - generic [ref=e122]:
+              - generic [ref=e123]: React
+              - generic [ref=e124]: TypeScript
+              - generic [ref=e125]: Canvas
+              - generic [ref=e126]: Framer
+            - paragraph [ref=e127]: 이 포트폴리오의 사격 미니게임을 Framer 컴포넌트로 출시했다. 듀얼·쿼드 사격과 파편 효과, 오퍼레이터의 대사로 페이지에 짧은 플레이 경험을 더한다. 테마, 사운드, 커스텀 대사와 HEAT 온오프 조절 가능.
+            - generic [ref=e128]:
+              - link "플레이 / 구매" [ref=e129]:
+                - /url: https://sidearm-game.framer.website/
+              - generic [ref=e134]: 2026-10-03
+        - generic [ref=e137]:
+          - img "Fruit Fly Girl" [ref=e140]
+          - generic [ref=e141]:
+            - heading "Fruit Fly Girl 초파리의 신경망을 이식한 미소녀는 어떻게 움직일까?" [level=3] [ref=e142]:
+              - text: Fruit Fly Girl
+              - generic [ref=e143]: 초파리의 신경망을 이식한 미소녀는 어떻게 움직일까?
+            - generic [ref=e144]:
+              - generic [ref=e145]: Python
+              - generic [ref=e146]: PyTorch
+              - generic [ref=e147]: Unity
+              - generic [ref=e148]: ML-Agents
+              - generic [ref=e149]: MaleCNS
+            - paragraph [ref=e150]: 실제 초파리의 중추신경계 연결망을 4족 로봇 쇼키와 미소녀 아바타 유메카에 각각 연결하고, 두 낯선 몸에서 각자의 움직임이 생겨나는 과정을 관찰하는 프로젝트.
+            - generic [ref=e151]:
+              - link "프로젝트 보기" [ref=e152]:
+                - /url: https://heavyrain39.github.io/ffrep/
+              - generic [ref=e157]: 2026-09-24
+        - generic [ref=e160]:
+          - img "하루나 온 스크린" [ref=e163]
+          - generic [ref=e164]:
+            - heading "하루나 온 스크린 당신의 데스크탑에 머무는 AI 미소녀" [level=3] [ref=e165]:
+              - text: 하루나 온 스크린
+              - generic [ref=e166]: 당신의 데스크탑에 머무는 AI 미소녀
+            - generic [ref=e167]:
+              - generic [ref=e168]: Tauri
+              - generic [ref=e169]: Python (Flask)
+              - generic [ref=e170]: Gemini API
+              - generic [ref=e171]: HTML5/CSS3
+            - paragraph [ref=e172]: PC 바탕화면에 상주하며 사용자와 소통하는 AI 스크린메이트. 사용자와의 모든 대화를 기억하며, 페르소나 프롬프트 에디터로 성격과 기억을 편집할 수 있다. 캐릭터 4종, 의상 11종.
+            - generic [ref=e173]:
+              - link "스토어 페이지" [ref=e174]:
+                - /url: https://yakshawan.itch.io/haruna-on-screen
+              - generic [ref=e179]: 2026-09-09
+        - generic [ref=e182]:
+          - img "마스터마인드" [ref=e185]
+          - generic [ref=e186]:
+            - heading "마스터마인드 유튜브 음원을 위한 영리한 마스터링 도구" [level=3] [ref=e187]:
+              - text: 마스터마인드
+              - generic [ref=e188]: 유튜브 음원을 위한 영리한 마스터링 도구
+            - generic [ref=e189]:
+              - generic [ref=e190]: React 18
+              - generic [ref=e191]: TypeScript
+              - generic [ref=e192]: Vite 5
+              - generic [ref=e193]: Web Audio API
+              - generic [ref=e194]: Web Workers
+            - paragraph [ref=e195]: 다수의 트랙을 처리하는 작업자를 위해 만들어진 웹 기반 배치 마스터링 솔루션. 최대 50개 트랙 일괄 처리. 유튜브/스트리밍 최적화 볼륨 세팅과 6개 프리셋, 커스텀 설정 가능. 프로페셔널한 사운드를 무료로, 빠르게 완성하자.
+            - generic [ref=e196]:
+              - link "사용해 보기" [ref=e197]:
+                - /url: https://mstr-mnd.vercel.app/
+              - link "크롬 익스텐션" [ref=e202]:
+                - /url: https://chromewebstore.google.com/detail/mastermind/amifcacblgkkccoejchknikodagjhopk
+              - generic [ref=e207]: 2026-08-15
+        - generic [ref=e210]:
+          - img "AFTERTRACE" [ref=e213]
+          - generic [ref=e214]:
+            - heading "AFTERTRACE 거칠게 질주하는 3D 호버 러너 레이싱" [level=3] [ref=e215]:
+              - text: AFTERTRACE
+              - generic [ref=e216]: 거칠게 질주하는 3D 호버 러너 레이싱
+            - generic [ref=e217]:
+              - generic [ref=e218]: React 19
+              - generic [ref=e219]: TypeScript
+              - generic [ref=e220]: Three.js
+              - generic [ref=e221]: Vite 6
+              - generic [ref=e222]: Blender
+            - paragraph [ref=e223]: 탈취한 미래형 기체로 3개의 레인을 오가며 장애물을 피하고, 부스터와 빔 사격으로 사물을 파괴하며 돌파하는 3D 러너 레이싱 게임. 현재 100개 스테이지 데모 공개 중!
+            - generic [ref=e224]:
+              - link "플레이하기" [ref=e225]:
+                - /url: https://heavyrain39.github.io/aftertrace/
+              - generic [ref=e230]: 2026-08-02
+        - generic [ref=e233]:
+          - img "님블리스트" [ref=e236]
+          - generic [ref=e237]:
+            - heading "님블리스트 내 브라우저에 들어온 깔끔한 투두 리스트" [level=3] [ref=e238]:
+              - text: 님블리스트
+              - generic [ref=e239]: 내 브라우저에 들어온 깔끔한 투두 리스트
+            - generic [ref=e240]:
+              - generic [ref=e241]: React 18
+              - generic [ref=e242]: Vite 5
+              - generic [ref=e243]: Framer Motion
+              - generic [ref=e244]: Chrome Extension API
+              - generic [ref=e245]: Google Drive API
+            - paragraph [ref=e246]: 크롬 사이드 패널에서 빠르고 쾌적하게 접근할 수 있는 미니멀 & 클린 To-do 앱. 3종 테마와 5종 폰트 프리셋 제공. Google Drive를 활용해 기기간 클라우드 동기화 지원.
+            - generic [ref=e247]:
+              - link "사용해 보기" [ref=e248]:
+                - /url: https://chromewebstore.google.com/detail/nimblist-minimal-todo-lis/pbihcnodidndjaoilckhhpdbcfjoignl
+              - generic [ref=e253]: 2026-03-17
+        - generic [ref=e256]:
+          - 'img "한줄한줄: 내 생각의 타임라인" [ref=e259]'
+          - generic [ref=e260]:
+            - 'heading "한줄한줄: 내 생각의 타임라인 새 탭에서 만나는 나만의 한 줄 기록" [level=3] [ref=e261]':
+              - text: "한줄한줄: 내 생각의 타임라인"
+              - generic [ref=e262]: 새 탭에서 만나는 나만의 한 줄 기록
+            - generic [ref=e263]:
+              - generic [ref=e264]: JavaScript
+              - generic [ref=e265]: Chrome Extension API
+              - generic [ref=e266]: Google Drive API
+              - generic [ref=e267]: Gemini API
+            - paragraph [ref=e268]: 무의식적인 새 탭 열기를 의식적인 성찰의 순간으로. AI가 읽고 답하는 미니멀한 기록 앱. 크롬 익스텐션을 설치하면 새 탭을 열 때 기록 화면이 나타나고, 세 가지 성격의 AI가 당신의 기록을 읽고 유익한 (혹은 흥미로운) 피드백을 제공한다.
+            - generic [ref=e269]:
+              - link "사용해 보기" [ref=e270]:
+                - /url: https://chromewebstore.google.com/detail/%ED%95%9C%EC%A4%84%ED%95%9C%EC%A4%84-%EB%82%B4-%EC%83%9D%EA%B0%81%EC%9D%98-%ED%83%80%EC%9E%84%EB%9D%BC%EC%9D%B8/daifopgmpjihbacogkoabenddmnkfbdl
+              - generic [ref=e275]: 2026-03-07
+        - generic [ref=e278]:
+          - img "TAKT" [ref=e281]
+          - generic [ref=e282]:
+            - heading "TAKT 브라우저 속의 브라운 노이즈 엔진" [level=3] [ref=e283]:
+              - text: TAKT
+              - generic [ref=e284]: 브라우저 속의 브라운 노이즈 엔진
+            - generic [ref=e285]:
+              - generic [ref=e286]: React
+              - generic [ref=e287]: Vite
+              - generic [ref=e288]: Chrome Extension API
+              - generic [ref=e289]: Offscreen API
+              - generic [ref=e290]: Node.js Crypto
+            - paragraph [ref=e291]: 집중과 숙면을 돕는 고품질 브라운 노이즈가 크롬 브라우저 속에 들어왔다. 디터 람스풍 산업 디자인을 레퍼런스 삼아 80년대 하이엔드 오디오의 물성을 디지털로 재현. 두 종류의 브라운 노이즈와 더불어 빗소리, 천둥, 장작불 소리도 지원한다.
+            - generic [ref=e292]:
+              - link "사용해 보기" [ref=e293]:
+                - /url: https://chromewebstore.google.com/detail/takt/kfgbaeikmjkommheilhphiageempppph
+              - generic [ref=e298]: 2026-02-04
+      - button "모두 보기 +12" [ref=e300]:
+        - generic [ref=e302]: 모두 보기
+        - generic [ref=e303]: "+12"
+    - generic [ref=e304]:
+      - generic [ref=e305]:
+        - generic [ref=e306]:
+          - generic [aria-hidden] [ref=e307]:
+            - generic [ref=e308]: "02"
+            - generic [ref=e309]: AUDIO
+            - generic [ref=e310]: /03
+          - heading [level=2] [ref=e311]
+          - paragraph [ref=e314]: SERAPHIM EP & ELECTRONIC WORKS
+        - generic [ref=e315]:
+          - button "Scroll Left" [ref=e316]
+          - button "Scroll Right" [ref=e319]
+      - generic [ref=e322]:
+        - generic [ref=e323]:
+          - iframe [ref=e325]:
+            - generic [ref=f1e1]:
+              - generic "YouTube 동영상 플레이어" [ref=f1e3]
+              - generic [ref=f1e5]:
+                - generic:
+                  - generic:
+                    - generic [ref=f1e6] [cursor=pointer]
+                    - button "동영상 재생" [ref=f1e10] [cursor=pointer]
+                    - button "재생 컨트롤 숨기기" [ref=f1e12] [cursor=pointer]
+                    - generic [ref=f1e14]:
+                      - generic [ref=f1e21]:
+                        - generic [ref=f1e22]:
+                          - link "Seraphim" [ref=f1e23] [cursor=pointer]:
+                            - /url: https://www.youtube.com/watch?v=1rQIBfAq6KE
+                          - link "Ezra Moon - Topic" [ref=f1e24] [cursor=pointer]:
+                            - /url: /channel/UCl4b8ccpjQBZnl_McSejv6w
+                        - generic [ref=f1e26]:
+                          - button [ref=f1e27] [cursor=pointer]
+                          - generic [ref=f1e28]: Ezra Moon - Topic
+                      - generic [ref=f1e30]:
+                        - button "공유" [ref=f1e33] [cursor=pointer]
+                        - link "YouTube에서 보기" [ref=f1e44] [cursor=pointer]:
+                          - /url: https://www.youtube.com/watch?v=1rQIBfAq6KE
+                          - generic [ref=f1e45]: "다음에서 보기:"
+          - heading "1. Seraphim" [level=4] [ref=e326]
+        - generic [ref=e327]:
+          - iframe [ref=e329]:
+            - generic [ref=f2e1]:
+              - generic "YouTube 동영상 플레이어" [ref=f2e3]
+              - generic [ref=f2e5]:
+                - generic:
+                  - generic:
+                    - generic [ref=f2e6] [cursor=pointer]
+                    - button "동영상 재생" [ref=f2e10] [cursor=pointer]
+                    - button "재생 컨트롤 숨기기" [ref=f2e12] [cursor=pointer]
+                    - generic [ref=f2e14]:
+                      - generic [ref=f2e21]:
+                        - generic [ref=f2e22]:
+                          - link "Dream Boy" [ref=f2e23] [cursor=pointer]:
+                            - /url: https://www.youtube.com/watch?v=xgzEbzEfmr8
+                          - link "Ezra Moon - Topic" [ref=f2e24] [cursor=pointer]:
+                            - /url: /channel/UCl4b8ccpjQBZnl_McSejv6w
+                        - generic [ref=f2e26]:
+                          - button [ref=f2e27] [cursor=pointer]
+                          - generic [ref=f2e28]: Ezra Moon - Topic
+                      - generic [ref=f2e30]:
+                        - button "공유" [ref=f2e33] [cursor=pointer]
+                        - link "YouTube에서 보기" [ref=f2e44] [cursor=pointer]:
+                          - /url: https://www.youtube.com/watch?v=xgzEbzEfmr8
+                          - generic [ref=f2e45]: "다음에서 보기:"
+          - heading "2. Dream Boy" [level=4] [ref=e330]
+        - generic [ref=e331]:
+          - iframe [ref=e333]:
+            - generic [ref=f3e1]:
+              - generic "YouTube 동영상 플레이어" [ref=f3e3]
+              - generic [ref=f3e5]:
+                - generic:
+                  - generic:
+                    - generic [ref=f3e6] [cursor=pointer]
+                    - button "동영상 재생" [ref=f3e10] [cursor=pointer]
+                    - button "재생 컨트롤 숨기기" [ref=f3e12] [cursor=pointer]
+                    - generic [ref=f3e14]:
+                      - generic [ref=f3e21]:
+                        - generic [ref=f3e22]:
+                          - link "Whisper" [ref=f3e23] [cursor=pointer]:
+                            - /url: https://www.youtube.com/watch?v=1yNEZR_We-4
+                          - link "Ezra Moon - Topic" [ref=f3e24] [cursor=pointer]:
+                            - /url: /channel/UCl4b8ccpjQBZnl_McSejv6w
+                        - generic [ref=f3e26]:
+                          - button [ref=f3e27] [cursor=pointer]
+                          - generic [ref=f3e28]: Ezra Moon - Topic
+                      - generic [ref=f3e30]:
+                        - button "공유" [ref=f3e33] [cursor=pointer]
+                        - link "YouTube에서 보기" [ref=f3e44] [cursor=pointer]:
+                          - /url: https://www.youtube.com/watch?v=1yNEZR_We-4
+                          - generic [ref=f3e45]: "다음에서 보기:"
+          - heading "3. Whisper" [level=4] [ref=e334]
+        - generic [ref=e335]:
+          - iframe [ref=e337]:
+            - generic [ref=f4e1]:
+              - generic "YouTube 동영상 플레이어" [ref=f4e3]
+              - generic [ref=f4e5]:
+                - generic:
+                  - generic:
+                    - generic [ref=f4e6] [cursor=pointer]
+                    - button "동영상 재생" [ref=f4e10] [cursor=pointer]
+                    - button "재생 컨트롤 숨기기" [ref=f4e12] [cursor=pointer]
+                    - generic [ref=f4e14]:
+                      - generic [ref=f4e21]:
+                        - generic [ref=f4e22]:
+                          - link "Listen" [ref=f4e23] [cursor=pointer]:
+                            - /url: https://www.youtube.com/watch?v=_WmByI8j93o
+                          - link "Ezra Moon - Topic" [ref=f4e24] [cursor=pointer]:
+                            - /url: /channel/UCl4b8ccpjQBZnl_McSejv6w
+                        - generic [ref=f4e26]:
+                          - button [ref=f4e27] [cursor=pointer]
+                          - generic [ref=f4e28]: Ezra Moon - Topic
+                      - generic [ref=f4e30]:
+                        - button "공유" [ref=f4e33] [cursor=pointer]
+                        - link "YouTube에서 보기" [ref=f4e44] [cursor=pointer]:
+                          - /url: https://www.youtube.com/watch?v=_WmByI8j93o
+                          - generic [ref=f4e45]: "다음에서 보기:"
+          - heading "4. Listen" [level=4] [ref=e338]
+        - generic [ref=e339]:
+          - iframe [ref=e341]:
+            - generic [ref=f5e1]:
+              - generic "YouTube 동영상 플레이어" [ref=f5e3]
+              - generic [ref=f5e5]:
+                - generic:
+                  - generic:
+                    - generic [ref=f5e6] [cursor=pointer]
+                    - button "동영상 재생" [ref=f5e10] [cursor=pointer]
+                    - button "재생 컨트롤 숨기기" [ref=f5e12] [cursor=pointer]
+                    - generic [ref=f5e14]:
+                      - generic [ref=f5e21]:
+                        - generic [ref=f5e22]:
+                          - link "珊瑚色の記憶" [ref=f5e23] [cursor=pointer]:
+                            - /url: https://www.youtube.com/watch?v=r1z_xLy0kMM
+                          - link "Ezra Moon - Topic" [ref=f5e24] [cursor=pointer]:
+                            - /url: /channel/UCl4b8ccpjQBZnl_McSejv6w
+                        - generic [ref=f5e26]:
+                          - button [ref=f5e27] [cursor=pointer]
+                          - generic [ref=f5e28]: Ezra Moon - Topic
+                      - generic [ref=f5e30]:
+                        - button "공유" [ref=f5e33] [cursor=pointer]
+                        - link "YouTube에서 보기" [ref=f5e44] [cursor=pointer]:
+                          - /url: https://www.youtube.com/watch?v=r1z_xLy0kMM
+                          - generic [ref=f5e45]: "다음에서 보기:"
+          - heading "5. 珊瑚色の記憶" [level=4] [ref=e342]
+        - generic [ref=e343]:
+          - iframe [ref=e345]:
+            - generic [ref=f6e1]:
+              - generic "YouTube 동영상 플레이어" [ref=f6e3]
+              - generic [ref=f6e5]:
+                - generic:
+                  - generic:
+                    - generic [ref=f6e6] [cursor=pointer]
+                    - button "동영상 재생" [ref=f6e10] [cursor=pointer]
+                    - button "재생 컨트롤 숨기기" [ref=f6e12] [cursor=pointer]
+                    - generic [ref=f6e14]:
+                      - generic [ref=f6e21]:
+                        - generic [ref=f6e22]:
+                          - link "Seraphim (Midnight Mix)" [ref=f6e23] [cursor=pointer]:
+                            - /url: https://www.youtube.com/watch?v=enuDklZNrwQ
+                          - link "Ezra Moon - Topic" [ref=f6e24] [cursor=pointer]:
+                            - /url: /channel/UCl4b8ccpjQBZnl_McSejv6w
+                        - generic [ref=f6e26]:
+                          - button [ref=f6e27] [cursor=pointer]
+                          - generic [ref=f6e28]: Ezra Moon - Topic
+                      - generic [ref=f6e30]:
+                        - button "공유" [ref=f6e33] [cursor=pointer]
+                        - link "YouTube에서 보기" [ref=f6e44] [cursor=pointer]:
+                          - /url: https://www.youtube.com/watch?v=enuDklZNrwQ
+                          - generic [ref=f6e45]: "다음에서 보기:"
+          - heading "6. Seraphim (Midnight Mix)" [level=4] [ref=e346]
+        - generic [ref=e347]:
+          - iframe [ref=e349]:
+            - generic [ref=f7e1]:
+              - generic "YouTube 동영상 플레이어" [ref=f7e3]
+              - generic [ref=f7e5]:
+                - generic:
+                  - generic:
+                    - generic [ref=f7e6] [cursor=pointer]
+                    - button "동영상 재생" [ref=f7e10] [cursor=pointer]
+                    - button "재생 컨트롤 숨기기" [ref=f7e12] [cursor=pointer]
+                    - generic [ref=f7e14]:
+                      - generic [ref=f7e21]:
+                        - generic [ref=f7e22]:
+                          - link "Pattern Completion | 191bpm" [ref=f7e23] [cursor=pointer]:
+                            - /url: https://www.youtube.com/watch?v=NEQKjyKhVUI
+                          - link "Yakshawan" [ref=f7e24] [cursor=pointer]:
+                            - /url: /channel/UC1myBEMBWurK_bpYHPOWj6w
+                        - generic [ref=f7e26]:
+                          - button [ref=f7e27] [cursor=pointer]
+                          - generic [ref=f7e29]:
+                            - generic: Yakshawan
+                            - generic: 구독자 52명
+                      - generic [ref=f7e30]:
+                        - button "공유" [ref=f7e33] [cursor=pointer]
+                        - link "YouTube에서 보기" [ref=f7e44] [cursor=pointer]:
+                          - /url: https://www.youtube.com/watch?v=NEQKjyKhVUI
+                          - generic [ref=f7e45]: "다음에서 보기:"
+          - heading "Pattern Completion (2022)" [level=4] [ref=e350]
+        - generic [ref=e351]:
+          - iframe [ref=e353]:
+            - generic [ref=f8e1]:
+              - generic "YouTube 동영상 플레이어" [ref=f8e3]
+              - generic [ref=f8e5]:
+                - generic:
+                  - generic:
+                    - generic [ref=f8e6] [cursor=pointer]
+                    - button "동영상 재생" [ref=f8e10] [cursor=pointer]
+                    - button "재생 컨트롤 숨기기" [ref=f8e12] [cursor=pointer]
+                    - generic [ref=f8e14]:
+                      - generic [ref=f8e21]:
+                        - generic [ref=f8e22]:
+                          - link "북상Northward | 175bpm" [ref=f8e23] [cursor=pointer]:
+                            - /url: https://www.youtube.com/watch?v=javL1uBsCF0
+                          - link "Yakshawan" [ref=f8e24] [cursor=pointer]:
+                            - /url: /channel/UC1myBEMBWurK_bpYHPOWj6w
+                        - generic [ref=f8e26]:
+                          - button [ref=f8e27] [cursor=pointer]
+                          - generic [ref=f8e29]:
+                            - generic: Yakshawan
+                            - generic: 구독자 52명
+                      - generic [ref=f8e30]:
+                        - button "공유" [ref=f8e33] [cursor=pointer]
+                        - link "YouTube에서 보기" [ref=f8e44] [cursor=pointer]:
+                          - /url: https://www.youtube.com/watch?v=javL1uBsCF0
+                          - generic [ref=f8e45]: "다음에서 보기:"
+          - heading "북상 (2022)" [level=4] [ref=e354]
+        - generic [ref=e355]:
+          - iframe [ref=e357]:
+            - generic [ref=f9e1]:
+              - generic "YouTube 동영상 플레이어" [ref=f9e3]
+              - generic [ref=f9e5]:
+                - generic:
+                  - generic:
+                    - generic [ref=f9e6] [cursor=pointer]
+                    - button "동영상 재생" [ref=f9e10] [cursor=pointer]
+                    - button "재생 컨트롤 숨기기" [ref=f9e12] [cursor=pointer]
+                    - generic [ref=f9e14]:
+                      - generic [ref=f9e21]:
+                        - generic [ref=f9e22]:
+                          - link "Ascent | 150bpm" [ref=f9e23] [cursor=pointer]:
+                            - /url: https://www.youtube.com/watch?v=zML3G3r8rLk
+                          - link "Yakshawan" [ref=f9e24] [cursor=pointer]:
+                            - /url: /channel/UC1myBEMBWurK_bpYHPOWj6w
+                        - generic [ref=f9e26]:
+                          - button [ref=f9e27] [cursor=pointer]
+                          - generic [ref=f9e29]:
+                            - generic: Yakshawan
+                            - generic: 구독자 52명
+                      - generic [ref=f9e30]:
+                        - button "공유" [ref=f9e33] [cursor=pointer]
+                        - link "YouTube에서 보기" [ref=f9e44] [cursor=pointer]:
+                          - /url: https://www.youtube.com/watch?v=zML3G3r8rLk
+                          - generic [ref=f9e45]: "다음에서 보기:"
+          - heading "Ascent (2021)" [level=4] [ref=e358]
+        - generic [ref=e359]:
+          - iframe [ref=e361]
+          - heading "\"Voice of No Return\" (2021)" [level=4] [ref=e362]
+        - generic [ref=e363]:
+          - iframe [ref=e365]
+          - heading "깨어나세요 보살님 (2021)" [level=4] [ref=e366]
+    - generic [ref=e371]:
+      - generic [ref=e372]:
+        - generic [ref=e373]:
+          - generic [aria-hidden] [ref=e374]:
+            - generic [ref=e375]: "03"
+            - generic [ref=e376]: PROFILE
+            - generic [ref=e377]: /03
+          - heading [level=2] [ref=e378]
+          - paragraph [ref=e382]: "ID: YAKSHAWAN = Arm of YakshaROLE: WRITER · DEVELOPERLOCATION: SEOUL, KR"
+        - generic [ref=e388]:
+          - heading "Career Highlights" [level=4] [ref=e389]
+          - list [ref=e390]:
+            - listitem [ref=e391]: 現 웹소설 작가
+            - listitem [ref=e392]: 前 카카오 콘텐츠 기획자
+            - listitem [ref=e393]: 1인 인디게임 / 웹앱 개발
+            - listitem [ref=e394]: LLM 기반 서비스 기획 및 개발
+      - generic [ref=e395]: © 2026 YAKSHAWAN. ALL RIGHTS RESERVED.
+  - alert [ref=e396]

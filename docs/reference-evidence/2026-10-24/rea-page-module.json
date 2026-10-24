@@ -1,0 +1,233 @@
+{
+  "evidence_id": "ev_4587d681b83496a51b0b151eff9c2fced00339284b3f63c0e4ce3a1ddf6cbb85",
+  "subject": {
+    "name": "public-resources",
+    "digest": {
+      "sha256": "2304254def8a831ef513420715e9b46f45738020f57865d70da9f293e5461c0b"
+    },
+    "local_path": "/Users/lyh/Desktop/portpolio/docs/reference-evidence/2026-10-24/public-resources",
+    "format": "directory",
+    "architecture": null
+  },
+  "provider": {
+    "id": "rea-analysis-view",
+    "name": "REA analysis view projection",
+    "version": "1"
+  },
+  "analysis_profile": null,
+  "predicate_type": "rea.analysis-view",
+  "operation": "inspect_analysis_view",
+  "parameters": {
+    "parent_evidence_id": "ev_779680c9c3022be477890de7db19d54f6775b494f262430b38fadd78f20b603a",
+    "view": {
+      "kind": "item",
+      "collection": "modules",
+      "selector": {
+        "node_id": "jag_node_53900098a713dbc67f684634a6ed1e01b04c5f73ed957d882f0f15637b0d5716"
+      }
+    }
+  },
+  "raw_result": null,
+  "normalized_result": {
+    "kind": "item",
+    "view": {
+      "kind": "item",
+      "collection": "modules",
+      "selector": {
+        "node_id": "jag_node_53900098a713dbc67f684634a6ed1e01b04c5f73ed957d882f0f15637b0d5716"
+      }
+    },
+    "item": {
+      "node_id": "jag_node_53900098a713dbc67f684634a6ed1e01b04c5f73ed957d882f0f15637b0d5716",
+      "kind": "javascript-module",
+      "path": "212ae6002c76caba.js",
+      "identity": {
+        "strategy": "artifact-local-key",
+        "stability": "artifact-version",
+        "artifact_sha256": "dd558fa6fbde5af276d5a81dfffec25e2bae0112c2dcc47683b15dff758c6964",
+        "namespace": "source-module",
+        "key": "2304254def8a831ef513420715e9b46f45738020f57865d70da9f293e5461c0b:212ae6002c76caba.js"
+      },
+      "hashes": [
+        "dd558fa6fbde5af276d5a81dfffec25e2bae0112c2dcc47683b15dff758c6964"
+      ],
+      "exports": [],
+      "source_ranges": [
+        {
+          "kind": "source-range",
+          "source": "212ae6002c76caba.js",
+          "start": {
+            "line": 1,
+            "column": 0
+          },
+          "end": {
+            "line": 11,
+            "column": 73363
+          }
+        }
+      ],
+      "observations": [
+        {
+          "observation_id": "jag_observation_5984503076a8c2637e1957c9de24e19939fba6c3b708c73bdf3e837972ffeb84",
+          "label": "212ae6002c76caba.js",
+          "properties": {
+            "semantic_role": "source-module",
+            "source_sha256": "dd558fa6fbde5af276d5a81dfffec25e2bae0112c2dcc47683b15dff758c6964",
+            "path": "212ae6002c76caba.js",
+            "logical_module_key": "212ae6002c76caba.js",
+            "module_format": "unknown",
+            "import_relationships": 0,
+            "type_relationships": 0,
+            "export_relationships": 0,
+            "export_names": [],
+            "type_export_names": [],
+            "omitted_export_names": 0
+          },
+          "evidence": {
+            "authority": "ast-static-analysis",
+            "state": "observed",
+            "confidence": "exact",
+            "artifact": {
+              "available": true,
+              "artifact_id": "art_dd558fa6fbde5af276d5a81dfffec25e2bae0112c2dcc47683b15dff758c6964",
+              "sha256": "dd558fa6fbde5af276d5a81dfffec25e2bae0112c2dcc47683b15dff758c6964"
+            },
+            "location": {
+              "available": true,
+              "value": {
+                "kind": "source-range",
+                "source": "212ae6002c76caba.js",
+                "start": {
+                  "line": 1,
+                  "column": 0
+                },
+                "end": {
+                  "line": 11,
+                  "column": 73363
+                }
+              }
+            },
+            "extractor": {
+              "name": "rea-javascript-artifact-reconstruction",
+              "version": "1",
+              "operation": "recover-source-module",
+              "executable_sha256": null
+            },
+            "coverage": {
+              "status": "complete",
+              "truncated": false,
+              "omitted_count": 0,
+              "limits": []
+            },
+            "limitations": [
+              "Cross-function mutation and dynamic property resolution remain unknown.",
+              "Local call, argument, return, and closure relations are static candidates and do not prove runtime invocation.",
+              "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+              "Return sites include only direct callable returns; nested callable returns remain separate.",
+              "Values and aliases were recovered from inert syntax only; no JavaScript was executed."
+            ],
+            "evidence_ids": []
+          }
+        }
+      ]
+    },
+    "parent_evidence_id": "ev_779680c9c3022be477890de7db19d54f6775b494f262430b38fadd78f20b603a",
+    "parent_operation": "analyze_javascript_application",
+    "parent_digest": "779680c9c3022be477890de7db19d54f6775b494f262430b38fadd78f20b603a",
+    "view_digest": "67cd0ece22d9a76100661a2d800e715d686664bcc4f4427caf6882756ea90bc0",
+    "artifact": {
+      "path": "/Users/lyh/Desktop/portpolio/docs/reference-evidence/2026-10-24/public-resources",
+      "sha256": "2304254def8a831ef513420715e9b46f45738020f57865d70da9f293e5461c0b"
+    },
+    "coverage": {
+      "status": "complete-within-view",
+      "examined": 1,
+      "total": 27,
+      "next_offset": null,
+      "exhausted": true
+    },
+    "limitations": [
+      "Boundary extraction covers unshadowed JSON/global coercions plus parse and validation method candidates.",
+      "Child-process extraction covers asynchronous node:child_process creation, literal argv/env/stdio options, exit/error listeners, and kill signals.",
+      "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+      "Configuration extraction covers process.env, process.argv, node:fs reads, and direct logical defaults.",
+      "Event extraction covers EventEmitter-style literal registrations, removals, and dispatch candidates; dynamic names remain unknown.",
+      "Function fingerprints are static candidates; equal digests can remain ambiguous and do not prove behavioral equivalence.",
+      "Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.",
+      "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+      "Local data flow does not claim control-flow-sensitive reaching definitions or arbitrary dynamic property resolution.",
+      "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+      "Request extraction covers fetch, WebSocket, node:http/node:https construction, direct option fields, and exact local response consumers.",
+      "Resource extraction covers built-in filesystem/network acquisition and exact local close/destroy/end handles.",
+      "Semantic unknown retention reached an effective capacity. Omission coverage counts examined emission occurrences by family and reason, including repeats; it does not count unexamined source frontiers or distinct discarded identities.",
+      "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+      "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.",
+      "The semantic graph contains static syntax observations and conservative relationship candidates; it does not claim runtime execution.",
+      "Timer extraction covers global or node:timers scheduling and exact local-handle cancellation.",
+      "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code.",
+      "aee6c7720838f8a2.js: Resource constraint during analyze_javascript_application: Owned JavaScript worker exhausted its heap while analyzing aee6c7720838f8a2.js during static",
+      "index.html has 8 inline JavaScript bodies starting at lines 1, 7, 7, 7, 7, 7, 7, 7 that were not analyzed; endpoints, storage, imports and other facts in them are absent from the evidence."
+    ],
+    "unknowns": [
+      "2 application graph unknowns remain in the parent Evidence.",
+      "57281 semantic graph unknowns remain in the parent Evidence.",
+      "Boundary extraction covers unshadowed JSON/global coercions plus parse and validation method candidates.",
+      "Child-process extraction covers asynchronous node:child_process creation, literal argv/env/stdio options, exit/error listeners, and kill signals.",
+      "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+      "Configuration extraction covers process.env, process.argv, node:fs reads, and direct logical defaults.",
+      "Event extraction covers EventEmitter-style literal registrations, removals, and dispatch candidates; dynamic names remain unknown.",
+      "Function fingerprints are static candidates; equal digests can remain ambiguous and do not prove behavioral equivalence.",
+      "Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.",
+      "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+      "Local data flow does not claim control-flow-sensitive reaching definitions or arbitrary dynamic property resolution.",
+      "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+      "Request extraction covers fetch, WebSocket, node:http/node:https construction, direct option fields, and exact local response consumers.",
+      "Resource extraction covers built-in filesystem/network acquisition and exact local close/destroy/end handles.",
+      "Semantic unknown retention reached an effective capacity. Omission coverage counts examined emission occurrences by family and reason, including repeats; it does not count unexamined source frontiers or distinct discarded identities.",
+      "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+      "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.",
+      "The semantic graph contains static syntax observations and conservative relationship candidates; it does not claim runtime execution.",
+      "Timer extraction covers global or node:timers scheduling and exact local-handle cancellation.",
+      "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code.",
+      "aee6c7720838f8a2.js: Resource constraint during analyze_javascript_application: Owned JavaScript worker exhausted its heap while analyzing aee6c7720838f8a2.js during static",
+      "graph.coverage.status is partial",
+      "index.html has 8 inline JavaScript bodies starting at lines 1, 7, 7, 7, 7, 7, 7, 7 that were not analyzed; endpoints, storage, imports and other facts in them are absent from the evidence.",
+      "semantic_graph.coverage.status is partial"
+    ]
+  },
+  "confidence": "derived",
+  "authority": "shipped-artifact",
+  "environment": null,
+  "limitations": [
+    "Boundary extraction covers unshadowed JSON/global coercions plus parse and validation method candidates.",
+    "Child-process extraction covers asynchronous node:child_process creation, literal argv/env/stdio options, exit/error listeners, and kill signals.",
+    "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+    "Configuration extraction covers process.env, process.argv, node:fs reads, and direct logical defaults.",
+    "Event extraction covers EventEmitter-style literal registrations, removals, and dispatch candidates; dynamic names remain unknown.",
+    "Function fingerprints are static candidates; equal digests can remain ambiguous and do not prove behavioral equivalence.",
+    "Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.",
+    "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+    "Local data flow does not claim control-flow-sensitive reaching definitions or arbitrary dynamic property resolution.",
+    "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+    "Request extraction covers fetch, WebSocket, node:http/node:https construction, direct option fields, and exact local response consumers.",
+    "Resource extraction covers built-in filesystem/network acquisition and exact local close/destroy/end handles.",
+    "Semantic unknown retention reached an effective capacity. Omission coverage counts examined emission occurrences by family and reason, including repeats; it does not count unexamined source frontiers or distinct discarded identities.",
+    "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+    "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.",
+    "The semantic graph contains static syntax observations and conservative relationship candidates; it does not claim runtime execution.",
+    "Timer extraction covers global or node:timers scheduling and exact local-handle cancellation.",
+    "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code.",
+    "aee6c7720838f8a2.js: Resource constraint during analyze_javascript_application: Owned JavaScript worker exhausted its heap while analyzing aee6c7720838f8a2.js during static",
+    "index.html has 8 inline JavaScript bodies starting at lines 1, 7, 7, 7, 7, 7, 7, 7 that were not analyzed; endpoints, storage, imports and other facts in them are absent from the evidence."
+  ],
+  "relationship_coverage": null,
+  "locations": [
+    {
+      "kind": "artifact-path",
+      "path": "/Users/lyh/Desktop/portpolio/docs/reference-evidence/2026-10-24/public-resources"
+    }
+  ],
+  "evidence_links": [
+    "ev_779680c9c3022be477890de7db19d54f6775b494f262430b38fadd78f20b603a"
+  ]
+}

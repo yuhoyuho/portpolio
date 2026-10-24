@@ -1,0 +1,1061 @@
+{
+  "viewport": [
+    1440,
+    900
+  ],
+  "scroll": [
+    1440,
+    4742
+  ],
+  "structure": [
+    {
+      "tag": "MAIN",
+      "text": "37°33'59.0\"N\n126°58'40.6\"E\nSEOUL, KR\nPORTFOLIO.2026 ■■■■\nENG\n/\nKOR\n야차완\n夜叉腕\n\n안녕하세요. 이곳은 작가,",
+      "class": "min-h-screen",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 4662.5
+      },
+      "style": {
+        "color": "rgb(245, 245, 240)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "\"SUIT Variable\", SUIT, -apple-system, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "padding": "0px",
+        "gap": "normal",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "border": "0px solid rgb(245, 245, 240)",
+        "borderRadius": "0px",
+        "transition": "all",
+        "animation": "none",
+        "position": "static"
+      }
+    },
+    {
+      "tag": "SECTION",
+      "text": "37°33'59.0\"N\n126°58'40.6\"E\nSEOUL, KR\nPORTFOLIO.2026 ■■■■\nENG\n/\nKOR\n야차완\n夜叉腕\n\n안녕하세요. 이곳은 작가,",
+      "class": "h-[95vh] min-h-[95vh] flex flex-col justify-center container mx-auto px-6 pt-32 pb-20 relative",
+      "rect": {
+        "x": 80,
+        "y": 0,
+        "w": 1280,
+        "h": 855
+      },
+      "style": {
+        "color": "rgb(245, 245, 240)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "\"SUIT Variable\", SUIT, -apple-system, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "padding": "128px 24px 80px",
+        "gap": "normal",
+        "display": "flex",
+        "gridTemplateColumns": "none",
+        "border": "0px solid rgb(245, 245, 240)",
+        "borderRadius": "0px",
+        "transition": "all",
+        "animation": "none",
+        "position": "relative"
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "text": "ENG",
+      "class": "transition-opacity opacity-30 hover:opacity-100",
+      "rect": {
+        "x": 442.2734375,
+        "y": 311.2265625,
+        "w": 26.8828125,
+        "h": 20
+      },
+      "style": {
+        "color": "rgb(245, 245, 240)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "\"Share Tech Mono\", monospace",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px",
+        "letterSpacing": "1.4px",
+        "padding": "0px",
+        "gap": "normal",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "border": "0px solid rgb(245, 245, 240)",
+        "borderRadius": "0px",
+        "transition": "opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+        "animation": "none",
+        "position": "static"
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "text": "KOR",
+      "class": "transition-opacity font-bold opacity-100",
+      "rect": {
+        "x": 494.1171875,
+        "y": 311.2265625,
+        "w": 26.8828125,
+        "h": 20
+      },
+      "style": {
+        "color": "rgb(245, 245, 240)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "\"Share Tech Mono\", monospace",
+        "fontSize": "14px",
+        "fontWeight": "700",
+        "lineHeight": "20px",
+        "letterSpacing": "1.4px",
+        "padding": "0px",
+        "gap": "normal",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "border": "0px solid rgb(245, 245, 240)",
+        "borderRadius": "0px",
+        "transition": "opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+        "animation": "none",
+        "position": "static"
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "class": "opacity-40 hover:opacity-100 transition-opacity",
+      "rect": {
+        "x": 537,
+        "y": 313.7265625,
+        "w": 15,
+        "h": 15
+      },
+      "style": {
+        "color": "rgb(245, 245, 240)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "\"Share Tech Mono\", monospace",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px",
+        "letterSpacing": "normal",
+        "padding": "0px",
+        "gap": "normal",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "border": "0px solid rgb(245, 245, 240)",
+        "borderRadius": "0px",
+        "transition": "opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+        "animation": "none",
+        "position": "static"
+      }
+    },
+    {
+      "tag": "H1",
+      "text": "야차완\n夜叉腕",
+      "class": "flex justify-between items-end w-full text-5xl md:text-7xl font-serif font-bold tracking-tight mb-5 leading-[0.9] pointer-events-auto select-none",
+      "rect": {
+        "x": 104,
+        "y": 351.2265625,
+        "w": 448,
+        "h": 64.796875
+      },
+      "style": {
+        "color": "rgb(245, 245, 240)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "Syne, \"SUIT Variable\", SUIT, sans-serif",
+        "fontSize": "72px",
+        "fontWeight": "700",
+        "lineHeight": "64.8px",
+        "letterSpacing": "-1.44px",
+        "padding": "0px",
+        "gap": "normal",
+        "display": "flex",
+        "gridTemplateColumns": "none",
+        "border": "0px solid rgb(245, 245, 240)",
+        "borderRadius": "0px",
+        "transition": "all",
+        "animation": "none",
+        "position": "static"
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "class": "p-3 opacity-50 hover:opacity-100 transition-opacity pointer-events-auto text-foreground",
+      "rect": {
+        "x": 1280,
+        "y": 775,
+        "w": 48,
+        "h": 48
+      },
+      "style": {
+        "color": "rgb(245, 245, 240)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "\"SUIT Variable\", SUIT, -apple-system, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "padding": "12px",
+        "gap": "normal",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "border": "0px solid rgb(245, 245, 240)",
+        "borderRadius": "0px",
+        "transition": "opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+        "animation": "none",
+        "position": "static"
+      }
+    },
+    {
+      "tag": "SECTION",
+      "text": "01\nWORKS\n/03\nSelected Works\nTOTAL 22\nINDIE DEV / WEB / GAME\n아르카나 코드 v2.0\n질문에 맞춰 카드를 읽어 주는 ",
+      "class": "container mx-auto px-6 py-32 border-t border-border/15",
+      "rect": {
+        "x": 80,
+        "y": 855,
+        "w": 1280,
+        "h": 2202
+      },
+      "style": {
+        "color": "rgb(245, 245, 240)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "\"SUIT Variable\", SUIT, -apple-system, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "padding": "128px 24px",
+        "gap": "normal",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "border": "",
+        "borderRadius": "0px",
+        "transition": "all",
+        "animation": "none",
+        "position": "static"
+      }
+    },
+    {
+      "tag": "H2",
+      "text": "Selected Works",
+      "class": "text-4xl font-serif font-bold flex items-center gap-1",
+      "rect": {
+        "x": 104,
+        "y": 1020,
+        "w": 330.0546875,
+        "h": 40
+      },
+      "style": {
+        "color": "rgb(245, 245, 240)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "Syne, \"SUIT Variable\", SUIT, sans-serif",
+        "fontSize": "36px",
+        "fontWeight": "700",
+        "lineHeight": "40px",
+        "letterSpacing": "-0.72px",
+        "padding": "0px",
+        "gap": "4px",
+        "display": "flex",
+        "gridTemplateColumns": "none",
+        "border": "0px solid rgb(245, 245, 240)",
+        "borderRadius": "0px",
+        "transition": "all",
+        "animation": "none",
+        "position": "static"
+      }
+    },
+    {
+      "tag": "H3",
+      "text": "아르카나 코드 v2.0\n질문에 맞춰 카드를 읽어 주는 AI 타로 리딩",
+      "class": "font-serif font-bold text-2xl leading-tight",
+      "rect": {
+        "x": 333.328125,
+        "y": 1144,
+        "w": 362.671875,
+        "h": 54
+      },
+      "style": {
+        "color": "rgb(245, 245, 240)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "Syne, \"SUIT Variable\", SUIT, sans-serif",
+        "fontSize": "24px",
+        "fontWeight": "700",
+        "lineHeight": "30px",
+        "letterSpacing": "-0.48px",
+        "padding": "0px",
+        "gap": "normal",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "border": "0px solid rgb(245, 245, 240)",
+        "borderRadius": "0px",
+        "transition": "all",
+        "animation": "none",
+        "position": "static"
+      }
+    },
+    {
+      "tag": "H3",
+      "text": "가릉빈가\n끝없이 흐르는 자동 BGM 생성기",
+      "class": "font-serif font-bold text-2xl leading-tight",
+      "rect": {
+        "x": 973.328125,
+        "y": 1144,
+        "w": 362.671875,
+        "h": 54
+      },
+      "style": {
+        "color": "rgb(245, 245, 240)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "Syne, \"SUIT Variable\", SUIT, sans-serif",
+        "fontSize": "24px",
+        "fontWeight": "700",
+        "lineHeight": "30px",
+        "letterSpacing": "-0.48px",
+        "padding": "0px",
+        "gap": "normal",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "border": "0px solid rgb(245, 245, 240)",
+        "borderRadius": "0px",
+        "transition": "all",
+        "animation": "none",
+        "position": "static"
+      }
+    },
+    {
+      "tag": "H3",
+      "text": "사이드암\n내 웹사이트에 작은 반동을 더하는 Framer 미니게임",
+      "class": "font-serif font-bold text-2xl leading-tight",
+      "rect": {
+        "x": 333.328125,
+        "y": 1520.75,
+        "w": 362.671875,
+        "h": 54
+      },
+      "style": {
+        "color": "rgb(245, 245, 240)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "Syne, \"SUIT Variable\", SUIT, sans-serif",
+        "fontSize": "24px",
+        "fontWeight": "700",
+        "lineHeight": "30px",
+        "letterSpacing": "-0.48px",
+        "padding": "0px",
+        "gap": "normal",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "border": "0px solid rgb(245, 245, 240)",
+        "borderRadius": "0px",
+        "transition": "all",
+        "animation": "none",
+        "position": "static"
+      }
+    },
+    {
+      "tag": "H3",
+      "text": "Fruit Fly Girl\n초파리의 신경망을 이식한 미소녀는 어떻게 움직일까?",
+      "class": "font-serif font-bold text-2xl leading-tight",
+      "rect": {
+        "x": 973.328125,
+        "y": 1520.75,
+        "w": 362.671875,
+        "h": 54
+      },
+      "style": {
+        "color": "rgb(245, 245, 240)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "Syne, \"SUIT Variable\", SUIT, sans-serif",
+        "fontSize": "24px",
+        "fontWeight": "700",
+        "lineHeight": "30px",
+        "letterSpacing": "-0.48px",
+        "padding": "0px",
+        "gap": "normal",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "border": "0px solid rgb(245, 245, 240)",
+        "borderRadius": "0px",
+        "transition": "all",
+        "animation": "none",
+        "position": "static"
+      }
+    },
+    {
+      "tag": "H3",
+      "text": "하루나 온 스크린\n당신의 데스크탑에 머무는 AI 미소녀",
+      "class": "font-serif font-bold text-2xl leading-tight",
+      "rect": {
+        "x": 333.328125,
+        "y": 1847.75,
+        "w": 362.671875,
+        "h": 54
+      },
+      "style": {
+        "color": "rgb(245, 245, 240)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "Syne, \"SUIT Variable\", SUIT, sans-serif",
+        "fontSize": "24px",
+        "fontWeight": "700",
+        "lineHeight": "30px",
+        "letterSpacing": "-0.48px",
+        "padding": "0px",
+        "gap": "normal",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "border": "0px solid rgb(245, 245, 240)",
+        "borderRadius": "0px",
+        "transition": "all",
+        "animation": "none",
+        "position": "static"
+      }
+    },
+    {
+      "tag": "H3",
+      "text": "마스터마인드\n유튜브 음원을 위한 영리한 마스터링 도구",
+      "class": "font-serif font-bold text-2xl leading-tight",
+      "rect": {
+        "x": 973.328125,
+        "y": 1847.75,
+        "w": 362.671875,
+        "h": 54
+      },
+      "style": {
+        "color": "rgb(245, 245, 240)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "Syne, \"SUIT Variable\", SUIT, sans-serif",
+        "fontSize": "24px",
+        "fontWeight": "700",
+        "lineHeight": "30px",
+        "letterSpacing": "-0.48px",
+        "padding": "0px",
+        "gap": "normal",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "border": "0px solid rgb(245, 245, 240)",
+        "borderRadius": "0px",
+        "transition": "all",
+        "animation": "none",
+        "position": "static"
+      }
+    },
+    {
+      "tag": "H3",
+      "text": "AFTERTRACE\n거칠게 질주하는 3D 호버 러너 레이싱",
+      "class": "font-serif font-bold text-2xl leading-tight",
+      "rect": {
+        "x": 333.328125,
+        "y": 2201.75,
+        "w": 362.671875,
+        "h": 54
+      },
+      "style": {
+        "color": "rgb(245, 245, 240)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "Syne, \"SUIT Variable\", SUIT, sans-serif",
+        "fontSize": "24px",
+        "fontWeight": "700",
+        "lineHeight": "30px",
+        "letterSpacing": "-0.48px",
+        "padding": "0px",
+        "gap": "normal",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "border": "0px solid rgb(245, 245, 240)",
+        "borderRadius": "0px",
+        "transition": "all",
+        "animation": "none",
+        "position": "static"
+      }
+    },
+    {
+      "tag": "H3",
+      "text": "님블리스트\n내 브라우저에 들어온 깔끔한 투두 리스트",
+      "class": "font-serif font-bold text-2xl leading-tight",
+      "rect": {
+        "x": 973.328125,
+        "y": 2201.75,
+        "w": 362.671875,
+        "h": 54
+      },
+      "style": {
+        "color": "rgb(245, 245, 240)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "Syne, \"SUIT Variable\", SUIT, sans-serif",
+        "fontSize": "24px",
+        "fontWeight": "700",
+        "lineHeight": "30px",
+        "letterSpacing": "-0.48px",
+        "padding": "0px",
+        "gap": "normal",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "border": "0px solid rgb(245, 245, 240)",
+        "borderRadius": "0px",
+        "transition": "all",
+        "animation": "none",
+        "position": "static"
+      }
+    },
+    {
+      "tag": "H3",
+      "text": "한줄한줄: 내 생각의 타임라인\n새 탭에서 만나는 나만의 한 줄 기록",
+      "class": "font-serif font-bold text-2xl leading-tight",
+      "rect": {
+        "x": 333.328125,
+        "y": 2533,
+        "w": 362.671875,
+        "h": 54
+      },
+      "style": {
+        "color": "rgb(245, 245, 240)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "Syne, \"SUIT Variable\", SUIT, sans-serif",
+        "fontSize": "24px",
+        "fontWeight": "700",
+        "lineHeight": "30px",
+        "letterSpacing": "-0.48px",
+        "padding": "0px",
+        "gap": "normal",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "border": "0px solid rgb(245, 245, 240)",
+        "borderRadius": "0px",
+        "transition": "all",
+        "animation": "none",
+        "position": "static"
+      }
+    },
+    {
+      "tag": "H3",
+      "text": "TAKT\n브라우저 속의 브라운 노이즈 엔진",
+      "class": "font-serif font-bold text-2xl leading-tight",
+      "rect": {
+        "x": 973.328125,
+        "y": 2533,
+        "w": 362.671875,
+        "h": 54
+      },
+      "style": {
+        "color": "rgb(245, 245, 240)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "Syne, \"SUIT Variable\", SUIT, sans-serif",
+        "fontSize": "24px",
+        "fontWeight": "700",
+        "lineHeight": "30px",
+        "letterSpacing": "-0.48px",
+        "padding": "0px",
+        "gap": "normal",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "border": "0px solid rgb(245, 245, 240)",
+        "borderRadius": "0px",
+        "transition": "all",
+        "animation": "none",
+        "position": "static"
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "text": "모두 보기\n+12",
+      "class": "group/more relative flex items-center gap-4 border border-foreground/20 px-6 py-3 text-sm font-semibold tracking-wide transition-colors hover:border-foreground hover:bg-foreground hover:text-background",
+      "rect": {
+        "x": 631.71875,
+        "y": 2883,
+        "w": 176.5625,
+        "h": 46
+      },
+      "style": {
+        "color": "rgb(245, 245, 240)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "\"SUIT Variable\", SUIT, -apple-system, sans-serif",
+        "fontSize": "14px",
+        "fontWeight": "600",
+        "lineHeight": "20px",
+        "letterSpacing": "0.35px",
+        "padding": "12px 24px",
+        "gap": "16px",
+        "display": "flex",
+        "gridTemplateColumns": "none",
+        "border": "1px solid oklab(0.968761 -0.00183606 0.00635779 / 0.2)",
+        "borderRadius": "0px",
+        "transition": "color 0.15s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), outline-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), text-decoration-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), fill 0.15s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.15s cubic-bezier(0.4, 0, 0.2, 1), --tw-gradient-from 0.15s cubic-bezier(0.4, 0, 0.2, 1), --tw-gradient-via 0.15s cubic-bezier(0.4, 0, 0.2, 1), --tw-gradient-to 0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+        "animation": "none",
+        "position": "relative"
+      }
+    },
+    {
+      "tag": "SECTION",
+      "text": "02\nAUDIO\n/03\nAuditory Log\n\nSERAPHIM EP & ELECTRONIC WORKS\n\n1. SERAPHIM\n2. DREAM BOY\n3. WHI",
+      "class": "container mx-auto px-6 py-32 border-t border-border/15",
+      "rect": {
+        "x": 80,
+        "y": 3057,
+        "w": 1280,
+        "h": 718
+      },
+      "style": {
+        "color": "rgb(245, 245, 240)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "\"SUIT Variable\", SUIT, -apple-system, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "padding": "128px 24px",
+        "gap": "normal",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "border": "",
+        "borderRadius": "0px",
+        "transition": "all",
+        "animation": "none",
+        "position": "static"
+      }
+    },
+    {
+      "tag": "H2",
+      "text": "Auditory Log",
+      "class": "text-4xl font-serif font-bold flex items-center gap-1",
+      "rect": {
+        "x": 104,
+        "y": 3222,
+        "w": 270.7265625,
+        "h": 40
+      },
+      "style": {
+        "color": "rgb(245, 245, 240)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "Syne, \"SUIT Variable\", SUIT, sans-serif",
+        "fontSize": "36px",
+        "fontWeight": "700",
+        "lineHeight": "40px",
+        "letterSpacing": "-0.72px",
+        "padding": "0px",
+        "gap": "4px",
+        "display": "flex",
+        "gridTemplateColumns": "none",
+        "border": "0px solid rgb(245, 245, 240)",
+        "borderRadius": "0px",
+        "transition": "all",
+        "animation": "none",
+        "position": "static"
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "class": "p-2 border border-border rounded-full hover:bg-foreground hover:text-background transition-colors",
+      "rect": {
+        "x": 1252,
+        "y": 3252,
+        "w": 38,
+        "h": 38
+      },
+      "style": {
+        "color": "rgb(245, 245, 240)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "\"SUIT Variable\", SUIT, -apple-system, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "padding": "8px",
+        "gap": "normal",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "border": "1px solid rgba(255, 255, 255, 0.1)",
+        "borderRadius": "1.67772e+07px",
+        "transition": "color 0.15s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), outline-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), text-decoration-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), fill 0.15s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.15s cubic-bezier(0.4, 0, 0.2, 1), --tw-gradient-from 0.15s cubic-bezier(0.4, 0, 0.2, 1), --tw-gradient-via 0.15s cubic-bezier(0.4, 0, 0.2, 1), --tw-gradient-to 0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+        "animation": "none",
+        "position": "static"
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "class": "p-2 border border-border rounded-full hover:bg-foreground hover:text-background transition-colors",
+      "rect": {
+        "x": 1298,
+        "y": 3252,
+        "w": 38,
+        "h": 38
+      },
+      "style": {
+        "color": "rgb(245, 245, 240)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "\"SUIT Variable\", SUIT, -apple-system, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "padding": "8px",
+        "gap": "normal",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "border": "1px solid rgba(255, 255, 255, 0.1)",
+        "borderRadius": "1.67772e+07px",
+        "transition": "color 0.15s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), outline-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), text-decoration-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), fill 0.15s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.15s cubic-bezier(0.4, 0, 0.2, 1), --tw-gradient-from 0.15s cubic-bezier(0.4, 0, 0.2, 1), --tw-gradient-via 0.15s cubic-bezier(0.4, 0, 0.2, 1), --tw-gradient-to 0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+        "animation": "none",
+        "position": "static"
+      }
+    },
+    {
+      "tag": "SECTION",
+      "text": "03\nPROFILE\n/03\nEntity Profile\n\nID: YAKSHAWAN = Arm of Yaksha\nROLE: WRITER · DEVELOPER\nLOCA",
+      "class": "container mx-auto px-6 py-32 grid grid-cols-1 md:grid-cols-12 gap-12",
+      "rect": {
+        "x": 80,
+        "y": 3990,
+        "w": 1280,
+        "h": 608.5
+      },
+      "style": {
+        "color": "rgb(26, 26, 26)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "\"SUIT Variable\", SUIT, -apple-system, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "padding": "128px 24px",
+        "gap": "48px",
+        "display": "grid",
+        "gridTemplateColumns": "58.6641px 58.6641px 58.6641px 58.6641px 58.6641px 58.6641px 58.6641px 58.6641px 58.6641px 58.6641px 58.6641px 58.6641px",
+        "border": "0px solid rgb(26, 26, 26)",
+        "borderRadius": "0px",
+        "transition": "all",
+        "animation": "none",
+        "position": "static"
+      }
+    },
+    {
+      "tag": "H2",
+      "text": "Entity Profile",
+      "class": "text-4xl font-serif font-bold mb-6 flex items-center gap-1 opacity-100",
+      "rect": {
+        "x": 104,
+        "y": 4154,
+        "w": 378.6640625,
+        "h": 40
+      },
+      "style": {
+        "color": "rgb(26, 26, 26)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "Syne, \"SUIT Variable\", SUIT, sans-serif",
+        "fontSize": "36px",
+        "fontWeight": "700",
+        "lineHeight": "40px",
+        "letterSpacing": "-0.72px",
+        "padding": "0px",
+        "gap": "4px",
+        "display": "flex",
+        "gridTemplateColumns": "none",
+        "border": "0px solid rgb(26, 26, 26)",
+        "borderRadius": "0px",
+        "transition": "all",
+        "animation": "none",
+        "position": "static"
+      }
+    },
+    {
+      "tag": "FOOTER",
+      "text": "© 2026 YAKSHAWAN. ALL RIGHTS RESERVED.",
+      "class": "py-12 text-center font-mono text-xs opacity-40 text-inherit",
+      "rect": {
+        "x": 16,
+        "y": 4598.5,
+        "w": 1408,
+        "h": 112
+      },
+      "style": {
+        "color": "rgb(26, 26, 26)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "\"Share Tech Mono\", monospace",
+        "fontSize": "12px",
+        "fontWeight": "400",
+        "lineHeight": "16px",
+        "letterSpacing": "normal",
+        "padding": "48px 0px",
+        "gap": "normal",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "border": "0px solid rgb(26, 26, 26)",
+        "borderRadius": "0px",
+        "transition": "all",
+        "animation": "none",
+        "position": "static"
+      }
+    }
+  ],
+  "rootStyles": [
+    ":root { --background: #f5f5f0; --foreground: #1a1a1a; --grid-line: #0000000d; --border-color: #00000014; }"
+  ],
+  "body": {
+    "tag": "BODY",
+    "text": "37°33'59.0\"N\n126°58'40.6\"E\nSEOUL, KR\nPORTFOLIO.2026 ■■■■\nENG\n/\nKOR\n야차완\n夜叉腕\n\n안녕하세요. 이곳은 작가,",
+    "class": "antialiased font-sans bg-background text-foreground transition-colors duration-300",
+    "rect": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 4662.5
+    },
+    "style": {
+      "color": "rgb(245, 245, 240)",
+      "backgroundColor": "rgb(26, 26, 26)",
+      "fontFamily": "\"SUIT Variable\", SUIT, -apple-system, sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "letterSpacing": "normal",
+      "padding": "0px",
+      "gap": "normal",
+      "display": "block",
+      "gridTemplateColumns": "none",
+      "border": "0px solid rgb(245, 245, 240)",
+      "borderRadius": "0px",
+      "transition": "background-color 0.3s, color 0.3s",
+      "animation": "none",
+      "position": "static"
+    }
+  },
+  "links": [
+    {
+      "tag": "A",
+      "text": "",
+      "class": "opacity-60 hover:opacity-100 transition-opacity",
+      "rect": {
+        "x": 238,
+        "y": 571.7734375,
+        "w": 20,
+        "h": 20
+      },
+      "style": {
+        "color": "rgb(245, 245, 240)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "\"SUIT Variable\", SUIT, -apple-system, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "padding": "0px",
+        "gap": "normal",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "border": "0px solid rgb(245, 245, 240)",
+        "borderRadius": "0px",
+        "transition": "opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+        "animation": "none",
+        "position": "static"
+      }
+    },
+    {
+      "tag": "A",
+      "text": "",
+      "class": "opacity-60 hover:opacity-100 transition-opacity",
+      "rect": {
+        "x": 278,
+        "y": 571.7734375,
+        "w": 20,
+        "h": 20
+      },
+      "style": {
+        "color": "rgb(245, 245, 240)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "\"SUIT Variable\", SUIT, -apple-system, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "padding": "0px",
+        "gap": "normal",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "border": "0px solid rgb(245, 245, 240)",
+        "borderRadius": "0px",
+        "transition": "opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+        "animation": "none",
+        "position": "static"
+      }
+    },
+    {
+      "tag": "A",
+      "text": "",
+      "class": "opacity-60 hover:opacity-100 transition-opacity",
+      "rect": {
+        "x": 318,
+        "y": 571.7734375,
+        "w": 20,
+        "h": 20
+      },
+      "style": {
+        "color": "rgb(245, 245, 240)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "\"SUIT Variable\", SUIT, -apple-system, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "padding": "0px",
+        "gap": "normal",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "border": "0px solid rgb(245, 245, 240)",
+        "borderRadius": "0px",
+        "transition": "opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+        "animation": "none",
+        "position": "static"
+      }
+    },
+    {
+      "tag": "A",
+      "text": "",
+      "class": "opacity-60 hover:opacity-100 transition-opacity",
+      "rect": {
+        "x": 358,
+        "y": 571.7734375,
+        "w": 20,
+        "h": 20
+      },
+      "style": {
+        "color": "rgb(245, 245, 240)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "\"SUIT Variable\", SUIT, -apple-system, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "padding": "0px",
+        "gap": "normal",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "border": "0px solid rgb(245, 245, 240)",
+        "borderRadius": "0px",
+        "transition": "opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+        "animation": "none",
+        "position": "static"
+      }
+    },
+    {
+      "tag": "A",
+      "text": "",
+      "class": "opacity-60 hover:opacity-100 transition-opacity",
+      "rect": {
+        "x": 398,
+        "y": 571.7734375,
+        "w": 20,
+        "h": 20
+      },
+      "style": {
+        "color": "rgb(245, 245, 240)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "\"SUIT Variable\", SUIT, -apple-system, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "padding": "0px",
+        "gap": "normal",
+        "display": "block",
+        "gridTemplateColumns": "none",
+        "border": "0px solid rgb(245, 245, 240)",
+        "borderRadius": "0px",
+        "transition": "opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+        "animation": "none",
+        "position": "static"
+      }
+    },
+    {
+      "tag": "A",
+      "text": "사용해 보기",
+      "class": "self-start text-xs font-bold border-b border-current/30 pb-0.5 opacity-60 hover:opacity-100 transition-opacity flex items-center gap-1",
+      "rect": {
+        "x": 333.328125,
+        "y": 1411.75,
+        "w": 69.203125,
+        "h": 19
+      },
+      "style": {
+        "color": "rgb(245, 245, 240)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "\"SUIT Variable\", SUIT, -apple-system, sans-serif",
+        "fontSize": "12px",
+        "fontWeight": "700",
+        "lineHeight": "16px",
+        "letterSpacing": "normal",
+        "padding": "0px 0px 2px",
+        "gap": "4px",
+        "display": "flex",
+        "gridTemplateColumns": "none",
+        "border": "",
+        "borderRadius": "0px",
+        "transition": "opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+        "animation": "none",
+        "position": "static"
+      }
+    },
+    {
+      "tag": "A",
+      "text": "크롬 익스텐션",
+      "class": "self-start text-xs font-bold border-b border-current/30 pb-0.5 opacity-60 hover:opacity-100 transition-opacity flex items-center gap-1",
+      "rect": {
+        "x": 418.53125,
+        "y": 1411.75,
+        "w": 79.6875,
+        "h": 19
+      },
+      "style": {
+        "color": "rgb(245, 245, 240)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "\"SUIT Variable\", SUIT, -apple-system, sans-serif",
+        "fontSize": "12px",
+        "fontWeight": "700",
+        "lineHeight": "16px",
+        "letterSpacing": "normal",
+        "padding": "0px 0px 2px",
+        "gap": "4px",
+        "display": "flex",
+        "gridTemplateColumns": "none",
+        "border": "",
+        "borderRadius": "0px",
+        "transition": "opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+        "animation": "none",
+        "position": "static"
+      }
+    },
+    {
+      "tag": "A",
+      "text": "들으러 가기",
+      "class": "self-start text-xs font-bold border-b border-current/30 pb-0.5 opacity-60 hover:opacity-100 transition-opacity flex items-center gap-1",
+      "rect": {
+        "x": 973.328125,
+        "y": 1339.25,
+        "w": 69.203125,
+        "h": 19
+      },
+      "style": {
+        "color": "rgb(245, 245, 240)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "fontFamily": "\"SUIT Variable\", SUIT, -apple-system, sans-serif",
+        "fontSize": "12px",
+        "fontWeight": "700",
+        "lineHeight": "16px",
+        "letterSpacing": "normal",
+        "padding": "0px 0px 2px",
+        "gap": "4px",
+        "display": "flex",
+        "gridTemplateColumns": "none",
+        "border": "",
+        "borderRadius": "0px",
+        "transition": "opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+        "animation": "none",
+        "position": "static"
+      }
+    }
+  ]
+}

@@ -1,0 +1,987 @@
+{
+  "evidence_id": "ev_f7fb93c61ac1b36480f499e2d10f355ec10ceb9f9e3909c3f0697fab04a16414",
+  "subject": {
+    "name": "public-resources",
+    "digest": {
+      "sha256": "2304254def8a831ef513420715e9b46f45738020f57865d70da9f293e5461c0b"
+    },
+    "local_path": "/Users/lyh/Desktop/portpolio/docs/reference-evidence/2026-10-24/public-resources",
+    "format": "directory",
+    "architecture": null
+  },
+  "provider": {
+    "id": "rea-analysis-view",
+    "name": "REA analysis view projection",
+    "version": "1"
+  },
+  "analysis_profile": null,
+  "predicate_type": "rea.analysis-view",
+  "operation": "inspect_analysis_view",
+  "parameters": {
+    "parent_evidence_id": "ev_779680c9c3022be477890de7db19d54f6775b494f262430b38fadd78f20b603a",
+    "view": {
+      "kind": "javascript-facts",
+      "where": {
+        "paths": [
+          "210b893d45576417.js",
+          "212ae6002c76caba.js"
+        ]
+      },
+      "property_keys": [
+        "name",
+        "mechanism",
+        "storage_kind",
+        "value",
+        "endpoint_kind",
+        "path",
+        "source_sha256",
+        "static_analysis",
+        "semantic_module_analysis"
+      ],
+      "include_available_property_keys": false,
+      "offset": 0,
+      "limit": 16
+    }
+  },
+  "raw_result": null,
+  "normalized_result": {
+    "parent_evidence_id": "ev_779680c9c3022be477890de7db19d54f6775b494f262430b38fadd78f20b603a",
+    "parent_operation": "analyze_javascript_application",
+    "parent_digest": "779680c9c3022be477890de7db19d54f6775b494f262430b38fadd78f20b603a",
+    "view_digest": "c4e969d7aa2730684db9c4b61918b5f1cebed571987651f22195fcc878cc7560",
+    "artifact": {
+      "path": "/Users/lyh/Desktop/portpolio/docs/reference-evidence/2026-10-24/public-resources",
+      "sha256": "2304254def8a831ef513420715e9b46f45738020f57865d70da9f293e5461c0b"
+    },
+    "coverage": {
+      "status": "page",
+      "examined": 13,
+      "total": 13,
+      "next_offset": null,
+      "exhausted": true
+    },
+    "limitations": [
+      "Boundary extraction covers unshadowed JSON/global coercions plus parse and validation method candidates.",
+      "Child-process extraction covers asynchronous node:child_process creation, literal argv/env/stdio options, exit/error listeners, and kill signals.",
+      "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+      "Configuration extraction covers process.env, process.argv, node:fs reads, and direct logical defaults.",
+      "Event extraction covers EventEmitter-style literal registrations, removals, and dispatch candidates; dynamic names remain unknown.",
+      "Function fingerprints are static candidates; equal digests can remain ambiguous and do not prove behavioral equivalence.",
+      "Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.",
+      "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+      "Local data flow does not claim control-flow-sensitive reaching definitions or arbitrary dynamic property resolution.",
+      "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+      "Request extraction covers fetch, WebSocket, node:http/node:https construction, direct option fields, and exact local response consumers.",
+      "Resource extraction covers built-in filesystem/network acquisition and exact local close/destroy/end handles.",
+      "Semantic unknown retention reached an effective capacity. Omission coverage counts examined emission occurrences by family and reason, including repeats; it does not count unexamined source frontiers or distinct discarded identities.",
+      "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+      "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.",
+      "The semantic graph contains static syntax observations and conservative relationship candidates; it does not claim runtime execution.",
+      "Timer extraction covers global or node:timers scheduling and exact local-handle cancellation.",
+      "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code.",
+      "aee6c7720838f8a2.js: Resource constraint during analyze_javascript_application: Owned JavaScript worker exhausted its heap while analyzing aee6c7720838f8a2.js during static",
+      "index.html has 8 inline JavaScript bodies starting at lines 1, 7, 7, 7, 7, 7, 7, 7 that were not analyzed; endpoints, storage, imports and other facts in them are absent from the evidence."
+    ],
+    "unknowns": [
+      "2 application graph unknowns remain in the parent Evidence.",
+      "57281 semantic graph unknowns remain in the parent Evidence.",
+      "Boundary extraction covers unshadowed JSON/global coercions plus parse and validation method candidates.",
+      "Child-process extraction covers asynchronous node:child_process creation, literal argv/env/stdio options, exit/error listeners, and kill signals.",
+      "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+      "Configuration extraction covers process.env, process.argv, node:fs reads, and direct logical defaults.",
+      "Event extraction covers EventEmitter-style literal registrations, removals, and dispatch candidates; dynamic names remain unknown.",
+      "Function fingerprints are static candidates; equal digests can remain ambiguous and do not prove behavioral equivalence.",
+      "Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.",
+      "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+      "Local data flow does not claim control-flow-sensitive reaching definitions or arbitrary dynamic property resolution.",
+      "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+      "Request extraction covers fetch, WebSocket, node:http/node:https construction, direct option fields, and exact local response consumers.",
+      "Resource extraction covers built-in filesystem/network acquisition and exact local close/destroy/end handles.",
+      "Semantic unknown retention reached an effective capacity. Omission coverage counts examined emission occurrences by family and reason, including repeats; it does not count unexamined source frontiers or distinct discarded identities.",
+      "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+      "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.",
+      "The semantic graph contains static syntax observations and conservative relationship candidates; it does not claim runtime execution.",
+      "Timer extraction covers global or node:timers scheduling and exact local-handle cancellation.",
+      "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code.",
+      "aee6c7720838f8a2.js: Resource constraint during analyze_javascript_application: Owned JavaScript worker exhausted its heap while analyzing aee6c7720838f8a2.js during static",
+      "graph.coverage.status is partial",
+      "index.html has 8 inline JavaScript bodies starting at lines 1, 7, 7, 7, 7, 7, 7, 7 that were not analyzed; endpoints, storage, imports and other facts in them are absent from the evidence.",
+      "semantic_graph.coverage.status is partial"
+    ],
+    "kind": "javascript-facts",
+    "view": {
+      "kind": "javascript-facts",
+      "where": {
+        "paths": [
+          "210b893d45576417.js",
+          "212ae6002c76caba.js"
+        ]
+      },
+      "property_keys": [
+        "name",
+        "mechanism",
+        "storage_kind",
+        "value",
+        "endpoint_kind",
+        "path",
+        "source_sha256",
+        "static_analysis",
+        "semantic_module_analysis"
+      ],
+      "include_available_property_keys": false,
+      "offset": 0,
+      "limit": 16
+    },
+    "rows": [
+      {
+        "node_id": "jag_node_056f229df59d2e336686750719aa276cd51af67dbc28093f1b3a82ca2a6d5c77",
+        "kind": "storage",
+        "identity": {
+          "strategy": "artifact-local-key",
+          "stability": "artifact-version",
+          "artifact_sha256": "c94050e246a379f5384433c503ea3e37a34c9c5a31bc875be04e7e033b584a30",
+          "namespace": "local-storage",
+          "key": "portfolio-lang"
+        },
+        "observation_id": "jag_observation_36bde045a4d18be25532da75723fceb484e5e96c02c512cc576769f9a88c37eb",
+        "source_map_reference": null,
+        "properties": {
+          "name": "portfolio-lang",
+          "mechanism": "call:localStorage.setItem",
+          "storage_kind": "local-storage"
+        },
+        "evidence": {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact",
+          "artifact": {
+            "available": true,
+            "artifact_id": "art_c94050e246a379f5384433c503ea3e37a34c9c5a31bc875be04e7e033b584a30",
+            "sha256": "c94050e246a379f5384433c503ea3e37a34c9c5a31bc875be04e7e033b584a30"
+          },
+          "location": {
+            "available": true,
+            "value": {
+              "kind": "source-range",
+              "source": "210b893d45576417.js",
+              "start": {
+                "line": 1,
+                "column": 1729
+              },
+              "end": {
+                "line": 1,
+                "column": 1769
+              }
+            }
+          },
+          "extractor": {
+            "name": "rea-javascript-artifact-reconstruction",
+            "version": "1",
+            "operation": "discover-static-storage",
+            "executable_sha256": null
+          },
+          "coverage": {
+            "status": "complete",
+            "truncated": false,
+            "omitted_count": 0,
+            "limits": []
+          },
+          "limitations": [],
+          "evidence_ids": []
+        }
+      },
+      {
+        "node_id": "jag_node_056f229df59d2e336686750719aa276cd51af67dbc28093f1b3a82ca2a6d5c77",
+        "kind": "storage",
+        "identity": {
+          "strategy": "artifact-local-key",
+          "stability": "artifact-version",
+          "artifact_sha256": "c94050e246a379f5384433c503ea3e37a34c9c5a31bc875be04e7e033b584a30",
+          "namespace": "local-storage",
+          "key": "portfolio-lang"
+        },
+        "observation_id": "jag_observation_7100602696d0aad38959dfd3ddb24e875595aaeb828431040cd7e329783f6a09",
+        "source_map_reference": null,
+        "properties": {
+          "name": "portfolio-lang",
+          "mechanism": "call:localStorage.getItem",
+          "storage_kind": "local-storage"
+        },
+        "evidence": {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact",
+          "artifact": {
+            "available": true,
+            "artifact_id": "art_c94050e246a379f5384433c503ea3e37a34c9c5a31bc875be04e7e033b584a30",
+            "sha256": "c94050e246a379f5384433c503ea3e37a34c9c5a31bc875be04e7e033b584a30"
+          },
+          "location": {
+            "available": true,
+            "value": {
+              "kind": "source-range",
+              "source": "210b893d45576417.js",
+              "start": {
+                "line": 1,
+                "column": 1594
+              },
+              "end": {
+                "line": 1,
+                "column": 1632
+              }
+            }
+          },
+          "extractor": {
+            "name": "rea-javascript-artifact-reconstruction",
+            "version": "1",
+            "operation": "discover-static-storage",
+            "executable_sha256": null
+          },
+          "coverage": {
+            "status": "complete",
+            "truncated": false,
+            "omitted_count": 0,
+            "limits": []
+          },
+          "limitations": [],
+          "evidence_ids": []
+        }
+      },
+      {
+        "node_id": "jag_node_1725f3d4854de5c4731fec6f8db878b0e2f567407fe6ab2032612738309769e7",
+        "kind": "endpoint",
+        "identity": {
+          "strategy": "artifact-local-key",
+          "stability": "artifact-version",
+          "artifact_sha256": "dd558fa6fbde5af276d5a81dfffec25e2bae0112c2dcc47683b15dff758c6964",
+          "namespace": "route",
+          "key": "[\"literal\",\"/_next/image\"]"
+        },
+        "observation_id": "jag_observation_970ee2412d6103f08383dfa21ee53bd38db331444322cb972d173a97ef2a8b30",
+        "source_map_reference": null,
+        "properties": {
+          "mechanism": "property:path",
+          "value": "/_next/image",
+          "endpoint_kind": "route"
+        },
+        "evidence": {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact",
+          "artifact": {
+            "available": true,
+            "artifact_id": "art_dd558fa6fbde5af276d5a81dfffec25e2bae0112c2dcc47683b15dff758c6964",
+            "sha256": "dd558fa6fbde5af276d5a81dfffec25e2bae0112c2dcc47683b15dff758c6964"
+          },
+          "location": {
+            "available": true,
+            "value": {
+              "kind": "source-range",
+              "source": "212ae6002c76caba.js",
+              "start": {
+                "line": 1,
+                "column": 1421
+              },
+              "end": {
+                "line": 1,
+                "column": 1440
+              }
+            }
+          },
+          "extractor": {
+            "name": "rea-javascript-artifact-reconstruction",
+            "version": "1",
+            "operation": "discover-static-endpoint",
+            "executable_sha256": null
+          },
+          "coverage": {
+            "status": "partial",
+            "truncated": false,
+            "omitted_count": null,
+            "limits": []
+          },
+          "limitations": [
+            "AST coverage is incomplete; omitted or dynamic facts must not be interpreted as absence."
+          ],
+          "evidence_ids": []
+        }
+      },
+      {
+        "node_id": "jag_node_53900098a713dbc67f684634a6ed1e01b04c5f73ed957d882f0f15637b0d5716",
+        "kind": "javascript-module",
+        "identity": {
+          "strategy": "artifact-local-key",
+          "stability": "artifact-version",
+          "artifact_sha256": "dd558fa6fbde5af276d5a81dfffec25e2bae0112c2dcc47683b15dff758c6964",
+          "namespace": "source-module",
+          "key": "2304254def8a831ef513420715e9b46f45738020f57865d70da9f293e5461c0b:212ae6002c76caba.js"
+        },
+        "observation_id": "jag_observation_5984503076a8c2637e1957c9de24e19939fba6c3b708c73bdf3e837972ffeb84",
+        "source_map_reference": null,
+        "properties": {
+          "path": "212ae6002c76caba.js",
+          "source_sha256": "dd558fa6fbde5af276d5a81dfffec25e2bae0112c2dcc47683b15dff758c6964"
+        },
+        "evidence": {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact",
+          "artifact": {
+            "available": true,
+            "artifact_id": "art_dd558fa6fbde5af276d5a81dfffec25e2bae0112c2dcc47683b15dff758c6964",
+            "sha256": "dd558fa6fbde5af276d5a81dfffec25e2bae0112c2dcc47683b15dff758c6964"
+          },
+          "location": {
+            "available": true,
+            "value": {
+              "kind": "source-range",
+              "source": "212ae6002c76caba.js",
+              "start": {
+                "line": 1,
+                "column": 0
+              },
+              "end": {
+                "line": 11,
+                "column": 73363
+              }
+            }
+          },
+          "extractor": {
+            "name": "rea-javascript-artifact-reconstruction",
+            "version": "1",
+            "operation": "recover-source-module",
+            "executable_sha256": null
+          },
+          "coverage": {
+            "status": "complete",
+            "truncated": false,
+            "omitted_count": 0,
+            "limits": []
+          },
+          "limitations": [
+            "Cross-function mutation and dynamic property resolution remain unknown.",
+            "Local call, argument, return, and closure relations are static candidates and do not prove runtime invocation.",
+            "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+            "Return sites include only direct callable returns; nested callable returns remain separate.",
+            "Values and aliases were recovered from inert syntax only; no JavaScript was executed."
+          ],
+          "evidence_ids": []
+        }
+      },
+      {
+        "node_id": "jag_node_550f3d8460681a46198b63696f8168f19b83c7463d04f9c2b21676c6dabd242f",
+        "kind": "storage",
+        "identity": {
+          "strategy": "artifact-local-key",
+          "stability": "artifact-version",
+          "artifact_sha256": "c94050e246a379f5384433c503ea3e37a34c9c5a31bc875be04e7e033b584a30",
+          "namespace": "local-storage",
+          "key": "theme"
+        },
+        "observation_id": "jag_observation_d38fd001f3c5d5d43782b73ac066fcde03d0eebfe22b399c80dd39edc8eec2ac",
+        "source_map_reference": null,
+        "properties": {
+          "name": "theme",
+          "mechanism": "call:localStorage.removeItem",
+          "storage_kind": "local-storage"
+        },
+        "evidence": {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact",
+          "artifact": {
+            "available": true,
+            "artifact_id": "art_c94050e246a379f5384433c503ea3e37a34c9c5a31bc875be04e7e033b584a30",
+            "sha256": "c94050e246a379f5384433c503ea3e37a34c9c5a31bc875be04e7e033b584a30"
+          },
+          "location": {
+            "available": true,
+            "value": {
+              "kind": "source-range",
+              "source": "210b893d45576417.js",
+              "start": {
+                "line": 1,
+                "column": 525
+              },
+              "end": {
+                "line": 1,
+                "column": 557
+              }
+            }
+          },
+          "extractor": {
+            "name": "rea-javascript-artifact-reconstruction",
+            "version": "1",
+            "operation": "discover-static-storage",
+            "executable_sha256": null
+          },
+          "coverage": {
+            "status": "complete",
+            "truncated": false,
+            "omitted_count": 0,
+            "limits": []
+          },
+          "limitations": [],
+          "evidence_ids": []
+        }
+      },
+      {
+        "node_id": "jag_node_55b3143cf1aea11b122563c77691f450d42a9e7c7950c2f69b87e434fdd37019",
+        "kind": "storage",
+        "identity": {
+          "strategy": "artifact-local-key",
+          "stability": "artifact-version",
+          "artifact_sha256": "c94050e246a379f5384433c503ea3e37a34c9c5a31bc875be04e7e033b584a30",
+          "namespace": "local-storage",
+          "key": "call:localStorage.setItem"
+        },
+        "observation_id": "jag_observation_d8eff3949778f44bd177fc2e8d9fbf1356e983ac5e06ff9b8a38add9a40d46e7",
+        "source_map_reference": null,
+        "properties": {
+          "name": null,
+          "mechanism": "call:localStorage.setItem",
+          "storage_kind": "local-storage"
+        },
+        "evidence": {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact",
+          "artifact": {
+            "available": true,
+            "artifact_id": "art_c94050e246a379f5384433c503ea3e37a34c9c5a31bc875be04e7e033b584a30",
+            "sha256": "c94050e246a379f5384433c503ea3e37a34c9c5a31bc875be04e7e033b584a30"
+          },
+          "location": {
+            "available": true,
+            "value": {
+              "kind": "source-range",
+              "source": "210b893d45576417.js",
+              "start": {
+                "line": 1,
+                "column": 1019
+              },
+              "end": {
+                "line": 1,
+                "column": 1044
+              }
+            }
+          },
+          "extractor": {
+            "name": "rea-javascript-artifact-reconstruction",
+            "version": "1",
+            "operation": "discover-static-storage",
+            "executable_sha256": null
+          },
+          "coverage": {
+            "status": "complete",
+            "truncated": false,
+            "omitted_count": 0,
+            "limits": []
+          },
+          "limitations": [],
+          "evidence_ids": []
+        }
+      },
+      {
+        "node_id": "jag_node_683f52d545fe4e61786c0db89beb6ea69f343e8360c7b8bd1472532ecaab425d",
+        "kind": "javascript-asset",
+        "identity": {
+          "strategy": "content-digest",
+          "stability": "global-exact",
+          "sha256": "dd558fa6fbde5af276d5a81dfffec25e2bae0112c2dcc47683b15dff758c6964"
+        },
+        "observation_id": "jag_observation_2cd0087e683d9271ad79447260ab8fec4892e334da025bbfd7c4424fe8b75811",
+        "source_map_reference": null,
+        "properties": {
+          "path": "212ae6002c76caba.js"
+        },
+        "evidence": {
+          "authority": "artifact-bytes",
+          "state": "observed",
+          "confidence": "exact",
+          "artifact": {
+            "available": true,
+            "artifact_id": "art_dd558fa6fbde5af276d5a81dfffec25e2bae0112c2dcc47683b15dff758c6964",
+            "sha256": "dd558fa6fbde5af276d5a81dfffec25e2bae0112c2dcc47683b15dff758c6964"
+          },
+          "location": {
+            "available": true,
+            "value": {
+              "kind": "artifact-path",
+              "path": "212ae6002c76caba.js"
+            }
+          },
+          "extractor": {
+            "name": "rea-javascript-artifact-reconstruction",
+            "version": "1",
+            "operation": "inventory-relevant-file",
+            "executable_sha256": null
+          },
+          "coverage": {
+            "status": "complete",
+            "truncated": false,
+            "omitted_count": 0,
+            "limits": []
+          },
+          "limitations": [],
+          "evidence_ids": []
+        }
+      },
+      {
+        "node_id": "jag_node_9a3c58ec77b8e6a80165437f9c0d72ab777f58deef42de464b568c7ac7f15618",
+        "kind": "endpoint",
+        "identity": {
+          "strategy": "artifact-local-key",
+          "stability": "artifact-version",
+          "artifact_sha256": "dd558fa6fbde5af276d5a81dfffec25e2bae0112c2dcc47683b15dff758c6964",
+          "namespace": "route",
+          "key": "[\"literal\",\"/portfolio/_next/image/\"]"
+        },
+        "observation_id": "jag_observation_2321057830d3f7d93a20361f9c14ce337f50c5fcefbbe146f966e61e3d3a87a4",
+        "source_map_reference": null,
+        "properties": {
+          "mechanism": "property:path",
+          "value": "/portfolio/_next/image/",
+          "endpoint_kind": "route"
+        },
+        "evidence": {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact",
+          "artifact": {
+            "available": true,
+            "artifact_id": "art_dd558fa6fbde5af276d5a81dfffec25e2bae0112c2dcc47683b15dff758c6964",
+            "sha256": "dd558fa6fbde5af276d5a81dfffec25e2bae0112c2dcc47683b15dff758c6964"
+          },
+          "location": {
+            "available": true,
+            "value": {
+              "kind": "source-range",
+              "source": "212ae6002c76caba.js",
+              "start": {
+                "line": 3,
+                "column": 4255
+              },
+              "end": {
+                "line": 3,
+                "column": 4285
+              }
+            }
+          },
+          "extractor": {
+            "name": "rea-javascript-artifact-reconstruction",
+            "version": "1",
+            "operation": "discover-static-endpoint",
+            "executable_sha256": null
+          },
+          "coverage": {
+            "status": "partial",
+            "truncated": false,
+            "omitted_count": null,
+            "limits": []
+          },
+          "limitations": [
+            "AST coverage is incomplete; omitted or dynamic facts must not be interpreted as absence."
+          ],
+          "evidence_ids": []
+        }
+      },
+      {
+        "node_id": "jag_node_9a3c58ec77b8e6a80165437f9c0d72ab777f58deef42de464b568c7ac7f15618",
+        "kind": "endpoint",
+        "identity": {
+          "strategy": "artifact-local-key",
+          "stability": "artifact-version",
+          "artifact_sha256": "dd558fa6fbde5af276d5a81dfffec25e2bae0112c2dcc47683b15dff758c6964",
+          "namespace": "route",
+          "key": "[\"literal\",\"/portfolio/_next/image/\"]"
+        },
+        "observation_id": "jag_observation_9494f9dcaa50e4378e65f1427633a80efc509d576eee61e66b98326f64a7464b",
+        "source_map_reference": null,
+        "properties": {
+          "mechanism": "property:path",
+          "value": "/portfolio/_next/image/",
+          "endpoint_kind": "route"
+        },
+        "evidence": {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact",
+          "artifact": {
+            "available": true,
+            "artifact_id": "art_dd558fa6fbde5af276d5a81dfffec25e2bae0112c2dcc47683b15dff758c6964",
+            "sha256": "dd558fa6fbde5af276d5a81dfffec25e2bae0112c2dcc47683b15dff758c6964"
+          },
+          "location": {
+            "available": true,
+            "value": {
+              "kind": "source-range",
+              "source": "212ae6002c76caba.js",
+              "start": {
+                "line": 3,
+                "column": 795
+              },
+              "end": {
+                "line": 3,
+                "column": 825
+              }
+            }
+          },
+          "extractor": {
+            "name": "rea-javascript-artifact-reconstruction",
+            "version": "1",
+            "operation": "discover-static-endpoint",
+            "executable_sha256": null
+          },
+          "coverage": {
+            "status": "partial",
+            "truncated": false,
+            "omitted_count": null,
+            "limits": []
+          },
+          "limitations": [
+            "AST coverage is incomplete; omitted or dynamic facts must not be interpreted as absence."
+          ],
+          "evidence_ids": []
+        }
+      },
+      {
+        "node_id": "jag_node_a279f6c72cdda271d6a3a9c57e1ccdbd8c2970a82d76c493df3406767ae34a9d",
+        "kind": "javascript-module",
+        "identity": {
+          "strategy": "artifact-local-key",
+          "stability": "artifact-version",
+          "artifact_sha256": "c94050e246a379f5384433c503ea3e37a34c9c5a31bc875be04e7e033b584a30",
+          "namespace": "source-module",
+          "key": "2304254def8a831ef513420715e9b46f45738020f57865d70da9f293e5461c0b:210b893d45576417.js"
+        },
+        "observation_id": "jag_observation_49afd2515821f86a383fdc1c7edae7cc3c40dcb0c55e9c1d4ba96fe3ad140101",
+        "source_map_reference": null,
+        "properties": {
+          "path": "210b893d45576417.js",
+          "source_sha256": "c94050e246a379f5384433c503ea3e37a34c9c5a31bc875be04e7e033b584a30"
+        },
+        "evidence": {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact",
+          "artifact": {
+            "available": true,
+            "artifact_id": "art_c94050e246a379f5384433c503ea3e37a34c9c5a31bc875be04e7e033b584a30",
+            "sha256": "c94050e246a379f5384433c503ea3e37a34c9c5a31bc875be04e7e033b584a30"
+          },
+          "location": {
+            "available": true,
+            "value": {
+              "kind": "source-range",
+              "source": "210b893d45576417.js",
+              "start": {
+                "line": 1,
+                "column": 0
+              },
+              "end": {
+                "line": 1,
+                "column": 3566
+              }
+            }
+          },
+          "extractor": {
+            "name": "rea-javascript-artifact-reconstruction",
+            "version": "1",
+            "operation": "recover-source-module",
+            "executable_sha256": null
+          },
+          "coverage": {
+            "status": "complete",
+            "truncated": false,
+            "omitted_count": 0,
+            "limits": []
+          },
+          "limitations": [
+            "Cross-function mutation and dynamic property resolution remain unknown.",
+            "Local call, argument, return, and closure relations are static candidates and do not prove runtime invocation.",
+            "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+            "Return sites include only direct callable returns; nested callable returns remain separate.",
+            "Values and aliases were recovered from inert syntax only; no JavaScript was executed."
+          ],
+          "evidence_ids": []
+        }
+      },
+      {
+        "node_id": "jag_node_af98dbbaa5d98a62228ef7c42a2df296be8ec2065c9c6e5d850cea550dbba1a6",
+        "kind": "storage",
+        "identity": {
+          "strategy": "artifact-local-key",
+          "stability": "artifact-version",
+          "artifact_sha256": "c94050e246a379f5384433c503ea3e37a34c9c5a31bc875be04e7e033b584a30",
+          "namespace": "local-storage",
+          "key": "call:localStorage.removeItem"
+        },
+        "observation_id": "jag_observation_0d571eeebf66c4ee875e9efabfae7f1b549aefb47fd9e2cc3b2505f9a1f4ef1a",
+        "source_map_reference": null,
+        "properties": {
+          "name": null,
+          "mechanism": "call:localStorage.removeItem",
+          "storage_kind": "local-storage"
+        },
+        "evidence": {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact",
+          "artifact": {
+            "available": true,
+            "artifact_id": "art_c94050e246a379f5384433c503ea3e37a34c9c5a31bc875be04e7e033b584a30",
+            "sha256": "c94050e246a379f5384433c503ea3e37a34c9c5a31bc875be04e7e033b584a30"
+          },
+          "location": {
+            "available": true,
+            "value": {
+              "kind": "source-range",
+              "source": "210b893d45576417.js",
+              "start": {
+                "line": 1,
+                "column": 984
+              },
+              "end": {
+                "line": 1,
+                "column": 1010
+              }
+            }
+          },
+          "extractor": {
+            "name": "rea-javascript-artifact-reconstruction",
+            "version": "1",
+            "operation": "discover-static-storage",
+            "executable_sha256": null
+          },
+          "coverage": {
+            "status": "complete",
+            "truncated": false,
+            "omitted_count": 0,
+            "limits": []
+          },
+          "limitations": [],
+          "evidence_ids": []
+        }
+      },
+      {
+        "node_id": "jag_node_c3e66e2f5516c53b351352e24c5d176cc854fac31eb7627137cc8a89867268d2",
+        "kind": "javascript-asset",
+        "identity": {
+          "strategy": "content-digest",
+          "stability": "global-exact",
+          "sha256": "c94050e246a379f5384433c503ea3e37a34c9c5a31bc875be04e7e033b584a30"
+        },
+        "observation_id": "jag_observation_bcb29417504b12eb858b6ca2dee4714dd548e3b915ba2f55be0d48ab3ef10cdf",
+        "source_map_reference": null,
+        "properties": {
+          "path": "210b893d45576417.js"
+        },
+        "evidence": {
+          "authority": "artifact-bytes",
+          "state": "observed",
+          "confidence": "exact",
+          "artifact": {
+            "available": true,
+            "artifact_id": "art_c94050e246a379f5384433c503ea3e37a34c9c5a31bc875be04e7e033b584a30",
+            "sha256": "c94050e246a379f5384433c503ea3e37a34c9c5a31bc875be04e7e033b584a30"
+          },
+          "location": {
+            "available": true,
+            "value": {
+              "kind": "artifact-path",
+              "path": "210b893d45576417.js"
+            }
+          },
+          "extractor": {
+            "name": "rea-javascript-artifact-reconstruction",
+            "version": "1",
+            "operation": "inventory-relevant-file",
+            "executable_sha256": null
+          },
+          "coverage": {
+            "status": "complete",
+            "truncated": false,
+            "omitted_count": 0,
+            "limits": []
+          },
+          "limitations": [],
+          "evidence_ids": []
+        }
+      },
+      {
+        "node_id": "jag_node_f229fa9ad4bb238ff88c6eab3c4e00cbadba401cbd1eee18783c09aadfe99e95",
+        "kind": "storage",
+        "identity": {
+          "strategy": "artifact-local-key",
+          "stability": "artifact-version",
+          "artifact_sha256": "c94050e246a379f5384433c503ea3e37a34c9c5a31bc875be04e7e033b584a30",
+          "namespace": "local-storage",
+          "key": "call:localStorage.getItem"
+        },
+        "observation_id": "jag_observation_f0c6b9f690522196314ddac62717c3dcc60d1801a301ca10c73891e9a8294a7b",
+        "source_map_reference": null,
+        "properties": {
+          "name": null,
+          "mechanism": "call:localStorage.getItem",
+          "storage_kind": "local-storage"
+        },
+        "evidence": {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact",
+          "artifact": {
+            "available": true,
+            "artifact_id": "art_c94050e246a379f5384433c503ea3e37a34c9c5a31bc875be04e7e033b584a30",
+            "sha256": "c94050e246a379f5384433c503ea3e37a34c9c5a31bc875be04e7e033b584a30"
+          },
+          "location": {
+            "available": true,
+            "value": {
+              "kind": "source-range",
+              "source": "210b893d45576417.js",
+              "start": {
+                "line": 1,
+                "column": 638
+              },
+              "end": {
+                "line": 1,
+                "column": 661
+              }
+            }
+          },
+          "extractor": {
+            "name": "rea-javascript-artifact-reconstruction",
+            "version": "1",
+            "operation": "discover-static-storage",
+            "executable_sha256": null
+          },
+          "coverage": {
+            "status": "complete",
+            "truncated": false,
+            "omitted_count": 0,
+            "limits": []
+          },
+          "limitations": [],
+          "evidence_ids": []
+        }
+      }
+    ],
+    "source_coverage": {
+      "application": {
+        "status": "partial",
+        "truncated": false,
+        "omitted_count": null,
+        "limits": [
+          {
+            "name": "javascript_analysis_worker_heap_limit_bytes",
+            "value": 1098907648,
+            "unit": "bytes"
+          },
+          {
+            "name": "javascript_analysis_worker_timeout_ms",
+            "value": 60000,
+            "unit": "milliseconds"
+          }
+        ]
+      },
+      "semantic": {
+        "status": "partial",
+        "truncated": true,
+        "omitted_unknown_occurrences": [
+          {
+            "family": "call-flow",
+            "reason": "dynamic-call",
+            "occurrences": 10165
+          },
+          {
+            "family": "object-flow",
+            "reason": "ambiguous-target",
+            "occurrences": 28737
+          },
+          {
+            "family": "object-flow",
+            "reason": "dynamic-property",
+            "occurrences": 2228
+          },
+          {
+            "family": "timer",
+            "reason": "ambiguous-target",
+            "occurrences": 9
+          }
+        ],
+        "omitted_nodes": null,
+        "omitted_relations": null,
+        "limits": [
+          {
+            "name": "javascript_analysis_worker_heap_limit_bytes",
+            "value": 1098907648,
+            "unit": "bytes"
+          },
+          {
+            "name": "javascript_analysis_worker_timeout_ms",
+            "value": 60000,
+            "unit": "milliseconds"
+          },
+          {
+            "name": "semantic_graph_file_node_ceiling",
+            "value": 20000,
+            "unit": "items"
+          },
+          {
+            "name": "semantic_graph_file_unknown_ceiling",
+            "value": 20000,
+            "unit": "items"
+          },
+          {
+            "name": "semantic_graph_node_ceiling",
+            "value": 100000,
+            "unit": "items"
+          },
+          {
+            "name": "semantic_graph_unknown_ceiling",
+            "value": 100000,
+            "unit": "items"
+          }
+        ]
+      },
+      "application_unknown_count": 2,
+      "semantic_unknown_count": 57281
+    }
+  },
+  "confidence": "derived",
+  "authority": "shipped-artifact",
+  "environment": null,
+  "limitations": [
+    "Boundary extraction covers unshadowed JSON/global coercions plus parse and validation method candidates.",
+    "Child-process extraction covers asynchronous node:child_process creation, literal argv/env/stdio options, exit/error listeners, and kill signals.",
+    "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+    "Configuration extraction covers process.env, process.argv, node:fs reads, and direct logical defaults.",
+    "Event extraction covers EventEmitter-style literal registrations, removals, and dispatch candidates; dynamic names remain unknown.",
+    "Function fingerprints are static candidates; equal digests can remain ambiguous and do not prove behavioral equivalence.",
+    "Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.",
+    "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+    "Local data flow does not claim control-flow-sensitive reaching definitions or arbitrary dynamic property resolution.",
+    "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+    "Request extraction covers fetch, WebSocket, node:http/node:https construction, direct option fields, and exact local response consumers.",
+    "Resource extraction covers built-in filesystem/network acquisition and exact local close/destroy/end handles.",
+    "Semantic unknown retention reached an effective capacity. Omission coverage counts examined emission occurrences by family and reason, including repeats; it does not count unexamined source frontiers or distinct discarded identities.",
+    "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+    "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.",
+    "The semantic graph contains static syntax observations and conservative relationship candidates; it does not claim runtime execution.",
+    "Timer extraction covers global or node:timers scheduling and exact local-handle cancellation.",
+    "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code.",
+    "aee6c7720838f8a2.js: Resource constraint during analyze_javascript_application: Owned JavaScript worker exhausted its heap while analyzing aee6c7720838f8a2.js during static",
+    "index.html has 8 inline JavaScript bodies starting at lines 1, 7, 7, 7, 7, 7, 7, 7 that were not analyzed; endpoints, storage, imports and other facts in them are absent from the evidence."
+  ],
+  "relationship_coverage": null,
+  "locations": [
+    {
+      "kind": "artifact-path",
+      "path": "/Users/lyh/Desktop/portpolio/docs/reference-evidence/2026-10-24/public-resources"
+    }
+  ],
+  "evidence_links": [
+    "ev_779680c9c3022be477890de7db19d54f6775b494f262430b38fadd78f20b603a"
+  ]
+}

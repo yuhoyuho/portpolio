@@ -1,0 +1,388 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "width": 390,
+  "headings": [
+    {
+      "tag": "H1",
+      "text": "야차완\n夜叉腕",
+      "class": "flex justify-between items-end w-full text-5xl md:text-7xl font-serif font-bold tracking-tight mb-5 leading-[0.9] pointer-events-auto select-none",
+      "rect": {
+        "x": 24,
+        "y": 340.296875,
+        "w": 342,
+        "h": 43.1953125
+      },
+      "font": "700 48px / 43.2px Syne, \"SUIT Variable\", SUIT, sans-serif",
+      "fontSize": "48px",
+      "gap": "normal",
+      "padding": "0px",
+      "grid": "none",
+      "display": "flex"
+    },
+    {
+      "tag": "H2",
+      "text": "Selected Works",
+      "class": "text-4xl font-serif font-bold flex items-center gap-1",
+      "rect": {
+        "x": 24,
+        "y": 966.796875,
+        "w": 342,
+        "h": 40
+      },
+      "font": "700 36px / 40px Syne, \"SUIT Variable\", SUIT, sans-serif",
+      "fontSize": "36px",
+      "gap": "4px",
+      "padding": "0px",
+      "grid": "none",
+      "display": "flex"
+    },
+    {
+      "tag": "H3",
+      "text": "아르카나 코드 v2.0\n질문에 맞춰 카드를 읽어 주는 AI 타로 리딩",
+      "class": "font-serif font-bold text-2xl leading-tight",
+      "rect": {
+        "x": 24,
+        "y": 1492.796875,
+        "w": 342,
+        "h": 54
+      },
+      "font": "700 24px / 30px Syne, \"SUIT Variable\", SUIT, sans-serif",
+      "fontSize": "24px",
+      "gap": "normal",
+      "padding": "0px",
+      "grid": "none",
+      "display": "block"
+    },
+    {
+      "tag": "H3",
+      "text": "가릉빈가\n끝없이 흐르는 자동 BGM 생성기",
+      "class": "font-serif font-bold text-2xl leading-tight",
+      "rect": {
+        "x": 24,
+        "y": 2219.546875,
+        "w": 342,
+        "h": 54
+      },
+      "font": "700 24px / 30px Syne, \"SUIT Variable\", SUIT, sans-serif",
+      "fontSize": "24px",
+      "gap": "normal",
+      "padding": "0px",
+      "grid": "none",
+      "display": "block"
+    },
+    {
+      "tag": "H3",
+      "text": "사이드암\n내 웹사이트에 작은 반동을 더하는 Framer 미니게임",
+      "class": "font-serif font-bold text-2xl leading-tight",
+      "rect": {
+        "x": 24,
+        "y": 2873.796875,
+        "w": 342,
+        "h": 54
+      },
+      "font": "700 24px / 30px Syne, \"SUIT Variable\", SUIT, sans-serif",
+      "fontSize": "24px",
+      "gap": "normal",
+      "padding": "0px",
+      "grid": "none",
+      "display": "block"
+    },
+    {
+      "tag": "H3",
+      "text": "Fruit Fly Girl\n초파리의 신경망을 이식한 미소녀는 어떻게 움직일까?",
+      "class": "font-serif font-bold text-2xl leading-tight",
+      "rect": {
+        "x": 24,
+        "y": 3550.796875,
+        "w": 342,
+        "h": 54
+      },
+      "font": "700 24px / 30px Syne, \"SUIT Variable\", SUIT, sans-serif",
+      "fontSize": "24px",
+      "gap": "normal",
+      "padding": "0px",
+      "grid": "none",
+      "display": "block"
+    },
+    {
+      "tag": "H3",
+      "text": "하루나 온 스크린\n당신의 데스크탑에 머무는 AI 미소녀",
+      "class": "font-serif font-bold text-2xl leading-tight",
+      "rect": {
+        "x": 24,
+        "y": 4205.046875,
+        "w": 342,
+        "h": 54
+      },
+      "font": "700 24px / 30px Syne, \"SUIT Variable\", SUIT, sans-serif",
+      "fontSize": "24px",
+      "gap": "normal",
+      "padding": "0px",
+      "grid": "none",
+      "display": "block"
+    },
+    {
+      "tag": "H3",
+      "text": "마스터마인드\n유튜브 음원을 위한 영리한 마스터링 도구",
+      "class": "font-serif font-bold text-2xl leading-tight",
+      "rect": {
+        "x": 24,
+        "y": 4859.296875,
+        "w": 342,
+        "h": 54
+      },
+      "font": "700 24px / 30px Syne, \"SUIT Variable\", SUIT, sans-serif",
+      "fontSize": "24px",
+      "gap": "normal",
+      "padding": "0px",
+      "grid": "none",
+      "display": "block"
+    },
+    {
+      "tag": "H3",
+      "text": "AFTERTRACE\n거칠게 질주하는 3D 호버 러너 레이싱",
+      "class": "font-serif font-bold text-2xl leading-tight",
+      "rect": {
+        "x": 24,
+        "y": 5563.296875,
+        "w": 342,
+        "h": 54
+      },
+      "font": "700 24px / 30px Syne, \"SUIT Variable\", SUIT, sans-serif",
+      "fontSize": "24px",
+      "gap": "normal",
+      "padding": "0px",
+      "grid": "none",
+      "display": "block"
+    },
+    {
+      "tag": "H3",
+      "text": "님블리스트\n내 브라우저에 들어온 깔끔한 투두 리스트",
+      "class": "font-serif font-bold text-2xl leading-tight",
+      "rect": {
+        "x": 24,
+        "y": 6217.546875,
+        "w": 342,
+        "h": 54
+      },
+      "font": "700 24px / 30px Syne, \"SUIT Variable\", SUIT, sans-serif",
+      "fontSize": "24px",
+      "gap": "normal",
+      "padding": "0px",
+      "grid": "none",
+      "display": "block"
+    },
+    {
+      "tag": "H3",
+      "text": "한줄한줄: 내 생각의 타임라인\n새 탭에서 만나는 나만의 한 줄 기록",
+      "class": "font-serif font-bold text-2xl leading-tight",
+      "rect": {
+        "x": 24,
+        "y": 6898.796875,
+        "w": 342,
+        "h": 54
+      },
+      "font": "700 24px / 30px Syne, \"SUIT Variable\", SUIT, sans-serif",
+      "fontSize": "24px",
+      "gap": "normal",
+      "padding": "0px",
+      "grid": "none",
+      "display": "block"
+    },
+    {
+      "tag": "H3",
+      "text": "TAKT\n브라우저 속의 브라운 노이즈 엔진",
+      "class": "font-serif font-bold text-2xl leading-tight",
+      "rect": {
+        "x": 24,
+        "y": 7602.796875,
+        "w": 342,
+        "h": 54
+      },
+      "font": "700 24px / 30px Syne, \"SUIT Variable\", SUIT, sans-serif",
+      "fontSize": "24px",
+      "gap": "normal",
+      "padding": "0px",
+      "grid": "none",
+      "display": "block"
+    },
+    {
+      "tag": "H2",
+      "text": "Auditory Log",
+      "class": "text-4xl font-serif font-bold flex items-center gap-1",
+      "rect": {
+        "x": 24,
+        "y": 8291.796875,
+        "w": 258,
+        "h": 80
+      },
+      "font": "700 36px / 40px Syne, \"SUIT Variable\", SUIT, sans-serif",
+      "fontSize": "36px",
+      "gap": "4px",
+      "padding": "0px",
+      "grid": "none",
+      "display": "flex"
+    },
+    {
+      "tag": "H2",
+      "text": "Entity Profile",
+      "class": "text-4xl font-serif font-bold mb-6 flex items-center gap-1 opacity-100",
+      "rect": {
+        "x": 32,
+        "y": 9127.546875,
+        "w": 326,
+        "h": 40
+      },
+      "font": "700 36px / 40px Syne, \"SUIT Variable\", SUIT, sans-serif",
+      "fontSize": "36px",
+      "gap": "4px",
+      "padding": "0px",
+      "grid": "none",
+      "display": "flex"
+    }
+  ],
+  "sections": [
+    {
+      "tag": "SECTION",
+      "text": "37°33'59.0\"N\n126°58'40.6\"E\nSEOUL, KR\nPORTFOLIO.2026 ■■■■\nENG",
+      "class": "h-[95vh] min-h-[95vh] flex flex-col justify-center container mx-auto px-6 pt-32 pb-20 relative",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 801.796875
+      },
+      "font": "16px / 24px \"SUIT Variable\", SUIT, -apple-system, sans-serif",
+      "fontSize": "16px",
+      "gap": "normal",
+      "padding": "128px 24px 80px",
+      "grid": "none",
+      "display": "flex"
+    },
+    {
+      "tag": "SECTION",
+      "text": "01\nWORKS\n/03\nSelected Works\nTOTAL 22\nINDIE DEV / WEB / GAME\n",
+      "class": "container mx-auto px-6 py-32 border-t border-border/15",
+      "rect": {
+        "x": 0,
+        "y": 801.796875,
+        "w": 390,
+        "h": 7325
+      },
+      "font": "16px / 24px \"SUIT Variable\", SUIT, -apple-system, sans-serif",
+      "fontSize": "16px",
+      "gap": "normal",
+      "padding": "128px 24px",
+      "grid": "none",
+      "display": "block"
+    },
+    {
+      "tag": "SECTION",
+      "text": "02\nAUDIO\n/03\nAuditory Log\n\nSERAPHIM EP & ELECTRONIC WORKS\n\n1",
+      "class": "container mx-auto px-6 py-32 border-t border-border/15",
+      "rect": {
+        "x": 0,
+        "y": 8126.796875,
+        "w": 390,
+        "h": 701.75
+      },
+      "font": "16px / 24px \"SUIT Variable\", SUIT, -apple-system, sans-serif",
+      "fontSize": "16px",
+      "gap": "normal",
+      "padding": "128px 24px",
+      "grid": "none",
+      "display": "block"
+    },
+    {
+      "tag": "SECTION",
+      "text": "03\nPROFILE\n/03\nEntity Profile\n\nID: YAKSHAWAN = Arm of Yaksha",
+      "class": "container mx-auto px-6 py-32 grid grid-cols-1 md:grid-cols-12 gap-12",
+      "rect": {
+        "x": 8,
+        "y": 8963.546875,
+        "w": 374,
+        "h": 926.75
+      },
+      "font": "16px / 24px \"SUIT Variable\", SUIT, -apple-system, sans-serif",
+      "fontSize": "16px",
+      "gap": "48px",
+      "padding": "128px 24px",
+      "grid": "326px",
+      "display": "grid"
+    }
+  ],
+  "grids": [
+    {
+      "tag": "DIV",
+      "text": "MODEDUALQUAD",
+      "class": "w-[calc(18ch+1.7em)] grid grid-cols-[5.2ch_1fr] items-center gap-x-4",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "font": "12px / 16px \"Share Tech Mono\", monospace",
+      "fontSize": "12px",
+      "gap": "normal 16px",
+      "padding": "0px",
+      "grid": "33.696px 1fr",
+      "display": "grid"
+    },
+    {
+      "tag": "DIV",
+      "text": "HEAT",
+      "class": "w-[calc(18ch+1.7em)] grid grid-cols-[5.2ch_1fr] items-center gap-x-4",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "font": "12px / 16px \"Share Tech Mono\", monospace",
+      "fontSize": "12px",
+      "gap": "normal 16px",
+      "padding": "0px",
+      "grid": "33.696px 1fr",
+      "display": "grid"
+    },
+    {
+      "tag": "DIV",
+      "text": "아르카나 코드 v2.0\n질문에 맞춰 카드를 읽어 주는 AI 타로 리딩\nREACT 19\nTYPESCRIPT\nV",
+      "class": "grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-16 md:gap-y-20",
+      "rect": {
+        "x": 24,
+        "y": 1122.796875,
+        "w": 342,
+        "h": 6750
+      },
+      "font": "16px / 24px \"SUIT Variable\", SUIT, -apple-system, sans-serif",
+      "fontSize": "16px",
+      "gap": "64px 48px",
+      "padding": "0px",
+      "grid": "342px",
+      "display": "grid"
+    },
+    {
+      "tag": "SECTION",
+      "text": "03\nPROFILE\n/03\nEntity Profile\n\nID: YAKSHAWAN = Arm of Yaksha",
+      "class": "container mx-auto px-6 py-32 grid grid-cols-1 md:grid-cols-12 gap-12",
+      "rect": {
+        "x": 8,
+        "y": 8963.546875,
+        "w": 374,
+        "h": 926.75
+      },
+      "font": "16px / 24px \"SUIT Variable\", SUIT, -apple-system, sans-serif",
+      "fontSize": "16px",
+      "gap": "48px",
+      "padding": "128px 24px",
+      "grid": "326px",
+      "display": "grid"
+    }
+  ],
+  "nav": 0
+}

@@ -1,0 +1,6 @@
+public resource manifest: 16 files size/SHA-256 PASS
+REA canonical evidence: gzip digest/roundtrip/6 records PASS
+5 edited Markdown files UTF-8/newline/local links PASS
+Phase 1 checked 6/6; Phase 2 unchecked 5/5 PASS
+4 representative PNG viewport dimensions PASS
+No local application/package.json: lint/typecheck/build not applicable

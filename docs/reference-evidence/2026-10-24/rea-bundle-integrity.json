@@ -1,0 +1,7 @@
+{
+  "uncompressed_bytes": 198137602,
+  "uncompressed_sha256": "d995910c5dd600d78f04301914ad754692e58707a038747245b24efb3f310ff3",
+  "gzip_bytes": 36603452,
+  "gzip_sha256": "49e575b03e9094ead72dff4b99f76a43ba77d1364fe8d2d07544688965b27104",
+  "roundtrip_verified": true
+}

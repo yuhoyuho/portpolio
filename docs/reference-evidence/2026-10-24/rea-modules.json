@@ -1,0 +1,259 @@
+{
+  "evidence_id": "ev_21a3d5dd43ced8fd2390a47d60645bd3bfd3ba696653368f1fabdce97a7aee8b",
+  "subject": {
+    "name": "public-resources",
+    "digest": {
+      "sha256": "2304254def8a831ef513420715e9b46f45738020f57865d70da9f293e5461c0b"
+    },
+    "local_path": "/Users/lyh/Desktop/portpolio/docs/reference-evidence/2026-10-24/public-resources",
+    "format": "directory",
+    "architecture": null
+  },
+  "provider": {
+    "id": "rea-analysis-view",
+    "name": "REA analysis view projection",
+    "version": "1"
+  },
+  "analysis_profile": null,
+  "predicate_type": "rea.analysis-view",
+  "operation": "inspect_analysis_view",
+  "parameters": {
+    "parent_evidence_id": "ev_779680c9c3022be477890de7db19d54f6775b494f262430b38fadd78f20b603a",
+    "view": {
+      "kind": "page",
+      "collection": "modules",
+      "offset": 0,
+      "limit": 24
+    }
+  },
+  "raw_result": null,
+  "normalized_result": {
+    "kind": "page",
+    "view": {
+      "kind": "page",
+      "collection": "modules",
+      "offset": 0,
+      "limit": 24
+    },
+    "items": [
+      {
+        "node_id": "jag_node_0f2eb5305ae1ffe29852940beb3bb89b71beb8317bdca0b854f5e3fddab3cda4",
+        "kind": "javascript-module",
+        "path": "f33a16dab28bca4b.js"
+      },
+      {
+        "node_id": "jag_node_135ab72817e5581587867800dac65774b6f6b6c0c5d54b26c05c722937b7db80",
+        "kind": "javascript-asset",
+        "path": "827a6b5726b25694.js"
+      },
+      {
+        "node_id": "jag_node_18499cae260ee4c439634fa1b63262d5012084e8a0d61fae77847635562e6e35",
+        "kind": "javascript-module",
+        "path": "3aa76fb5c6471f7a.js"
+      },
+      {
+        "node_id": "jag_node_37493afbe83e0dc66158ec77fc18b59e8823969e8030c305fcf77d4492f0b2c7",
+        "kind": "javascript-module",
+        "path": "a37a884c489ab573.js"
+      },
+      {
+        "node_id": "jag_node_385c0717cf593ebcf3fc249d47782c5c22ed4dadcb623afecc0376bdac35f42a",
+        "kind": "javascript-asset",
+        "path": "ff1a16fafef87110.js"
+      },
+      {
+        "node_id": "jag_node_3c5c83cfa370b592b361a600e2e955fb3ed4046c95483c72bf064fb78267910a",
+        "kind": "javascript-asset",
+        "path": "520486d1b72cdf87.js"
+      },
+      {
+        "node_id": "jag_node_3e9158ae162f6da4573b3200d39e734ed0f4032adb56ac446a961df7830bb606",
+        "kind": "javascript-asset",
+        "path": "f33a16dab28bca4b.js"
+      },
+      {
+        "node_id": "jag_node_41f32252cb818c3540c5d4220246808fcee2bd824cbfbcb12adcd3f77834cf64",
+        "kind": "javascript-asset",
+        "path": "a37a884c489ab573.js"
+      },
+      {
+        "node_id": "jag_node_4fc9f9770de99b347b85c0a868e0f34f9655ae21002d49fa19dc389a87aed8b7",
+        "kind": "javascript-module",
+        "path": "turbopack-f2c982581ff36b84.js"
+      },
+      {
+        "node_id": "jag_node_53900098a713dbc67f684634a6ed1e01b04c5f73ed957d882f0f15637b0d5716",
+        "kind": "javascript-module",
+        "path": "212ae6002c76caba.js"
+      },
+      {
+        "node_id": "jag_node_683f52d545fe4e61786c0db89beb6ea69f343e8360c7b8bd1472532ecaab425d",
+        "kind": "javascript-asset",
+        "path": "212ae6002c76caba.js"
+      },
+      {
+        "node_id": "jag_node_72242cc23b02c4e6f000b847ae0b13ee18b89758cfccb45050d9064f9d354aa2",
+        "kind": "javascript-asset",
+        "path": "d2be314c3ece3fbe.js"
+      },
+      {
+        "node_id": "jag_node_82bab7221200292b3698e634740e3e7a2ca31afdc672cdc1a7e65f8a9d024278",
+        "kind": "javascript-module",
+        "path": "a6dad97d9634a72d.js"
+      },
+      {
+        "node_id": "jag_node_93c6fe56f8dd055e0613234ee80d0f27589b25cd2fd5d5e74a03f45a30a9734a",
+        "kind": "javascript-asset",
+        "path": "806bdb8e4a6a9b95.js"
+      },
+      {
+        "node_id": "jag_node_a279f6c72cdda271d6a3a9c57e1ccdbd8c2970a82d76c493df3406767ae34a9d",
+        "kind": "javascript-module",
+        "path": "210b893d45576417.js"
+      },
+      {
+        "node_id": "jag_node_b07f8d0873c36829c03ed46774a591619809393b7e64cfae338fd99a4a5d7dd6",
+        "kind": "javascript-module",
+        "path": "d2be314c3ece3fbe.js"
+      },
+      {
+        "node_id": "jag_node_b641757f1c79540f958a29f75b2cc8f30ac74e24d5c64af0f99c1936aa34fc2d",
+        "kind": "javascript-module",
+        "path": "806bdb8e4a6a9b95.js"
+      },
+      {
+        "node_id": "jag_node_c3e66e2f5516c53b351352e24c5d176cc854fac31eb7627137cc8a89867268d2",
+        "kind": "javascript-asset",
+        "path": "210b893d45576417.js"
+      },
+      {
+        "node_id": "jag_node_ce4ce2c777a9b3504b6a5a9a197165ce6420a47c3df207c691002cba63bcc215",
+        "kind": "javascript-module",
+        "path": "827a6b5726b25694.js"
+      },
+      {
+        "node_id": "jag_node_d0887005f3ac24afc2137a54a9cfc2501003bad08f8a8c86292e7255e694d952",
+        "kind": "javascript-asset",
+        "path": "3aa76fb5c6471f7a.js"
+      },
+      {
+        "node_id": "jag_node_d0adbb643246200689140fa47bbd1cc20ec7bbe33ee911f793be61d21a4a0350",
+        "kind": "javascript-asset",
+        "path": "a6dad97d9634a72d.js"
+      },
+      {
+        "node_id": "jag_node_d31a0629cf4ee7e6d146dbcb9c431dba8bee5e28f9332f5ac5631a0fbb0348c4",
+        "kind": "javascript-module",
+        "path": "520486d1b72cdf87.js"
+      },
+      {
+        "node_id": "jag_node_dc98bb3dbee23ec5af6704db28d4169178b8bc64ec63f3a9659b88d5f1c0bac2",
+        "kind": "javascript-module",
+        "path": "12aae8bd91c83eb6.js"
+      },
+      {
+        "node_id": "jag_node_e23d2363552703361d19a7677c58415bb08215bc84de63340aca27bc96b7aa58",
+        "kind": "javascript-asset",
+        "path": "turbopack-f2c982581ff36b84.js"
+      }
+    ],
+    "parent_evidence_id": "ev_779680c9c3022be477890de7db19d54f6775b494f262430b38fadd78f20b603a",
+    "parent_operation": "analyze_javascript_application",
+    "parent_digest": "779680c9c3022be477890de7db19d54f6775b494f262430b38fadd78f20b603a",
+    "view_digest": "e3642fec2e238d633f4a9cf608575780bcc2f0294a53b290ed610f1772006125",
+    "artifact": {
+      "path": "/Users/lyh/Desktop/portpolio/docs/reference-evidence/2026-10-24/public-resources",
+      "sha256": "2304254def8a831ef513420715e9b46f45738020f57865d70da9f293e5461c0b"
+    },
+    "coverage": {
+      "status": "page",
+      "examined": 24,
+      "total": 27,
+      "next_offset": 24,
+      "exhausted": false
+    },
+    "limitations": [
+      "Boundary extraction covers unshadowed JSON/global coercions plus parse and validation method candidates.",
+      "Child-process extraction covers asynchronous node:child_process creation, literal argv/env/stdio options, exit/error listeners, and kill signals.",
+      "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+      "Configuration extraction covers process.env, process.argv, node:fs reads, and direct logical defaults.",
+      "Event extraction covers EventEmitter-style literal registrations, removals, and dispatch candidates; dynamic names remain unknown.",
+      "Function fingerprints are static candidates; equal digests can remain ambiguous and do not prove behavioral equivalence.",
+      "Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.",
+      "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+      "Local data flow does not claim control-flow-sensitive reaching definitions or arbitrary dynamic property resolution.",
+      "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+      "Request extraction covers fetch, WebSocket, node:http/node:https construction, direct option fields, and exact local response consumers.",
+      "Resource extraction covers built-in filesystem/network acquisition and exact local close/destroy/end handles.",
+      "Semantic unknown retention reached an effective capacity. Omission coverage counts examined emission occurrences by family and reason, including repeats; it does not count unexamined source frontiers or distinct discarded identities.",
+      "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+      "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.",
+      "The semantic graph contains static syntax observations and conservative relationship candidates; it does not claim runtime execution.",
+      "Timer extraction covers global or node:timers scheduling and exact local-handle cancellation.",
+      "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code.",
+      "aee6c7720838f8a2.js: Resource constraint during analyze_javascript_application: Owned JavaScript worker exhausted its heap while analyzing aee6c7720838f8a2.js during static",
+      "index.html has 8 inline JavaScript bodies starting at lines 1, 7, 7, 7, 7, 7, 7, 7 that were not analyzed; endpoints, storage, imports and other facts in them are absent from the evidence."
+    ],
+    "unknowns": [
+      "2 application graph unknowns remain in the parent Evidence.",
+      "57281 semantic graph unknowns remain in the parent Evidence.",
+      "Boundary extraction covers unshadowed JSON/global coercions plus parse and validation method candidates.",
+      "Child-process extraction covers asynchronous node:child_process creation, literal argv/env/stdio options, exit/error listeners, and kill signals.",
+      "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+      "Configuration extraction covers process.env, process.argv, node:fs reads, and direct logical defaults.",
+      "Event extraction covers EventEmitter-style literal registrations, removals, and dispatch candidates; dynamic names remain unknown.",
+      "Function fingerprints are static candidates; equal digests can remain ambiguous and do not prove behavioral equivalence.",
+      "Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.",
+      "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+      "Local data flow does not claim control-flow-sensitive reaching definitions or arbitrary dynamic property resolution.",
+      "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+      "Request extraction covers fetch, WebSocket, node:http/node:https construction, direct option fields, and exact local response consumers.",
+      "Resource extraction covers built-in filesystem/network acquisition and exact local close/destroy/end handles.",
+      "Semantic unknown retention reached an effective capacity. Omission coverage counts examined emission occurrences by family and reason, including repeats; it does not count unexamined source frontiers or distinct discarded identities.",
+      "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+      "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.",
+      "The semantic graph contains static syntax observations and conservative relationship candidates; it does not claim runtime execution.",
+      "Timer extraction covers global or node:timers scheduling and exact local-handle cancellation.",
+      "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code.",
+      "aee6c7720838f8a2.js: Resource constraint during analyze_javascript_application: Owned JavaScript worker exhausted its heap while analyzing aee6c7720838f8a2.js during static",
+      "graph.coverage.status is partial",
+      "index.html has 8 inline JavaScript bodies starting at lines 1, 7, 7, 7, 7, 7, 7, 7 that were not analyzed; endpoints, storage, imports and other facts in them are absent from the evidence.",
+      "semantic_graph.coverage.status is partial"
+    ]
+  },
+  "confidence": "derived",
+  "authority": "shipped-artifact",
+  "environment": null,
+  "limitations": [
+    "Boundary extraction covers unshadowed JSON/global coercions plus parse and validation method candidates.",
+    "Child-process extraction covers asynchronous node:child_process creation, literal argv/env/stdio options, exit/error listeners, and kill signals.",
+    "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+    "Configuration extraction covers process.env, process.argv, node:fs reads, and direct logical defaults.",
+    "Event extraction covers EventEmitter-style literal registrations, removals, and dispatch candidates; dynamic names remain unknown.",
+    "Function fingerprints are static candidates; equal digests can remain ambiguous and do not prove behavioral equivalence.",
+    "Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.",
+    "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+    "Local data flow does not claim control-flow-sensitive reaching definitions or arbitrary dynamic property resolution.",
+    "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+    "Request extraction covers fetch, WebSocket, node:http/node:https construction, direct option fields, and exact local response consumers.",
+    "Resource extraction covers built-in filesystem/network acquisition and exact local close/destroy/end handles.",
+    "Semantic unknown retention reached an effective capacity. Omission coverage counts examined emission occurrences by family and reason, including repeats; it does not count unexamined source frontiers or distinct discarded identities.",
+    "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+    "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.",
+    "The semantic graph contains static syntax observations and conservative relationship candidates; it does not claim runtime execution.",
+    "Timer extraction covers global or node:timers scheduling and exact local-handle cancellation.",
+    "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code.",
+    "aee6c7720838f8a2.js: Resource constraint during analyze_javascript_application: Owned JavaScript worker exhausted its heap while analyzing aee6c7720838f8a2.js during static",
+    "index.html has 8 inline JavaScript bodies starting at lines 1, 7, 7, 7, 7, 7, 7, 7 that were not analyzed; endpoints, storage, imports and other facts in them are absent from the evidence."
+  ],
+  "relationship_coverage": null,
+  "locations": [
+    {
+      "kind": "artifact-path",
+      "path": "/Users/lyh/Desktop/portpolio/docs/reference-evidence/2026-10-24/public-resources"
+    }
+  ],
+  "evidence_links": [
+    "ev_779680c9c3022be477890de7db19d54f6775b494f262430b38fadd78f20b603a"
+  ]
+}
