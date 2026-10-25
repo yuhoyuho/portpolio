@@ -1,0 +1,439 @@
+{
+  "rows": [
+    {
+      "text": "Backend Developer",
+      "state": "default",
+      "fg": "rgb(24, 33, 27)",
+      "bg": "rgb(247, 248, 245)",
+      "width": 140.703125,
+      "height": 44,
+      "outline": "none",
+      "ratio": 15.485142540487626
+    },
+    {
+      "text": "Backend Developer",
+      "state": "hover",
+      "fg": "rgb(22, 69, 44)",
+      "bg": "rgb(247, 248, 245)",
+      "width": 140.703125,
+      "height": 44,
+      "outline": "none",
+      "ratio": 10.251322378748101
+    },
+    {
+      "text": "Backend Developer",
+      "state": "focus",
+      "fg": "rgb(24, 33, 27)",
+      "bg": "rgb(247, 248, 245)",
+      "width": 140.703125,
+      "height": 44,
+      "outline": "solid",
+      "ratio": 15.485142540487626
+    },
+    {
+      "text": "Backend Developer",
+      "state": "active",
+      "fg": "rgb(22, 69, 44)",
+      "bg": "rgb(247, 248, 245)",
+      "width": 140.703125,
+      "height": 44,
+      "outline": "none",
+      "ratio": 10.251322378748101
+    },
+    {
+      "text": "Home",
+      "state": "default",
+      "fg": "rgb(32, 92, 59)",
+      "bg": "rgb(247, 248, 245)",
+      "width": 45.296875,
+      "height": 44,
+      "outline": "none",
+      "ratio": 7.418884406130728
+    },
+    {
+      "text": "Home",
+      "state": "hover",
+      "fg": "rgb(32, 92, 59)",
+      "bg": "rgb(247, 248, 245)",
+      "width": 45.296875,
+      "height": 44,
+      "outline": "none",
+      "ratio": 7.418884406130728
+    },
+    {
+      "text": "Home",
+      "state": "focus",
+      "fg": "rgb(32, 92, 59)",
+      "bg": "rgb(247, 248, 245)",
+      "width": 45.296875,
+      "height": 44,
+      "outline": "solid",
+      "ratio": 7.418884406130728
+    },
+    {
+      "text": "Home",
+      "state": "active",
+      "fg": "rgb(32, 92, 59)",
+      "bg": "rgb(247, 248, 245)",
+      "width": 45.296875,
+      "height": 44,
+      "outline": "none",
+      "ratio": 7.418884406130728
+    },
+    {
+      "text": "About",
+      "state": "default",
+      "fg": "rgb(24, 33, 27)",
+      "bg": "rgb(247, 248, 245)",
+      "width": 44,
+      "height": 44,
+      "outline": "none",
+      "ratio": 15.485142540487626
+    },
+    {
+      "text": "About",
+      "state": "hover",
+      "fg": "rgb(22, 69, 44)",
+      "bg": "rgb(247, 248, 245)",
+      "width": 44,
+      "height": 44,
+      "outline": "none",
+      "ratio": 10.251322378748101
+    },
+    {
+      "text": "About",
+      "state": "focus",
+      "fg": "rgb(24, 33, 27)",
+      "bg": "rgb(247, 248, 245)",
+      "width": 44,
+      "height": 44,
+      "outline": "solid",
+      "ratio": 15.485142540487626
+    },
+    {
+      "text": "About",
+      "state": "active",
+      "fg": "rgb(22, 69, 44)",
+      "bg": "rgb(247, 248, 245)",
+      "width": 44,
+      "height": 44,
+      "outline": "none",
+      "ratio": 10.251322378748101
+    },
+    {
+      "text": "Experience",
+      "state": "default",
+      "fg": "rgb(24, 33, 27)",
+      "bg": "rgb(247, 248, 245)",
+      "width": 80.328125,
+      "height": 44,
+      "outline": "none",
+      "ratio": 15.485142540487626
+    },
+    {
+      "text": "Experience",
+      "state": "hover",
+      "fg": "rgb(22, 69, 44)",
+      "bg": "rgb(247, 248, 245)",
+      "width": 80.328125,
+      "height": 44,
+      "outline": "none",
+      "ratio": 10.251322378748101
+    },
+    {
+      "text": "Experience",
+      "state": "focus",
+      "fg": "rgb(24, 33, 27)",
+      "bg": "rgb(247, 248, 245)",
+      "width": 80.328125,
+      "height": 44,
+      "outline": "solid",
+      "ratio": 15.485142540487626
+    },
+    {
+      "text": "Experience",
+      "state": "active",
+      "fg": "rgb(22, 69, 44)",
+      "bg": "rgb(247, 248, 245)",
+      "width": 80.328125,
+      "height": 44,
+      "outline": "none",
+      "ratio": 10.251322378748101
+    },
+    {
+      "text": "Projects",
+      "state": "default",
+      "fg": "rgb(24, 33, 27)",
+      "bg": "rgb(247, 248, 245)",
+      "width": 59.203125,
+      "height": 44,
+      "outline": "none",
+      "ratio": 15.485142540487626
+    },
+    {
+      "text": "Projects",
+      "state": "hover",
+      "fg": "rgb(22, 69, 44)",
+      "bg": "rgb(247, 248, 245)",
+      "width": 59.203125,
+      "height": 44,
+      "outline": "none",
+      "ratio": 10.251322378748101
+    },
+    {
+      "text": "Projects",
+      "state": "focus",
+      "fg": "rgb(24, 33, 27)",
+      "bg": "rgb(247, 248, 245)",
+      "width": 59.203125,
+      "height": 44,
+      "outline": "solid",
+      "ratio": 15.485142540487626
+    },
+    {
+      "text": "Projects",
+      "state": "active",
+      "fg": "rgb(22, 69, 44)",
+      "bg": "rgb(247, 248, 245)",
+      "width": 59.203125,
+      "height": 44,
+      "outline": "none",
+      "ratio": 10.251322378748101
+    },
+    {
+      "text": "Skills",
+      "state": "default",
+      "fg": "rgb(24, 33, 27)",
+      "bg": "rgb(247, 248, 245)",
+      "width": 44,
+      "height": 44,
+      "outline": "none",
+      "ratio": 15.485142540487626
+    },
+    {
+      "text": "Skills",
+      "state": "hover",
+      "fg": "rgb(22, 69, 44)",
+      "bg": "rgb(247, 248, 245)",
+      "width": 44,
+      "height": 44,
+      "outline": "none",
+      "ratio": 10.251322378748101
+    },
+    {
+      "text": "Skills",
+      "state": "focus",
+      "fg": "rgb(24, 33, 27)",
+      "bg": "rgb(247, 248, 245)",
+      "width": 44,
+      "height": 44,
+      "outline": "solid",
+      "ratio": 15.485142540487626
+    },
+    {
+      "text": "Skills",
+      "state": "active",
+      "fg": "rgb(22, 69, 44)",
+      "bg": "rgb(247, 248, 245)",
+      "width": 44,
+      "height": 44,
+      "outline": "none",
+      "ratio": 10.251322378748101
+    },
+    {
+      "text": "Contact",
+      "state": "default",
+      "fg": "rgb(24, 33, 27)",
+      "bg": "rgb(247, 248, 245)",
+      "width": 57.625,
+      "height": 44,
+      "outline": "none",
+      "ratio": 15.485142540487626
+    },
+    {
+      "text": "Contact",
+      "state": "hover",
+      "fg": "rgb(22, 69, 44)",
+      "bg": "rgb(247, 248, 245)",
+      "width": 57.625,
+      "height": 44,
+      "outline": "none",
+      "ratio": 10.251322378748101
+    },
+    {
+      "text": "Contact",
+      "state": "focus",
+      "fg": "rgb(24, 33, 27)",
+      "bg": "rgb(247, 248, 245)",
+      "width": 57.625,
+      "height": 44,
+      "outline": "solid",
+      "ratio": 15.485142540487626
+    },
+    {
+      "text": "Contact",
+      "state": "active",
+      "fg": "rgb(22, 69, 44)",
+      "bg": "rgb(247, 248, 245)",
+      "width": 57.625,
+      "height": 44,
+      "outline": "none",
+      "ratio": 10.251322378748101
+    },
+    {
+      "text": "프로젝트 섹션으로",
+      "state": "default",
+      "fg": "rgb(21, 28, 25)",
+      "bg": "rgb(157, 226, 181)",
+      "width": 156.921875,
+      "height": 46,
+      "outline": "none",
+      "ratio": 11.533922824177681
+    },
+    {
+      "text": "프로젝트 섹션으로",
+      "state": "hover",
+      "fg": "rgb(21, 28, 25)",
+      "bg": "rgb(195, 240, 209)",
+      "width": 156.921875,
+      "height": 46,
+      "outline": "none",
+      "ratio": 13.782840504606948
+    },
+    {
+      "text": "프로젝트 섹션으로",
+      "state": "focus",
+      "fg": "rgb(21, 28, 25)",
+      "bg": "rgb(157, 226, 181)",
+      "width": 156.921875,
+      "height": 46,
+      "outline": "solid",
+      "ratio": 11.533922824177681
+    },
+    {
+      "text": "프로젝트 섹션으로",
+      "state": "active",
+      "fg": "rgb(21, 28, 25)",
+      "bg": "rgb(195, 240, 209)",
+      "width": 156.921875,
+      "height": 46,
+      "outline": "none",
+      "ratio": 13.782840504606948
+    },
+    {
+      "text": "연락 섹션으로",
+      "state": "default",
+      "fg": "rgb(243, 246, 242)",
+      "bg": "rgb(32, 43, 37)",
+      "width": 129.234375,
+      "height": 46,
+      "outline": "none",
+      "ratio": 13.444702377641796
+    },
+    {
+      "text": "연락 섹션으로",
+      "state": "hover",
+      "fg": "rgb(243, 246, 242)",
+      "bg": "rgb(21, 28, 25)",
+      "width": 129.234375,
+      "height": 46,
+      "outline": "none",
+      "ratio": 15.903473195147516
+    },
+    {
+      "text": "연락 섹션으로",
+      "state": "focus",
+      "fg": "rgb(243, 246, 242)",
+      "bg": "rgb(32, 43, 37)",
+      "width": 129.234375,
+      "height": 46,
+      "outline": "solid",
+      "ratio": 13.444702377641796
+    },
+    {
+      "text": "연락 섹션으로",
+      "state": "active",
+      "fg": "rgb(243, 246, 242)",
+      "bg": "rgb(56, 74, 62)",
+      "width": 129.234375,
+      "height": 46,
+      "outline": "none",
+      "ratio": 8.693491788361417
+    },
+    {
+      "text": "상단으로",
+      "state": "default",
+      "fg": "rgb(243, 246, 242)",
+      "bg": "rgb(21, 28, 25)",
+      "width": 55.375,
+      "height": 44,
+      "outline": "none",
+      "ratio": 15.903473195147516
+    },
+    {
+      "text": "상단으로",
+      "state": "hover",
+      "fg": "rgb(195, 240, 209)",
+      "bg": "rgb(21, 28, 25)",
+      "width": 55.375,
+      "height": 44,
+      "outline": "none",
+      "ratio": 13.782840504606948
+    },
+    {
+      "text": "상단으로",
+      "state": "focus",
+      "fg": "rgb(243, 246, 242)",
+      "bg": "rgb(21, 28, 25)",
+      "width": 55.375,
+      "height": 44,
+      "outline": "solid",
+      "ratio": 15.903473195147516
+    },
+    {
+      "text": "상단으로",
+      "state": "active",
+      "fg": "rgb(195, 240, 209)",
+      "bg": "rgb(21, 28, 25)",
+      "width": 55.375,
+      "height": 44,
+      "outline": "none",
+      "ratio": 13.782840504606948
+    }
+  ],
+  "text": [
+    {
+      "text": "01 / Backend Developer",
+      "ratio": 9.640521380588996
+    },
+    {
+      "text": "BackendDeveloper",
+      "ratio": 15.903473195147516
+    },
+    {
+      "text": "About",
+      "ratio": 15.485142540487626
+    },
+    {
+      "text": "Experience",
+      "ratio": 15.485142540487626
+    },
+    {
+      "text": "Projects",
+      "ratio": 15.485142540487626
+    },
+    {
+      "text": "Skills",
+      "ratio": 15.485142540487626
+    },
+    {
+      "text": "Contact",
+      "ratio": 15.903473195147516
+    },
+    {
+      "text": "Backend Developer",
+      "ratio": 9.640521380588996
+    }
+  ],
+  "failures": []
+}

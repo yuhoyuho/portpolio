@@ -1,0 +1,1 @@
+PASS: all src/scripts/package/config/policy hashes unchanged; all task bodies, acceptance criteria and checkboxes unchanged; Markdown UTF-8/newline/local links valid; HTTP test requires 404 and has no expected-failure suppression.

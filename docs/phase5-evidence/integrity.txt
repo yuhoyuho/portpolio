@@ -1,0 +1,1 @@
+PASS: original task bodies/acceptance criteria unchanged; only T0501 checkbox promoted; content/validator/selectors/scripts/package/config hashes unchanged; production strict guard preserved; no test fixture imports/markers in src; Markdown UTF-8/newline/local links valid.

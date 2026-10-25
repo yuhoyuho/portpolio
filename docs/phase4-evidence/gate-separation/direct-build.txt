@@ -1,0 +1,30 @@
+▲ Next.js 16.4.3 (Turbopack)
+⚠ Warning: Next.js ignored package-lock.json in /Users/lyh/Desktop because it is outside the current Git repository (/Users/lyh/Desktop/portpolio).
+ To use this directory, set `turbopack.root` in your Next.js config.
+
+✓ Running next.config.ts took 58ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 491ms
+  Running TypeScript ...
+  Finished TypeScript in 750ms ...
+  Collecting page data using 4 workers ...
+  Generating static pages using 4 workers (0/3) ...
+Error occurred prerendering page "/". Read more: https://nextjs.org/docs/messages/prerender-error
+Error: CONTENT_GATE_BLOCKED
+hero/about/contact: approved profile required
+experiences: required
+projects: required
+skills: required
+    at a.s.title (src/app/layout.tsx:16:19)
+  14 |         const errors = validateContent(content);
+  15 |         if (errors.length)
+> 16 |             throw new Error(`CONTENT_GATE_BLOCKED\n${errors.join('\n')}`);
+     |                   ^
+  17 |     }
+  18 |     const profile = selectPublicContent(content).profile;
+  19 |     return <html lang="ko"><body id="top"><a className="skip-link" href="#main">본문으로 건너뛰기</a><Header displayName={profile?.hero.displayName} navItems={[]}/><main id="main" tabIndex={-1}>{children}</main><Footer displayName... {
+  digest: '4059262506'
+}
+Export encountered an error on /page: /, exiting the build.
+⨯ Next.js build worker exited with code: 1 and signal: null

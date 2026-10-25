@@ -1,0 +1,14 @@
+next.config.ts: OK
+package.json: OK
+package-lock.json: OK
+src/content/experience.ts: OK
+src/content/index.ts: OK
+src/content/profile.ts: OK
+src/content/projects.ts: OK
+src/content/skills.ts: OK
+src/lib/content/public-selectors.ts: OK
+src/lib/content/schema.ts: OK
+src/lib/content/types.ts: OK
+src/lib/content/validate.ts: OK
+src/app/projects/[slug]/page.tsx: OK
+Phase5 E2E byte-identical; original protected task bodies/checks/acceptance unchanged; Markdown local links PASS

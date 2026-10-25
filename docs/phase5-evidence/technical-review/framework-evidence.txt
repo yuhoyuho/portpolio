@@ -1,0 +1,48 @@
+node_modules/next/dist/build/static-paths/app.js
+450:     };
+451:     const generatedParams = await _workunitasyncstorageexternal.workUnitAsyncStorage.run(workUnitStore, generateStaticParams, {
+452:         params: parentParams
+453:     });
+454:     if (!Array.isArray(generatedParams)) {
+455:         throw new Error(`Invalid value returned from generateStaticParams for "${page}". Expected an array, but received type ${getValueType(generatedParams)}. See more info here: https://nextjs.org/docs/messages/generate-static-params`);
+456:     }
+457:     if (isStaticExport && generatedParams.length === 0) {
+458:         throw new Error(`Page "${page}" returned an empty array from "generateStaticParams()". With "output: export", at least one route must be generated. See more info here: https://nextjs.org/docs/messages/generate-static-params`);
+459:     }
+460:     for (const [index, params] of generatedParams.entries()){
+
+node_modules/next/dist/build/static-paths/app.js
+621:                 throw new Error(`Route "${page}" cannot configure parameter "${paramName}" as "${mode}" with \`ensureStatic = "navigation"\`. Use "blocking" or "not-found" parameter matching, or remove the navigation constraint.`);
+622:             }
+623:         }
+624:     }
+625:     const routeParams = await _workasyncstorageexternal.workAsyncStorage.run(store, generateRouteStaticParams, segments, store, isRoutePPREnabled, rootParamKeys, nextConfigOutput === 'export');
+626:     const generatedParamNames = new Set();
+
+node_modules/next/dist/server/dev/static-paths-worker.js
+66:         const rootParamKeys = (0, _collectrootparamkeys.collectRootParamKeys)(routeModule);
+67:         return (0, _app.buildAppStaticPaths)({
+68:             dir,
+69:             page: pathname,
+70:             route,
+71:             cacheComponents: config.cacheComponents,
+72:             segments,
+73:             segmentTree,
+74:             distDir,
+75:             requestHeaders,
+76:             cacheHandler,
+77:             cacheLifeProfiles,
+78:             isrFlushToDisk,
+79:             fetchCacheKeyPrefix,
+80:             cacheMaxMemorySize,
+81:             ComponentMod: components.ComponentMod,
+82:             nextConfigOutput,
+83:             isRoutePPREnabled,
+84:             isEnsureStaticPage,
+85:             buildId,
+86:             deploymentId,
+87:             authInterrupts,
+88:             useCacheTimeout,
+89:             durableUseCacheEntries,
+90:             staticPageGenerationTimeout,
+91:             rootParamKeys

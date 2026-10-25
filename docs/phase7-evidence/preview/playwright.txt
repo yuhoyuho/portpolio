@@ -1,0 +1,37 @@
+
+> developer-portfolio@0.1.0 test:e2e
+> playwright test tests/e2e/phase6.spec.ts tests/e2e/phase7.spec.ts --workers=1
+
+
+Running 24 tests using 1 worker
+
+(node:33842) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop] › tests/e2e/phase6.spec.ts:5:1 › motion runs once, remains visible and tracks native section navigation (1.8s)
+  ✓   2 [desktop] › tests/e2e/phase6.spec.ts:29:1 › mobile menu Escape, anchor focus, touch and breakpoint focus transfer (627ms)
+  ✓   3 [desktop] › tests/e2e/phase6.spec.ts:39:1 › reduce, missing or throwing observer and no JavaScript preserve content (1.5s)
+  ✓   4 [desktop] › tests/e2e/phase6.spec.ts:51:1 › responsive semantics, keyboard, contrast and readable empty layout (2.0s)
+  ✓   5 [desktop] › tests/e2e/phase6.spec.ts:72:1 › isolated cards expose content on hover and keyboard without clickable container (939ms)
+  ✓   6 [desktop] › tests/e2e/phase6.spec.ts:81:1 › rapid scroll, tab return and live reduced-motion leave no running movement (294ms)
+  ✓   7 [desktop] › tests/e2e/phase7.spec.ts:7:1 › Phase7 automated accessibility: landmarks, heading order, ARIA and keyboard sequence (238ms)
+  ✓   8 [desktop] › tests/e2e/phase7.spec.ts:27:1 › Phase7 computed text contrast and all visible touch targets across states (1.9s)
+  ✓   9 [desktop] › tests/e2e/phase7.spec.ts:50:1 › Phase7 320 through 1920 empty layout, clipping and native anchors (3.6s)
+  ✓  10 [desktop] › tests/e2e/phase7.spec.ts:62:1 › Phase7 development loading and metadata observation (not production performance) (1.0s)
+  ✓  11 [desktop] › tests/e2e/phase7.spec.ts:71:1 › Phase7 observer observe exception and no-JS native menu keyboard navigation (366ms)
+  ✓  12 [desktop] › tests/e2e/phase7.spec.ts:80:1 › Phase7 test-process long cards reflow at 320, 768, 1024 and 1920 (507ms)
+(node:34026) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  13 [mobile] › tests/e2e/phase6.spec.ts:5:1 › motion runs once, remains visible and tracks native section navigation (1.8s)
+  ✓  14 [mobile] › tests/e2e/phase6.spec.ts:29:1 › mobile menu Escape, anchor focus, touch and breakpoint focus transfer (595ms)
+  ✓  15 [mobile] › tests/e2e/phase6.spec.ts:39:1 › reduce, missing or throwing observer and no JavaScript preserve content (1.6s)
+  ✓  16 [mobile] › tests/e2e/phase6.spec.ts:51:1 › responsive semantics, keyboard, contrast and readable empty layout (2.1s)
+  ✓  17 [mobile] › tests/e2e/phase6.spec.ts:72:1 › isolated cards expose content on hover and keyboard without clickable container (917ms)
+  ✓  18 [mobile] › tests/e2e/phase6.spec.ts:81:1 › rapid scroll, tab return and live reduced-motion leave no running movement (276ms)
+  ✓  19 [mobile] › tests/e2e/phase7.spec.ts:7:1 › Phase7 automated accessibility: landmarks, heading order, ARIA and keyboard sequence (258ms)
+  ✓  20 [mobile] › tests/e2e/phase7.spec.ts:27:1 › Phase7 computed text contrast and all visible touch targets across states (2.2s)
+  ✓  21 [mobile] › tests/e2e/phase7.spec.ts:50:1 › Phase7 320 through 1920 empty layout, clipping and native anchors (4.3s)
+  ✓  22 [mobile] › tests/e2e/phase7.spec.ts:62:1 › Phase7 development loading and metadata observation (not production performance) (1.0s)
+  ✓  23 [mobile] › tests/e2e/phase7.spec.ts:71:1 › Phase7 observer observe exception and no-JS native menu keyboard navigation (378ms)
+  ✓  24 [mobile] › tests/e2e/phase7.spec.ts:80:1 › Phase7 test-process long cards reflow at 320, 768, 1024 and 1920 (525ms)
+
+  24 passed (32.5s)

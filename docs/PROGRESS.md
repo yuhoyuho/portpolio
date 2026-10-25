@@ -38,3 +38,168 @@
 - Next.js·TypeScript 개발용 .gitignore 생성. 의존성, 빌드 산출물, 환경변수, 로그, 테스트 결과, Playwright 임시 출력, 캐시, OS·편집기 임시 파일 제외.
 - 환경변수 예제, 패키지 lockfile, 프로젝트 Skill, docs/reference-evidence의 분석 증거는 추적 대상으로 유지.
 - git check-ignore --no-index로 제외 경로 18개와 보존 경로 12개 검증 통과. 기존 파일 삭제 및 Git 인덱스 변경 없음.
+
+## 2026-10-24 — Phase 2 문서 작업 처리 및 수용 기준 판정
+
+- AGENTS.md, 루트 TASKS.md, docs/TASKS.md, REFERENCE_ANALYSIS.md, PROGRESS.md, DESIGN_SPEC.md 및 Git 상태·문서 구조를 확인했다. 기존 untracked 파일을 보존했다.
+- 사용자 확정 방향을 반영했다: Backend Developer 이직, 실제 풀스택 담당 범위 유지, 실제 백엔드 기여 우선, 미수행 성과·수치 금지, 기밀/고객정보 무단 공개 금지.
+- T0201 DONE: 주요/보조 독자, 가치 제안, 프로젝트/연락 CTA를 명시했다. 구체 카피는 제안임을 구분했다.
+- T0202: 6섹션 순서·목적과 메인+프로젝트 상세 구조 검토안을 작성했다. 최종 구조 승인 수용 기준은 미충족으로 BLOCKED 처리했다.
+- T0203: 사용자 제공 사실과 미확인을 분리한 장부, 실제 역할 4개 영역 및 상세 8개 항목 입력 양식을 작성했다. 개별 실제 프로젝트 자료가 없어 BLOCKED 처리했다.
+- T0204 DONE: Hero/About 및 나머지 섹션 카피 형식, 실제 링크·이미지 계획, 사용자 확인 목록을 작성했다.
+- T0205: 게시 콘텐츠와 내부 TODO, 근거·공개 상태 및 승인 조건을 분리했다. 실제 게시 콘텐츠 확보와 사용자 승인은 미완료로 BLOCKED 처리했다. 전체 Phase 2 완료로 표시하지 않았다.
+- 변경 파일: docs/CONTENT_SPEC.md, docs/REQUIREMENTS.md 신규 작성; TASKS.md, docs/TASKS.md, docs/PROGRESS.md 갱신. REFERENCE_ANALYSIS.md와 DESIGN_SPEC.md는 기존 단계의 기록으로 보존했다.
+- Python 표준 라이브러리 검사 실행: 변경 Markdown 5개 UTF-8/끝 newline/상대 링크 대상 존재, Phase 2 체크 2개·미체크 3개, Phase 3 체크 없음, package.json 부재 확인 모두 PASS. 진척은 2/5 DONE이며 나머지 3개는 자료·승인 차단이다.
+- 앱/실행 스크립트가 없어 lint/typecheck/build는 미실행. REA·Playwright 재분석, Phase 3 설계, 패키지 설치, 앱/UI 구현, commit/push/배포는 수행하지 않았다.
+
+## 2026-10-24 — Phase 2 BLOCKED 재검토 및 설계 계약 보완
+
+- AGENTS.md, TASKS.md, CONTENT_SPEC.md, REQUIREMENTS.md, PROGRESS.md와 docs/TASKS.md를 확인하고 Git 상태·파일 구조를 읽었다. 기존 변경을 보존했다.
+- 콘텐츠 설계와 실제 콘텐츠 확보를 분리했다. CONTENT_SPEC.md 7~10절에 섹션별 구성·필수/선택 필드, 카드/상세 논리 데이터 계약, 근거·공개 승인·편집 상태, 미입력/미확인/미수행/비공개 처리, 문제 해결 서술 및 공개 검증 규칙을 작성했다. 실제 사용자 경력이나 성과는 생성하지 않았다.
+- REQUIREMENTS.md 6절에 반응형·확대·키보드·읽기 순서·reduced-motion·로딩·성능 측정/예산 요구를 보완했다. 이는 요구사항과 향후 검사 계획이며 구현 통과나 성능 측정 결과가 아니다.
+- T0201/T0204는 기존 명시·초안 수용 기준에 따라 DONE 유지. T0202 구조 설계, T0203 자료 계약, T0205 미입력/공개 정책의 설계 부분을 보완했지만 각각 구조 승인·실제 자료 정리·명세 승인 의존성이 남아 BLOCKED 유지했다. 완료 2/5, 차단 3/5다.
+- 이전의 포괄적인 Phase 3 차단 설명을 정정했다. 실제 콘텐츠 부재는 공통 토큰/상태·모션 접근성·기술 대안 검토 전체의 기술적 차단 사유가 아니다. 작업별 의존성을 REQUIREMENTS.md 7절과 루트 TASKS.md에 기록했다.
+- 기존 TASKS.md의 P0 완료 전 다음 주요 Phase 진행 금지와 Phase 2 승인 게이트를 유지했다. 설계 입력 준비와 공식 착수 가능 여부를 구분했다. 현재 공식 착수는 절차상 대기이며, 최종 배포에 필요한 실제 필수 콘텐츠·공개 승인·품질 검증과도 구분했다. 이번 요청을 Phase 3 선행 착수 허용으로 간주하지 않았다.
+- 변경 파일: TASKS.md, docs/TASKS.md, docs/CONTENT_SPEC.md, docs/REQUIREMENTS.md, docs/PROGRESS.md. DESIGN_SPEC.md와 앱 소스는 수정하지 않았다.
+- Python 표준 라이브러리 검사: 수정 직전 보관한 T0201~T0205 원문 5개와 현재 본문/수용 기준의 완전 일치, Phase 2 완료 체크 2개·미체크 3개, Phase 3 미체크 5개, 기존 P0 규칙 보존, 변경 Markdown 5개 UTF-8/끝 newline/로컬 링크 유효성, 계약 상태 필드 존재, package.json 부재 모두 PASS. 검사 결과는 이번 도구 출력에 기록했다.
+- 코드/앱 실행 대상이 없어 lint/typecheck/build와 브라우저 구현 검증은 미실행. REA/Playwright 재분석, Phase 3 산출물 작성, UI 개발, 패키지 설치, 커밋/푸시/배포는 수행하지 않았다.
+
+## 2026-10-24 — 사용자 구조 승인 반영 및 단계별 게이트 개선
+
+- AGENTS.md, TASKS.md, CONTENT_SPEC.md, REQUIREMENTS.md, PROGRESS.md와 docs/TASKS.md 및 Git 상태를 확인했다. 기존 변경은 보존했다.
+- 이번 사용자 메시지의 “다음 섹션 순서와 기본 목적을 사용자 승인 기준으로 적용”을 근거로 Hero → About → Experience → Projects → Skills → Contact 순서와 제시된 목적을 승인 정보로 기록했다. 원래 T0202의 “최종 섹션 순서 및 각 섹션의 목적 승인” 조건을 충족해 DONE 처리했다.
+- 승인 범위는 순서·기본 목적까지다. 독립 상세 페이지/라우팅, 세부 시각 구성, 카드/상세 계약 전체, 최종 카피, 실제 경력·성과·연락처·자산의 공개 권한을 승인으로 확장하지 않았다.
+- Phase 2 현재 결과: T0201/T0202/T0204 DONE(3/5), T0203 실제 자료 정리 및 T0205 전체 콘텐츠 명세 승인 BLOCKED(2/5). 태스크 본문·수용 기준과 Phase 2 전체 완료 기준은 변경하지 않았다.
+- 사용자 요청에 따라 P0 진행 규칙을 의존 범위와 명시적 예외가 있는 게이트로 개선했다. P0 우선순위와 의존 작업 차단은 유지했다. 이전 기록의 “Phase 3 공식 착수 차단”은 당시 규칙에 따른 판정이며, 이번 변경 이후에는 G-DESIGN READY로 갱신된다.
+- G-DESIGN READY: 승인된 방향/구조, Phase 1 근거, 논리 필드 계약·미입력 정책·품질 요구를 설계 입력으로 확보했다. T0203/T0205 전체 완료를 공통 설계의 선행 조건에서 분리했다. 이번에는 Phase 3에 착수하지 않았다.
+- G-IMPLEMENT BLOCKED: 필요한 Phase 3 P0·관련 명세와 T0305 구현 범위 승인이 필요하다. 기반/공통 UI는 사용하는 계약·빈 상태 정책의 범위 승인, 실제 콘텐츠 연결은 관련 실제 자료 정리와 게시 승인을 추가로 요구하도록 구분했다. 부분 승인은 T0205 전체 DONE으로 간주하지 않는다.
+- G-RELEASE BLOCKED: Phase 2 전체 완료·실제 필수 콘텐츠/연락 수단·공개 정보 검사·구현/품질 검증·배포 승인을 유지했다. 선택 이미지·이력서·정량 수치는 미제공 시 생성하지 않는다.
+- 변경 파일: TASKS.md, docs/CONTENT_SPEC.md, docs/REQUIREMENTS.md, docs/PROGRESS.md, docs/TASKS.md. 기존 중복·구식 차단 문구는 현재 상태로 갱신하고 이전 PROGRESS 이력은 보존했다.
+- Python 표준 라이브러리 검사: 수정 전 보관한 전체 태스크 본문·수용 기준과 현재 값 일치, Phase 2 체크 3개/미체크 2개 및 T0203/T0205 미완료, Phase 3 미체크 5개, 관련 문서의 세 게이트 존재, AGENTS.md/DESIGN_SPEC.md/REFERENCE_ANALYSIS.md SHA-256 불변, package.json 부재를 확인해 PASS. 최종 변경 Markdown 5개의 UTF-8·끝 newline·로컬 링크도 PASS했다.
+- 앱/코드 변경이 없어 lint/typecheck/build 및 브라우저 구현 검증은 실행하지 않았다. REA/Playwright 재분석, Phase 3 디자인/아키텍처 작성, UI 구현, 패키지 설치, 커밋/푸시/배포는 수행하지 않았다.
+
+## 2026-10-24 — Phase 3 설계 작성 및 태스크별 수용 기준 검증
+
+- AGENTS.md, 루트 TASKS.md, docs/TASKS.md, REFERENCE_ANALYSIS.md, CONTENT_SPEC.md, REQUIREMENTS.md, DESIGN_SPEC.md, PROGRESS.md와 Git/파일 구조를 확인했다. 시작 Git은 main...origin/main, TASKS.md·docs/PROGRESS.md·docs/TASKS.md 수정 및 CONTENT_SPEC.md·REQUIREMENTS.md untracked였다. 기존 변경을 보존했다. 과거 PROGRESS의 최초 커밋 없음은 당시 기록이며 현재 상태로 확대하지 않는다.
+- portfolio-frame-skill·portfolio-motion-skill을 읽고 설계 원칙에 적용했다. 보조 참조 문서의 다른 URL 관찰은 본 프로젝트 레퍼런스 근거로 사용하지 않았다. 스킬의 실제 화면 완료 검증은 이번 앱 구현 금지 범위라 후속 TEST_PLAN으로 분리했다.
+- T0301→T0305를 순차 처리했다. 콘텐츠 부재로 독립 설계를 중단하지 않았고 실제 경력·프로젝트·성과·수치·연락처를 생성하지 않았다.
+- T0301: 편집형 방향·백엔드 정체성/실제 풀스택 맥락·게임 대체 여백·6섹션 세부 배치·채택/변형/제외 표를 작성했다. 디자인 원칙/구성 승인 A01은 미수령이므로 BLOCKED 유지했다.
+- T0302 DONE: light 본문/inverse 표지의 semantic token·시스템 sans/mono·간격/그리드/breakpoint·border/radius/shadow·컴포넌트 상태·고정 테마 정책·Tailwind 연결 예시를 명세했다. 원본 측정값과 우리 제안값을 구분했다. 불투명 토큰의 30개 전경/배경 조합 대비 검사를 통과했다.
+- T0303 DONE: M01~M06에 트리거·대상/상태·시간/easing·반복·모바일·reduce·실패 정책을 기록했다. 본문 visible 기본·정적 fallback·키보드·포커스·타이핑/반복 배제 및 후속 실제 검증 수용선을 작성했다.
+- T0304 DONE: Next App Router/TS/Tailwind, 정적 export, 로컬 공개 DTO, 서버 컴포넌트와 작은 Client enhancement 경계, 독립 상세 라우팅/정적 생성/SEO·사전 이미지 최적화·테스트 전략·대안/제약을 기록했다. Motion은 검토 후 현재 CSS/observer 규모에는 미채택, Lucide는 필요한 개별 아이콘만 사용하는 안으로 결정했다. 호스트/도메인·정확한 패키지/Node 버전은 후속 작업의 명시적 결정 항목이다.
+- 기술 확인에 web 도구로 Next static exports/generateStaticParams/Server-Client/metadata, Tailwind theme, Motion reduced motion, Lucide, Playwright visual comparison 공식 문서를 조회하고 관련 문서에 출처를 연결했다. 레퍼런스 REA/Playwright 재실행은 하지 않았다.
+- T0305: 기존 Phase 4~8 태스크 본문/수용 조건을 유지한 채 16개 실행 순서로 의존성·작은 작업·측정 조건을 추가했다. A02는 Phase 4 기반 구현·계약/빈 상태·로컬 production 검사 모드 범위 승인안이다. 사용자 구현 승인은 미수령이므로 BLOCKED다. Phase 3 결과 3/5 DONE·2개 승인 대기이며 전체 완료나 G-IMPLEMENT 통과로 표시하지 않았다.
+- 문서 책임: DESIGN_SPEC은 시각/상태/모션, ARCHITECTURE는 기술/데이터/공개 경계, COMPONENT_SPEC은 페이지/컴포넌트 입출력·읽기 순서, TEST_PLAN은 측정/수용선, 루트 TASKS는 진척/의존성/승인, docs/TASKS는 잔여 질문을 관리한다. CONTENT_SPEC/REQUIREMENTS/REFERENCE_ANALYSIS는 기존 단계 기록으로 SHA-256 불변을 검사했다. 해당 문서의 당시 “Phase 3 미착수” 문구는 역사적 상태이며 현재 진척은 루트 TASKS를 따른다.
+- 검증: `python3 docs/phase3-evidence/verify.py` PASS. 기존 전체 태스크 본문/수용 기준(줄끝 공백 정규화 후) 보존, 지정 원본 문서 SHA-256 불변, 변경 Markdown7개 UTF-8/끝 newline/상대 링크, Phase 3 체크3개·미체크2개 및 Phase 2 미완료 유지, package.json/node_modules 부재, 제안 컬러30조합 대비 PASS. 텍스트 최저6.58:1(기본 배경 조합), 필수 border 최저4.51:1. 실제 렌더 합성 대비/WCAG 적합 검증 결과는 아니다.
+- 최초 검사에서 T0305 뒤 추가 빈 줄 때문에 원문 비교가 실패했다. 본문 변경은 없음을 확인하고 줄끝/경계 공백 정규화 비교로 재검증했다. 최초 git diff --check의 Markdown 줄끝 공백을 정리했다. 재실행 결과와 대비 세부값은 docs/phase3-evidence/verification.txt, 입력 해시는 baseline.json, 재현 코드는 verify.py에 저장했다.
+- lint/typecheck/build·Playwright 기능/시각·Lighthouse·보조공학 검사는 앱 부재 및 구현 금지로 미실행이다. 구현 후 TEST_PLAN에 따라 수행해야 한다. 앱 생성·npm 설치·UI 구현·게임·Phase 4·commit/push/배포는 수행하지 않았다.
+
+## 2026-10-24 — A01/A02 승인 대조 및 Phase 3 최종 판정
+
+- 사용자 지정 AGENTS.md·TASKS.md·DESIGN_SPEC·ARCHITECTURE·COMPONENT_SPEC·CONTENT_SPEC·REQUIREMENTS·PROGRESS와 docs/TASKS 및 Git 상태를 확인했다. 기존 수정/untracked를 보존했다.
+- A01 대조 완료: Dark Hero → Light Content → Dark Contact, 편집형/모노·격자/번호/선·승인 6섹션 순서·독립 상세·백엔드 문제 해결 8블록·과한 모션 배제·모바일/reduced-motion·게임 제외가 기존 명세와 일치했다. 8:4 Hero/여백·1/2열 카드·semantic palette·시스템 폰트·240~320ms 비반복 이동/visible fallback은 방향을 구체화하며 실질적 충돌은 발견하지 않았다. 개별 수치나 선택 장식을 사용자가 지명 승인했다고 확대 기록하지 않았다.
+- T0301 DONE: 디자인 원칙/섹션 구성 승인 조건 충족. T0302/T0303/T0304는 기존 설계 완료 상태를 유지했다. A01은 실제 화면·접근성·성능 검증 통과를 뜻하지 않는다.
+- A02 대조 완료: Next App Router/TS/Tailwind·Server Component·정적 export·CSS/최소 observer·토큰/글로벌 스타일·공통 레이아웃/UI·타입/검증·미입력/미승인/비공개 처리·실자료 없이 동작하는 기반의 승인만 반영했다. 완성형 섹션/상세 화면·고급 인터랙션은 Phase 4 범위에서 제외했다. 실제 개인 자료를 생성하거나 게시 승인으로 바꾸지 않았다.
+- T0305 DONE: 기존 작업 분해·의존성·수용 조건과 이번 기반 구현 범위 승인으로 착수 조건 충족. 원문 “사용자 승인 후 구현 착수”를 실제 앱 착수 완료로 오인하지 않고, 이번 “Phase 4는 시작하지 않는다” 지시를 우선했다. Phase 4 태스크는 전부 미체크/TODO다.
+- 최종 Phase 3 5/5 DONE. G-IMPLEMENT는 승인된 Phase 4 기반 범위에 한해 READY이며, 이번 실행은 미착수다. 실제 콘텐츠 연결은 관련 T0203/T0205 승인·자료 조건을 유지하고 G-RELEASE는 BLOCKED다. Phase 2는 3/5 DONE·T0203/T0205 BLOCKED 그대로다.
+- 별도 결정/승인 유지: 실제 카피·경력·성과·연락처/링크·자산과 전체 게시 명세, 호스팅/도메인·배포, 커스텀 폰트·전체 테마 전환·고급 효과. Lucide 의존성 도입과 별도 로컬 production 필수 콘텐츠 검사 우회 모드는 이번 명시 범위에 없으므로 자동 승인하지 않았다. 이 선택사항은 기반 착수를 차단하지 않는다. 버전/Node 호환 확인은 T0401의 기술 확인 작업으로 유지했다.
+- 변경 파일: TASKS.md·docs/PROGRESS.md, 상태 동기화를 위한 docs/DESIGN_SPEC.md·ARCHITECTURE.md·COMPONENT_SPEC.md·docs/TASKS.md. 승인 전 해시는 docs/phase3-evidence/approval-baseline.json, 검사 결과는 approval-verification.txt에 저장했다. 기존 verification.txt/verify.py는 승인 전 Phase 3 상태를 검사한 역사적 증거로 보존했다.
+- Python 표준 라이브러리 인라인 검사 PASS: 기존 전체 태스크 본문/수용 기준 보존(공백 정규화), Phase 3 체크5개·Phase 4 미체크4개·Phase 2 미완료 보존, AGENTS/CONTENT_SPEC/REQUIREMENTS SHA-256 불변, 변경 Markdown6개 UTF-8/끝 newline/로컬 링크 유효성, package.json/node_modules/src 부재. git diff --check PASS.
+- 앱/패키지/실행 대상이 없어 lint/typecheck/build·브라우저/성능 검사는 미실행. REA/Playwright·앱 초기화·패키지 설치·UI 구현·Phase 4·commit/push/배포는 수행하지 않았다.
+
+
+## 2026-10-24 — Phase 4 기반 구현 및 실제 검증
+
+- 지정 문서·Git 상태·루트 구조 확인 후 T0401~T0404 순서로 실행. 기존 문서/.agents/미커밋 변경 보존. Next 수동 초기화로 충돌 회피, Node24.22.1/npm11.19.1 및 exact dependency/lockfile 기록.
+- T0401 DONE: Next16.4.3/React19.3.1/TS6.0.3/Tailwind4.3.3, 최소 검사 도구 설치. npm install exit0, dev Ready/HTTP200. Lucide/Motion/CMS/상태 라이브러리 없음.
+- T0402 DONE: CSS semantic/역상 scope·폰트/간격/반응형/포커스/reduce, Server root·Header/Footer/Container/SectionHeading/ActionLink/Button/Badge/ProjectCard/EmptyState 기반. 1440×900·390×844 및 breakpoint 전후 포함12폭 골격 검증, 가로 넘침0. 완성형6섹션·상세·고급 모션 구현 안 함.
+- T0403 DONE: profile null·나머지 빈 배열, 콘텐츠 타입/편집 상태/공개 DTO 분리, 필드별 승인·근거 경로/버전 digest·runtime allowlist·필수/참조/URL/자산/metric 검증. 실제 경력/성과/연락처 생성 없음. 단위8/8 PASS. 승인 receipt는 검토 기록이며 사실/신원 증명은 아님.
+- T0404의 lint/typecheck·Playwright 설정과 검사 실행 완료: 최종 lint0/typecheck0/단위8개/Chrome E2E2개 PASS. 직접 next build 컴파일·타입 PASS 후 정적 생성에서 CONTENT_GATE_BLOCKED(exit1); npm run build도 preflight에서 동일 차단. 필수 실제 승인 콘텐츠가 없어 T0404 및 Phase 4 전체는 BLOCKED. 우회 없음.
+- 브라우저 MCP profile 점유 오류 후 Playwright CLI/설치된 Chrome155.0.8059.85로 대체. 최초 headless shell 부재·lint 링크 오류 수정, favicon404 수정 후 홈 console/pageerror/요청 실패0. skip-link·reduce0s·JS off·개발 unknown404 확인. 실제 상세 export/호스트·전체 접근성/성능은 미검증.
+- 변경: 앱 src/, scripts/, tests/, package/lock·Next/TS/PostCSS/ESLint/Playwright 설정·env 예제·Node 버전, TASKS/docs TASKS/README/본 기록·phase4-evidence/visual-validation 증거. AGENTS.md는 next dev가 관리 블록을 자동 추가한 것이며 기존 지침 보존, 설치된 Next 코드/문서 대조.
+- git diff --check PASS. 세부 로그·수용 기준·패키지·구조·한계: docs/phase4-evidence/REPORT.md. 화면 증거: docs/visual-validation/2026-10-24/. T0203/T0205는 계속 BLOCKED. Phase 5·commit/push/배포 수행 안 함.
+
+
+## 2026-10-24 — Phase 4 콘텐츠 게이트/기술 검증 분리 분석
+
+- 지정 문서·실제 src/scripts/tests/config·Git 상태를 읽었다. 기존 미커밋 변경 보존. 원본 app/content/validator·build 명령/lockfile은 변경하지 않았다.
+- 결합 위치 확인: package.json build → scripts/validate-content.ts strict preflight; 직접 Next 실행 → RootLayout production strict guard. validateContent의 release=true가 사이트 필수 컬렉션을 검사하고 selector의 false도 레코드 승인/근거/digest/shape 검사는 유지한다.
+- tests/content.test.ts에 테스트2개 추가: fixture1/3개 카드/slug/detailRef 투영 일치·strict 전체 미완성 실패, false에서도 승인 누락과 selector throw. fixture는 기존 테스트 모듈 메모리에만 있고 실제 src/content/공개 경로로 옮기지 않았다.
+- 실제 결과: npm run lint exit0, npm run typecheck exit0, npm test exit0(10/10), CI=1 npm run test:e2e exit0(1440×900/390×844, 새 dev 서버2/2). CI=1은 테스트 서버 재사용 방지 목적이며 콘텐츠 모드가 아니다.
+- npm run build exit1(strict preflight), npx next build exit1(컴파일·타입 PASS, RootLayout prerender CONTENT_GATE_BLOCKED), LOCAL_CONTENT_PREVIEW=1 npm run build exit1. profile/experiences/projects/skills 미입력이라는 동일4개 원인 확인. 예상한 정책 거부 검증 PASS이며 build/export 성공으로 표시하지 않았다.
+- 별도 임시 앱에 복사본과 명시적 fixture를 공급하여 strict 검사를 유지하는 정적 export/route probe 방안을 구체화했다. 이번 요청은 검토 범위여서 신규 harness/모드/실제 route는 구현하지 않았고 승인 대기로 분리했다. 설계 완료는 구현 완료가 아니다.
+- T0404 원문 설정/명령 기록 부분은 충족, Phase 4 build 게이트·QA10은 미충족. 원문 조건을 바꾸지 않고 이번 체크는 BLOCKED 유지하며 기술 검사 PASS와 콘텐츠/Phase 게이트를 따로 기록했다. Phase 5 시작/배포/commit/push 없음.
+- 변경 파일: tests/content.test.ts, TASKS.md, docs/TASKS.md, 본 기록, docs/phase4-evidence/gate-separation/의 설계·기준 해시·실행 로그. 최종 git diff --check PASS, 원본 src/scripts/build 설정 해시 불변 및 T0404 원문 보존 검사 PASS. 이전 phase4-evidence/REPORT.md와 로그는 당시 기록으로 보존했다.
+
+
+## 2026-10-24 — Phase 5 착수 게이트 재검토 및 사용자 승인 반영
+
+- AGENTS.md, 루트/보조 TASKS, ARCHITECTURE, CONTENT_SPEC, REQUIREMENTS, TEST_PLAN, PROGRESS와 Phase 4 gate-separation/DESIGN.md·실제 validator/selector/RootLayout/build 설정 및 Git 상태를 확인했다. 기존 미커밋 변경을 보존했다.
+- 사용자 승인은 구현 착수와 배포 검증 게이트의 분리에만 적용했다. 루트 TASKS에 G-P5-START와 전후 비교·P0 명시적 예외·작업 범위·export 검증 시점을 정의하고 docs/TASKS의 현재 잔여 작업을 동기화했다. 과거 설계/PROGRESS 기록은 당시 상태로 보존했다.
+- T0404 본문/수용 기준·미체크 및 Phase 4 build 완료 게이트를 유지했다. 실제 export 성공은 미확인으로 T0404 BLOCKED·Phase 4 3/4 유지. Phase 5 T0501~T0506의 원래 수용 기준과 QA10/E04·Phase 7/8 검증도 유지했다.
+- G-P5-START READY: Phase 3 5/5·A01 디자인/독립 상세 및 A02 계약/빈 상태 정책 승인, 이번 dev 서버 실행·lint/typecheck·단위/기본 smoke 통과를 근거로 콘텐츠 비의존 UI 착수 가능으로 판정했다. 실제 콘텐츠 연결은 해당 T0203/T0205 자료/게시 승인에 계속 의존한다. 사용자 지시대로 Phase 5는 TODO 0/6·미착수이며 UI 구현을 시작하지 않았다.
+- 재검증: npm run typecheck exit0, npm test exit0(10/10), CI=1 npm run test:e2e exit0(새 dev 서버, desktop1440×900/mobile390×844 2/2). CI=1은 기존 서버 재사용 방지이며 콘텐츠 모드가 아니다. npm run lint 최초 병렬 실행은 Playwright 결과 폴더 갱신과 겹쳐 test-results ENOENT/exit2; smoke 종료 후 단독 재실행 exit0. 코드 변경 없이 해결했다.
+- npm run build exit1: strict preflight CONTENT_GATE_BLOCKED, 승인 profile 및 experiences/projects/skills 필수 누락4개. 예상한 정책 차단 확인이며 export 성공이 아니다. 직접 next build는 이번 재실행하지 않았고 이전 prerender 차단 증거를 보존했다.
+- 실제 필수 콘텐츠 승인 후 strict build로 T0404를 재판정하고, 상세/정적 경로 구현 후 Phase 5 관련 완료 검증에서 export·직접 경로·unknown404·산출물 공개정보를 검사한다. QA10/E04와 Phase 7/8 배포 전/실호스트 검증도 필수다. 실제 자료/전체 명세·게시 승인, 호스팅/도메인·배포·선택 고급 효과 등은 미해결이다. 게이트 분리 자체의 재승인은 필요 없다.
+- 변경 범위: TASKS.md, docs/TASKS.md, docs/PROGRESS.md만. production guard/validator/build 명령·콘텐츠·앱/테스트 코드는 불변. 미승인 콘텐츠 생성/공개, 별도 임시 테스트 앱/fixture probe, Phase 5 구현·커밋/푸시/배포는 수행하지 않았다.
+- 문서 검증 PASS: 수정 전 기준과 전체 태스크 본문/수용 기준/체크박스 완전 일치, src/scripts/tests·설정/package·AGENTS 및 읽기 대상 설계/콘텐츠/요구사항/테스트계획 SHA-256 불변. 변경 Markdown3개 UTF-8/끝 newline/로컬 링크 유효, Phase 5 TODO 0/6·별도 게이트 존재 확인. git diff --check PASS.
+
+
+## 2026-10-24 — Phase 5 메인·독립 프로젝트 상세 UI 구현 및 검증
+
+- AGENTS·루트/보조 TASKS·PROGRESS·DESIGN_SPEC·ARCHITECTURE·COMPONENT_SPEC·CONTENT_SPEC·REQUIREMENTS·TEST_PLAN, 실제 코드/Git 상태와 설치 Next16.4.3의 dynamic-routes/generateStaticParams/static-exports 가이드를 확인했다. 기존 미커밋 변경을 보존했다. portfolio-frame·visual-validation 스킬과 Sites의 로컬 전용 절차를 적용했고 신규 사이트 등록/게시 없이 기존 checkout만 사용했다.
+- G-P5-START 및 이번 요청 범위에서 T0501→T0506 모두 처리했다. Header 6앵커/메뉴·Hero→About→Experience→Projects→Skills→Contact, 기존 공통 카드·기술/경력/연락 구조, 독립 상세8블록/목차·metadata/params를 구현했다. 기존 토큰·Server Component를 사용했고 신규 Client·라이브러리·고급 모션/게임 없음.
+- 태스크 판정: T0501 키보드/마우스 내비게이션 수용 기준 충족으로 DONE. T0502~06은 콘텐츠 비의존 UI 구현·합성 렌더 검증은 수행했으나 실제 카피/경력/프로젝트 근거·기술 활용·연락/링크·게시 승인/실제 상세 검증이 남아 BLOCKED. 원문/수용 기준은 보존했고 Phase 5는1/6 DONE·5개 BLOCKED다.
+- 기존 콘텐츠·validator·selectors·build/preflight/production guard 불변. 실제 미입력은 빈 DTO로, review/pending·withheld/private는 공개 DTO 유입 시 거부하는 기존 경계로 처리한다. 내부 사유/값을 UI로 넘기지 않는다. 승인 DTO만 렌더하고 빈 상태 설명은 기존 development+LOCAL_CONTENT_PREVIEW=1에서만 표시한다. 미승인 실적/연락처 생성 없음. tests/support의 합성 데이터는 Node 테스트 프로세스 static markup 및 브라우저 setContent에서만 사용, 실제 앱/route/src/content·배포 산출물에 공급하지 않았다.
+- 최종 검증: npm run lint exit0·typecheck exit0·npm test11/11·CI=1 LOCAL_CONTENT_PREVIEW=1 npm run test:e2e14/14. 대표/경계9폭320~1440 overflow0·home heading/landmark/순서·기본 키보드/skip-link/메뉴/앵커·JS off/reduce, 홈 console/pageerror/requestfailed0. computed 주 섹션 text/background 대비15.49:1 이상. 합성1/3카드·긴 제목/기술명·기간 정밀도·담당3상태·검증 실시/미실시·목차·mobile/tablet/desktop 정적 렌더 검사. PNG를 직접 열어 확인했다. 전체 상태 대비/접근성 적합 판정은 아니다.
+- 최초 lint는 breadcrumb raw a2개로 실패해 Next Link로 수정. 최초 E2E8 PASS/4 FAIL은 테스트 Node의 Next subpath 해석 오류 및 실제 빈 params500/기대404 차이였다. 테스트 resolver와 합성 설명을 수정하고 실제500 차단을 명시적으로 검사했다. production 정책은 변경하지 않았다. Playwright MCP는 profile 점유 오류로 실패해 기존 CLI/Chrome channel로 대체했다.
+- npm run build exit1: strict preflight 필수 승인 profile/experiences/projects/skills 누락4개. 직접 npx next build exit1: compile/type PASS 후 page-data에서 empty generateStaticParams/output:export 제약. dev 미승인 상세 요청도500이며 실제404/export 성공이 아니다. 가짜 slug/production 우회/저장소 밖 임시 앱 없음. T0404·T0203/T0205·G-RELEASE BLOCKED 유지.
+- 수정/생성 파일·명령 로그·환경·증거·제한은 docs/phase5-evidence/REPORT.md, 화면 검증은 docs/visual-validation/2026-10-24-phase5/REPORT.md에 기록했다. TASKS와 docs/TASKS에 실제 자료·승인·상세 export/404·QA10/E04·배포 검사 잔여 의존성을 동기화했다. 실제 콘텐츠·200% 확대/보조공학/다른 엔진·전체 대비·이미지/metrics 화면/성능은 미검증이다. Phase 6 공식 착수는 의존 P0 해소/별도 승인 전 불가이며 자동 시작하지 않았다. commit/push/배포 없음.
+- 최종 문서/불변 검사 PASS: python3 docs/phase5-evidence/verify.py, 기존 태스크 본문·수용 기준 보존/T0501만 체크 변경, 콘텐츠/검증기/selector/스크립트/package/config 해시 불변·RootLayout strict guard 보존·src에 테스트 fixture import/marker 없음, Markdown UTF-8/newline/링크 검사. 최초 검사기의 숨은 바이너리 파일 UTF-8 읽기 오류는 텍스트 소스 확장자로 한정해 수정 후 재통과했다. git diff --check PASS.
+
+
+## 2026-10-24 — Phase 5 상세500 기술 재검토 및 Phase 6 착수 게이트 정의
+
+- 지정 AGENTS/TASKS/PROGRESS/ARCHITECTURE/CONTENT_SPEC/TEST_PLAN/Phase 5 REPORT와 실제 route/공통 UI·validator/selector·Git 상태를 확인했다. 기존 변경을 보존하고 src·scripts·설정/package의 수정 전 해시를 technical-review/baseline.json에 저장했다. 설치 Next 가이드/실제 static-paths 코드도 대조했다.
+- 500 원인 확인: generateStaticParams가 승인0개로[] 반환, Next16.4.3 build/static-paths/app.js:457~458은 export+빈 배열을 예외 처리한다. dev worker도 같은 함수를 호출해 page/metadata notFound보다 먼저500 발생. 실제 HTTP desktop/mobile 모두500·상세 heading0·empty params 오류 확인. 실제 route 함수를 테스트 프로세스에서 직접 호출하면 missing/잘못된 slug3종의 page/metadata 모두404 신호(6건)를 냈다. 함수404는 HTTP404 성공이 아니다.
+- 앱에서 지원된 정책 보존 수정은 확인하지 못했다. 설정/라우트/버전 변경·sentinel slug·fixture 공급·콘텐츠 게이트 우회 없이 앱 코드를 유지했다. 대안/정책 영향은 docs/phase5-evidence/technical-review/REPORT.md에 비교했다. 상세500은 정상 응답이 아닌 기술 차단/P5-R01로 유지한다.
+- 테스트 보완: 실제 상세404를 기대하도록 변경해500을 성공으로 집계하지 않음. 실제 HTTP/렌더 여부 JSON·attachment 추가, desktop 전용 검사의 mobile 빈 실행을 명시적 skip 처리. 실제 빈 route 함수/metadata notFound·slug6종 거부 회귀 추가. helper는 테스트 프로세스에만 사용하며 앱/실제 콘텐츠 변경 없음.
+- 검증: lint/typecheck exit0, 단위13/13 PASS. Playwright 전체 exit1·10 PASS/2 FAIL/2 SKIP: FAIL은 desktop/mobile 상세 기대404·실제500. 나머지 메인/공통·테스트 격리 UI·기본 접근성/대표9폭·JS off/reduce 검사는 통과했다. 테스트 상세 static 렌더가 실제 승인 상세 URL200을 증명하지 않는 한계를 명시했다. visual-validation 스킬과 기존 CLI/Chrome 경로로 검사했고 이번 MCP 호출 없음. 모바일 홈 PNG를 직접 열어 기존 프레임에 대조했다.
+- strict npm build는 필수 승인 profile/experiences/projects/skills 누락4개로 exit1. 직접 next build는 compile/type 통과 후 빈 params export 제약으로 exit1. production guard 실행보다 먼저 차단됐으며 guard/preflight/validator/공개 정책을 변경하지 않았다. export 성공/실제404·상세 렌더 성공으로 기록하지 않았다.
+- 루트 TASKS에 G-P6-START를 범위별로 정의했다. 메인/공통·격리 컴포넌트의 승인된 효과/상태·반응형·reduce 기반은 기술적으로 부분 READY. 실제 상세 HTTP/route 전환·production 측정 의존 범위는 BLOCKED. 이번은 검토·정의만이며 새 P0 예외 실제 적용·Phase 6 구현은 하지 않았다. 다음 실행 요청에서 준비된 범위를 명시할 수 있다. 기존 P0·태스크 본문/수용 기준·공통 DONE·QA10/E04·콘텐츠/배포 게이트는 유지했다.
+- Phase 5 T0501 DONE·T0502~06 BLOCKED(1/6), T0404·T0203/T0205·G-RELEASE 유지. 실자료 Phase 7 이후 입력 계획을 기록하되 전체 품질/배포 완료 전 실제 자료 승인·연결·export/산출물 검증 조건은 면제하지 않았다. docs/TASKS에 잔여 작업 동기화.
+- 변경 파일: tests/e2e/phase5.spec.ts, tests/content.test.ts, tests/support/tsx-hooks.mjs, 신규 tests/route.test.ts·tests/support/check-empty-route.ts, TASKS.md·docs/TASKS.md·본 기록, technical-review/증거와 visual-validation 보고서. 실제 경력/프로젝트 생성·공개·임시 앱·Phase 6·commit/push/배포 없음.
+- 최종 검증 PASS: python3 docs/phase5-evidence/technical-review/verify.py로 모든 src/scripts·package/config·정책 문서 해시 불변, 전체 태스크 본문/수용 기준/체크박스 불변, Markdown UTF-8/끝 newline/로컬 링크와 HTTP404 assertion/xfail 미사용 확인. git diff --check PASS. 전체 브라우저 검증 결과는 여전히2 FAIL이며 문서 검증 PASS와 구분한다.
+
+## 2026-10-24 — Phase 6 콘텐츠 비의존 부분 착수 승인·범위 확정
+
+- 사용자 결정과 AGENTS.md·루트/보조 TASKS·PROGRESS·DESIGN_SPEC·ARCHITECTURE·COMPONENT_SPEC·TEST_PLAN·phase5-evidence/technical-review/REPORT.md, 실제 파일 구조/Git 상태·상세 route/Next 설정/E2E assertion을 대조했다. 기존 미커밋 변경은 보존했다.
+- 루트 TASKS의 G-P6-START를 검토 단계에서 승인된 부분 READY로 갱신하고 태스크별 의존성·허용/차단 범위를 작성했다. T0601~T0604의 메인/공통·기존 테스트 격리 UI에 한해 모션/상태·반응형·키보드/접근성·reduced-motion 작업의 P0 착수 예외를 반영했다. T0605 고급 효과는 이번 미승인이다.
+- Phase 5 원래 본문·수용 기준/완료 게이트 및 T0501 DONE·T0502~T0506 BLOCKED(1/6), T0203/T0205·T0404·G-RELEASE BLOCKED를 유지했다. 상세 라우팅·정적 Export와 실제 콘텐츠 의존 검증은 부분 승인에서 제외했다. 허위 콘텐츠/slug·production 우회·Export 정책/Next 버전 변경·미승인 라이브러리·실패 은폐 금지도 명시했다.
+- P5-R01 상세 HTTP 결함 BLOCKED 및 desktop/mobile 기대404·실제500 테스트 2건 FAIL을 계속 추적한다. 최신 실제 실행은 기술 재검토 보고서의 E2E exit1·10 PASS/2 FAIL/2 SKIP이며 이번 재실행 결과가 아니다. 기존 2 SKIP은 desktop 전용 검사의 모바일 중복 제외로 상세 실패와 무관하다.
+- 실제 필수 콘텐츠 정리·관련 승인·연결 후 strict build로 T0404와 실제 승인 상세200/metadata·직접 새로고침·unknown404·params/export·산출물 공개정보를 재검증하는 시점을 명시했다. 실자료 Phase 7 이후 입력 계획도 Phase 7 전체 완료·배포 전 QA10/E04 및 실호스트 검증을 면제하지 않는다.
+- 변경 파일은 TASKS.md·docs/TASKS.md·docs/PROGRESS.md뿐이다. 이번 완료물은 승인 반영·의존성 분석·게이트 문서화다. Phase 6 TODO 0/5·구현 미착수 유지. 앱/테스트/설정/패키지 변경·설치·브라우저 검증·build/lint/typecheck/E2E 재실행·commit/push/배포 없음(문서만 변경하는 요청 범위).
+- 문서 검증 결과: 수정 전 사본과 Phase 5/6 태스크 본문·수용 기준·체크박스 완전 일치 PASS, 변경 Markdown 3개의 UTF-8/끝 newline/로컬 링크 PASS, Phase 5 1/6·Phase 6 TODO 0/5·알려진 실패/부분 게이트 상태 일관성 PASS. Python3 표준 라이브러리로 검사했다. 최초 `python` 실행은 명령 부재(exit127)로 미실행되어 `python3`로 실행·검증을 완료했다.
+
+
+## 2026-10-25 — Phase 6 승인 UI 실제 구현·검증
+
+- AGENTS·TASKS·PROGRESS·DESIGN_SPEC·ARCHITECTURE·COMPONENT_SPEC·TEST_PLAN·실제 코드/Git 상태와 설치 Next use-client/Server-Client 가이드를 대조했다. portfolio-motion-skill·visual-validation 및 Sites 로컬 전용 절차 적용, 기존 변경 보존. 사이트 등록/게시·설치/의존성 변경 없음.
+- T0601~T0604 승인 UI 구현 완료: 메인에 HomeEnhancement 하나 추가, Hero 240ms/모바일200ms·표제/카드15% 진입320ms/모바일240ms, 명세 easing·1회·동시4개 제한. 본문 기본 visible, opacity 숨김·smooth scroll 없음. IO 기반 활성 nav, hover/focus/active·native 메뉴 Escape/링크 선택 포커스·breakpoint 포커스 보존, 텍스트 wrap/flex 대응, reduce/IO 미지원·예외/JS off fallback·cleanup 구현.
+- 실제 lint/typecheck exit0·단위13/13 PASS. 최종 전체 Playwright exit1·22 PASS/2 FAIL/2 SKIP, 신규 Phase 6 12건 PASS. 기존 P5-R01 desktop/mobile 기대404·실제500 두 실패와 기존 중복 검사2 SKIP은 그대로 유지. 초기 신규 테스트의 정렬/outline 대비 대상 오류를 바로잡아 재실행했고 초기 로그도 보존했다.
+- Chrome 실제 브라우저에서320~1440의12폭 overflow0, 390/768/1440 PNG 직접 확인·기존 모바일 PNG 대조, heading/landmark·skip-link·키보드/touch·메뉴/폭 전환 focus·기본/active CTA 대비·outline 대비, 기존 긴 문자열/격리 카드, reduce/IO undefined/constructor 예외/JS off와 빠른 왕복·visibilitychange 합성 이벤트를 검사했다. root 글자200% 재흐름도 PASS. 전체 상태 대비/보조공학/실제 zoom·실기기·타 엔진·production 성능은 완료로 주장하지 않았다.
+- npm build exit1: strict preflight 승인 profile/experiences/projects/skills 미입력4개. production gate/export 정책과 Next 버전·실제 콘텐츠·상세 라우팅을 변경하지 않았다. 보호 파일 SHA 및 기존 phase5.spec.ts 바이트 동일성 PASS. git diff --check PASS. Playwright MCP profile 점유 오류는 CLI/Chrome으로 대체, Codex preview open은 queued로 표시 완료 미확인.
+- T0601~04 승인 범위는 구현·검증 완료지만 원래 전체 태스크는 실제 콘텐츠/상세/production 의존 검증이 남아 BLOCKED·0/5 유지. T0605 TODO·미승인/미구현, T0203/T0205·T0404·T0502~06·G-RELEASE 상태 유지. Phase 7 실행 안 함. commit/push/배포 없음.
+- 변경: src/components/enhancements/HomeEnhancement.tsx·src/app/page.tsx·globals.css·tests/e2e/phase6.spec.ts·TASKS.md·docs/TASKS.md·docs/PROGRESS.md 및 docs/phase6-evidence/*·docs/visual-validation/2026-10-25-phase6/REPORT.md. 실제 명령/환경/제약·실패·화면은 docs/phase6-evidence/REPORT.md 참조.
+
+
+## 2026-10-25 — Phase 7-A 콘텐츠 비의존 UI 검증 수행
+
+- AGENTS·TASKS·PROGRESS·TEST_PLAN·DESIGN_SPEC·ARCHITECTURE·COMPONENT_SPEC와 현재 코드/Git 상태/Next 로컬 가이드를 대조했다. visual-validation 스킬 적용. 기존 미커밋 변경 보존, 앱/콘텐츠/패키지/production gate/상세/export 정책 변경 없음.
+- 신규 phase7 E2E12검사(6시나리오×2 viewport 프로젝트)를 추가했다. heading/landmark/ARIA·Tab/Shift+Tab·상태별 computed 대비/44px·320~1920 14폭·noJS/observe 예외·dev 로딩/metadata·프로세스 전용 긴3카드4폭을 실제 실행했다. 기존 Phase5/6 테스트·fixture를 재사용했고 새 콘텐츠/가짜 slug는 추가하지 않았다.
+- phase6 증거 디렉터리 env override와 모션 테스트 조건을 보정했다. Hero 종료 대기·표제 명시적 진입 및 Skills 재생횟수/관측된 section-reveal 중복0으로 실제 1회 동작을 검사한다. 미방문 표제의 첫 등장을 반복으로 오인하던 전체 이벤트합 비교를 고쳤다. 초기 신규 preview/keyboard modality/native 하단 clamp/visible 글자영역 검사 오류도 보정하고 모든 초기 실패 로그를 보존했다. 앱 UI 코드는 변경하지 않았다.
+- 최종 lint/typecheck exit0, 단위13 PASS. 기본 서버 전체 Playwright **34 PASS/2 FAIL/2 SKIP(exit1)**. 실패는 P5-R01 desktop/mobile 기대404·실제500이며 원본 테스트 파일 바이트를 보존했다. SKIP2는 기존 모바일 중복 제외다. 서버를 preview=1로 재시작한 별도 Phase6/7 제한 실행은24 PASS(exit0)이며 전체/상세 성공으로 해석하지 않았다.
+- 설치 Chrome155/Chromium에서 기본·preview14폭 overflow0·시각적 clipping 없음·긴 카드320/768 1열/1024/1920 2열·네비/메뉴/active·focus/Escape/touch·reduce/IO 미지원/constructor/observe예외/noJS를 검사했다. PNG를 도구로 직접 열어320/390/768/1440/1920 기본·390 메뉴focus·320 긴카드·preview390/1440을 육안 검토하고 Phase6 모바일 PNG와 비교했다. 자동 조작/DOM 검사와 수동 이미지 판독을 구분했다.
+- Firefox/WebKit 실제 launch는 실행 파일 부재로 실패·미검증. Playwright MCP는 profile 점유 오류로 CLI 대체. 설치/프로필 초기화 없음. VoiceOver/실제200%zoom/실기기·production 성능은 미검증으로 기록했다.
+- 개발 script18개 로컬 gzip 합856339bytes·자체 enhancement gzip2612bytes, 초기800ms non-recent-input layout-shift0, 홈 font/img요청0·console/pageerror/request실패0, title/lang/noindex/canonical부재를 관측했다. React 렌더 프로파일·production 번들 예산/Lighthouse/최종 SEO 달성은 주장하지 않았다. strict npm build는 승인 필수 콘텐츠4항목 부재로 preflight BLOCKED(exit1).
+- 루트TASKS·docs/TASKS에 범위별 판정을 추가했다. T0701~05 기존 본문·수용 기준·체크박스/전체0/5와 콘텐츠/상세/export/배포 게이트 유지. Phase8 미착수, commit/push/배포 없음. 증거와 세부 한계는 [Phase7-A 보고서](phase7-evidence/REPORT.md), 시각 기록은 [검수 보고서](visual-validation/2026-10-25-phase7-a/REPORT.md)에 저장했다.

@@ -1,0 +1,135 @@
+'use client';
+
+import { useEffect } from 'react';
+
+/** Optional motion/navigation only: server-rendered content never depends on this effect. */
+export function HomeEnhancement() {
+    useEffect(() => {
+        const sections = Array.from(document.querySelectorAll<HTMLElement>('main > section[id]'));
+        const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav-link'));
+        const menu = document.querySelector<HTMLDetailsElement>('.mobile-nav');
+        const summary = menu?.querySelector('summary');
+        const desktop = window.matchMedia('(min-width: 48rem)');
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const seen = new Set<Element>();
+        const running = new Set<HTMLElement>();
+        const targets = Array.from(document.querySelectorAll<HTMLElement>('.section-heading, .project-card'));
+        let reveal: IntersectionObserver | undefined;
+        let navigation: IntersectionObserver | undefined;
+        let lastFocus: Element | null = document.activeElement;
+        const mark = (id: string) => links.forEach(link => {
+            if (link.hash === `#${id}`) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+        });
+        const stop = () => {
+            running.forEach(node => node.classList.remove('motion-enter', 'motion-reveal'));
+            running.clear();
+        };
+        const play = (node: HTMLElement, name: string) => {
+            if (reduce.matches || document.hidden || running.size >= 4 || node.contains(document.activeElement)) return;
+            running.add(node);
+            node.classList.add(name);
+        };
+        const ended = (event: AnimationEvent) => {
+            if (!(event.target instanceof HTMLElement)) return;
+            event.target.classList.remove('motion-enter', 'motion-reveal');
+            running.delete(event.target);
+        };
+        const focus = (event: FocusEvent) => {
+            lastFocus = event.target instanceof Element ? event.target : null;
+            running.forEach(node => {
+                if (node.contains(lastFocus)) {
+                    node.classList.remove('motion-enter', 'motion-reveal');
+                    running.delete(node);
+                }
+            });
+        };
+        const hash = () => {
+            const id = location.hash.slice(1);
+            if (sections.some(section => section.id === id)) mark(id);
+            else if (!id || id === 'top') mark('hero');
+        };
+        const click = (event: MouseEvent) => {
+            if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a') : null;
+            if (!link || link.origin !== location.origin || link.pathname !== location.pathname || !link.hash) return;
+            const target = document.getElementById(link.hash.slice(1));
+            if (!target) return;
+            if (menu?.contains(link)) {
+                menu.open = false;
+                // Keep the native anchor scroll, but move focus out of the closed menu.
+                target.tabIndex = -1;
+                target.focus({ preventScroll: true });
+            }
+            if (sections.includes(target)) mark(target.id);
+        };
+        const escape = (event: KeyboardEvent) => {
+            if (event.key === 'Escape' && menu?.open && menu.contains(event.target as Node)) {
+                menu.open = false;
+                summary?.focus();
+            }
+        };
+        const breakpoint = () => {
+            if (desktop.matches) {
+                if (lastFocus && menu?.contains(lastFocus)) {
+                    const matching = links.find(link => link.closest('.desktop-nav') && link.hash === (lastFocus as HTMLAnchorElement).hash);
+                    (matching ?? document.querySelector<HTMLElement>('.home-link'))?.focus();
+                }
+                if (menu) menu.open = false;
+            } else if (lastFocus?.closest('.desktop-nav')) summary?.focus();
+        };
+        const visibility = () => {
+            stop();
+            // Returning to a tab should never replay content already passed by the reader.
+            targets.forEach(node => {
+                if (node.getBoundingClientRect().top < innerHeight) { seen.add(node); reveal?.unobserve(node); }
+            });
+        };
+        const reduced = () => { if (reduce.matches) stop(); };
+        hash();
+        document.addEventListener('animationend', ended);
+        document.addEventListener('focusin', focus);
+        document.addEventListener('click', click);
+        document.addEventListener('keydown', escape);
+        document.addEventListener('visibilitychange', visibility);
+        window.addEventListener('hashchange', hash);
+        desktop.addEventListener('change', breakpoint);
+        reduce.addEventListener('change', reduced);
+        try {
+            if (typeof IntersectionObserver === 'function') {
+                document.querySelectorAll<HTMLElement>('.hero .meta, .hero .actions').forEach(node => play(node, 'motion-enter'));
+                targets.forEach(node => { if (node.getBoundingClientRect().top < innerHeight) seen.add(node); });
+                reveal = new IntersectionObserver(entries => {
+                    entries.forEach(entry => {
+                        if (!entry.isIntersecting || entry.intersectionRatio < .15 || seen.has(entry.target)) return;
+                        seen.add(entry.target);
+                        reveal?.unobserve(entry.target);
+                        play(entry.target as HTMLElement, 'motion-reveal');
+                    });
+                }, { threshold: .15 });
+                targets.forEach(node => { if (!seen.has(node)) reveal?.observe(node); });
+                navigation = new IntersectionObserver(() => {
+                    const visible = sections.filter(node => { const r = node.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; });
+                    const current = visible.find(node => node.getBoundingClientRect().bottom > innerHeight * .25) ?? visible[0];
+                    if (current) mark(current.id);
+                }, { threshold: [0, .15, .5, 1] });
+                sections.forEach(node => navigation?.observe(node));
+            }
+        } catch {
+            reveal?.disconnect(); navigation?.disconnect(); stop();
+        }
+        return () => {
+            reveal?.disconnect(); navigation?.disconnect(); stop();
+            links.forEach(link => link.removeAttribute('aria-current'));
+            document.removeEventListener('animationend', ended);
+            document.removeEventListener('focusin', focus);
+            document.removeEventListener('click', click);
+            document.removeEventListener('keydown', escape);
+            document.removeEventListener('visibilitychange', visibility);
+            window.removeEventListener('hashchange', hash);
+            desktop.removeEventListener('change', breakpoint);
+            reduce.removeEventListener('change', reduced);
+        };
+    }, []);
+    return null;
+}

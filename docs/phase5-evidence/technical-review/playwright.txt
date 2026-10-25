@@ -1,0 +1,90 @@
+
+> developer-portfolio@0.1.0 test:e2e
+> playwright test
+
+[WebServer] (node:18017) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:18020) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] ⚠ Warning: Next.js ignored package-lock.json in /Users/lyh/Desktop because it is outside the current Git repository (/Users/lyh/Desktop/portpolio).
+[WebServer]  To use this directory, set `turbopack.root` in your Next.js config.
+[WebServer] 
+[WebServer] (node:18024) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 14 tests using 4 workers
+(node:18027) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:18028) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:18025) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:18026) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+···°···[WebServer] (node:18117) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] ⨯ Error: Page "/projects/[slug]" returned an empty array from "generateStaticParams()". With "output: export", at least one route must be generated. See more info here: https://nextjs.org/docs/messages/generate-static-params
+[WebServer]     at ignore-listed frames {
+[WebServer]   type: 'Error',
+[WebServer]   page: '/projects/not-approved'
+[WebServer] }
+[WebServer] [browser] Uncaught Error: Page "/projects/[slug]" returned an empty array from "generateStaticParams()". With "output: export", at least one route must be generated. See more info here: https://nextjs.org/docs/messages/generate-static-params
+F(node:18121) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+··[WebServer] (node:18140) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+°[WebServer] ⨯ Error: Page "/projects/[slug]" returned an empty array from "generateStaticParams()". With "output: export", at least one route must be generated. See more info here: https://nextjs.org/docs/messages/generate-static-params
+[WebServer]     at ignore-listed frames {
+[WebServer]   type: 'Error',
+[WebServer]   page: '/projects/not-approved'
+[WebServer] }
+[WebServer] [browser] Uncaught Error: Page "/projects/[slug]" returned an empty array from "generateStaticParams()". With "output: export", at least one route must be generated. See more info here: https://nextjs.org/docs/messages/generate-static-params
+F(node:18148) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+··
+
+  1) [desktop] › tests/e2e/phase5.spec.ts:47:1 › unapproved project URL must return 404 rather than a server error 
+
+    Error: 미승인 상세 URL은 404여야 하며 알려진 500도 기술 결함으로 실패 처리한다
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 404
+    Received: 500
+
+      55 |  await expect(page.locator('body')).not.toContainText('TEST_FIXTURE_ONLY');
+      56 |  expect(detailHeadings).toBe(0);
+    > 57 |  expect(status, '미승인 상세 URL은 404여야 하며 알려진 500도 기술 결함으로 실패 처리한다').toBe(404);
+         |                                                                  ^
+      58 | });
+      59 | test('no JavaScript and reduced motion keep navigation and sections usable',async({browser})=>{const context=await browser.newContext({javaScriptEnabled:false,reducedMotion:'reduce'});const page=await context.newPage();await page.goto('http://127.0.0.1:3000/');await expect(page.locator('main > section')).toHaveCount(6);await expect(page.locator('#hero h1')).toBeVisible();await context.close();});
+      60 | test('tablet populated layout and home runtime requests',async({page},info)=>{
+        at /Users/lyh/Desktop/portpolio/tests/e2e/phase5.spec.ts:57:66
+
+    Error Context: test-results/phase5-unapproved-project--24038--rather-than-a-server-error-desktop/error-context.md
+
+  2) [mobile] › tests/e2e/phase5.spec.ts:47:1 › unapproved project URL must return 404 rather than a server error 
+
+    Error: 미승인 상세 URL은 404여야 하며 알려진 500도 기술 결함으로 실패 처리한다
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 404
+    Received: 500
+
+      55 |  await expect(page.locator('body')).not.toContainText('TEST_FIXTURE_ONLY');
+      56 |  expect(detailHeadings).toBe(0);
+    > 57 |  expect(status, '미승인 상세 URL은 404여야 하며 알려진 500도 기술 결함으로 실패 처리한다').toBe(404);
+         |                                                                  ^
+      58 | });
+      59 | test('no JavaScript and reduced motion keep navigation and sections usable',async({browser})=>{const context=await browser.newContext({javaScriptEnabled:false,reducedMotion:'reduce'});const page=await context.newPage();await page.goto('http://127.0.0.1:3000/');await expect(page.locator('main > section')).toHaveCount(6);await expect(page.locator('#hero h1')).toBeVisible();await context.close();});
+      60 | test('tablet populated layout and home runtime requests',async({page},info)=>{
+        at /Users/lyh/Desktop/portpolio/tests/e2e/phase5.spec.ts:57:66
+
+    Error Context: test-results/phase5-unapproved-project--24038--rather-than-a-server-error-mobile/error-context.md
+
+  2 failed
+    [desktop] › tests/e2e/phase5.spec.ts:47:1 › unapproved project URL must return 404 rather than a server error 
+    [mobile] › tests/e2e/phase5.spec.ts:47:1 › unapproved project URL must return 404 rather than a server error 
+  2 skipped
+  10 passed (8.9s)

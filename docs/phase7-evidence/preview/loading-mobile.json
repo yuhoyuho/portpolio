@@ -1,0 +1,127 @@
+{
+  "browser": "155.0.8059.85",
+  "status": 200,
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "title": "Backend Developer",
+  "description": null,
+  "robots": "noindex, nofollow",
+  "canonical": null,
+  "images": 0,
+  "fonts": [],
+  "resources": [
+    {
+      "name": "http://127.0.0.1:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0qva5cupmdgep._.js",
+      "type": "link",
+      "transfer": 900,
+      "decoded": 600
+    },
+    {
+      "name": "http://127.0.0.1:3000/_next/static/chunks/src_app_globals_162hn9oqc8uss.css",
+      "type": "link",
+      "transfer": 11802,
+      "decoded": 62870
+    },
+    {
+      "name": "http://127.0.0.1:3000/_next/static/chunks/1q96_modules_next_dist_compiled_react-dom_cjs_react-dom_development_1sqry0_53krp4.js",
+      "type": "script",
+      "transfer": 4354,
+      "decoded": 16685
+    },
+    {
+      "name": "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_react-dom_0grqycjrj6mju._.js",
+      "type": "script",
+      "transfer": 1278,
+      "decoded": 3792
+    },
+    {
+      "name": "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js",
+      "type": "script",
+      "transfer": 33385,
+      "decoded": 180561
+    },
+    {
+      "name": "http://127.0.0.1:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js",
+      "type": "script",
+      "transfer": 182927,
+      "decoded": 1051902
+    },
+    {
+      "name": "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_1amofcmz--cdp._.js",
+      "type": "script",
+      "transfer": 26877,
+      "decoded": 144384
+    },
+    {
+      "name": "http://127.0.0.1:3000/_next/static/chunks/node_modules_%40swc_helpers_cjs_1r9vbqwj2323d._.js",
+      "type": "script",
+      "transfer": 1054,
+      "decoded": 2013
+    },
+    {
+      "name": "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js",
+      "type": "script",
+      "transfer": 35438,
+      "decoded": 169068
+    },
+    {
+      "name": "http://127.0.0.1:3000/_next/static/chunks/_1anvha4rlo79g._.js",
+      "type": "script",
+      "transfer": 760,
+      "decoded": 1089
+    },
+    {
+      "name": "http://127.0.0.1:3000/_next/static/chunks/_219uq1sj0q91c._.js",
+      "type": "script",
+      "transfer": 758,
+      "decoded": 458
+    },
+    {
+      "name": "http://127.0.0.1:3000/_next/static/chunks/turbopack-_06rkbud3pyrlm._.js",
+      "type": "script",
+      "transfer": 28516,
+      "decoded": 112009
+    },
+    {
+      "name": "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_0inhh7tu7irea._.js",
+      "type": "script",
+      "transfer": 20875,
+      "decoded": 97017
+    },
+    {
+      "name": "http://127.0.0.1:3000/_next/static/chunks/src_components_enhancements_HomeEnhancement_tsx_0wr21im3v-qle._.js",
+      "type": "script",
+      "transfer": 2912,
+      "decoded": 12737
+    },
+    {
+      "name": "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_10u1298ibh-40._.js",
+      "type": "script",
+      "transfer": 26495,
+      "decoded": 134765
+    },
+    {
+      "name": "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_next-devtools_index_090k2jmam7qwg.js",
+      "type": "script",
+      "transfer": 253957,
+      "decoded": 886620
+    },
+    {
+      "name": "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_client_1wygxxh5rwq0t._.js",
+      "type": "script",
+      "transfer": 197586,
+      "decoded": 898195
+    },
+    {
+      "name": "http://127.0.0.1:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_1mojsayzyj2p6._.js",
+      "type": "script",
+      "transfer": 4331,
+      "decoded": 16303
+    }
+  ],
+  "shifts": [],
+  "errors": [],
+  "failed": []
+}

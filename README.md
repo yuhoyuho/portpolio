@@ -7,7 +7,13 @@
 디자인과 비게임 인터랙션을 개인 브랜딩으로 재해석한다. 개발 기술은 Next.js, TypeScript, Tailwind CSS이며 게임 기능은 구현하지 않는다.
 
 ## 현재 상태
-애플리케이션 생성 전. Phase 1(T0101~T0106)은 REA Agents의 공개 JavaScript 정적 분석과 Playwright 대조 검증으로 완료했다. 전체 그래프 및 원본 이름 복원의 한계는 분석 문서에 기록했다. Phase 2, npm 패키지 설치, UI 구현은 시작하지 않았다. 실행 및 빌드 명령은 아직 없다.
+Phase 4 기반 구현: T0401~03 DONE, T0404는 실제 필수 콘텐츠 부재로 production build BLOCKED. Next.js App Router/TypeScript/Tailwind 기반과 공통 UI·콘텐츠 검증이 있으며, 완성형 섹션/상세 화면은 아직 없다. 기존 분석/설계 문서는 보존했다.
+
+Node24.22.1 사용. `npm ci` 후 `npm run dev`로 실행한다. 내부 미입력 표시가 필요하면 `.env.example`을 `.env.local`로 복사한다. 이 설정은 development에서만 동작한다.
+
+`npm run lint`, `npm run typecheck`, `npm test`, `npm run test:e2e`로 검사한다. E2E는 설치된 Chrome을 사용한다. `npm run build`는 승인된 실제 필수 콘텐츠 없이는 의도적으로 실패하며 우회 모드는 없다. 정적 export 배포에는 전체 콘텐츠·공개 승인과 실제 빌드 성공이 필요하다. `next start`는 정적 export 실행 명령이 아니다.
+
+검증/패키지/구조는 [Phase 4 실행 보고서](docs/phase4-evidence/REPORT.md) 참조.
 
 ## 문서
 - [프로젝트 지침](AGENTS.md)

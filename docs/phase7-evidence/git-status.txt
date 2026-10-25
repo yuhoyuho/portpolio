@@ -1,0 +1,29 @@
+ M AGENTS.md
+ M README.md
+ M TASKS.md
+ M docs/DESIGN_SPEC.md
+ M docs/PROGRESS.md
+ M docs/TASKS.md
+?? .env.example
+?? .nvmrc
+?? docs/ARCHITECTURE.md
+?? docs/COMPONENT_SPEC.md
+?? docs/CONTENT_SPEC.md
+?? docs/REQUIREMENTS.md
+?? docs/TEST_PLAN.md
+?? docs/phase3-evidence/
+?? docs/phase4-evidence/
+?? docs/phase5-evidence/
+?? docs/phase6-evidence/
+?? docs/phase7-evidence/
+?? docs/visual-validation/
+?? eslint.config.mjs
+?? next.config.ts
+?? package-lock.json
+?? package.json
+?? playwright.config.ts
+?? postcss.config.mjs
+?? scripts/
+?? src/
+?? tests/
+?? tsconfig.json

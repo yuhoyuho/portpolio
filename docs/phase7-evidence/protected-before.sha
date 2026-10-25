@@ -1,0 +1,10 @@
+21fd4d9a2ebc1f7560e8c1032f2985219168e224  src/content/experience.ts
+4b6095754fef60b65a7fcf71ef95f14255a12321  src/content/index.ts
+17c2e9a8b28460b1d98f1c664388155e080a0054  src/content/profile.ts
+6f8a765f8ceedd245d58a110432c0944d43d4f56  src/content/projects.ts
+c042521c4d598f877ea2a60b590accb94dc4003f  src/content/skills.ts
+6acbc840d5241af5b527de226688543870549a73  src/app/layout.tsx
+2ec4ef39f8d4713dfb5c54d7239ed1f99c93d301  src/app/projects/[slug]/page.tsx
+52cabc44e3ef847eacdb865056757b3d388a45e7  next.config.ts
+4aa0549a20000c6b82cc4d80412c5c65287cf1e5  scripts/validate-content.ts
+b4dee0581acf5d654349db61fc6bdf686060df2c  tests/e2e/phase5.spec.ts

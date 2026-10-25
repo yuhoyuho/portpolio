@@ -1,0 +1,13 @@
+
+> developer-portfolio@0.1.0 build
+> npm run validate:content && next build
+
+
+> developer-portfolio@0.1.0 validate:content
+> node --experimental-strip-types scripts/validate-content.ts
+
+CONTENT_GATE_BLOCKED
+hero/about/contact: approved profile required
+experiences: required
+projects: required
+skills: required

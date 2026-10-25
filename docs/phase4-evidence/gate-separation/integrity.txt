@@ -1,0 +1,1 @@
+PASS: src/scripts/config/package/AGENTS unchanged; T0404 original text and unchecked status preserved.

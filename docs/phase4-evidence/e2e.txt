@@ -1,0 +1,15 @@
+
+> developer-portfolio@0.1.0 test:e2e
+> playwright test
+
+
+Running 2 tests using 2 workers
+
+(node:98304) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:98303) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop] › tests/e2e/foundation.spec.ts:2:1 › server foundation and skip link (511ms)
+  ✓  2 [mobile] › tests/e2e/foundation.spec.ts:2:1 › server foundation and skip link (642ms)
+
+  2 passed (1.4s)

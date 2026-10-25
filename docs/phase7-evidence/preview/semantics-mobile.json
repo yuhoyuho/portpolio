@@ -1,0 +1,11 @@
+{
+  "sequence": [
+    "Home",
+    "About",
+    "Experience",
+    "Projects",
+    "Skills",
+    "Contact"
+  ],
+  "invalid": []
+}

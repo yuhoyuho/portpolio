@@ -1,0 +1,13 @@
+A01/A02 approval verification — 2026-10-24 KST
+PASS: Phase 3 T0301~T0305 checked (5/5)
+PASS: all original task bodies/acceptance criteria preserved (whitespace normalized)
+PASS: Phase 2 T0203/T0205 pending; Phase 4 T0401~T0404 pending
+PASS: AGENTS/CONTENT_SPEC/REQUIREMENTS hashes unchanged
+PASS: six changed Markdown documents UTF-8/newline/local links
+PASS: G-IMPLEMENT READY limited to approved Phase 4 foundation
+PASS: no package.json/node_modules/src; no implementation started
+REVIEW: design layout/tokens/motion align with enumerated A01; no substantive conflict
+RETAINED: actual content/publication, hosting/domain/deployment, additional effects/fonts/theme,
+Lucide dependency adoption, separate production content-validation bypass mode not approved
+NOT RUN: app lint/typecheck/build/browser/performance (no app; Phase 4 prohibited this turn)
+NOTE: verify.py and verification.txt are the pre-approval Phase 3 snapshot; this record checks current approval status

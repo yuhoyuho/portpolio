@@ -1,27 +1,150 @@
-# 디자인 명세
+# 디자인 명세 — Phase 3
 
-상태: 미작성. 기술 방향과 범위 외 디자인 결정은 아직 없다.
+작성일: 2026-10-24 KST. 상태: A01 방향/섹션 구성 승인 반영, T0301 DONE. 세부 토큰·배치·모션은 승인 방향과 일치하는 기반 명세다. 개별 수치 지명 승인이나 실제 화면 검증 완료를 뜻하지 않는다.
 
-## 확정된 제약
-- Next.js, TypeScript, Tailwind CSS 사용
-- 게임 기능 제외
-- 레퍼런스 디자인과 인터랙션을 개인 브랜딩으로 재해석
+## 1. 책임과 디자인 원칙
 
-## 개인 브랜딩
-이름, 소개, 핵심 메시지, 콘텐츠: 미정.
+이 문서는 시각 토큰·배치·상태·모션을 관리한다. 사실과 콘텐츠 필수성은 [CONTENT_SPEC.md](CONTENT_SPEC.md) 7~9절, 기술 경계는 [ARCHITECTURE.md](ARCHITECTURE.md), 컴포넌트 계약은 [COMPONENT_SPEC.md](COMPONENT_SPEC.md), 측정은 [TEST_PLAN.md](TEST_PLAN.md), 진척은 [루트 TASKS.md](../TASKS.md)가 소유한다.
 
-## 정보 구조 및 섹션
-미정.
+방문자가 10초 안에 Backend Developer 정체성, 실제 풀스택 담당 경험, 검증 가능한 프로젝트로 가는 경로를 파악하도록 한다. 대표 성과는 실제 자료가 없으므로 현재 만들지 않는다. API·DB·트랜잭션·정합성·연동은 강조할 설명 축이며 모두 경험했다는 주장이 아니다.
 
-## 디자인 토큰
-색상, 글꼴, 간격, 크기, 중단점: 미정.
+제안 방향은 **기술 사례를 읽는 편집형 포트폴리오**다. 큰 직무 제목, 좁은 본문 폭, 모노 메타데이터, 번호와 구분선을 사용한다. Hero와 Contact는 어두운 표지, 가운데 네 섹션은 밝은 본문으로 연결한다. 게임 오른쪽 공간은 역할·소개·CTA와 여백으로 대체한다. 능력치, HUD, 가상 터미널 출력, 점수, 가짜 트랜잭션 흐름도는 없다.
 
-## 컴포넌트와 반응형 규칙
-미정.
+## 2. 레퍼런스 근거와 재해석
 
-## 애니메이션과 인터랙션
-트리거, 상태 변화, 키보드 조작, reduced-motion 동작: 미정.
+근거는 [REFERENCE_ANALYSIS.md](REFERENCE_ANALYSIS.md) 3·4·6절이다. 기존 REA 위치 R05/eO·eH·eW·eB·e0 및 보관된 DOM을 재사용하며 REA/Playwright를 재실행하지 않았다. 적용한 portfolio 스킬의 보조 참조는 다른 URL 관찰이므로 이 프로젝트 레퍼런스 실측 근거로 쓰지 않았다.
 
-## 결정 기록
-| 결정 | 근거 / 분석 ID | 검증 기준 | 상태 |
+| 요소 | 원본 측정/코드 해석 | 우리 프로젝트 제안 결정 |
+| --- | --- | --- |
+| 색 | light #f5f5f0/#1a1a1a, dark 반대 | 별도 팔레트 + 초록 강조, 고정 밝은 본문/어두운 표지 |
+| 폰트 | SUIT·Syne·Share Tech Mono | 한국어 시스템 sans + 시스템 mono, 외부 폰트 기본 0개 |
+| 제목 | Hero 72/48px, 줄높이 .9 | fluid 40~80px, 줄높이 1.1로 한국어 가독성 확보 |
+| 격자 | 8rem, opacity .3 inline | 64px, 얇은 장식선, Hero/Contact에만 적용 |
+| 여백 | 섹션 py128px, mobile 좌우24px | py64/80/112px, 좌우20/32/48px |
+| 카드 | desktop 2열 목록·가로 카드, mobile 세로 | desktop 2열 텍스트 우선 카드, 선택 이미지 상단 |
+| 번호·선 | 섹션 인덱스, scaleX .6s 코드 | 01~06 + 의미 있는 제목 + 정적 구분선 |
+| 등장 | Hero .4s, 카드 clip .8s, spring/typing 코드 | 읽기 콘텐츠 visible 유지, 최대 320ms 보조 이동 |
+| 제외 | 게임·Audio iframe·반복 회전·타이핑·언어/시간 테마 | 전부 미채택. 프로젝트 전체 목록 즉시 표시, 펼치기 없음 |
+
+원본 시간은 코드 설정과 런타임 표본의 구분을 따른다. 새로운 수치는 원본 실측이 아니다.
+
+## 3. 컬러·semantic token
+
+색상 값은 불투명 sRGB다. page/surface는 밝은 본문 기본값, inverse scope는 Hero·Contact·Footer에 적용한다. 컴포넌트는 직접 hex 대신 역할 토큰을 사용한다.
+
+| CSS 변수 | 기본 light | inverse dark | 용도 |
 | --- | --- | --- | --- |
+| --bg | #F7F8F5 | #151C19 | 섹션 배경 |
+| --surface | #FFFFFF | #202B25 | 카드·컨트롤 |
+| --text | #18211B | #F3F6F2 | 제목·본문 |
+| --muted | #4C5D52 | #B6C5BA | 본문 보조/메타 |
+| --accent | #205C3B | #9DE2B5 | 링크·포커스 |
+| --accent-hover | #16452C | #C3F0D1 | 링크 hover |
+| --on-accent | #FFFFFF | #151C19 | 주 버튼 글자 |
+| --border | #66766B | #819488 | 컨트롤 식별 경계 |
+| --divider | #D4DDD5 | #384A3E | 비필수 구분선·격자 |
+| --danger | #A32626 | #FFB5B5 | 편집 오류 설명 |
+| --disabled-bg | #E4E9E2 | #2D3A31 | 비활성 배경 |
+
+focus는 accent, 2px outline + 3px offset, 그림자와 색만으로 상태를 전달하지 않는다. 장식 divider는 필수 컨트롤 경계를 대체하지 않는다. disabled 글자는 muted, 불투명도 일괄 감소 금지. 색상 대비 계산 결과는 phase3-evidence에 기록하며 실제 합성 화면은 후속 검증한다.
+
+## 4. 타이포그래피·폰트
+
+| 역할 | font / size / line-height / weight |
+| --- | --- |
+| sans 기본·한국어 제목 | -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif |
+| mono 메타·날짜·번호 | ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; 한국어 fallback은 sans |
+| display H1 | clamp(2.5rem, 1.5rem + 4vw, 5rem) / 1.1 / 700, letter-spacing -.035em |
+| section H2 | clamp(2rem, 1.5rem + 1.5vw, 3rem) / 1.2 / 700 |
+| card H3 | 1.5rem / 1.35 / 650 |
+| lead / body | 1.125rem / 1.75 / 400, body 1rem / 1.75 / 400 |
+| meta / caption | .875rem / 1.5 / 500, caption 최소 .75rem / 1.5 |
+
+본문 max-inline-size 65ch와 상세 본문 760px 중 작은 폭. 한국어 word-break: keep-all + overflow-wrap: anywhere; URL·기술명은 anywhere. 제목 줄 수 제한·말줄임으로 의미를 숨기지 않는다. 본문 양끝 정렬 금지. 프로젝트 코드만 mono, 코드 블록 최소 14px/1.6. 커스텀 폰트는 기본 미채택; 추후 채택 시 라이선스·한국어 subset·font-display:swap 및 예산 재검토 후 next/font/local 사용.
+
+## 5. 간격·그리드·형태
+
+- 4px 기반 scale: --space-1~12 = 4,8,12,16,20,24,32,40,48,64,80,112px. 문장-보조 8px, 제목-본문 16px, 카드 내부24px, 그룹32px, 섹션 제목-콘텐츠32/48px.
+- 컨테이너 max-width 1200px(안쪽 콘텐츠 폭), 좌우 gutter mobile20 / tablet32 / desktop48px. 섹션 수직 padding64/80/112px.
+- mobile <48rem(768px): 1열. tablet ≥48rem: 소개/경력 4:8 보조 그리드 가능, 프로젝트는 1열. desktop ≥64rem(1024px): 12열/24px gap, 프로젝트 2열/32px gap. ≥80rem에서도 최대 폭 유지. 48/64/80rem이 우리 breakpoint이며 원본 기본값 복사가 아니다.
+- Hero는 min-height: min(760px, 90svh) 제안, height 고정 금지·내용만큼 확장. 320px/확대에서 CTA 아래 잘림 금지.
+- border 1px solid border, divider 1px solid divider. radius button4px / card8px / badge4px. pill·큰 곡면·블러 제외.
+- shadow 기본 none, hover 카드에 0 4px 16px rgb(0 0 0 / .08)만 선택 적용. 그림자 없이도 경계 식별. z-index header20, skip-link40; modal 없음.
+- overflow-x:hidden으로 문제를 덮지 않는다. grid 자식 min-width:0, 이미지 max-width:100%, 상세 코드·도식만 독립 overflow:auto 허용.
+
+## 6. 페이지 프레임·테마 정책
+
+순서는 Hero(#hero) → About(#about) → Experience(#experience) → Projects(#projects) → Skills(#skills) → Contact(#contact), 바깥 Header/Footer다. 섹션 번호는 01~06이며 접근성 트리에서 장식 번호는 숨기고 제목을 읽는다.
+
+| 영역 | 정보 순서·레이아웃 제안 |
+| --- | --- |
+| Header | 비고정 일반 흐름. 공개 표기명 홈 링크 + 6개 앵커. ≥768px 한 줄/필요 시 wrap, 좁은 폭은 네이티브 details/summary 메뉴 |
+| Hero | 직무 → 공개 표기명/핵심 제목 → 짧은 소개 → 프로젝트/연락 CTA. desktop 8열 주 내용·4열 여백. 확인 안 된 전문 기술 나열 없음 |
+| About | 개발 관점·실제 풀스택 맥락 → 확인된 백엔드 관심/기여. 4열 표제/8열 본문 |
+| Experience | 회사 공개 표기·기간·직책 → 실제 개인 역할 → 연결 프로젝트. 날짜를 옆 열, mobile 본문 위. 가짜 타임라인 점·기간 금지 |
+| Projects | 2열 카드 목록, mobile/tablet 1열. 모든 승인 사례 표시. 개수 부족을 임의 카드로 보완하지 않음 |
+| Skills | 분야 제목 → 기술명·실제 사용 맥락·근거 링크. desktop 2열, mobile1열. 퍼센트·등급 없음 |
+| Contact | 초대 문구 → 승인된 연락 링크 최소1개 → 선택 외부 링크. 어두운 패널, 숨은 폼 없음 |
+| Footer | 공개 표기명·빌드 시 기준 연도·상단 앵커. 장식 문구나 승인 안 된 계정 없음 |
+
+단일 고정 테마를 채택한다. 밝은 본문과 어두운 표지 대비는 항상 동일하며 OS 선호/시각/storage에 따라 바꾸지 않는다. 테마 토글과 theme provider가 필요 없다. dark scope에는 color-scheme:dark, 나머지는 light를 적용한다. 별도 전체 Light/Dark 모드는 이번 범위에서 미채택; 요구가 바뀌면 상태·대비·회귀를 추가한다.
+
+## 7. UI 상태·토큰 연결
+
+| UI | default | hover | focus-visible | disabled |
+| --- | --- | --- | --- | --- |
+| 주 버튼 링크 | accent/on-accent, min-height44px, px20 | accent-hover/on-accent | 2px accent outline, offset3px | 탐색 불가면 링크 자체 생략 |
+| 보조 버튼 | surface/text, border | bg + underline | 동일 ring | 실제 button disabled + 이유 텍스트, event 없음 |
+| 본문 링크 | accent + 항상 underline 1px/offset3px | accent-hover + underline2px | ring, underline 유지 | 빈 href/# 대체 금지 |
+| 카드 | surface, border, 명시 상세 링크 | border accent, 그림자 선택 | 내부 링크 ring + focus-within accent border | 승인 안 된 카드 공개 제외 |
+| 배지 | surface/muted + 명시 텍스트 | 정적, hover 없음 | 비조작 요소 Tab 제외 | 상태를 색만으로 표시 금지 |
+| 내비게이션 | text, 44px hit area | underline | ring | 도착점 없으면 공개 빌드 차단 |
+
+정확한 CSS 매핑 초안(문서 예시이며 CSS 파일 생성 아님):
+
+```css
+:root { --bg:#F7F8F5; --surface:#FFFFFF; --text:#18211B; --muted:#4C5D52;
+  --accent:#205C3B; --accent-hover:#16452C; --on-accent:#FFFFFF; --border:#66766B;
+  --divider:#D4DDD5; --danger:#A32626; --disabled-bg:#E4E9E2;
+  --font-body:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --font-meta:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+[data-tone="inverse"] { --bg:#151C19; --surface:#202B25; --text:#F3F6F2;
+  --muted:#B6C5BA; --accent:#9DE2B5; --accent-hover:#C3F0D1; --on-accent:#151C19;
+  --border:#819488; --divider:#384A3E; --danger:#FFB5B5; --disabled-bg:#2D3A31; }
+/* Tailwind v4 채택 시 */
+@theme inline {
+  --color-page:var(--bg); --color-panel:var(--surface); --color-ink:var(--text);
+  --color-muted:var(--muted); --color-accent:var(--accent);
+  --color-accent-hover:var(--accent-hover); --color-on-accent:var(--on-accent);
+  --color-line:var(--border); --color-divider:var(--divider);
+  --color-danger:var(--danger); --color-disabled:var(--disabled-bg);
+  --font-sans:var(--font-body); --font-mono:var(--font-meta);
+  --radius-control:4px; --radius-card:8px;
+}
+@theme { --breakpoint-md:48rem; --breakpoint-lg:64rem; --breakpoint-xl:80rem; }
+```
+
+예: bg-page/text-ink/border-line, focus-visible:outline-accent. Tailwind v4 [공식 변수 명세](https://tailwindcss.com/docs/theme)에 연결하는 안이다. 실제 버전 고정·생성 utility 검사는 Phase 4에서 수행한다.
+
+## 8. 모션 명세 — T0303
+
+모든 본문·CTA는 SSR부터 opacity1/transform:none이다. 초기 hidden·clip·타이핑 없이 움직임만 얹는다. 공통 easing cubic-bezier(.22,1,.36,1). 사용자 조작을 기다리는 애니메이션은 없다.
+
+| ID / 트리거 | 대상 / 시작→종료 | 시간·반복 | mobile | reduced-motion / 실패 |
+| --- | --- | --- | --- | --- |
+| M01 첫 paint | Hero 보조 label·CTA, translateY(8px)→0, opacity1 유지 | 240ms, delay0, 1회 | 이동4px/200ms | 이동·animation 없음, 원래 위치 |
+| M02 viewport 15% 진입 | 각 섹션 표제/카드, translateY(12px)→0, opacity1 유지 | 320ms, delay0, 요소별1회 | 이동6px/240ms | 즉시 정적 |
+| M03 hover/focus-within | 카드 border normal→accent, shadow none→선택 shadow | 160ms ease-out, 상태 진입/복귀만 | hover 없음, 핵심 내용 상시 | 시간0, 색상 즉시 |
+| M04 hover/focus-visible | 버튼·링크 색/underline normal→active | 120ms ease-out, 상태 진입/복귀만 | tap 시 상태 피드백 | 시간0, ring 즉시 |
+| M05 메뉴 열기/닫기 | native details 콘텐츠와 aria/expanded 의미 | 애니메이션0, 사용자 조작만 | 동일 | 동일, JS 없어도 조작 가능 |
+| M06 앵커 클릭 | 해당 섹션으로 이동·제목/위치 확인 | native 즉시, smooth 미채택 | 동일 | 동일 |
+
+M02는 IntersectionObserver로 진입 시 visible 요소에 짧은 CSS keyframe을 붙이는 작은 Client enhancement를 제안한다. 이미 화면 안이거나 사용자가 Tab으로 진입 중인 요소는 모션 생략. observer 미지원·예외·JS 실패·빠른 스크롤·배경 탭 복귀 시 움직임만 빠지고 내용은 남는다. 이미지 따라가기·scale·반복 마크·spring 패널·본문/터미널 타이핑은 미채택. 중첩 부모/자식 모션 중복 금지, 동시 재생 최대4개, stagger 없음.
+
+## 9. 접근성·승인 목록
+
+lang=ko, main 하나, H1 페이지당 하나, 섹션 H2·카드 H3. skip-link는 첫 키보드 항목. 본문 링크는 색 이외 밑줄로 구분한다. 모든 독립 조작 영역 최소44×44px. 내용 순서와 DOM 순서 동일, CSS order로 의미 순서 변경 금지. focus가 테두리/overflow에 잘리지 않도록 여유 확보. 테스트 수용 기준은 TEST_PLAN.md가 소유한다.
+
+2026-10-24 A01 승인 반영: Dark Hero → Light Content → Dark Contact, 편집형/모노·격자/번호/선·승인 순서·독립 상세·백엔드 문제 해결·과한 모션 배제·모바일/reduce·게임 제외가 기존 1~8절과 일치한다. Hero 8:4 여백, 1200px 컨테이너, 녹색 강조 semantic 팔레트, 시스템 폰트, 1/2열 카드, 240~320ms 비반복 이동과 정적 fallback은 위 방향을 구체화하며 실질적 충돌은 없다. 세부값은 기반 구현 명세로 유지하고 사용자 개별 지명 승인과 구분한다. Footer의 inverse tone도 Dark Contact와 이어지는 공통 프레임이다.
+
+A02는 토큰/글로벌 스타일·공통 레이아웃/UI·콘텐츠 타입/검증·빈 상태와 CSS/최소 observer 기반까지 승인됐다. 완성형 섹션/상세 화면과 고급 인터랙션은 Phase 4 범위 밖이다. 선택 카드 그림자는 필수 기능이 아니며 별도 시각 확정으로 간주하지 않는다. 커스텀 폰트·전체 테마 전환·새 고급 효과는 추가 승인 대상이다. 실제 이름·카피·자료·링크·자산은 별도 T0203/T0205이며 이번 승인에 포함되지 않는다. Phase 4는 이번에 시작하지 않는다.

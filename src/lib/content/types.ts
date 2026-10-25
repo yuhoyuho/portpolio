@@ -1,0 +1,170 @@
+export type FieldState = 'known' | 'missing' | 'notApplicable' | 'withheld' | 'notPerformed';
+export type Approval = 'pending' | 'approved' | 'private';
+export type EditorialState = 'draft' | 'review' | 'approved' | 'withheld';
+export type RoleState = 'direct' | 'shared' | 'none' | 'unknown';
+export type VerificationState = 'performed' | 'notPerformed' | 'unknown';
+export type PublicRole = {
+    status: Exclude<RoleState, 'unknown'>;
+    description: string;
+};
+export type PublicLink = {
+    label: string;
+    href: string;
+};
+export type Media = {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+    caption?: string;
+};
+export type PeriodDate = {
+    year: number;
+    month?: number;
+};
+export type Period = {
+    start: PeriodDate;
+} & ({
+    current: true;
+    end?: never;
+} | {
+    current: false;
+    end: PeriodDate;
+});
+export type PublicProject = {
+    id: string;
+    slug: string;
+    publicTitle: string;
+    summary: string;
+    roleSummary: string;
+    overview: {
+        purpose: string;
+        audience: string;
+        periodLabel: string;
+        teamSize?: string;
+    };
+    roles: Record<'frontend' | 'backend' | 'database' | 'integration', PublicRole>;
+    stack: {
+        name: string;
+        usage: string;
+        version?: string;
+    }[];
+    problem: string[];
+    constraintsAndDecisions: {
+        constraint: string;
+        decision: string;
+        owner: string;
+        reason: string;
+    }[];
+    implementation: string[];
+    verification: ({
+        status: 'performed';
+        method: string;
+        conditions: string;
+        observations: string;
+    } | {
+        status: 'notPerformed';
+        statement: string;
+    }) & {
+        limitations: string;
+    };
+    outcome: string;
+    outcomeSummary: string;
+    retrospective: string[];
+    metrics?: {
+        value: number;
+        unit: string;
+        measuredAt: string;
+        environment: string;
+        method: string;
+        baseline: string;
+        sourceLabel: string;
+    }[];
+    links?: PublicLink[];
+    media?: Media[];
+    tags?: string[];
+};
+export type PublicProjectCard = Pick<PublicProject, 'id' | 'slug' | 'publicTitle' | 'summary' | 'roleSummary' | 'stack' | 'outcomeSummary' | 'tags'> & {
+    detailRef: string;
+    thumbnail?: Media;
+    period?: string;
+};
+export type PublicProfile = {
+    hero: {
+        displayName: string;
+        role: 'Backend Developer';
+        headline: string;
+        intro: string;
+        primaryCTA: PublicLink;
+        secondaryCTA: PublicLink;
+        resumeLink?: PublicLink;
+    };
+    about: {
+        intro: string;
+        fullstackContext: string;
+        backendFocus: string;
+        workingPrinciples?: string[];
+    };
+    contact: {
+        channels: (PublicLink & {
+            type: 'email' | 'github' | 'blog' | 'other';
+        })[];
+    };
+};
+export type PublicExperience = {
+    id: string;
+    organizationLabel: string;
+    period: Period;
+    position: string;
+    responsibilities: string[];
+    projectIds?: string[];
+    employmentType?: string;
+};
+export type PublicSkill = {
+    id: string;
+    name: string;
+    usageContext: string;
+    evidenceRefs: ({
+        type: 'project';
+        id: string;
+    } | {
+        type: 'statement';
+        description: string;
+    })[];
+    category?: string;
+    experiencePeriod?: Period;
+};
+// Internal editorial records stay outside src/content and are never UI props.
+export type EditorialRecord<T> = {
+    id: string;
+    values: Partial<T>;
+    editorialState: EditorialState;
+    fieldStatus: Record<string, FieldState>;
+    evidence: Record<string, {
+        kind: 'userStatement' | 'publicSource' | 'privateConfirmed' | 'unknown';
+        summary: string;
+        confirmed: boolean;
+    }>;
+    disclosure: Record<string, {
+        status: Approval;
+        approvedBy?: string;
+        approvedAt?: string;
+        version?: string;
+    }>;
+};
+// Public DTOs contain allowlisted values only. Receipt binds approvals to exact bytes.
+export type PublicRecord<T> = {
+    value: T;
+    receipt: {
+        digest: string;
+        approvedPaths: string[];
+        evidencePaths: string[];
+        version: string;
+    };
+};
+export type Content = {
+    profile: PublicRecord<PublicProfile> | null;
+    experiences: PublicRecord<PublicExperience>[];
+    projects: PublicRecord<PublicProject>[];
+    skills: PublicRecord<PublicSkill>[];
+};

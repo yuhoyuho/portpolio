@@ -1,0 +1,23 @@
+
+> developer-portfolio@0.1.0 test
+> node --experimental-strip-types --test tests/*.test.ts
+
+✔ empty development is valid, release is blocked, no fake static params (0.744583ms)
+✔ approved notPerformed and absent optional fields pass (0.593375ms)
+✔ changed values invalidate approval (0.149375ms)
+✔ missing field approval/evidence rejected (0.153458ms)
+✔ unknown roles, unsafe links, private keys, TODO and incomplete metrics rejected (0.373584ms)
+✔ duplicate slugs and invalid references rejected (0.241084ms)
+✔ runtime shape rejects pending editorial records and arbitrary extra data (0.07025ms)
+✔ malformed required blocks do not crash validator (0.047334ms)
+✔ fixture route params and cards share the validated project source for 1/3 records (0.901792ms)
+✔ empty-collection allowance never disables field approval checks or selector rejection (0.361458ms)
+✔ review and withheld editorial states never become public routes (0.088333ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 78.178541

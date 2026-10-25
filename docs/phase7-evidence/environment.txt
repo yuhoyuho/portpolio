@@ -1,0 +1,15 @@
+Date: 2026-10-25 Asia/Seoul
+OS: macOS 26.6.2 (25G83), arm64
+Node: 24.22.1
+Next: 16.4.3
+Playwright: 1.64.1
+Chrome: 155.0.8059.85, channel chrome, headless
+CLI project names desktop/mobile are Chromium viewport projects, not engine names.
+CLI locale default en-US; timezone inherited from host, not explicitly pinned in config.
+Separate menu inspection: ko-KR / Asia/Seoul / DPR1 (manual-session.json).
+Default server: npm run dev -- --hostname 127.0.0.1 (preview unset)
+Preview server: LOCAL_CONTENT_PREVIEW=1 npm run dev -- --hostname 127.0.0.1
+URL: http://127.0.0.1:3000/
+Git: dirty existing workspace; see git-status.txt and head.txt. No commit created.
+MCP: browser_navigate failed: browser profile already in use; CLI fallback, no profile reset.
+Firefox/WebKit executables missing; launch attempts only, no installation.

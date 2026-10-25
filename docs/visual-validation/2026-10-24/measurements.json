@@ -1,0 +1,133 @@
+{
+  "browser": "155.0.8059.85",
+  "results": [
+    {
+      "width": 320,
+      "height": 900,
+      "scrollWidth": 320,
+      "main": 1,
+      "h1": 1,
+      "bg": "rgb(247, 248, 245)",
+      "gutter": "20px",
+      "footer": "rgb(21, 28, 25)"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "main": 1,
+      "h1": 1,
+      "bg": "rgb(247, 248, 245)",
+      "gutter": "20px",
+      "footer": "rgb(21, 28, 25)"
+    },
+    {
+      "width": 767,
+      "height": 900,
+      "scrollWidth": 767,
+      "main": 1,
+      "h1": 1,
+      "bg": "rgb(247, 248, 245)",
+      "gutter": "20px",
+      "footer": "rgb(21, 28, 25)"
+    },
+    {
+      "width": 768,
+      "height": 900,
+      "scrollWidth": 768,
+      "main": 1,
+      "h1": 1,
+      "bg": "rgb(247, 248, 245)",
+      "gutter": "32px",
+      "footer": "rgb(21, 28, 25)"
+    },
+    {
+      "width": 769,
+      "height": 900,
+      "scrollWidth": 769,
+      "main": 1,
+      "h1": 1,
+      "bg": "rgb(247, 248, 245)",
+      "gutter": "32px",
+      "footer": "rgb(21, 28, 25)"
+    },
+    {
+      "width": 1023,
+      "height": 900,
+      "scrollWidth": 1023,
+      "main": 1,
+      "h1": 1,
+      "bg": "rgb(247, 248, 245)",
+      "gutter": "32px",
+      "footer": "rgb(21, 28, 25)"
+    },
+    {
+      "width": 1024,
+      "height": 900,
+      "scrollWidth": 1024,
+      "main": 1,
+      "h1": 1,
+      "bg": "rgb(247, 248, 245)",
+      "gutter": "48px",
+      "footer": "rgb(21, 28, 25)"
+    },
+    {
+      "width": 1025,
+      "height": 900,
+      "scrollWidth": 1025,
+      "main": 1,
+      "h1": 1,
+      "bg": "rgb(247, 248, 245)",
+      "gutter": "48px",
+      "footer": "rgb(21, 28, 25)"
+    },
+    {
+      "width": 1279,
+      "height": 900,
+      "scrollWidth": 1279,
+      "main": 1,
+      "h1": 1,
+      "bg": "rgb(247, 248, 245)",
+      "gutter": "48px",
+      "footer": "rgb(21, 28, 25)"
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "scrollWidth": 1280,
+      "main": 1,
+      "h1": 1,
+      "bg": "rgb(247, 248, 245)",
+      "gutter": "48px",
+      "footer": "rgb(21, 28, 25)"
+    },
+    {
+      "width": 1281,
+      "height": 900,
+      "scrollWidth": 1281,
+      "main": 1,
+      "h1": 1,
+      "bg": "rgb(247, 248, 245)",
+      "gutter": "48px",
+      "footer": "rgb(21, 28, 25)"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "main": 1,
+      "h1": 1,
+      "bg": "rgb(247, 248, 245)",
+      "gutter": "48px",
+      "footer": "rgb(21, 28, 25)"
+    }
+  ],
+  "homeErrors": [],
+  "homeFailures": [],
+  "reduce": "0s",
+  "notFound": {
+    "status": 404,
+    "heading": "페이지를 찾을 수 없어"
+  },
+  "nojsHeading": "포트폴리오 기반"
+}

@@ -1,0 +1,9 @@
+{
+  "version": "155.0.8059.85",
+  "os": "darwin",
+  "arch": "arm64",
+  "locale": "ko-KR",
+  "timezone": "Asia/Seoul",
+  "dpr": 1,
+  "menuSnapshot": "- banner:\n  - link \"Backend Developer\":\n    - /url: /\n  - group:\n    - text: 메뉴\n    - navigation \"모바일 주 메뉴\":\n      - list:\n        - listitem:\n          - link \"Home\":\n            - /url: /#hero\n        - listitem:\n          - link \"About\":\n            - /url: /#about\n        - listitem:\n          - link \"Experience\":\n            - /url: /#experience\n        - listitem:\n          - link \"Projects\":\n            - /url: /#projects\n        - listitem:\n          - link \"Skills\":\n            - /url: /#skills\n        - listitem:\n          - link \"Contact\":\n            - /url: /#contact"
+}

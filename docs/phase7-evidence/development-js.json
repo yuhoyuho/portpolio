@@ -1,0 +1,95 @@
+{
+  "note": "Development scripts including HMR and framework; gzip computed locally, not actual wire compression or production budget",
+  "rows": [
+    {
+      "url": "http://127.0.0.1:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js",
+      "decodedBytes": 1051902,
+      "gzipBytes": 182627
+    },
+    {
+      "url": "http://127.0.0.1:3000/_next/static/chunks/1q96_modules_next_dist_compiled_react-dom_cjs_react-dom_development_1sqry0_53krp4.js",
+      "decodedBytes": 16685,
+      "gzipBytes": 4054
+    },
+    {
+      "url": "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_react-dom_0grqycjrj6mju._.js",
+      "decodedBytes": 3792,
+      "gzipBytes": 978
+    },
+    {
+      "url": "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js",
+      "decodedBytes": 180561,
+      "gzipBytes": 33085
+    },
+    {
+      "url": "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_next-devtools_index_090k2jmam7qwg.js",
+      "decodedBytes": 886620,
+      "gzipBytes": 253657
+    },
+    {
+      "url": "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_1amofcmz--cdp._.js",
+      "decodedBytes": 144384,
+      "gzipBytes": 26577
+    },
+    {
+      "url": "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_client_1wygxxh5rwq0t._.js",
+      "decodedBytes": 898195,
+      "gzipBytes": 197286
+    },
+    {
+      "url": "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js",
+      "decodedBytes": 169068,
+      "gzipBytes": 35138
+    },
+    {
+      "url": "http://127.0.0.1:3000/_next/static/chunks/node_modules_%40swc_helpers_cjs_1r9vbqwj2323d._.js",
+      "decodedBytes": 2013,
+      "gzipBytes": 754
+    },
+    {
+      "url": "http://127.0.0.1:3000/_next/static/chunks/_1anvha4rlo79g._.js",
+      "decodedBytes": 1089,
+      "gzipBytes": 460
+    },
+    {
+      "url": "http://127.0.0.1:3000/_next/static/chunks/turbopack-_06rkbud3pyrlm._.js",
+      "decodedBytes": 112009,
+      "gzipBytes": 28216
+    },
+    {
+      "url": "http://127.0.0.1:3000/_next/static/chunks/_219uq1sj0q91c._.js",
+      "decodedBytes": 458,
+      "gzipBytes": 297
+    },
+    {
+      "url": "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_0inhh7tu7irea._.js",
+      "decodedBytes": 97017,
+      "gzipBytes": 20575
+    },
+    {
+      "url": "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_10u1298ibh-40._.js",
+      "decodedBytes": 134765,
+      "gzipBytes": 26195
+    },
+    {
+      "url": "http://127.0.0.1:3000/_next/static/chunks/src_components_enhancements_HomeEnhancement_tsx_0wr21im3v-qle._.js",
+      "decodedBytes": 12737,
+      "gzipBytes": 2612
+    },
+    {
+      "url": "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_build_polyfills_polyfill-nomodule.js",
+      "decodedBytes": 112594,
+      "gzipBytes": 39473
+    },
+    {
+      "url": "http://127.0.0.1:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_1mojsayzyj2p6._.js",
+      "decodedBytes": 16303,
+      "gzipBytes": 4031
+    },
+    {
+      "url": "http://127.0.0.1:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0qva5cupmdgep._.js",
+      "decodedBytes": 600,
+      "gzipBytes": 324
+    }
+  ]
+}

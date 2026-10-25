@@ -1,0 +1,37 @@
+{
+  "dynamicParams": false,
+  "params": [],
+  "observations": [
+    {
+      "slug": "not-approved",
+      "function": "page",
+      "result": "notFound 404 signal"
+    },
+    {
+      "slug": "not-approved",
+      "function": "metadata",
+      "result": "notFound 404 signal"
+    },
+    {
+      "slug": "UpperCase",
+      "function": "page",
+      "result": "notFound 404 signal"
+    },
+    {
+      "slug": "UpperCase",
+      "function": "metadata",
+      "result": "notFound 404 signal"
+    },
+    {
+      "slug": "invalid_slug",
+      "function": "page",
+      "result": "notFound 404 signal"
+    },
+    {
+      "slug": "invalid_slug",
+      "function": "metadata",
+      "result": "notFound 404 signal"
+    }
+  ],
+  "limitation": "Function-level check only; no Next HTTP pipeline or approved detail render."
+}

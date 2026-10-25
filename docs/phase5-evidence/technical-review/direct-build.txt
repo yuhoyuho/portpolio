@@ -1,0 +1,19 @@
+▲ Next.js 16.4.3 (Turbopack)
+⚠ Warning: Next.js ignored package-lock.json in /Users/lyh/Desktop because it is outside the current Git repository (/Users/lyh/Desktop/portpolio).
+ To use this directory, set `turbopack.root` in your Next.js config.
+
+✓ Running next.config.ts took 547ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 270ms
+  Running TypeScript ...
+  Finished TypeScript in 658ms ...
+  Collecting page data using 5 workers ...
+Error: Page "/projects/[slug]" returned an empty array from "generateStaticParams()". With "output: export", at least one route must be generated. See more info here: https://nextjs.org/docs/messages/generate-static-params
+    at ignore-listed frames
+
+> Build error occurred
+Error: Failed to collect page data for /projects/[slug]
+    at ignore-listed frames {
+  type: 'Error'
+}

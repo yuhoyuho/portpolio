@@ -1,0 +1,44 @@
+[
+  {
+    "name": "home-enter",
+    "target": "hero",
+    "opacity": "1",
+    "duration": "0.2s",
+    "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+  },
+  {
+    "name": "home-enter",
+    "target": "hero",
+    "opacity": "1",
+    "duration": "0.2s",
+    "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+  },
+  {
+    "name": "section-reveal",
+    "target": "experience",
+    "opacity": "1",
+    "duration": "0.24s",
+    "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+  },
+  {
+    "name": "section-reveal",
+    "target": "projects",
+    "opacity": "1",
+    "duration": "0.24s",
+    "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+  },
+  {
+    "name": "section-reveal",
+    "target": "skills",
+    "opacity": "1",
+    "duration": "0.24s",
+    "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+  },
+  {
+    "name": "section-reveal",
+    "target": "contact",
+    "opacity": "1",
+    "duration": "0.24s",
+    "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+  }
+]
