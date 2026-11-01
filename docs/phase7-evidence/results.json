@@ -1,0 +1,32 @@
+{
+  "lint": {
+    "exit": 0
+  },
+  "typecheck": {
+    "exit": 0
+  },
+  "unit": {
+    "exit": 0,
+    "passed": 13
+  },
+  "playwrightFull": {
+    "exit": 1,
+    "passed": 34,
+    "failed": 2,
+    "skipped": 2,
+    "failure": "P5-R01 expected404 actual500 desktop/mobile"
+  },
+  "previewScoped": {
+    "exit": 0,
+    "passed": 24
+  },
+  "build": {
+    "exit": 1,
+    "status": "CONTENT_GATE_BLOCKED"
+  },
+  "diffCheck": {
+    "exit": 0
+  },
+  "firefox": "NOT_TESTED_EXECUTABLE_MISSING",
+  "webkit": "NOT_TESTED_EXECUTABLE_MISSING"
+}

@@ -113,3 +113,4 @@
  GET / 200 in 16ms (next.js: 0.4ms, application-code: 16ms)
  GET / 200 in 14ms (next.js: 0.3ms, application-code: 14ms)
  GET / 200 in 15ms (next.js: 0.3ms, application-code: 14ms)
+[?25h

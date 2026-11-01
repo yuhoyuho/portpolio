@@ -1,0 +1,20 @@
+{
+  "version": "user-approved-2026-10-25-experience-skills-v1",
+  "date": "2026-10-25",
+  "source": "User message in this chat: Experience / Skills / FIVLO / Deokhugam / Findex, followed by explicit public approval",
+  "approvalReply": "제공한 문구·프로젝트명·GitHub 링크 공개 승인",
+  "measurementEvidenceReply": "없어",
+  "evidenceKind": "userStatement",
+  "independentFactAudit": false,
+  "publicRecords": [
+    "project-based-backend-2025",
+    "skills-backend",
+    "skills-database-cache",
+    "skills-devops-infrastructure",
+    "skills-monitoring-logging",
+    "skills-additional-experience"
+  ],
+  "metricPublication": "withheld: measurement environment/method/time/source unavailable",
+  "projectPublication": "blocked: required roles/decisions/verification/retrospective incomplete",
+  "profilePublication": "blocked: display name/about/contact missing"
+}

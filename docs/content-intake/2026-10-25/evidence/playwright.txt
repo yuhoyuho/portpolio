@@ -1,0 +1,100 @@
+
+> developer-portfolio@0.1.0 test:e2e
+> playwright test --workers=1
+
+
+Running 38 tests using 1 worker
+
+(node:43768) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop] › tests/e2e/foundation.spec.ts:2:1 › server foundation and skip link (429ms)
+  ✓   2 [desktop] › tests/e2e/phase5.spec.ts:6:1 › six sections, native menus, anchors, empty state and no public fixture (301ms)
+  ✓   3 [desktop] › tests/e2e/phase5.spec.ts:20:1 › representative widths, focus and computed contrast (1.2s)
+  ✓   4 [desktop] › tests/e2e/phase5.spec.ts:35:1 › test-only static detail and populated sections render with long content (1.3s)
+  ✘   5 [desktop] › tests/e2e/phase5.spec.ts:47:1 › unapproved project URL must return 404 rather than a server error (535ms)
+(node:43833) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   6 [desktop] › tests/e2e/phase5.spec.ts:59:1 › no JavaScript and reduced motion keep navigation and sections usable (203ms)
+  ✓   7 [desktop] › tests/e2e/phase5.spec.ts:60:1 › tablet populated layout and home runtime requests (1.2s)
+  ✓   8 [desktop] › tests/e2e/phase6.spec.ts:5:1 › motion runs once, remains visible and tracks native section navigation (1.7s)
+  ✓   9 [desktop] › tests/e2e/phase6.spec.ts:29:1 › mobile menu Escape, anchor focus, touch and breakpoint focus transfer (653ms)
+  ✓  10 [desktop] › tests/e2e/phase6.spec.ts:39:1 › reduce, missing or throwing observer and no JavaScript preserve content (1.6s)
+  ✓  11 [desktop] › tests/e2e/phase6.spec.ts:51:1 › responsive semantics, keyboard, contrast and readable empty layout (2.4s)
+  ✓  12 [desktop] › tests/e2e/phase6.spec.ts:72:1 › isolated cards expose content on hover and keyboard without clickable container (958ms)
+  ✓  13 [desktop] › tests/e2e/phase6.spec.ts:81:1 › rapid scroll, tab return and live reduced-motion leave no running movement (283ms)
+  ✓  14 [desktop] › tests/e2e/phase7.spec.ts:9:1 › Phase7 automated accessibility: landmarks, heading order, ARIA and keyboard sequence (312ms)
+  ✓  15 [desktop] › tests/e2e/phase7.spec.ts:31:1 › Phase7 computed text contrast and all visible touch targets across states (2.0s)
+  ✓  16 [desktop] › tests/e2e/phase7.spec.ts:54:1 › Phase7 320 through 1920 empty layout, clipping and native anchors (3.7s)
+  ✓  17 [desktop] › tests/e2e/phase7.spec.ts:66:1 › Phase7 development loading and metadata observation (not production performance) (1.0s)
+  ✓  18 [desktop] › tests/e2e/phase7.spec.ts:75:1 › Phase7 observer observe exception and no-JS native menu keyboard navigation (374ms)
+  ✓  19 [desktop] › tests/e2e/phase7.spec.ts:84:1 › Phase7 test-process long cards reflow at 320, 768, 1024 and 1920 (512ms)
+(node:44027) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  20 [mobile] › tests/e2e/foundation.spec.ts:2:1 › server foundation and skip link (301ms)
+  ✓  21 [mobile] › tests/e2e/phase5.spec.ts:6:1 › six sections, native menus, anchors, empty state and no public fixture (265ms)
+  -  22 [mobile] › tests/e2e/phase5.spec.ts:20:1 › representative widths, focus and computed contrast
+  ✓  23 [mobile] › tests/e2e/phase5.spec.ts:35:1 › test-only static detail and populated sections render with long content (1.2s)
+  ✘  24 [mobile] › tests/e2e/phase5.spec.ts:47:1 › unapproved project URL must return 404 rather than a server error (320ms)
+(node:44069) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  25 [mobile] › tests/e2e/phase5.spec.ts:59:1 › no JavaScript and reduced motion keep navigation and sections usable (182ms)
+  -  26 [mobile] › tests/e2e/phase5.spec.ts:60:1 › tablet populated layout and home runtime requests
+  ✓  27 [mobile] › tests/e2e/phase6.spec.ts:5:1 › motion runs once, remains visible and tracks native section navigation (1.7s)
+  ✓  28 [mobile] › tests/e2e/phase6.spec.ts:29:1 › mobile menu Escape, anchor focus, touch and breakpoint focus transfer (690ms)
+  ✓  29 [mobile] › tests/e2e/phase6.spec.ts:39:1 › reduce, missing or throwing observer and no JavaScript preserve content (1.5s)
+  ✓  30 [mobile] › tests/e2e/phase6.spec.ts:51:1 › responsive semantics, keyboard, contrast and readable empty layout (2.2s)
+  ✓  31 [mobile] › tests/e2e/phase6.spec.ts:72:1 › isolated cards expose content on hover and keyboard without clickable container (925ms)
+  ✓  32 [mobile] › tests/e2e/phase6.spec.ts:81:1 › rapid scroll, tab return and live reduced-motion leave no running movement (285ms)
+  ✓  33 [mobile] › tests/e2e/phase7.spec.ts:9:1 › Phase7 automated accessibility: landmarks, heading order, ARIA and keyboard sequence (236ms)
+  ✓  34 [mobile] › tests/e2e/phase7.spec.ts:31:1 › Phase7 computed text contrast and all visible touch targets across states (2.4s)
+  ✓  35 [mobile] › tests/e2e/phase7.spec.ts:54:1 › Phase7 320 through 1920 empty layout, clipping and native anchors (3.7s)
+  ✓  36 [mobile] › tests/e2e/phase7.spec.ts:66:1 › Phase7 development loading and metadata observation (not production performance) (1.0s)
+  ✓  37 [mobile] › tests/e2e/phase7.spec.ts:75:1 › Phase7 observer observe exception and no-JS native menu keyboard navigation (402ms)
+  ✓  38 [mobile] › tests/e2e/phase7.spec.ts:84:1 › Phase7 test-process long cards reflow at 320, 768, 1024 and 1920 (508ms)
+
+
+  1) [desktop] › tests/e2e/phase5.spec.ts:47:1 › unapproved project URL must return 404 rather than a server error 
+
+    Error: 미승인 상세 URL은 404여야 하며 알려진 500도 기술 결함으로 실패 처리한다
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 404
+    Received: 500
+
+      55 |  await expect(page.locator('body')).not.toContainText('TEST_FIXTURE_ONLY');
+      56 |  expect(detailHeadings).toBe(0);
+    > 57 |  expect(status, '미승인 상세 URL은 404여야 하며 알려진 500도 기술 결함으로 실패 처리한다').toBe(404);
+         |                                                                  ^
+      58 | });
+      59 | test('no JavaScript and reduced motion keep navigation and sections usable',async({browser})=>{const context=await browser.newContext({javaScriptEnabled:false,reducedMotion:'reduce'});const page=await context.newPage();await page.goto('http://127.0.0.1:3000/');await expect(page.locator('main > section')).toHaveCount(6);await expect(page.locator('#hero h1')).toBeVisible();await context.close();});
+      60 | test('tablet populated layout and home runtime requests',async({page},info)=>{
+        at /Users/lyh/Desktop/portpolio/tests/e2e/phase5.spec.ts:57:66
+
+    Error Context: test-results/phase5-unapproved-project--24038--rather-than-a-server-error-desktop/error-context.md
+
+  2) [mobile] › tests/e2e/phase5.spec.ts:47:1 › unapproved project URL must return 404 rather than a server error 
+
+    Error: 미승인 상세 URL은 404여야 하며 알려진 500도 기술 결함으로 실패 처리한다
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 404
+    Received: 500
+
+      55 |  await expect(page.locator('body')).not.toContainText('TEST_FIXTURE_ONLY');
+      56 |  expect(detailHeadings).toBe(0);
+    > 57 |  expect(status, '미승인 상세 URL은 404여야 하며 알려진 500도 기술 결함으로 실패 처리한다').toBe(404);
+         |                                                                  ^
+      58 | });
+      59 | test('no JavaScript and reduced motion keep navigation and sections usable',async({browser})=>{const context=await browser.newContext({javaScriptEnabled:false,reducedMotion:'reduce'});const page=await context.newPage();await page.goto('http://127.0.0.1:3000/');await expect(page.locator('main > section')).toHaveCount(6);await expect(page.locator('#hero h1')).toBeVisible();await context.close();});
+      60 | test('tablet populated layout and home runtime requests',async({page},info)=>{
+        at /Users/lyh/Desktop/portpolio/tests/e2e/phase5.spec.ts:57:66
+
+    Error Context: test-results/phase5-unapproved-project--24038--rather-than-a-server-error-mobile/error-context.md
+
+  2 failed
+    [desktop] › tests/e2e/phase5.spec.ts:47:1 › unapproved project URL must return 404 rather than a server error 
+    [mobile] › tests/e2e/phase5.spec.ts:47:1 › unapproved project URL must return 404 rather than a server error 
+  2 skipped
+  34 passed (41.6s)

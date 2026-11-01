@@ -1,0 +1,8 @@
+{
+  "version": "user-approved-2026-10-25-profile-v1",
+  "source": "User supplied Hero/About/Contact and explicitly instructed email insertion in the same chat, 2026-10-25",
+  "scope": "Provided name/text/GitHub/email, existing section-anchor CTA labels retained",
+  "evidenceKind": "userStatement",
+  "contactIntro": "Optional public contract field added; same field approval/digest validation retained",
+  "recordDigest": "5d2de972301de3cdedf2b690ecdc48fb419bd9a33af1916923e748fbf18b7166"
+}

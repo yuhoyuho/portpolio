@@ -1,0 +1,29 @@
+{
+  "lint": 0,
+  "typecheck": 0,
+  "unit": {
+    "exit": 0,
+    "pass": 14
+  },
+  "playwright": {
+    "exit": 1,
+    "pass": 34,
+    "fail": 2,
+    "skip": 2
+  },
+  "build": {
+    "exit": 1,
+    "remaining": [
+      "profile",
+      "projects"
+    ]
+  },
+  "diffCheck": 0,
+  "contentUI": [
+    390,
+    1440
+  ],
+  "source": "userStatement",
+  "publicApproval": "explicit",
+  "metric": "withheld"
+}

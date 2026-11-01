@@ -62,3 +62,7 @@
 제목/description/OG/정규 URL은 실제 승인 문구·도메인, 각 상세별 고유성, lang ko, favicon·OG 자산200, robots/sitemap의 공개 경로 일치 검사. 사이트 origin이 미정인 로컬 SEO 점수는 배포 승인 근거로 쓰지 않는다. 공유 preview/프로젝트 상세/404를 실제 호스트에서 확인한다.
 
 결과에는 작업 ID·build SHA·환경·명령·횟수·실측·PASS/FAIL/미실행·증거 경로·잔여 결함을 남긴다. P0 결함0, 필수 검사 통과, 사용자 콘텐츠/배포 승인이 릴리스 조건이다. 현재 수행한 것은 문서·대비 산술 검사뿐이며 이 계획의 앱 검증은 모두 미실행이다.
+
+## 2026-11-01 실제 Murmur 추가에 따른 갱신
+
+섹션 순서는 Hero/Projects/About/Experience/Skills/Contact, 공개 프로젝트 수는1이다. 과거 빈 프로젝트/빈 params 기대는 실제 Murmur1개로 갱신하며 별도의 빈 콘텐츠 fixture 단위 검사는 유지한다. 미존재 상세의404 기대도 유지한다. `tests/e2e/murmur.spec.ts`에서 실제 상세200·새로고침·홈 왕복·미존재404·320/390/768/1024/1440px 및200% 텍스트 확대를 검사한다. 결과는 이번 visual-validation 보고서를 따른다.

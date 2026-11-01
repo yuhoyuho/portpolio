@@ -1,0 +1,164 @@
+[
+  {
+    "width": 320,
+    "overflow": false,
+    "ratios": [
+      {
+        "id": "hero",
+        "ratio": 15.903473195147516
+      },
+      {
+        "id": "about",
+        "ratio": 15.485142540487626
+      },
+      {
+        "id": "contact",
+        "ratio": 15.903473195147516
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "overflow": false,
+    "ratios": [
+      {
+        "id": "hero",
+        "ratio": 15.903473195147516
+      },
+      {
+        "id": "about",
+        "ratio": 15.485142540487626
+      },
+      {
+        "id": "contact",
+        "ratio": 15.903473195147516
+      }
+    ]
+  },
+  {
+    "width": 767,
+    "overflow": false,
+    "ratios": [
+      {
+        "id": "hero",
+        "ratio": 15.903473195147516
+      },
+      {
+        "id": "about",
+        "ratio": 15.485142540487626
+      },
+      {
+        "id": "contact",
+        "ratio": 15.903473195147516
+      }
+    ]
+  },
+  {
+    "width": 768,
+    "overflow": false,
+    "ratios": [
+      {
+        "id": "hero",
+        "ratio": 15.903473195147516
+      },
+      {
+        "id": "about",
+        "ratio": 15.485142540487626
+      },
+      {
+        "id": "contact",
+        "ratio": 15.903473195147516
+      }
+    ]
+  },
+  {
+    "width": 769,
+    "overflow": false,
+    "ratios": [
+      {
+        "id": "hero",
+        "ratio": 15.903473195147516
+      },
+      {
+        "id": "about",
+        "ratio": 15.485142540487626
+      },
+      {
+        "id": "contact",
+        "ratio": 15.903473195147516
+      }
+    ]
+  },
+  {
+    "width": 1023,
+    "overflow": false,
+    "ratios": [
+      {
+        "id": "hero",
+        "ratio": 15.903473195147516
+      },
+      {
+        "id": "about",
+        "ratio": 15.485142540487626
+      },
+      {
+        "id": "contact",
+        "ratio": 15.903473195147516
+      }
+    ]
+  },
+  {
+    "width": 1024,
+    "overflow": false,
+    "ratios": [
+      {
+        "id": "hero",
+        "ratio": 15.903473195147516
+      },
+      {
+        "id": "about",
+        "ratio": 15.485142540487626
+      },
+      {
+        "id": "contact",
+        "ratio": 15.903473195147516
+      }
+    ]
+  },
+  {
+    "width": 1025,
+    "overflow": false,
+    "ratios": [
+      {
+        "id": "hero",
+        "ratio": 15.903473195147516
+      },
+      {
+        "id": "about",
+        "ratio": 15.485142540487626
+      },
+      {
+        "id": "contact",
+        "ratio": 15.903473195147516
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "overflow": false,
+    "ratios": [
+      {
+        "id": "hero",
+        "ratio": 15.903473195147516
+      },
+      {
+        "id": "about",
+        "ratio": 15.485142540487626
+      },
+      {
+        "id": "contact",
+        "ratio": 15.903473195147516
+      }
+    ]
+  }
+]

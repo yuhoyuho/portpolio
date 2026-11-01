@@ -106,6 +106,7 @@ export type PublicProfile = {
         workingPrinciples?: string[];
     };
     contact: {
+        intro?: string;
         channels: (PublicLink & {
             type: 'email' | 'github' | 'blog' | 'other';
         })[];

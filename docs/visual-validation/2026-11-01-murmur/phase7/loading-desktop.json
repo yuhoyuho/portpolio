@@ -1,0 +1,73 @@
+{
+  "browser": "156.0.8078.76",
+  "status": 200,
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "title": "이유호 | Backend Developer",
+  "description": "Java·Spring 백엔드 개발자 이유호의 포트폴리오. AI 채팅 앱 Murmur의 설계와 구현, 문제 해결 과정을 소개합니다.",
+  "robots": "noindex, nofollow",
+  "canonical": null,
+  "images": 0,
+  "fonts": [],
+  "resources": [
+    {
+      "name": "http://127.0.0.1:3000/_next/static/chunks/0e50_x1wdl7ej.css",
+      "type": "link",
+      "transfer": 13088,
+      "decoded": 59795
+    },
+    {
+      "name": "http://127.0.0.1:3000/_next/static/chunks/1ckvzn7sfprko.js",
+      "type": "link",
+      "transfer": 2324,
+      "decoded": 5584
+    },
+    {
+      "name": "http://127.0.0.1:3000/_next/static/chunks/2bzlqb104tejm.js",
+      "type": "script",
+      "transfer": 9311,
+      "decoded": 33760
+    },
+    {
+      "name": "http://127.0.0.1:3000/_next/static/chunks/turbopack-3-ry682tkyiqk.js",
+      "type": "script",
+      "transfer": 4245,
+      "decoded": 10030
+    },
+    {
+      "name": "http://127.0.0.1:3000/_next/static/chunks/216iyidhmrh3u.js",
+      "type": "script",
+      "transfer": 72201,
+      "decoded": 229597
+    },
+    {
+      "name": "http://127.0.0.1:3000/_next/static/chunks/1-fibdkr3wypg.js",
+      "type": "script",
+      "transfer": 45548,
+      "decoded": 163870
+    },
+    {
+      "name": "http://127.0.0.1:3000/_next/static/chunks/05phbev29hsw5.js",
+      "type": "script",
+      "transfer": 7800,
+      "decoded": 25017
+    },
+    {
+      "name": "http://127.0.0.1:3000/_next/static/chunks/0ene4oiepfg6h.js",
+      "type": "script",
+      "transfer": 5905,
+      "decoded": 14840
+    },
+    {
+      "name": "http://127.0.0.1:3000/favicon.svg",
+      "type": "other",
+      "transfer": 484,
+      "decoded": 243
+    }
+  ],
+  "shifts": [],
+  "errors": [],
+  "failed": []
+}

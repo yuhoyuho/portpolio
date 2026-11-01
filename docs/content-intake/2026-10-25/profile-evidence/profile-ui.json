@@ -1,0 +1,29 @@
+{
+  "browser": "155.0.8059.85",
+  "rows": [
+    {
+      "width": 320,
+      "overflow": false,
+      "email": "mailto:leeyuho123@naver.com",
+      "brand": "이유호"
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "email": "mailto:leeyuho123@naver.com",
+      "brand": "이유호"
+    },
+    {
+      "width": 768,
+      "overflow": false,
+      "email": "mailto:leeyuho123@naver.com",
+      "brand": "이유호"
+    },
+    {
+      "width": 1440,
+      "overflow": false,
+      "email": "mailto:leeyuho123@naver.com",
+      "brand": "이유호"
+    }
+  ]
+}

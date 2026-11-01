@@ -1,9 +1,11 @@
 'use client';
 
 import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 
 /** Optional motion/navigation only: server-rendered content never depends on this effect. */
 export function HomeEnhancement() {
+    const pathname = usePathname();
     useEffect(() => {
         const sections = Array.from(document.querySelectorAll<HTMLElement>('main > section[id]'));
         const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav-link'));
@@ -130,6 +132,6 @@ export function HomeEnhancement() {
             desktop.removeEventListener('change', breakpoint);
             reduce.removeEventListener('change', reduced);
         };
-    }, []);
+    }, [pathname]);
     return null;
 }

@@ -542,3 +542,43 @@ REA/Playwright MCP는 실제 필요한 범위에서만 사용해.
 ---
 
 **원칙:** 멋진 효과보다 정확한 콘텐츠, 추측보다 검증, **실행은 Phase 단위·검증과 기록은 태스크 단위**, 일회성 대화보다 재사용 가능한 문서를 우선한다.
+
+
+## 실제 콘텐츠 수령·부분 연결 — 2026-10-25
+
+Phase7-A 이후 사용자가 실제 Experience/Skills/프로젝트3건을 제공하고 제공 문구·명칭·GitHub 링크 공개를 명시 승인했다. [사실/미확인·승인 장부](docs/content-intake/2026-10-25/CONTENT.md)를 기준으로 Experience1·Skills5분류만 연결했다. 기존 Phase2/5/7 수용 기준·체크박스·production/배포 게이트는 유지한다.
+
+| 항목 | 현재 충족 / 남은 조건 |
+| --- | --- |
+| T0203 | 실제3프로젝트·기간/팀/기능·근거 상태 장부 확보. 4역할/판단·검증/한계·회고 추가 확인이 남아 BLOCKED |
+| T0205 | 제공 문구/프로젝트명/GitHub 링크 부분 공개 승인 확보. 프로필·누락 상세·전체 명세 승인 BLOCKED |
+| Experience/Skills | 사용자 진술과 승인 receipt로 실제 데이터 부분 연결. 프로젝트 기반 경험을 회사 재직으로 추정하지 않음. 실제 UI 검증 결과는 장부 증거 참조 |
+| FIVLO M01 | 수치 공개 승인은 받았으나 측정 자료 없음. 기존 metrics 조건 미충족으로 숫자 성과는 docs에 보관/공개 보류 |
+| 프로젝트 상세/P5-R01 | 필수 상세 계약 미충족·공개 프로젝트0/params0. 기대404/실제500 계속 추적, 가짜 slug/실패 assertion 변경 없음 |
+| T0404/G-RELEASE | strict gate는 profile/프로젝트 부재로 BLOCKED. 경력/기술 입력은 전체 release 성공을 뜻하지 않음 |
+
+Findex 제공URL은 비로그인 조회404, 정확한 주소 또는 링크 제외 확인이 남았다. Phase7 전체/7-B 완료·Phase8 착수로 처리하지 않았다. 관련 입력/검증의 상세는 docs/CONTENT_SPEC.md11절과 실자료 장부를 따른다.
+
+
+### Hero/About/Contact 연결 갱신 — 2026-10-25
+
+사용자 제공 문구·표기명 이유호·GitHub와 명시한 이메일로 profile을 연결했다. Contact 소개는 optional 필드로 보존하며 기존 승인/근거/digest 및 필수 연락 수단 검사는 유지했다. 이제 strict build의 실제 남은 콘텐츠 차단은 `projects: required` 하나다. 프로젝트 상세 필수 정보·FIVLO 수치 보류·Findex 링크 확인·P5-R01·전체Phase7/Export/G-RELEASE 조건은 유지한다. 기존 태스크 본문·수용 기준·체크박스 변경 없음. [프로필 검증](docs/content-intake/2026-10-25/PROFILE.md) 참조.
+
+### Phase 7-B FIVLO 콘텐츠 준비 — 2026-10-25
+
+- [x] 계약 확인·실제 로컬 코드/공개 원격 HEAD 대조·FIVLO 검토본 작성·자동 검증 실행.
+- [ ] FIVLO UI 연결 BLOCKED: 네 역할 영역 상태/설명·결정 주체·DB 불일치 확인 및 새 설계/결과/회고 문구 공개 승인 필요. projects=[] 유지.
+- [ ] P5-R01 유지: 전체 E2E 34 PASS/2 FAIL/기존2 SKIP. 승인 상세 연결 후 HTTP/Export 검증 대기. Phase7-B 전체 완료·Phase8 진입 아님.
+
+[초안](docs/content-intake/2026-10-25/FIVLO.md) · [검증](docs/content-intake/2026-10-25/FIVLO_VALIDATION.md).
+
+## 2026-11-01 현재 실행 결과 — Murmur 포트폴리오
+
+사용자 요청의 Murmur1개/Notion 자료 기반으로 홈·상세 구현과 실제 정적 export 검증을 마쳤다. 이번 최종 결과는 [보고서](docs/visual-validation/2026-11-01-murmur/REPORT.md), 남은 작업은 [최신 목록](docs/TASKS.md)의2026-11-01절을 따른다. 과거 Phase 상태는 작성 당시 이력으로 보존한다.
+
+- [x] 실제 Murmur 공개 데이터와 정적 상세 경로: strict build/export, 실제200/reload/왕복, unknown404. 기존 콘텐츠 부재 차단/P5-R01 해소.
+- [x] 홈/상세 UI·모바일 메뉴·본문 위계·시스템 일러스트·메타데이터 텍스트/favicon.
+- [x] lint/typecheck, 단위15, production E2E39/중복 검사3SKIP, 모바일lab LCP/CLS 및 Lighthouse 접근성/BestPractices 검증.
+- [ ] 도메인·검색 공개·호스트별 검증/배포, 공유용 래스터OG 및 실제 앱 캡처 자산, 보조공학/실기기/교차엔진 후속 검증.
+
+포트폴리오 페이지 완성과 Murmur 서비스 출시 완료는 구별한다. 원격 배포는 미실행이다.

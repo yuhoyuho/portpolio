@@ -1,0 +1,346 @@
+
+> developer-portfolio@0.1.0 test:e2e
+> playwright test --workers=1
+
+
+Running 38 tests using 1 worker
+
+(node:42654) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop] › tests/e2e/foundation.spec.ts:2:1 › server foundation and skip link (564ms)
+  ✓   2 [desktop] › tests/e2e/phase5.spec.ts:6:1 › six sections, native menus, anchors, empty state and no public fixture (263ms)
+  ✓   3 [desktop] › tests/e2e/phase5.spec.ts:20:1 › representative widths, focus and computed contrast (1.2s)
+  ✓   4 [desktop] › tests/e2e/phase5.spec.ts:35:1 › test-only static detail and populated sections render with long content (1.5s)
+  ✘   5 [desktop] › tests/e2e/phase5.spec.ts:47:1 › unapproved project URL must return 404 rather than a server error (563ms)
+(node:42748) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   6 [desktop] › tests/e2e/phase5.spec.ts:59:1 › no JavaScript and reduced motion keep navigation and sections usable (222ms)
+  ✘   7 [desktop] › tests/e2e/phase5.spec.ts:60:1 › tablet populated layout and home runtime requests (286ms)
+(node:42793) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   8 [desktop] › tests/e2e/phase6.spec.ts:5:1 › motion runs once, remains visible and tracks native section navigation (5.2s)
+(node:42840) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   9 [desktop] › tests/e2e/phase6.spec.ts:29:1 › mobile menu Escape, anchor focus, touch and breakpoint focus transfer (5.3s)
+(node:42898) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  10 [desktop] › tests/e2e/phase6.spec.ts:39:1 › reduce, missing or throwing observer and no JavaScript preserve content (1.6s)
+  ✓  11 [desktop] › tests/e2e/phase6.spec.ts:51:1 › responsive semantics, keyboard, contrast and readable empty layout (2.3s)
+  ✓  12 [desktop] › tests/e2e/phase6.spec.ts:72:1 › isolated cards expose content on hover and keyboard without clickable container (909ms)
+  ✓  13 [desktop] › tests/e2e/phase6.spec.ts:81:1 › rapid scroll, tab return and live reduced-motion leave no running movement (290ms)
+  ✘  14 [desktop] › tests/e2e/phase7.spec.ts:9:1 › Phase7 automated accessibility: landmarks, heading order, ARIA and keyboard sequence (5.2s)
+(node:42986) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  15 [desktop] › tests/e2e/phase7.spec.ts:31:1 › Phase7 computed text contrast and all visible touch targets across states (2.0s)
+  ✓  16 [desktop] › tests/e2e/phase7.spec.ts:54:1 › Phase7 320 through 1920 empty layout, clipping and native anchors (4.1s)
+  ✘  17 [desktop] › tests/e2e/phase7.spec.ts:66:1 › Phase7 development loading and metadata observation (not production performance) (1.1s)
+(node:43047) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  18 [desktop] › tests/e2e/phase7.spec.ts:75:1 › Phase7 observer observe exception and no-JS native menu keyboard navigation (452ms)
+  ✓  19 [desktop] › tests/e2e/phase7.spec.ts:84:1 › Phase7 test-process long cards reflow at 320, 768, 1024 and 1920 (582ms)
+(node:43077) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  20 [mobile] › tests/e2e/foundation.spec.ts:2:1 › server foundation and skip link (299ms)
+  ✓  21 [mobile] › tests/e2e/phase5.spec.ts:6:1 › six sections, native menus, anchors, empty state and no public fixture (284ms)
+  -  22 [mobile] › tests/e2e/phase5.spec.ts:20:1 › representative widths, focus and computed contrast
+  ✓  23 [mobile] › tests/e2e/phase5.spec.ts:35:1 › test-only static detail and populated sections render with long content (1.2s)
+  ✘  24 [mobile] › tests/e2e/phase5.spec.ts:47:1 › unapproved project URL must return 404 rather than a server error (352ms)
+(node:43133) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  25 [mobile] › tests/e2e/phase5.spec.ts:59:1 › no JavaScript and reduced motion keep navigation and sections usable (201ms)
+  -  26 [mobile] › tests/e2e/phase5.spec.ts:60:1 › tablet populated layout and home runtime requests
+  ✘  27 [mobile] › tests/e2e/phase6.spec.ts:5:1 › motion runs once, remains visible and tracks native section navigation (5.1s)
+(node:43170) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  28 [mobile] › tests/e2e/phase6.spec.ts:29:1 › mobile menu Escape, anchor focus, touch and breakpoint focus transfer (5.3s)
+(node:43208) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  29 [mobile] › tests/e2e/phase6.spec.ts:39:1 › reduce, missing or throwing observer and no JavaScript preserve content (1.7s)
+  ✓  30 [mobile] › tests/e2e/phase6.spec.ts:51:1 › responsive semantics, keyboard, contrast and readable empty layout (2.3s)
+  ✓  31 [mobile] › tests/e2e/phase6.spec.ts:72:1 › isolated cards expose content on hover and keyboard without clickable container (914ms)
+  ✓  32 [mobile] › tests/e2e/phase6.spec.ts:81:1 › rapid scroll, tab return and live reduced-motion leave no running movement (279ms)
+  ✘  33 [mobile] › tests/e2e/phase7.spec.ts:9:1 › Phase7 automated accessibility: landmarks, heading order, ARIA and keyboard sequence (5.2s)
+(node:43345) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  34 [mobile] › tests/e2e/phase7.spec.ts:31:1 › Phase7 computed text contrast and all visible touch targets across states (2.4s)
+  ✓  35 [mobile] › tests/e2e/phase7.spec.ts:54:1 › Phase7 320 through 1920 empty layout, clipping and native anchors (4.0s)
+  ✘  36 [mobile] › tests/e2e/phase7.spec.ts:66:1 › Phase7 development loading and metadata observation (not production performance) (1.0s)
+(node:43409) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  37 [mobile] › tests/e2e/phase7.spec.ts:75:1 › Phase7 observer observe exception and no-JS native menu keyboard navigation (433ms)
+  ✓  38 [mobile] › tests/e2e/phase7.spec.ts:84:1 › Phase7 test-process long cards reflow at 320, 768, 1024 and 1920 (521ms)
+
+
+  1) [desktop] › tests/e2e/phase5.spec.ts:47:1 › unapproved project URL must return 404 rather than a server error 
+
+    Error: 미승인 상세 URL은 404여야 하며 알려진 500도 기술 결함으로 실패 처리한다
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 404
+    Received: 500
+
+      55 |  await expect(page.locator('body')).not.toContainText('TEST_FIXTURE_ONLY');
+      56 |  expect(detailHeadings).toBe(0);
+    > 57 |  expect(status, '미승인 상세 URL은 404여야 하며 알려진 500도 기술 결함으로 실패 처리한다').toBe(404);
+         |                                                                  ^
+      58 | });
+      59 | test('no JavaScript and reduced motion keep navigation and sections usable',async({browser})=>{const context=await browser.newContext({javaScriptEnabled:false,reducedMotion:'reduce'});const page=await context.newPage();await page.goto('http://127.0.0.1:3000/');await expect(page.locator('main > section')).toHaveCount(6);await expect(page.locator('#hero h1')).toBeVisible();await context.close();});
+      60 | test('tablet populated layout and home runtime requests',async({page},info)=>{
+        at /Users/lyh/Desktop/portpolio/tests/e2e/phase5.spec.ts:57:66
+
+    Error Context: test-results/phase5-unapproved-project--24038--rather-than-a-server-error-desktop/error-context.md
+
+  2) [desktop] › tests/e2e/phase5.spec.ts:60:1 › tablet populated layout and home runtime requests ─
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "WebSocket connection to 'ws://127.0.0.1:3000/_next/hmr?id=Z-rtodiSndP3M1IwXIDDR' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+    + ]
+
+      62 |  const errors:string[]=[];const failures:string[]=[];
+      63 |  page.on('pageerror',e=>errors.push(e.message));page.on('requestfailed',r=>failures.push(r.url()));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+    > 64 |  await page.setViewportSize({width:768,height:1024});await page.goto('/');await page.getByRole('link',{name:'프로젝트 섹션으로'}).click();expect(errors).toEqual([]);expect(failures).toEqual([]);
+         |                                                                                                                                                  ^
+      65 |  const styles=await page.locator('link[rel=stylesheet]').evaluateAll(nodes=>nodes.map(n=>(n as HTMLLinkElement).href));
+      66 |  for(const mode of ['home-three','detail']){
+      67 |  await page.setContent(`<html lang="ko"><head>${styles.map(h=>`<link rel="stylesheet" href="${h}">`).join('')}</head><body><main>${render(mode)}</main></body></html>`);
+        at /Users/lyh/Desktop/portpolio/tests/e2e/phase5.spec.ts:64:146
+
+    Error Context: test-results/phase5-tablet-populated-layout-and-home-runtime-requests-desktop/error-context.md
+
+  3) [desktop] › tests/e2e/phase6.spec.ts:5:1 › motion runs once, remains visible and tracks native section navigation 
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      10 |  });
+      11 |  await page.goto('/');
+    > 12 |  await expect.poll(()=>page.evaluate(()=>(window as unknown as {motionEvents:unknown[]}).motionEvents.length)).toBeGreaterThan(0);
+         |                                                                                                                ^
+      13 |  // Settle Hero first; the enhancement deliberately caps simultaneous motion at four.
+      14 |  await page.waitForTimeout(400);
+      15 |  await page.locator('#skills .section-heading').evaluate(n=>n.scrollIntoView({block:'start'}));
+        at /Users/lyh/Desktop/portpolio/tests/e2e/phase6.spec.ts:12:112
+
+    Error Context: test-results/phase6-motion-runs-once-re-28b35-s-native-section-navigation-desktop/error-context.md
+
+  4) [desktop] › tests/e2e/phase6.spec.ts:29:1 › mobile menu Escape, anchor focus, touch and breakpoint focus transfer 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  locator('summary')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" locator('summary') with timeout 5000ms
+      - waiting for locator('summary')
+        14 × locator resolved to <summary>메뉴</summary>
+           - unexpected value "inactive"
+
+
+      30 |  await page.setViewportSize({width:390,height:844});await page.goto('/');
+      31 |  const summary=page.locator('summary');await summary.focus();await page.keyboard.press('Space');await expect(page.locator('details')).toHaveAttribute('open','');
+    > 32 |  await page.keyboard.press('Tab');await page.keyboard.press('Escape');await expect(summary).toBeFocused();await expect(page.locator('details')).not.toHaveAttribute('open','');
+         |                                                                                             ^
+      33 |  await summary.press('Enter');const link=page.locator('.mobile-nav a[href="/#projects"]');await link.focus();await page.keyboard.press('Enter');
+      34 |  await expect(page.locator('#projects')).toBeFocused();await expect(page).toHaveURL(/#projects$/);await expect(page.locator('details')).not.toHaveAttribute('open','');
+      35 |  await summary.press('Enter');await link.focus();await page.setViewportSize({width:768,height:1024});await expect(page.locator('.desktop-nav a[href="/#projects"]')).toBeFocused();
+        at /Users/lyh/Desktop/portpolio/tests/e2e/phase6.spec.ts:32:93
+
+    Error Context: test-results/phase6-mobile-menu-Escape--17bf7-d-breakpoint-focus-transfer-desktop/error-context.md
+
+  5) [desktop] › tests/e2e/phase7.spec.ts:9:1 › Phase7 automated accessibility: landmarks, heading order, ARIA and keyboard sequence 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('.desktop-nav a[href="/#projects"]')
+    Expected: "location"
+    Received: ""
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('.desktop-nav a[href="/#projects"]') with timeout 5000ms
+      - waiting for locator('.desktop-nav a[href="/#projects"]')
+        14 × locator resolved to <a class="nav-link" href="/#projects">Projects</a>
+           - unexpected value "null"
+
+
+      25 |  if(mobile){await page.keyboard.press('Escape');await expect(page.locator('summary')).toBeFocused();}
+      26 |  await page.getByRole('link',{name:'프로젝트 섹션으로'}).focus();await page.keyboard.press('Enter');await expect(page).toHaveURL(/#projects$/);
+    > 27 |  await expect(page.locator(`${mobile?'.mobile-nav':'.desktop-nav'} a[href="/#projects"]`)).toHaveAttribute('aria-current','location');
+         |                                                                                            ^
+      28 |  save(`semantics-${info.project.name}`, {sequence, invalid});
+      29 | });
+      30 |
+        at /Users/lyh/Desktop/portpolio/tests/e2e/phase7.spec.ts:27:92
+
+    Error Context: test-results/phase7-Phase7-automated-ac-0bef4--ARIA-and-keyboard-sequence-desktop/error-context.md
+
+  6) [desktop] › tests/e2e/phase7.spec.ts:66:1 › Phase7 development loading and metadata observation (not production performance) 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "WebSocket connection to 'ws://127.0.0.1:3000/_next/hmr?id=8t0L1xYO8E0HR8Budj4Iz' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+    + ]
+
+      70 |  const observation=await page.evaluate(()=>({title:document.title,description:document.querySelector('meta[name=description]')?.getAttribute('content')??null,robots:document.querySelector('meta[name=robots]')?.getAttribute('content'),canonical:document.querySelector('link[rel=canonical]')?.getAttribute('href')??null,images:document.images.length,fonts:performance.getEntriesByType('resource').filter(e=>/\.(woff2?|ttf|otf)/.test(e.name)),resources:performance.getEntriesByType('resource').map(e=>{const r=e as PerformanceResourceTiming;return {name:r.name,type:r.initiatorType,transfer:r.transferSize,decoded:r.decodedBodySize};}),shifts:(window as unknown as {phase7Shifts:number[]}).phase7Shifts}));
+      71 |  save(`loading-${info.project.name}`,{browser:browser.version(),status:response?.status(),viewport:page.viewportSize(),...observation,errors,failed});
+    > 72 |  expect(response?.status()).toBe(200);expect(errors).toEqual([]);expect(failed).toEqual([]);expect(observation.title).toBe('Backend Developer');expect(observation.robots).toBe('noindex, nofollow');expect(observation.canonical).toBeNull();expect(observation.fonts).toEqual([]);expect(observation.images).toBe(0);
+         |                                                      ^
+      73 | });
+      74 |
+      75 | test('Phase7 observer observe exception and no-JS native menu keyboard navigation',async({browser})=>{
+        at /Users/lyh/Desktop/portpolio/tests/e2e/phase7.spec.ts:72:54
+
+    Error Context: test-results/phase7-Phase7-development--5319b-not-production-performance--desktop/error-context.md
+
+  7) [mobile] › tests/e2e/phase5.spec.ts:47:1 › unapproved project URL must return 404 rather than a server error 
+
+    Error: 미승인 상세 URL은 404여야 하며 알려진 500도 기술 결함으로 실패 처리한다
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 404
+    Received: 500
+
+      55 |  await expect(page.locator('body')).not.toContainText('TEST_FIXTURE_ONLY');
+      56 |  expect(detailHeadings).toBe(0);
+    > 57 |  expect(status, '미승인 상세 URL은 404여야 하며 알려진 500도 기술 결함으로 실패 처리한다').toBe(404);
+         |                                                                  ^
+      58 | });
+      59 | test('no JavaScript and reduced motion keep navigation and sections usable',async({browser})=>{const context=await browser.newContext({javaScriptEnabled:false,reducedMotion:'reduce'});const page=await context.newPage();await page.goto('http://127.0.0.1:3000/');await expect(page.locator('main > section')).toHaveCount(6);await expect(page.locator('#hero h1')).toBeVisible();await context.close();});
+      60 | test('tablet populated layout and home runtime requests',async({page},info)=>{
+        at /Users/lyh/Desktop/portpolio/tests/e2e/phase5.spec.ts:57:66
+
+    Error Context: test-results/phase5-unapproved-project--24038--rather-than-a-server-error-mobile/error-context.md
+
+  8) [mobile] › tests/e2e/phase6.spec.ts:5:1 › motion runs once, remains visible and tracks native section navigation 
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      10 |  });
+      11 |  await page.goto('/');
+    > 12 |  await expect.poll(()=>page.evaluate(()=>(window as unknown as {motionEvents:unknown[]}).motionEvents.length)).toBeGreaterThan(0);
+         |                                                                                                                ^
+      13 |  // Settle Hero first; the enhancement deliberately caps simultaneous motion at four.
+      14 |  await page.waitForTimeout(400);
+      15 |  await page.locator('#skills .section-heading').evaluate(n=>n.scrollIntoView({block:'start'}));
+        at /Users/lyh/Desktop/portpolio/tests/e2e/phase6.spec.ts:12:112
+
+    Error Context: test-results/phase6-motion-runs-once-re-28b35-s-native-section-navigation-mobile/error-context.md
+
+  9) [mobile] › tests/e2e/phase6.spec.ts:29:1 › mobile menu Escape, anchor focus, touch and breakpoint focus transfer 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  locator('summary')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" locator('summary') with timeout 5000ms
+      - waiting for locator('summary')
+        14 × locator resolved to <summary>메뉴</summary>
+           - unexpected value "inactive"
+
+
+      30 |  await page.setViewportSize({width:390,height:844});await page.goto('/');
+      31 |  const summary=page.locator('summary');await summary.focus();await page.keyboard.press('Space');await expect(page.locator('details')).toHaveAttribute('open','');
+    > 32 |  await page.keyboard.press('Tab');await page.keyboard.press('Escape');await expect(summary).toBeFocused();await expect(page.locator('details')).not.toHaveAttribute('open','');
+         |                                                                                             ^
+      33 |  await summary.press('Enter');const link=page.locator('.mobile-nav a[href="/#projects"]');await link.focus();await page.keyboard.press('Enter');
+      34 |  await expect(page.locator('#projects')).toBeFocused();await expect(page).toHaveURL(/#projects$/);await expect(page.locator('details')).not.toHaveAttribute('open','');
+      35 |  await summary.press('Enter');await link.focus();await page.setViewportSize({width:768,height:1024});await expect(page.locator('.desktop-nav a[href="/#projects"]')).toBeFocused();
+        at /Users/lyh/Desktop/portpolio/tests/e2e/phase6.spec.ts:32:93
+
+    Error Context: test-results/phase6-mobile-menu-Escape--17bf7-d-breakpoint-focus-transfer-mobile/error-context.md
+
+  10) [mobile] › tests/e2e/phase7.spec.ts:9:1 › Phase7 automated accessibility: landmarks, heading order, ARIA and keyboard sequence 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  locator('summary')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" locator('summary') with timeout 5000ms
+      - waiting for locator('summary')
+        14 × locator resolved to <summary>메뉴</summary>
+           - unexpected value "inactive"
+
+
+      23 |  for (const label of ['Home','About','Experience','Projects','Skills','Contact']) {await page.keyboard.press('Tab');sequence.push(await page.locator(':focus').innerText());expect(sequence.at(-1)).toBe(label);}
+      24 |  await page.keyboard.press('Shift+Tab'); await expect(page.locator(`${mobile?'.mobile-nav':'.desktop-nav'} a[href="/#skills"]`)).toBeFocused();
+    > 25 |  if(mobile){await page.keyboard.press('Escape');await expect(page.locator('summary')).toBeFocused();}
+         |                                                                                       ^
+      26 |  await page.getByRole('link',{name:'프로젝트 섹션으로'}).focus();await page.keyboard.press('Enter');await expect(page).toHaveURL(/#projects$/);
+      27 |  await expect(page.locator(`${mobile?'.mobile-nav':'.desktop-nav'} a[href="/#projects"]`)).toHaveAttribute('aria-current','location');
+      28 |  save(`semantics-${info.project.name}`, {sequence, invalid});
+        at /Users/lyh/Desktop/portpolio/tests/e2e/phase7.spec.ts:25:87
+
+    Error Context: test-results/phase7-Phase7-automated-ac-0bef4--ARIA-and-keyboard-sequence-mobile/error-context.md
+
+  11) [mobile] › tests/e2e/phase7.spec.ts:66:1 › Phase7 development loading and metadata observation (not production performance) 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "WebSocket connection to 'ws://127.0.0.1:3000/_next/hmr?id=YrkVjruvlvRqjwDvCq8Ld' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+    + ]
+
+      70 |  const observation=await page.evaluate(()=>({title:document.title,description:document.querySelector('meta[name=description]')?.getAttribute('content')??null,robots:document.querySelector('meta[name=robots]')?.getAttribute('content'),canonical:document.querySelector('link[rel=canonical]')?.getAttribute('href')??null,images:document.images.length,fonts:performance.getEntriesByType('resource').filter(e=>/\.(woff2?|ttf|otf)/.test(e.name)),resources:performance.getEntriesByType('resource').map(e=>{const r=e as PerformanceResourceTiming;return {name:r.name,type:r.initiatorType,transfer:r.transferSize,decoded:r.decodedBodySize};}),shifts:(window as unknown as {phase7Shifts:number[]}).phase7Shifts}));
+      71 |  save(`loading-${info.project.name}`,{browser:browser.version(),status:response?.status(),viewport:page.viewportSize(),...observation,errors,failed});
+    > 72 |  expect(response?.status()).toBe(200);expect(errors).toEqual([]);expect(failed).toEqual([]);expect(observation.title).toBe('Backend Developer');expect(observation.robots).toBe('noindex, nofollow');expect(observation.canonical).toBeNull();expect(observation.fonts).toEqual([]);expect(observation.images).toBe(0);
+         |                                                      ^
+      73 | });
+      74 |
+      75 | test('Phase7 observer observe exception and no-JS native menu keyboard navigation',async({browser})=>{
+        at /Users/lyh/Desktop/portpolio/tests/e2e/phase7.spec.ts:72:54
+
+    Error Context: test-results/phase7-Phase7-development--5319b-not-production-performance--mobile/error-context.md
+
+  11 failed
+    [desktop] › tests/e2e/phase5.spec.ts:47:1 › unapproved project URL must return 404 rather than a server error 
+    [desktop] › tests/e2e/phase5.spec.ts:60:1 › tablet populated layout and home runtime requests ──
+    [desktop] › tests/e2e/phase6.spec.ts:5:1 › motion runs once, remains visible and tracks native section navigation 
+    [desktop] › tests/e2e/phase6.spec.ts:29:1 › mobile menu Escape, anchor focus, touch and breakpoint focus transfer 
+    [desktop] › tests/e2e/phase7.spec.ts:9:1 › Phase7 automated accessibility: landmarks, heading order, ARIA and keyboard sequence 
+    [desktop] › tests/e2e/phase7.spec.ts:66:1 › Phase7 development loading and metadata observation (not production performance) 
+    [mobile] › tests/e2e/phase5.spec.ts:47:1 › unapproved project URL must return 404 rather than a server error 
+    [mobile] › tests/e2e/phase6.spec.ts:5:1 › motion runs once, remains visible and tracks native section navigation 
+    [mobile] › tests/e2e/phase6.spec.ts:29:1 › mobile menu Escape, anchor focus, touch and breakpoint focus transfer 
+    [mobile] › tests/e2e/phase7.spec.ts:9:1 › Phase7 automated accessibility: landmarks, heading order, ARIA and keyboard sequence 
+    [mobile] › tests/e2e/phase7.spec.ts:66:1 › Phase7 development loading and metadata observation (not production performance) 
+  2 skipped
+  25 passed (1.2m)

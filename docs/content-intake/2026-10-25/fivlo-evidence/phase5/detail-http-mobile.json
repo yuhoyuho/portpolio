@@ -1,0 +1,6 @@
+{
+  "expectedStatus": 404,
+  "actualStatus": 500,
+  "detailHeadings": 0,
+  "emptyParamsError": true
+}

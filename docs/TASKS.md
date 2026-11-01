@@ -1,5 +1,23 @@
 # 작업 목록 및 잔여 조사
 
+## 현재 UI/UX 개선 결과 — 2026-11-01
+
+사용자 지정 프로젝트는 Murmur 하나다. [구현계획](PORTFOLIO_IMPLEMENTATION_PLAN.md)의 페이지 구현과 실제 정적 사이트 검증을 수행했다. [최종 보고서](visual-validation/2026-11-01-murmur/REPORT.md)가 이번 결과의 근거이며 아래 과거 Phase 기록의 차단 상태와 구별한다. 이전 프로젝트 자료와 기존 dirty 변경은 보존했다.
+
+- [x] P01 Notion 프로필·Murmur 상세에서 역할·기간·사례·검증 한계 정리.
+- [x] P02 홈/상세 디자인·콘텐츠·컴포넌트·검증 명세 갱신.
+- [x] P03 실제 Murmur 공개 콘텐츠1개 및 AI/Mobile 근거 연결.
+- [x] P04 대표 프로젝트 하나에 맞춘 홈·헤더 UI/UX 개선.
+- [x] P05 Murmur 상세·시스템 일러스트/도식·사례·검증/회고 완성. 실제 앱 캡처는 아래 후속 자산 항목.
+- [x] P06 경로별 메뉴·모바일·키보드·reduce/JS off/observer 실패 동작 검증.
+- [x] P07 실제 상세200/reload/왕복·unknown404·strict export·정적 사이트39 E2E/단위15·lint/typecheck 검증.
+- [ ] P08 도메인·canonical·sitemap·robots 공개 전환·공유용 래스터 OG 및 실호스트 검증. 이름/설명/페이지별 OG 텍스트/favicon은 구현됨.
+- [ ] 공개용 실제 Murmur 앱 화면2~3장. 이번 Simulator 상태는 테스트 입력·디버그 오버레이로 게시하지 않았고 현재는 시스템 일러스트 사용.
+- [ ] 실제 브라우저200% zoom·VoiceOver/TalkBack·Safari/Firefox·실기기. CSS 텍스트200%/Chromium 에뮬레이션 검사는 완료.
+- [ ] Lighthouse performance 점수·TBT·실사용 INP. 모바일CPU4x/Slow4G3회 lab LCP/CLS는 측정 완료.
+
+현재 로컬 포트폴리오의 필수 콘텐츠/build 차단과 P5-R01은 해소됐다. Murmur 서비스 자체의 실제 Provider 평가·운영 배포가 완료됐다는 의미는 아니다. 원격 배포는 실행하지 않았다.
+
 진척의 단일 기준은 [루트 TASKS.md](../TASKS.md)다. 이 파일은 잔여 질문·차단 항목·예정 작업을 관리한다.
 
 ## Phase 1 종료 (2026-10-24)
@@ -142,3 +160,31 @@ UI 구현 및 테스트 검증 증거는 [Phase 5 보고서](phase5-evidence/REP
 - [ ] Firefox/WebKit 실행 파일 준비 후 교차 엔진 검사. 현재 launch 실패·미검증, PASS 아님. VoiceOver/Safari·실제200%zoom·실기기·OS 탭복귀·느린 네트워크/승인 이미지 실패 보완.
 - [ ] production Lighthouse3회·번들/이미지/폰트/레이아웃·실제 도메인 canonical/OG/robots/sitemap. 현재 dev 표본을 최종 성능/SEO로 사용하지 않는다.
 - [ ] G-RELEASE·T0404·T0502~06·기존 전체 콘텐츠 의존 조건 유지. 호스트/basePath/HTTP404는 실환경에서 재검증하며 Phase8은 시작하지 않았다.
+
+
+## 실제 자료 수령 후 잔여 입력 — 2026-10-25
+
+- [x] 제공 Experience/Skills/FIVLO/Deokhugam/Findex를 사용자 진술과 미확인 필드로 정리, 제공 문구/명칭/링크의 명시적 공개 승인 기록. Experience1·Skills5분류만 승인 receipt로 부분 연결.
+- [ ] 이름/표기명·Hero/About 문구·기존 풀스택 경험 맥락·공개 연락 수단. 프로젝트 기반 경험과 회사 경력 관계를 자동 추정하지 않음.
+- [ ] 프로젝트별 Frontend/Backend/Database/Integration 실제 direct/shared/none·담당 설명, 제약/판단 주체/이유, 검증 방법/조건/관측/한계·회고. unknown을 none/notPerformed로 바꾸지 않음.
+- [ ] Findex 제공 GitHub URL 비로그인404: 정확한 주소/공개 여부 또는 링크 제외 확인.
+- [ ] FIVLO 수치 약10만건·47초→3.2초는 측정 자료 없음(사용자 확인)으로 공개 보류. 추가 근거가 없으면 숫자 성과 없이 상세를 완성할 공개 문구 확보.
+- [ ] T0203/T0205·실제 상세/P5-R01·T0404/export·전체Phase7/production 검증·G-RELEASE 차단 유지. Phase8 미착수. 자세한 장부: [CONTENT](content-intake/2026-10-25/CONTENT.md).
+
+
+## Hero/About/Contact 입력 반영 후 — 2026-10-25
+
+- [x] 표기명 이유호·제공 Hero/About·Contact 소개·GitHub·leeyuho123@naver.com 연결 및 검증. 앞 절의 해당 입력 대기는 당시 이력이다.
+- [ ] 프로젝트별 역할/실제 판단/검증 조건·한계/회고, Findex 링크 확인, FIVLO 수치 근거/보류 유지.
+- [ ] strict build는 프로젝트 부재1항목으로 BLOCKED. 실제 상세·P5-R01·Export/산출물·production 품질·전체Phase7/G-RELEASE·Phase8 조건 유지.
+
+## FIVLO 상세 콘텐츠 준비 후 잔여 항목 — 2026-10-25
+
+- [x] 기존 계약 확인·커밋 고정 코드 근거와 사용자 진술 분리·초안 작성·자동 테스트 실행.
+- [ ] 네 역할 영역 direct/shared/none와 설명·도입 결정 주체·실험 대상 Job 확인.
+- [ ] 제공 MySQL과 현재 PostgreSQL/PostGIS 차이, GitHub Actions 파일의 다른 위치/브랜치 확인.
+- [ ] 신규 설계·결과 요약·Trade-offs·실제 회고 확인 및 FIVLO 검토본 버전별 공개 승인.
+- [ ] 승인 후 기존 DTO/receipt/selector/UI로 연결, 실제 상세200/metadata/reload·홈 왕복·unknown404/P5-R01·strict Export 검증.
+- [ ] P5-R01 기대404/실제500 유지. 전체 E2E34 PASS/2 FAIL/기존2 SKIP. T0203/T0205·T0404·Phase7-B 전체·G-RELEASE BLOCKED 유지, Phase8 미착수.
+
+[초안](content-intake/2026-10-25/FIVLO.md) · [검증](content-intake/2026-10-25/FIVLO_VALIDATION.md).

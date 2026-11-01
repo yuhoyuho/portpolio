@@ -1,0 +1,9 @@
+{
+  "developmentErrors": [],
+  "releaseErrors": [
+    "projects: required"
+  ],
+  "params": [],
+  "publicProjects": [],
+  "draftOrMetricLeak": false
+}

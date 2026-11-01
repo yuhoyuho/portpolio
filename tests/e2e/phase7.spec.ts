@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { content } from '../../src/content/index';
+const emptySectionCount = (content.profile ? 0 : 3) + (content.experiences.length ? 0 : 1) + (content.projects.length ? 0 : 1) + (content.skills.length ? 0 : 1);
 const evidence = process.env.PHASE7_EVIDENCE_DIR ?? 'docs/phase7-evidence';
 const save = (name: string, value: unknown) => { mkdirSync(evidence, { recursive: true }); writeFileSync(`${evidence}/${name}.json`, JSON.stringify(value, null, 2)); };
 
@@ -8,7 +10,9 @@ test('Phase7 automated accessibility: landmarks, heading order, ARIA and keyboar
  await page.goto('/');
  await expect(page.getByRole('banner')).toHaveCount(1); await expect(page.getByRole('contentinfo')).toHaveCount(1);
  await expect(page.getByRole('main')).toHaveCount(1);
- expect(await page.locator('main h1,main h2,main h3').evaluateAll(ns => ns.map(n => n.tagName))).toEqual(['H1','H2','H2','H2','H2','H2']);
+ await expect(page.locator('main h1')).toHaveCount(1);await expect(page.locator('main h2')).toHaveCount(5);
+ const levels=await page.locator('main h1,main h2,main h3').evaluateAll(ns=>ns.map(n=>Number(n.tagName.slice(1))));
+ levels.forEach((level,i)=>{if(i)expect(level).toBeLessThanOrEqual(levels[i-1]+1);});
  const invalid = await page.locator('[aria-labelledby]').evaluateAll(ns => ns.filter(n => n.getAttribute('aria-labelledby')!.split(/\s+/).some(id => !document.getElementById(id))).map(n => n.outerHTML)); expect(invalid).toEqual([]);
  const mobile = page.viewportSize()!.width < 768;
  await expect(page.getByRole('navigation')).toHaveCount(mobile ? 0 : 1);
@@ -16,7 +20,7 @@ test('Phase7 automated accessibility: landmarks, heading order, ARIA and keyboar
  await page.keyboard.press('Tab'); await expect(page.locator('.home-link')).toBeFocused();
  const sequence: string[] = [];
  if(mobile){await page.keyboard.press('Tab');await expect(page.locator('summary')).toBeFocused();await page.keyboard.press('Enter');}
- for (const label of ['Home','About','Experience','Projects','Skills','Contact']) {await page.keyboard.press('Tab');sequence.push(await page.locator(':focus').innerText());expect(sequence.at(-1)).toBe(label);}
+ for (const label of ['Home','Projects','About','Experience','Skills','Contact']) {await page.keyboard.press('Tab');sequence.push(await page.locator(':focus').innerText());expect(sequence.at(-1)).toBe(label);}
  await page.keyboard.press('Shift+Tab'); await expect(page.locator(`${mobile?'.mobile-nav':'.desktop-nav'} a[href="/#skills"]`)).toBeFocused();
  if(mobile){await page.keyboard.press('Escape');await expect(page.locator('summary')).toBeFocused();}
  await page.getByRole('link',{name:'프로젝트 섹션으로'}).focus();await page.keyboard.press('Enter');await expect(page).toHaveURL(/#projects$/);
@@ -52,7 +56,7 @@ test('Phase7 320 through 1920 empty layout, clipping and native anchors',async({
  for(const width of [320,360,390,767,768,769,1023,1024,1025,1279,1280,1281,1440,1920]){
  await page.setViewportSize({width,height:900});await page.goto('/');
  const row=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,clipped:Array.from(document.querySelectorAll('main h1,main h2,.empty-state,main a')).filter(n=>(n.scrollWidth>n.clientWidth+1&&/hidden|clip/.test(getComputedStyle(n).overflowX))||(n.scrollHeight>n.clientHeight+1&&/hidden|clip/.test(getComputedStyle(n).overflowY))).map(n=>n.outerHTML)}));rows.push(row);expect(row.scroll).toBeLessThanOrEqual(width+1);expect(row.clipped).toEqual([]);
- await expect(page.locator('.empty-state')).toHaveCount(process.env.LOCAL_CONTENT_PREVIEW === '1' ? 6 : 0);await expect(page.locator('main')).not.toContainText(/TEST_FIXTURE_ONLY|TODO:|fixture@example/);await expect(page.locator('a[href^="/projects/"]')).toHaveCount(0);
+ await expect(page.locator('.empty-state')).toHaveCount(process.env.LOCAL_CONTENT_PREVIEW === '1' ? emptySectionCount : 0);await expect(page.locator('main')).not.toContainText(/TEST_FIXTURE_ONLY|TODO:|fixture@example/);await expect(page.locator('#projects a[href^="/projects/"]')).toHaveCount(1);
  await page.getByRole('link',{name:'프로젝트 섹션으로'}).click();const top=await page.locator('#projects').evaluate(n=>n.getBoundingClientRect().top);expect(top).toBeGreaterThanOrEqual(0);expect(top).toBeLessThan(800);await expect(page).toHaveURL(/#projects$/);await page.waitForTimeout(100);expect(await page.locator('#projects').evaluate(n=>n.getBoundingClientRect().top)).toBe(top);
  if([320,390,768,1440,1920].includes(width)){await page.goto('/');await page.screenshot({path:`${evidence}/home-${info.project.name}-${width}.png`,fullPage:true});}
  }
@@ -65,7 +69,7 @@ test('Phase7 development loading and metadata observation (not production perfor
  const response=await page.goto('/');await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(800);
  const observation=await page.evaluate(()=>({title:document.title,description:document.querySelector('meta[name=description]')?.getAttribute('content')??null,robots:document.querySelector('meta[name=robots]')?.getAttribute('content'),canonical:document.querySelector('link[rel=canonical]')?.getAttribute('href')??null,images:document.images.length,fonts:performance.getEntriesByType('resource').filter(e=>/\.(woff2?|ttf|otf)/.test(e.name)),resources:performance.getEntriesByType('resource').map(e=>{const r=e as PerformanceResourceTiming;return {name:r.name,type:r.initiatorType,transfer:r.transferSize,decoded:r.decodedBodySize};}),shifts:(window as unknown as {phase7Shifts:number[]}).phase7Shifts}));
  save(`loading-${info.project.name}`,{browser:browser.version(),status:response?.status(),viewport:page.viewportSize(),...observation,errors,failed});
- expect(response?.status()).toBe(200);expect(errors).toEqual([]);expect(failed).toEqual([]);expect(observation.title).toBe('Backend Developer');expect(observation.robots).toBe('noindex, nofollow');expect(observation.canonical).toBeNull();expect(observation.fonts).toEqual([]);expect(observation.images).toBe(0);
+ expect(response?.status()).toBe(200);expect(errors).toEqual([]);expect(failed).toEqual([]);expect(observation.title).toBe('이유호 | Backend Developer');expect(observation.robots).toBe('noindex, nofollow');expect(observation.canonical).toBeNull();expect(observation.fonts).toEqual([]);expect(observation.images).toBe(0);
 });
 
 test('Phase7 observer observe exception and no-JS native menu keyboard navigation',async({browser})=>{

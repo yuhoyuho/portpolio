@@ -1,0 +1,16 @@
+docs/CONTENT_SPEC.md: UTF8/newline/local links PASS
+TASKS.md: UTF8/newline/local links PASS
+docs/TASKS.md: UTF8/newline/local links PASS
+docs/PROGRESS.md: UTF8/newline/local links PASS
+docs/content-intake/2026-10-25/CONTENT.md: UTF8/newline/local links PASS
+docs/visual-validation/2026-10-25-content-intake/REPORT.md: UTF8/newline/local links PASS
+src/content/profile.ts: unchanged from HEAD PASS
+src/content/projects.ts: unchanged from HEAD PASS
+src/app/layout.tsx: unchanged from HEAD PASS
+src/app/projects/[slug]/page.tsx: unchanged from HEAD PASS
+src/lib/content/types.ts: unchanged from HEAD PASS
+src/lib/content/schema.ts: unchanged from HEAD PASS
+src/lib/content/validate.ts: unchanged from HEAD PASS
+next.config.ts: unchanged from HEAD PASS
+tests/e2e/phase5.spec.ts: unchanged from HEAD PASS
+T0701~05 task/acceptance/checkbox unchanged PASS

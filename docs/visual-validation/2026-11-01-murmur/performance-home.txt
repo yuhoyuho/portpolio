@@ -1,0 +1,356 @@
+RUN 1
+The performance trace has been stopped.
+Emulating network conditions: Slow 4G
+Default navigation timeout set to 100000 ms
+Emulating viewport: {"deviceScaleFactor":1,"isMobile":true,"hasTouch":true,"isLandscape":false,"width":390,"height":844}
+Emulating CPU throttling: 4x slowdown
+## Summary of Performance trace findings:
+URL: http://127.0.0.1:3000/
+Trace bounds: {min: 76068435439µs, max: 76075743400µs}
+CPU throttling: 4x
+Network throttling: Slow 4G
+
+# Available insight sets
+
+The following is a list of insight sets. An insight set covers a specific part of the trace, split by navigations. The insights within each insight set are specific to that part of the trace. Be sure to consider the insight set id and bounds when calling functions. If no specific insight set or navigation is mentioned, assume the user is referring to the first one.
+
+## insight set id: NAVIGATION_0
+
+URL: http://127.0.0.1:3000/
+Bounds: {min: 76068438153µs, max: 76075743400µs}
+Metrics (lab / observed):
+  - LCP: 1813 ms, event: (eventKey: r-6498, ts: 76070250770), nodeId: 11
+  - LCP breakdown:
+    - TTFB: 10 ms, bounds: {min: 76068438153µs, max: 76068448560.99998µs}
+    - Render delay: 1,802 ms, bounds: {min: 76068448560.99998µs, max: 76070250770µs}
+  - CLS: 0.00
+Metrics (field / real users): n/a – no data for this page in CrUX
+Available insights:
+  - insight name: RenderBlocking
+    description: Requests are blocking the page’s initial render, which may delay LCP. [Deferring or inlining](https://developer.chrome.com/docs/performance/insights/render-blocking) can move these network requests out of the critical path.
+    relevant trace bounds: {min: 76069056780µs, max: 76069914482µs}
+    estimated metric savings: FCP 527 ms, LCP 527 ms
+    example question: Show me the most impactful render-blocking requests that I should focus on
+    example question: How can I reduce the number of render-blocking requests?
+  - insight name: LCPBreakdown
+    description: Each [subpart has specific improvement strategies](https://developer.chrome.com/docs/performance/insights/lcp-breakdown). Ideally, most of the LCP time should be spent on loading the resources, not within delays.
+    relevant trace bounds: {min: 76068438153µs, max: 76070250770µs}
+    example question: Help me optimize my LCP score
+    example question: Which LCP subpart was most problematic?
+    example question: What can I do to reduce the LCP time for this page load?
+  - insight name: NetworkDependencyTree
+    description: [Avoid chaining critical requests](https://developer.chrome.com/docs/performance/insights/network-dependency-tree) by reducing the length of chains, reducing the download size of resources, or deferring the download of unnecessary resources to improve page load
+    relevant trace bounds: {min: 76068438505µs, max: 76069914482µs}
+    example question: How do I optimize my network dependency tree?
+  - insight name: DOMSize
+    description: A large DOM can increase the duration of style calculations and layout reflows, impacting page responsiveness. A large DOM will also increase memory usage. [Learn how to avoid an excessive DOM size](https://developer.chrome.com/docs/performance/insights/dom-size).
+    relevant trace bounds: {min: 76069969630µs, max: 76070177485µs}
+    example question: How can I reduce the size of my DOM?
+  - insight name: ForcedReflow
+    description: A forced reflow occurs when JavaScript queries geometric properties (such as `offsetWidth`) after styles have been invalidated by a change to the DOM state. This can result in poor performance. Learn more about [forced reflows](https://developer.chrome.com/docs/performance/insights/forced-reflow) and possible mitigations.
+    relevant trace bounds: {min: 76068438153µs, max: 76075743400µs}
+    example question: How can I avoid forced reflows and layout thrashing?
+    example question: What is forced reflow and why is it problematic?
+  - insight name: LegacyJavaScript
+    description: Polyfills and transforms enable older browsers to use new JavaScript features. However, many aren’t necessary for modern browsers. Consider modifying your JavaScript build process to not transpile [Baseline](https://web.dev/articles/baseline-and-polyfills) features, unless you know you must support older browsers. [Learn why most sites can deploy ES6+ code without transpiling](https://developer.chrome.com/docs/performance/insights/legacy-javascript).
+    relevant trace bounds: {min: 76069058458µs, max: 76070544205µs}
+    estimated metric savings: FCP 0 ms, LCP 0 ms
+    estimated wasted bytes: 13.8 kB
+    example question: Is my site polyfilling modern JavaScript features?
+    example question: How can I reduce the amount of legacy JavaScript on my page?
+
+## Details on call tree & network request formats:
+Information on performance traces may contain main thread activity represented as call frames and network requests.
+
+Each call frame is presented in the following format:
+
+'id;eventKey;name;duration;selfTime;urlIndex;childRange;[line];[column];[S]'
+
+Key definitions:
+
+* id: A unique numerical identifier for the call frame. Never mention this id in the output to the user.
+* eventKey: String that uniquely identifies this event in the flame chart.
+* name: A concise string describing the call frame (e.g., 'Evaluate Script', 'render', 'fetchData').
+* duration: The total execution time of the call frame, including its children.
+* selfTime: The time spent directly within the call frame, excluding its children's execution.
+* urlIndex: Index referencing the "All URLs" list. Empty if no specific script URL is associated.
+* childRange: Specifies the direct children of this node using their IDs. If empty ('' or 'S' at the end), the node has no children. If a single number (e.g., '4'), the node has one child with that ID. If in the format 'firstId-lastId' (e.g., '4-5'), it indicates a consecutive range of child IDs from 'firstId' to 'lastId', inclusive.
+* line: An optional field for a call frame's line number. This is where the function is defined.
+* column: An optional field for a call frame's column number. This is where the function is defined.
+* S: _Optional_. The letter 'S' terminates the line if that call frame was selected by the user.
+
+Example Call Tree:
+
+1;r-123;main;500;100;0;1;;
+2;r-124;update;200;50;;3;0;1;
+3;p-49575-15428179-2834-374;animate;150;20;0;4-5;0;1;S
+4;p-49575-15428179-3505-1162;calculatePosition;80;80;0;1;;
+5;p-49575-15428179-5391-2767;applyStyles;50;50;0;1;;
+
+
+Network requests are formatted like this:
+`urlIndex;eventKey;queuedTime;requestSentTime;downloadCompleteTime;processingCompleteTime;totalDuration;downloadDuration;mainThreadProcessingDuration;statusCode;mimeType;priority;initialPriority;finalPriority;renderBlocking;protocol;fromServiceWorker;initiators;redirects:[[redirectUrlIndex|startTime|duration]];responseHeaders:[header1Value|header2Value|...]`
+
+- `urlIndex`: Numerical index for the request's URL, referencing the "All URLs" list.
+- `eventKey`: String that uniquely identifies this request's trace event.
+Timings (all in milliseconds, relative to navigation start):
+- `queuedTime`: When the request was queued.
+- `requestSentTime`: When the request was sent.
+- `downloadCompleteTime`: When the download completed.
+- `processingCompleteTime`: When main thread processing finished.
+Durations (all in milliseconds):
+- `totalDuration`: Total time from the request being queued until its main thread processing completed.
+- `downloadDuration`: Time spent actively downloading the resource.
+- `mainThreadProcessingDuration`: Time spent on the main thread after the download completed.
+- `statusCode`: The HTTP status code of the response (e.g., 200, 404).
+- `mimeType`: The MIME type of the resource (e.g., "text/html", "application/javascript").
+- `priority`: The final network request priority (e.g., "VeryHigh", "Low").
+- `initialPriority`: The initial network request priority.
+- `finalPriority`: The final network request priority (redundant if `priority` is always final, but kept for clarity if `initialPriority` and `priority` differ).
+- `renderBlocking`: 't' if the request was render-blocking, 'f' otherwise.
+- `protocol`: The network protocol used (e.g., "h2", "http/1.1").
+- `fromServiceWorker`: 't' if the request was served from a service worker, 'f' otherwise.
+- `initiators`: A list (separated by ,) of URL indices for the initiator chain of this request. Listed in order starting from the root request to the request that directly loaded this one. This represents the network dependencies necessary to load this request. If there is no initiator, this is empty.
+- `redirects`: A comma-separated list of redirects, enclosed in square brackets. Each redirect is formatted as
+`[redirectUrlIndex|startTime|duration]`, where: `redirectUrlIndex`: Numerical index for the redirect's URL. `startTime`: The start time of the redirect in milliseconds, relative to navigation start. `duration`: The duration of the redirect in milliseconds.
+- `responseHeaders`: A list (separated by '|') of values for specific, pre-defined response headers, enclosed in square brackets.
+The order of headers corresponds to an internal fixed list. If a header is not present, its value will be empty.
+
+
+RUN 2
+The performance trace has been stopped.
+Emulating network conditions: Slow 4G
+Default navigation timeout set to 100000 ms
+Emulating viewport: {"deviceScaleFactor":1,"isMobile":true,"hasTouch":true,"isLandscape":false,"width":390,"height":844}
+Emulating CPU throttling: 4x slowdown
+## Summary of Performance trace findings:
+URL: http://127.0.0.1:3000/
+Trace bounds: {min: 76090140887µs, max: 76097467148µs}
+CPU throttling: 4x
+Network throttling: Slow 4G
+
+# Available insight sets
+
+The following is a list of insight sets. An insight set covers a specific part of the trace, split by navigations. The insights within each insight set are specific to that part of the trace. Be sure to consider the insight set id and bounds when calling functions. If no specific insight set or navigation is mentioned, assume the user is referring to the first one.
+
+## insight set id: NAVIGATION_0
+
+URL: http://127.0.0.1:3000/
+Bounds: {min: 76090142389µs, max: 76097467148µs}
+Metrics (lab / observed):
+  - LCP: 1992 ms, event: (eventKey: r-6872, ts: 76092133917), nodeId: 13
+  - LCP breakdown:
+    - TTFB: 6 ms, bounds: {min: 76090142389µs, max: 76090148579µs}
+    - Render delay: 1,985 ms, bounds: {min: 76090148579µs, max: 76092133917µs}
+  - CLS: 0.00
+Metrics (field / real users): n/a – no data for this page in CrUX
+Available insights:
+  - insight name: RenderBlocking
+    description: Requests are blocking the page’s initial render, which may delay LCP. [Deferring or inlining](https://developer.chrome.com/docs/performance/insights/render-blocking) can move these network requests out of the critical path.
+    relevant trace bounds: {min: 76090744773µs, max: 76091626298µs}
+    estimated metric savings: FCP 555 ms, LCP 555 ms
+    example question: Show me the most impactful render-blocking requests that I should focus on
+    example question: How can I reduce the number of render-blocking requests?
+  - insight name: LCPBreakdown
+    description: Each [subpart has specific improvement strategies](https://developer.chrome.com/docs/performance/insights/lcp-breakdown). Ideally, most of the LCP time should be spent on loading the resources, not within delays.
+    relevant trace bounds: {min: 76090142389µs, max: 76092133917µs}
+    example question: Help me optimize my LCP score
+    example question: Which LCP subpart was most problematic?
+    example question: What can I do to reduce the LCP time for this page load?
+  - insight name: NetworkDependencyTree
+    description: [Avoid chaining critical requests](https://developer.chrome.com/docs/performance/insights/network-dependency-tree) by reducing the length of chains, reducing the download size of resources, or deferring the download of unnecessary resources to improve page load
+    relevant trace bounds: {min: 76090142714µs, max: 76091626298µs}
+    example question: How do I optimize my network dependency tree?
+  - insight name: DOMSize
+    description: A large DOM can increase the duration of style calculations and layout reflows, impacting page responsiveness. A large DOM will also increase memory usage. [Learn how to avoid an excessive DOM size](https://developer.chrome.com/docs/performance/insights/dom-size).
+    relevant trace bounds: {min: 76091716816µs, max: 76092032953µs}
+    example question: How can I reduce the size of my DOM?
+  - insight name: ForcedReflow
+    description: A forced reflow occurs when JavaScript queries geometric properties (such as `offsetWidth`) after styles have been invalidated by a change to the DOM state. This can result in poor performance. Learn more about [forced reflows](https://developer.chrome.com/docs/performance/insights/forced-reflow) and possible mitigations.
+    relevant trace bounds: {min: 76090142389µs, max: 76097467148µs}
+    example question: How can I avoid forced reflows and layout thrashing?
+    example question: What is forced reflow and why is it problematic?
+  - insight name: LegacyJavaScript
+    description: Polyfills and transforms enable older browsers to use new JavaScript features. However, many aren’t necessary for modern browsers. Consider modifying your JavaScript build process to not transpile [Baseline](https://web.dev/articles/baseline-and-polyfills) features, unless you know you must support older browsers. [Learn why most sites can deploy ES6+ code without transpiling](https://developer.chrome.com/docs/performance/insights/legacy-javascript).
+    relevant trace bounds: {min: 76090746024µs, max: 76092235425µs}
+    estimated metric savings: FCP 0 ms, LCP 0 ms
+    estimated wasted bytes: 13.8 kB
+    example question: Is my site polyfilling modern JavaScript features?
+    example question: How can I reduce the amount of legacy JavaScript on my page?
+
+## Details on call tree & network request formats:
+Information on performance traces may contain main thread activity represented as call frames and network requests.
+
+Each call frame is presented in the following format:
+
+'id;eventKey;name;duration;selfTime;urlIndex;childRange;[line];[column];[S]'
+
+Key definitions:
+
+* id: A unique numerical identifier for the call frame. Never mention this id in the output to the user.
+* eventKey: String that uniquely identifies this event in the flame chart.
+* name: A concise string describing the call frame (e.g., 'Evaluate Script', 'render', 'fetchData').
+* duration: The total execution time of the call frame, including its children.
+* selfTime: The time spent directly within the call frame, excluding its children's execution.
+* urlIndex: Index referencing the "All URLs" list. Empty if no specific script URL is associated.
+* childRange: Specifies the direct children of this node using their IDs. If empty ('' or 'S' at the end), the node has no children. If a single number (e.g., '4'), the node has one child with that ID. If in the format 'firstId-lastId' (e.g., '4-5'), it indicates a consecutive range of child IDs from 'firstId' to 'lastId', inclusive.
+* line: An optional field for a call frame's line number. This is where the function is defined.
+* column: An optional field for a call frame's column number. This is where the function is defined.
+* S: _Optional_. The letter 'S' terminates the line if that call frame was selected by the user.
+
+Example Call Tree:
+
+1;r-123;main;500;100;0;1;;
+2;r-124;update;200;50;;3;0;1;
+3;p-49575-15428179-2834-374;animate;150;20;0;4-5;0;1;S
+4;p-49575-15428179-3505-1162;calculatePosition;80;80;0;1;;
+5;p-49575-15428179-5391-2767;applyStyles;50;50;0;1;;
+
+
+Network requests are formatted like this:
+`urlIndex;eventKey;queuedTime;requestSentTime;downloadCompleteTime;processingCompleteTime;totalDuration;downloadDuration;mainThreadProcessingDuration;statusCode;mimeType;priority;initialPriority;finalPriority;renderBlocking;protocol;fromServiceWorker;initiators;redirects:[[redirectUrlIndex|startTime|duration]];responseHeaders:[header1Value|header2Value|...]`
+
+- `urlIndex`: Numerical index for the request's URL, referencing the "All URLs" list.
+- `eventKey`: String that uniquely identifies this request's trace event.
+Timings (all in milliseconds, relative to navigation start):
+- `queuedTime`: When the request was queued.
+- `requestSentTime`: When the request was sent.
+- `downloadCompleteTime`: When the download completed.
+- `processingCompleteTime`: When main thread processing finished.
+Durations (all in milliseconds):
+- `totalDuration`: Total time from the request being queued until its main thread processing completed.
+- `downloadDuration`: Time spent actively downloading the resource.
+- `mainThreadProcessingDuration`: Time spent on the main thread after the download completed.
+- `statusCode`: The HTTP status code of the response (e.g., 200, 404).
+- `mimeType`: The MIME type of the resource (e.g., "text/html", "application/javascript").
+- `priority`: The final network request priority (e.g., "VeryHigh", "Low").
+- `initialPriority`: The initial network request priority.
+- `finalPriority`: The final network request priority (redundant if `priority` is always final, but kept for clarity if `initialPriority` and `priority` differ).
+- `renderBlocking`: 't' if the request was render-blocking, 'f' otherwise.
+- `protocol`: The network protocol used (e.g., "h2", "http/1.1").
+- `fromServiceWorker`: 't' if the request was served from a service worker, 'f' otherwise.
+- `initiators`: A list (separated by ,) of URL indices for the initiator chain of this request. Listed in order starting from the root request to the request that directly loaded this one. This represents the network dependencies necessary to load this request. If there is no initiator, this is empty.
+- `redirects`: A comma-separated list of redirects, enclosed in square brackets. Each redirect is formatted as
+`[redirectUrlIndex|startTime|duration]`, where: `redirectUrlIndex`: Numerical index for the redirect's URL. `startTime`: The start time of the redirect in milliseconds, relative to navigation start. `duration`: The duration of the redirect in milliseconds.
+- `responseHeaders`: A list (separated by '|') of values for specific, pre-defined response headers, enclosed in square brackets.
+The order of headers corresponds to an internal fixed list. If a header is not present, its value will be empty.
+
+
+RUN 3
+The performance trace has been stopped.
+Emulating network conditions: Slow 4G
+Default navigation timeout set to 100000 ms
+Emulating viewport: {"deviceScaleFactor":1,"isMobile":true,"hasTouch":true,"isLandscape":false,"width":390,"height":844}
+Emulating CPU throttling: 4x slowdown
+## Summary of Performance trace findings:
+URL: http://127.0.0.1:3000/
+Trace bounds: {min: 76105768142µs, max: 76112967931µs}
+CPU throttling: 4x
+Network throttling: Slow 4G
+
+# Available insight sets
+
+The following is a list of insight sets. An insight set covers a specific part of the trace, split by navigations. The insights within each insight set are specific to that part of the trace. Be sure to consider the insight set id and bounds when calling functions. If no specific insight set or navigation is mentioned, assume the user is referring to the first one.
+
+## insight set id: NAVIGATION_0
+
+URL: http://127.0.0.1:3000/
+Bounds: {min: 76105769618µs, max: 76112967931µs}
+Metrics (lab / observed):
+  - LCP: 1681 ms, event: (eventKey: r-6182, ts: 76107450456), nodeId: 13
+  - LCP breakdown:
+    - TTFB: 2 ms, bounds: {min: 76105769618µs, max: 76105771402µs}
+    - Render delay: 1,679 ms, bounds: {min: 76105771402µs, max: 76107450456µs}
+  - CLS: 0.00
+Metrics (field / real users): n/a – no data for this page in CrUX
+Available insights:
+  - insight name: RenderBlocking
+    description: Requests are blocking the page’s initial render, which may delay LCP. [Deferring or inlining](https://developer.chrome.com/docs/performance/insights/render-blocking) can move these network requests out of the critical path.
+    relevant trace bounds: {min: 76106360083µs, max: 76107236431µs}
+    estimated metric savings: FCP 565 ms, LCP 565 ms
+    example question: Show me the most impactful render-blocking requests that I should focus on
+    example question: How can I reduce the number of render-blocking requests?
+  - insight name: LCPBreakdown
+    description: Each [subpart has specific improvement strategies](https://developer.chrome.com/docs/performance/insights/lcp-breakdown). Ideally, most of the LCP time should be spent on loading the resources, not within delays.
+    relevant trace bounds: {min: 76105769618µs, max: 76107450456µs}
+    example question: Help me optimize my LCP score
+    example question: Which LCP subpart was most problematic?
+    example question: What can I do to reduce the LCP time for this page load?
+  - insight name: NetworkDependencyTree
+    description: [Avoid chaining critical requests](https://developer.chrome.com/docs/performance/insights/network-dependency-tree) by reducing the length of chains, reducing the download size of resources, or deferring the download of unnecessary resources to improve page load
+    relevant trace bounds: {min: 76105769797µs, max: 76107236431µs}
+    example question: How do I optimize my network dependency tree?
+  - insight name: DOMSize
+    description: A large DOM can increase the duration of style calculations and layout reflows, impacting page responsiveness. A large DOM will also increase memory usage. [Learn how to avoid an excessive DOM size](https://developer.chrome.com/docs/performance/insights/dom-size).
+    relevant trace bounds: {min: 76107276937µs, max: 76107396640µs}
+    example question: How can I reduce the size of my DOM?
+  - insight name: ForcedReflow
+    description: A forced reflow occurs when JavaScript queries geometric properties (such as `offsetWidth`) after styles have been invalidated by a change to the DOM state. This can result in poor performance. Learn more about [forced reflows](https://developer.chrome.com/docs/performance/insights/forced-reflow) and possible mitigations.
+    relevant trace bounds: {min: 76105769618µs, max: 76112967931µs}
+    example question: How can I avoid forced reflows and layout thrashing?
+    example question: What is forced reflow and why is it problematic?
+  - insight name: LegacyJavaScript
+    description: Polyfills and transforms enable older browsers to use new JavaScript features. However, many aren’t necessary for modern browsers. Consider modifying your JavaScript build process to not transpile [Baseline](https://web.dev/articles/baseline-and-polyfills) features, unless you know you must support older browsers. [Learn why most sites can deploy ES6+ code without transpiling](https://developer.chrome.com/docs/performance/insights/legacy-javascript).
+    relevant trace bounds: {min: 76106360887µs, max: 76107851491µs}
+    estimated metric savings: FCP 0 ms, LCP 0 ms
+    estimated wasted bytes: 13.8 kB
+    example question: Is my site polyfilling modern JavaScript features?
+    example question: How can I reduce the amount of legacy JavaScript on my page?
+
+## Details on call tree & network request formats:
+Information on performance traces may contain main thread activity represented as call frames and network requests.
+
+Each call frame is presented in the following format:
+
+'id;eventKey;name;duration;selfTime;urlIndex;childRange;[line];[column];[S]'
+
+Key definitions:
+
+* id: A unique numerical identifier for the call frame. Never mention this id in the output to the user.
+* eventKey: String that uniquely identifies this event in the flame chart.
+* name: A concise string describing the call frame (e.g., 'Evaluate Script', 'render', 'fetchData').
+* duration: The total execution time of the call frame, including its children.
+* selfTime: The time spent directly within the call frame, excluding its children's execution.
+* urlIndex: Index referencing the "All URLs" list. Empty if no specific script URL is associated.
+* childRange: Specifies the direct children of this node using their IDs. If empty ('' or 'S' at the end), the node has no children. If a single number (e.g., '4'), the node has one child with that ID. If in the format 'firstId-lastId' (e.g., '4-5'), it indicates a consecutive range of child IDs from 'firstId' to 'lastId', inclusive.
+* line: An optional field for a call frame's line number. This is where the function is defined.
+* column: An optional field for a call frame's column number. This is where the function is defined.
+* S: _Optional_. The letter 'S' terminates the line if that call frame was selected by the user.
+
+Example Call Tree:
+
+1;r-123;main;500;100;0;1;;
+2;r-124;update;200;50;;3;0;1;
+3;p-49575-15428179-2834-374;animate;150;20;0;4-5;0;1;S
+4;p-49575-15428179-3505-1162;calculatePosition;80;80;0;1;;
+5;p-49575-15428179-5391-2767;applyStyles;50;50;0;1;;
+
+
+Network requests are formatted like this:
+`urlIndex;eventKey;queuedTime;requestSentTime;downloadCompleteTime;processingCompleteTime;totalDuration;downloadDuration;mainThreadProcessingDuration;statusCode;mimeType;priority;initialPriority;finalPriority;renderBlocking;protocol;fromServiceWorker;initiators;redirects:[[redirectUrlIndex|startTime|duration]];responseHeaders:[header1Value|header2Value|...]`
+
+- `urlIndex`: Numerical index for the request's URL, referencing the "All URLs" list.
+- `eventKey`: String that uniquely identifies this request's trace event.
+Timings (all in milliseconds, relative to navigation start):
+- `queuedTime`: When the request was queued.
+- `requestSentTime`: When the request was sent.
+- `downloadCompleteTime`: When the download completed.
+- `processingCompleteTime`: When main thread processing finished.
+Durations (all in milliseconds):
+- `totalDuration`: Total time from the request being queued until its main thread processing completed.
+- `downloadDuration`: Time spent actively downloading the resource.
+- `mainThreadProcessingDuration`: Time spent on the main thread after the download completed.
+- `statusCode`: The HTTP status code of the response (e.g., 200, 404).
+- `mimeType`: The MIME type of the resource (e.g., "text/html", "application/javascript").
+- `priority`: The final network request priority (e.g., "VeryHigh", "Low").
+- `initialPriority`: The initial network request priority.
+- `finalPriority`: The final network request priority (redundant if `priority` is always final, but kept for clarity if `initialPriority` and `priority` differ).
+- `renderBlocking`: 't' if the request was render-blocking, 'f' otherwise.
+- `protocol`: The network protocol used (e.g., "h2", "http/1.1").
+- `fromServiceWorker`: 't' if the request was served from a service worker, 'f' otherwise.
+- `initiators`: A list (separated by ,) of URL indices for the initiator chain of this request. Listed in order starting from the root request to the request that directly loaded this one. This represents the network dependencies necessary to load this request. If there is no initiator, this is empty.
+- `redirects`: A comma-separated list of redirects, enclosed in square brackets. Each redirect is formatted as
+`[redirectUrlIndex|startTime|duration]`, where: `redirectUrlIndex`: Numerical index for the redirect's URL. `startTime`: The start time of the redirect in milliseconds, relative to navigation start. `duration`: The duration of the redirect in milliseconds.
+- `responseHeaders`: A list (separated by '|') of values for specific, pre-defined response headers, enclosed in square brackets.
+The order of headers corresponds to an internal fixed list. If a header is not present, its value will be empty.
+

@@ -1,0 +1,46 @@
+
+> developer-portfolio@0.1.0 test
+> node --experimental-strip-types --test tests/*.test.ts
+
+✔ empty development is valid, release is blocked, no fake static params (1.39575ms)
+✔ approved notPerformed and absent optional fields pass (1.651292ms)
+✔ changed values invalidate approval (0.375292ms)
+✔ missing field approval/evidence rejected (0.42925ms)
+✔ unknown roles, unsafe links, private keys, TODO and incomplete metrics rejected (2.082458ms)
+✔ duplicate slugs and invalid references rejected (0.620167ms)
+✔ runtime shape rejects pending editorial records and arbitrary extra data (0.557083ms)
+✔ malformed required blocks do not crash validator (0.236916ms)
+✖ fixture route params and cards share the validated project source for 1/3 records (5.7395ms)
+✔ empty-collection allowance never disables field approval checks or selector rejection (1.300208ms)
+✔ review and withheld editorial states never become public routes (0.283458ms)
+✔ invalid public slugs cannot generate params (3.339958ms)
+✔ approved profile, experience and skills validate while incomplete projects remain blocked (1.202792ms)
+✔ public contact uses the supplied address and optional intro still requires field approval (0.549292ms)
+✔ actual empty route functions return no params and emit notFound before rendering (271.217125ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 14
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 363.082875
+
+✖ failing tests:
+
+test at tests/content.test.ts:28:1
+✖ fixture route params and cards share the validated project source for 1/3 records (5.7395ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(validateContent(data).length > 0)
+  
+      at TestContext.<anonymous> (file:///Users/lyh/Desktop/portpolio/tests/content.test.ts:42:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

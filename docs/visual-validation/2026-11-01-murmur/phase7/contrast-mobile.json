@@ -1,0 +1,803 @@
+{
+  "rows": [
+    {
+      "text": "y.이유호",
+      "state": "default",
+      "fg": "rgb(32, 41, 32)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 85.53125,
+      "height": 44,
+      "outline": "none",
+      "ratio": 13.712453827554679
+    },
+    {
+      "text": "y.이유호",
+      "state": "hover",
+      "fg": "rgb(32, 67, 40)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 85.53125,
+      "height": 44,
+      "outline": "none",
+      "ratio": 10.127015374513007
+    },
+    {
+      "text": "y.이유호",
+      "state": "focus",
+      "fg": "rgb(32, 41, 32)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 85.53125,
+      "height": 44,
+      "outline": "solid",
+      "ratio": 13.712453827554679
+    },
+    {
+      "text": "y.이유호",
+      "state": "active",
+      "fg": "rgb(32, 67, 40)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 85.53125,
+      "height": 44,
+      "outline": "none",
+      "ratio": 10.127015374513007
+    },
+    {
+      "text": "메뉴",
+      "state": "default",
+      "fg": "rgb(32, 41, 32)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 60,
+      "height": 44,
+      "outline": "none",
+      "ratio": 13.712453827554679
+    },
+    {
+      "text": "메뉴",
+      "state": "hover",
+      "fg": "rgb(32, 41, 32)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 60,
+      "height": 44,
+      "outline": "none",
+      "ratio": 13.712453827554679
+    },
+    {
+      "text": "메뉴",
+      "state": "focus",
+      "fg": "rgb(32, 41, 32)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 60,
+      "height": 44,
+      "outline": "solid",
+      "ratio": 13.712453827554679
+    },
+    {
+      "text": "메뉴",
+      "state": "active",
+      "fg": "rgb(32, 67, 40)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 60,
+      "height": 44,
+      "outline": "none",
+      "ratio": 10.127015374513007
+    },
+    {
+      "text": "Home",
+      "state": "default",
+      "fg": "rgb(49, 94, 58)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 44,
+      "height": 44,
+      "outline": "none",
+      "ratio": 6.87125654193604
+    },
+    {
+      "text": "Home",
+      "state": "hover",
+      "fg": "rgb(49, 94, 58)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 44,
+      "height": 44,
+      "outline": "none",
+      "ratio": 6.87125654193604
+    },
+    {
+      "text": "Home",
+      "state": "focus",
+      "fg": "rgb(49, 94, 58)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 44,
+      "height": 44,
+      "outline": "solid",
+      "ratio": 6.87125654193604
+    },
+    {
+      "text": "Home",
+      "state": "active",
+      "fg": "rgb(49, 94, 58)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 44,
+      "height": 44,
+      "outline": "none",
+      "ratio": 6.87125654193604
+    },
+    {
+      "text": "Projects",
+      "state": "default",
+      "fg": "rgb(32, 41, 32)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 54.265625,
+      "height": 44,
+      "outline": "none",
+      "ratio": 13.712453827554679
+    },
+    {
+      "text": "Projects",
+      "state": "hover",
+      "fg": "rgb(32, 67, 40)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 54.265625,
+      "height": 44,
+      "outline": "none",
+      "ratio": 10.127015374513007
+    },
+    {
+      "text": "Projects",
+      "state": "focus",
+      "fg": "rgb(32, 41, 32)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 54.265625,
+      "height": 44,
+      "outline": "solid",
+      "ratio": 13.712453827554679
+    },
+    {
+      "text": "Projects",
+      "state": "active",
+      "fg": "rgb(32, 67, 40)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 54.265625,
+      "height": 44,
+      "outline": "none",
+      "ratio": 10.127015374513007
+    },
+    {
+      "text": "About",
+      "state": "default",
+      "fg": "rgb(32, 41, 32)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 44,
+      "height": 44,
+      "outline": "none",
+      "ratio": 13.712453827554679
+    },
+    {
+      "text": "About",
+      "state": "hover",
+      "fg": "rgb(32, 67, 40)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 44,
+      "height": 44,
+      "outline": "none",
+      "ratio": 10.127015374513007
+    },
+    {
+      "text": "About",
+      "state": "focus",
+      "fg": "rgb(32, 41, 32)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 44,
+      "height": 44,
+      "outline": "solid",
+      "ratio": 13.712453827554679
+    },
+    {
+      "text": "About",
+      "state": "active",
+      "fg": "rgb(32, 67, 40)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 44,
+      "height": 44,
+      "outline": "none",
+      "ratio": 10.127015374513007
+    },
+    {
+      "text": "Experience",
+      "state": "default",
+      "fg": "rgb(32, 41, 32)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 73.25,
+      "height": 44,
+      "outline": "none",
+      "ratio": 13.712453827554679
+    },
+    {
+      "text": "Experience",
+      "state": "hover",
+      "fg": "rgb(32, 67, 40)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 73.25,
+      "height": 44,
+      "outline": "none",
+      "ratio": 10.127015374513007
+    },
+    {
+      "text": "Experience",
+      "state": "focus",
+      "fg": "rgb(32, 41, 32)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 73.25,
+      "height": 44,
+      "outline": "solid",
+      "ratio": 13.712453827554679
+    },
+    {
+      "text": "Experience",
+      "state": "active",
+      "fg": "rgb(32, 67, 40)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 73.25,
+      "height": 44,
+      "outline": "none",
+      "ratio": 10.127015374513007
+    },
+    {
+      "text": "Skills",
+      "state": "default",
+      "fg": "rgb(32, 41, 32)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 44,
+      "height": 44,
+      "outline": "none",
+      "ratio": 13.712453827554679
+    },
+    {
+      "text": "Skills",
+      "state": "hover",
+      "fg": "rgb(32, 67, 40)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 44,
+      "height": 44,
+      "outline": "none",
+      "ratio": 10.127015374513007
+    },
+    {
+      "text": "Skills",
+      "state": "focus",
+      "fg": "rgb(32, 41, 32)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 44,
+      "height": 44,
+      "outline": "solid",
+      "ratio": 13.712453827554679
+    },
+    {
+      "text": "Skills",
+      "state": "active",
+      "fg": "rgb(32, 67, 40)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 44,
+      "height": 44,
+      "outline": "none",
+      "ratio": 10.127015374513007
+    },
+    {
+      "text": "Contact",
+      "state": "default",
+      "fg": "rgb(32, 41, 32)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 52.484375,
+      "height": 44,
+      "outline": "none",
+      "ratio": 13.712453827554679
+    },
+    {
+      "text": "Contact",
+      "state": "hover",
+      "fg": "rgb(32, 67, 40)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 52.484375,
+      "height": 44,
+      "outline": "none",
+      "ratio": 10.127015374513007
+    },
+    {
+      "text": "Contact",
+      "state": "focus",
+      "fg": "rgb(32, 41, 32)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 52.484375,
+      "height": 44,
+      "outline": "solid",
+      "ratio": 13.712453827554679
+    },
+    {
+      "text": "Contact",
+      "state": "active",
+      "fg": "rgb(32, 67, 40)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 52.484375,
+      "height": 44,
+      "outline": "none",
+      "ratio": 10.127015374513007
+    },
+    {
+      "text": "프로젝트 섹션으로",
+      "state": "default",
+      "fg": "rgb(24, 36, 30)",
+      "bg": "rgb(196, 232, 160)",
+      "width": 118.234375,
+      "height": 48,
+      "outline": "none",
+      "ratio": 11.754322543331643
+    },
+    {
+      "text": "프로젝트 섹션으로",
+      "state": "hover",
+      "fg": "rgb(24, 36, 30)",
+      "bg": "rgb(222, 244, 196)",
+      "width": 118.234375,
+      "height": 48,
+      "outline": "none",
+      "ratio": 13.62150251269044
+    },
+    {
+      "text": "프로젝트 섹션으로",
+      "state": "focus",
+      "fg": "rgb(24, 36, 30)",
+      "bg": "rgb(196, 232, 160)",
+      "width": 118.234375,
+      "height": 48,
+      "outline": "solid",
+      "ratio": 11.754322543331643
+    },
+    {
+      "text": "프로젝트 섹션으로",
+      "state": "active",
+      "fg": "rgb(24, 36, 30)",
+      "bg": "rgb(222, 244, 196)",
+      "width": 118.234375,
+      "height": 48,
+      "outline": "none",
+      "ratio": 13.62150251269044
+    },
+    {
+      "text": "연락 섹션으로",
+      "state": "default",
+      "fg": "rgb(242, 244, 233)",
+      "bg": "rgb(24, 36, 30)",
+      "width": 97.46875,
+      "height": 48,
+      "outline": "none",
+      "ratio": 14.422353844506402
+    },
+    {
+      "text": "연락 섹션으로",
+      "state": "hover",
+      "fg": "rgb(242, 244, 233)",
+      "bg": "rgb(24, 36, 30)",
+      "width": 97.46875,
+      "height": 48,
+      "outline": "none",
+      "ratio": 14.422353844506402
+    },
+    {
+      "text": "연락 섹션으로",
+      "state": "focus",
+      "fg": "rgb(242, 244, 233)",
+      "bg": "rgb(24, 36, 30)",
+      "width": 97.46875,
+      "height": 48,
+      "outline": "solid",
+      "ratio": 14.422353844506402
+    },
+    {
+      "text": "연락 섹션으로",
+      "state": "active",
+      "fg": "rgb(242, 244, 233)",
+      "bg": "rgb(53, 75, 61)",
+      "width": 97.46875,
+      "height": 48,
+      "outline": "none",
+      "ratio": 8.490216178543434
+    },
+    {
+      "text": "작업 살펴보기 ↓",
+      "state": "default",
+      "fg": "rgb(242, 244, 233)",
+      "bg": "rgb(24, 36, 30)",
+      "width": 72.03125,
+      "height": 44,
+      "outline": "none",
+      "ratio": 14.422353844506402
+    },
+    {
+      "text": "작업 살펴보기 ↓",
+      "state": "hover",
+      "fg": "rgb(242, 244, 233)",
+      "bg": "rgb(24, 36, 30)",
+      "width": 72.03125,
+      "height": 44,
+      "outline": "none",
+      "ratio": 14.422353844506402
+    },
+    {
+      "text": "작업 살펴보기 ↓",
+      "state": "focus",
+      "fg": "rgb(242, 244, 233)",
+      "bg": "rgb(24, 36, 30)",
+      "width": 72.03125,
+      "height": 44,
+      "outline": "solid",
+      "ratio": 14.422353844506402
+    },
+    {
+      "text": "작업 살펴보기 ↓",
+      "state": "active",
+      "fg": "rgb(242, 244, 233)",
+      "bg": "rgb(24, 36, 30)",
+      "width": 72.03125,
+      "height": 44,
+      "outline": "none",
+      "ratio": 14.422353844506402
+    },
+    {
+      "text": "Murmur 상세 보기",
+      "state": "default",
+      "fg": "rgb(49, 94, 58)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 300,
+      "height": 48,
+      "outline": "none",
+      "ratio": 6.87125654193604
+    },
+    {
+      "text": "Murmur 상세 보기",
+      "state": "hover",
+      "fg": "rgb(32, 67, 40)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 300,
+      "height": 48,
+      "outline": "none",
+      "ratio": 10.127015374513007
+    },
+    {
+      "text": "Murmur 상세 보기",
+      "state": "focus",
+      "fg": "rgb(49, 94, 58)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 300,
+      "height": 48,
+      "outline": "solid",
+      "ratio": 6.87125654193604
+    },
+    {
+      "text": "Murmur 상세 보기",
+      "state": "active",
+      "fg": "rgb(32, 67, 40)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 300,
+      "height": 48,
+      "outline": "none",
+      "ratio": 10.127015374513007
+    },
+    {
+      "text": "Murmur",
+      "state": "default",
+      "fg": "rgb(49, 94, 58)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 78.484375,
+      "height": 48,
+      "outline": "none",
+      "ratio": 6.87125654193604
+    },
+    {
+      "text": "Murmur",
+      "state": "hover",
+      "fg": "rgb(32, 67, 40)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 78.484375,
+      "height": 48,
+      "outline": "none",
+      "ratio": 10.127015374513007
+    },
+    {
+      "text": "Murmur",
+      "state": "focus",
+      "fg": "rgb(49, 94, 58)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 78.484375,
+      "height": 48,
+      "outline": "solid",
+      "ratio": 6.87125654193604
+    },
+    {
+      "text": "Murmur",
+      "state": "active",
+      "fg": "rgb(32, 67, 40)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 78.484375,
+      "height": 48,
+      "outline": "none",
+      "ratio": 10.127015374513007
+    },
+    {
+      "text": "Murmur",
+      "state": "default",
+      "fg": "rgb(49, 94, 58)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 78.484375,
+      "height": 48,
+      "outline": "none",
+      "ratio": 6.87125654193604
+    },
+    {
+      "text": "Murmur",
+      "state": "hover",
+      "fg": "rgb(32, 67, 40)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 78.484375,
+      "height": 48,
+      "outline": "none",
+      "ratio": 10.127015374513007
+    },
+    {
+      "text": "Murmur",
+      "state": "focus",
+      "fg": "rgb(49, 94, 58)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 78.484375,
+      "height": 48,
+      "outline": "solid",
+      "ratio": 6.87125654193604
+    },
+    {
+      "text": "Murmur",
+      "state": "active",
+      "fg": "rgb(32, 67, 40)",
+      "bg": "rgb(245, 245, 239)",
+      "width": 78.484375,
+      "height": 48,
+      "outline": "none",
+      "ratio": 10.127015374513007
+    },
+    {
+      "text": "leeyuho123@naver.com",
+      "state": "default",
+      "fg": "rgb(24, 36, 30)",
+      "bg": "rgb(196, 232, 160)",
+      "width": 201.484375,
+      "height": 52.25,
+      "outline": "none",
+      "ratio": 11.754322543331643
+    },
+    {
+      "text": "leeyuho123@naver.com",
+      "state": "hover",
+      "fg": "rgb(24, 36, 30)",
+      "bg": "rgb(196, 232, 160)",
+      "width": 201.484375,
+      "height": 52.25,
+      "outline": "none",
+      "ratio": 11.754322543331643
+    },
+    {
+      "text": "leeyuho123@naver.com",
+      "state": "focus",
+      "fg": "rgb(24, 36, 30)",
+      "bg": "rgb(196, 232, 160)",
+      "width": 201.484375,
+      "height": 52.25,
+      "outline": "solid",
+      "ratio": 11.754322543331643
+    },
+    {
+      "text": "leeyuho123@naver.com",
+      "state": "active",
+      "fg": "rgb(24, 36, 30)",
+      "bg": "rgb(196, 232, 160)",
+      "width": 201.484375,
+      "height": 52.25,
+      "outline": "none",
+      "ratio": 11.754322543331643
+    },
+    {
+      "text": "GitHub",
+      "state": "default",
+      "fg": "rgb(242, 244, 233)",
+      "bg": "rgb(24, 36, 30)",
+      "width": 82.3125,
+      "height": 52.25,
+      "outline": "none",
+      "ratio": 14.422353844506402
+    },
+    {
+      "text": "GitHub",
+      "state": "hover",
+      "fg": "rgb(242, 244, 233)",
+      "bg": "rgb(24, 36, 30)",
+      "width": 82.3125,
+      "height": 52.25,
+      "outline": "none",
+      "ratio": 14.422353844506402
+    },
+    {
+      "text": "GitHub",
+      "state": "focus",
+      "fg": "rgb(242, 244, 233)",
+      "bg": "rgb(24, 36, 30)",
+      "width": 82.3125,
+      "height": 52.25,
+      "outline": "solid",
+      "ratio": 14.422353844506402
+    },
+    {
+      "text": "GitHub",
+      "state": "active",
+      "fg": "rgb(242, 244, 233)",
+      "bg": "rgb(53, 75, 61)",
+      "width": 82.3125,
+      "height": 52.25,
+      "outline": "none",
+      "ratio": 8.490216178543434
+    },
+    {
+      "text": "상단으로",
+      "state": "default",
+      "fg": "rgb(242, 244, 233)",
+      "bg": "rgb(24, 36, 30)",
+      "width": 44,
+      "height": 44,
+      "outline": "none",
+      "ratio": 14.422353844506402
+    },
+    {
+      "text": "상단으로",
+      "state": "hover",
+      "fg": "rgb(222, 244, 196)",
+      "bg": "rgb(24, 36, 30)",
+      "width": 44,
+      "height": 44,
+      "outline": "none",
+      "ratio": 13.62150251269044
+    },
+    {
+      "text": "상단으로",
+      "state": "focus",
+      "fg": "rgb(242, 244, 233)",
+      "bg": "rgb(24, 36, 30)",
+      "width": 44,
+      "height": 44,
+      "outline": "solid",
+      "ratio": 14.422353844506402
+    },
+    {
+      "text": "상단으로",
+      "state": "active",
+      "fg": "rgb(222, 244, 196)",
+      "bg": "rgb(24, 36, 30)",
+      "width": 44,
+      "height": 44,
+      "outline": "none",
+      "ratio": 13.62150251269044
+    }
+  ],
+  "text": [
+    {
+      "text": "YUHO LEE / PORTFOLIO",
+      "ratio": 9.48421043930334
+    },
+    {
+      "text": "이유호 / Backend Developer",
+      "ratio": 14.422353844506402
+    },
+    {
+      "text": "기억을 잇고,\n신뢰를 만드는 개발자.",
+      "ratio": 14.422353844506402
+    },
+    {
+      "text": "Java와 Spring으로 데이터의 흐름을 설계하고, 모바일과 AI를 연결합니다. 기능이 동작하는 순간부터 실패하고 복구하는 과정까지 고민합니다.",
+      "ratio": 9.48421043930334
+    },
+    {
+      "text": "Murmur↗",
+      "ratio": 14.422353844506402
+    },
+    {
+      "text": "Projects",
+      "ratio": 13.712453827554679
+    },
+    {
+      "text": "만드는 과정까지 설명할 수 있는 작업.",
+      "ratio": 6.084764217663338
+    },
+    {
+      "text": "대화는 지나가도,기억은 이어지도록.",
+      "ratio": 8.248274968385125
+    },
+    {
+      "text": "시스템 구성 일러스트 · 실제 앱 화면 아님",
+      "ratio": 5.536735318651828
+    },
+    {
+      "text": "FEATURED PROJECT / 2026",
+      "ratio": 6.084764217663338
+    },
+    {
+      "text": "대화가 쌓일수록, 관계가 이어지는 AI 캐릭터 채팅 앱. 기억과 감정의 연속성을 모바일 경험으로 연결합니다.",
+      "ratio": 13.712453827554679
+    },
+    {
+      "text": "Java·Spring 백엔드와 React Native·Expo 모바일 앱 개발. 인증부터 AI 응답 생성, 복구, 기억과 개인정보 삭제 흐름까지 연결했습니다.",
+      "ratio": 6.084764217663338
+    },
+    {
+      "text": "생성·복구·기억·안전 검사를 하나의 대화 흐름으로 연결. 현재 출시 전 기능 보완 중.",
+      "ratio": 6.084764217663338
+    },
+    {
+      "text": "About",
+      "ratio": 13.712453827554679
+    },
+    {
+      "text": "순간의 기억을 기록하는 개발자, 이유호입니다.",
+      "ratio": 13.712453827554679
+    },
+    {
+      "text": "Experience",
+      "ratio": 13.712453827554679
+    },
+    {
+      "text": "2025.07 — 2025.11",
+      "ratio": 6.084764217663338
+    },
+    {
+      "text": "Backend Developer",
+      "ratio": 6.084764217663338
+    },
+    {
+      "text": "Skills",
+      "ratio": 13.712453827554679
+    },
+    {
+      "text": "Java와 Spring 기반 백엔드 기능 및 비즈니스 로직 개발",
+      "ratio": 6.084764217663338
+    },
+    {
+      "text": "관계형 데이터베이스를 활용한 서비스 데이터 관리",
+      "ratio": 6.084764217663338
+    },
+    {
+      "text": "Docker를 활용한 애플리케이션 배포 환경 구성",
+      "ratio": 6.084764217663338
+    },
+    {
+      "text": "Prometheus와 Grafana를 활용한 Spring Batch 실행 지표 시각화",
+      "ratio": 6.084764217663338
+    },
+    {
+      "text": "Additional Experience",
+      "ratio": 6.084764217663338
+    },
+    {
+      "text": "Murmur의 AI 응답 생성·복구와 장기 문맥을 서버 규칙으로 연결",
+      "ratio": 6.084764217663338
+    },
+    {
+      "text": "인증·채팅 스트림·상태 조회·재시도를 연결한 모바일 앱 개발",
+      "ratio": 6.084764217663338
+    },
+    {
+      "text": "Contact",
+      "ratio": 14.422353844506402
+    },
+    {
+      "text": "다음 문제를함께 풀어볼까요?",
+      "ratio": 14.422353844506402
+    },
+    {
+      "text": "새로운 기술적 문제를 해결하고, 안정적인 서비스를 만드는 팀에서 함께 성장하고 싶습니다.",
+      "ratio": 9.48421043930334
+    }
+  ],
+  "failures": []
+}

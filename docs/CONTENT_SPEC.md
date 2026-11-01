@@ -1,5 +1,7 @@
 # 콘텐츠 명세 — Phase 2
 
+> 최신 갱신(2026-10-25): Experience·Skills에 이어 사용자 제공 Hero/About/Contact·표기명 이유호·이메일을 연결했다. 프로젝트 상세 필수 정보는 미완료다. 최신 승인/검증은 아래12절과 [프로필 기록](content-intake/2026-10-25/PROFILE.md)을 따른다. 기존 미제공 판정은 작성 당시 이력이다.
+
 작성일: 2026-10-24 KST. 상태: T0202 순서·기본 목적 사용자 승인 완료 / Phase 2 3/5 DONE·2개 BLOCKED / G-DESIGN READY. 실제 경력 자료 및 전체 명세·게시 승인은 대기.
 근거: 이번 사용자 요청, [Phase 1 분석](REFERENCE_ANALYSIS.md) 3·6절. 외부 재조사는 수행하지 않았다.
 이 문서의 제안은 사용자 승인 사실과 구분한다. TODO는 내부 편집 표식이며 공개 콘텐츠가 아니다.
@@ -205,3 +207,35 @@ roles의 unknown은 미담당이 아니다. 필수 역할 구분이 미확인인
 - **G-RELEASE: BLOCKED.** Phase 2 전체 완료, 실제 필수 콘텐츠·공개 연락 수단·공개 정보 검증, 구현/품질 검증과 배포 승인이 필요하다. 선택 사진·이력서·정량 수치는 필수가 아니다.
 
 상세 독립 페이지·URL·라우팅, 시각 구성·토큰·모션과 데이터 계약 전체는 이번 순서·목적 승인의 범위 밖이다. Hero/About 카피와 실제 사실의 공개 권한도 별도다. 이번 요청은 게이트 개선이며 Phase 3 실행 요청은 아니다. 원래 태스크 완료 기준과 단계별 게이트의 차이는 [루트 TASKS.md](../TASKS.md)에 기록했다.
+
+
+## 11. 실제 자료 수령·부분 공개 승인 — 2026-10-25
+
+사용자가 Experience(2025.07~2025.11 프로젝트 기반 Backend 경험)·Skills5분류·FIVLO/Deokhugam/Findex 자료를 제공하고 “제공한 문구·프로젝트명·GitHub 링크 공개 승인”이라고 명시했다. 이 범위는 사용자 진술 기반의 공개 승인이다. 전체 프로필·누락 사실·전체 콘텐츠 명세 승인을 자동 의미하지 않는다.
+
+- Experience1항목과 Skills5분류는 승인된 제공 문구로 src/content에 연결했다. 프로젝트 기반 경험을 회사 고용/현재 재직으로 바꾸지 않았다. Skill 근거는 공개 프로젝트가 아닌 승인된 statement를 사용한다.
+- 프로젝트3건은 [사실/미확인 장부](content-intake/2026-10-25/CONTENT.md)에 정리했다. 필수 roles 네영역 구분·개인/팀 판단·검증 조건/한계·회고가 부족하므로 공개 상세 DTO와 실제 slug는 아직 생성하지 않았다.
+- FIVLO 수치(약10만건·47초→3.2초·약93%단축)는 사용자 진술로 보관한다. 측정 환경/방법/횟수/자료에 사용자가 “없어”라고 답해 기존 metrics 공개 조건을 충족하지 않는다. 공개 숫자 성과/metrics에는 넣지 않았고 미확인을 미실시로 바꾸지 않았다.
+- GitHub 링크 공개 승인 확보. FIVLO/Deokhugam 페이지를 조회했고 Findex 제공URL은 비로그인 조회404여서 주소/공개여부 확인이 필요하다. 코드·기여·성과 독립 감사는 미실시다.
+- Hero/About의 표기명·실제 소개/풀스택 맥락과 공개 연락 수단이 남았다. T0203은 부분 수령/상세 확인 BLOCKED, T0205는 제공 문구 부분 승인/전체 명세·누락 필드 승인 BLOCKED 유지. 기존 태스크 수용 기준·production gate를 변경하지 않았다.
+
+정확한 승인 버전·필드별 출처·공개 범위는 [승인 기록](content-intake/2026-10-25/approval.json)을 따른다. 앞 절의 당시 “실제 자료 미제공”을 현재 상태로 해석하지 않는다.
+
+
+## 12. Hero/About/Contact 실자료 연결 — 2026-10-25
+
+사용자가 게시할 Hero·About·Contact 문구와 GitHub를 제공하고 “이메일은 leeyuho123@naver.com으로 넣어줘”라고 지시했다. 표기명은 제공한 소개의 이유호다. 승인된 제공 문구를 그대로 profile DTO에 매핑하고 기존 프로젝트/연락 섹션 CTA는 유지했다. 회사명/재직기간·미제공 성과·프로젝트 역할은 추가하지 않았다.
+
+Contact의 제공 소개 문구를 보존하기 위해 공개 계약에 optional `contact.intro`를 추가했다. 타입/런타임 allowlist/UI를 함께 반영했고 기존 digest·필드별 공개 승인/근거 검사와 필수 연락 수단 검사는 유지했다. 기존 fixture처럼 intro가 없는 profile도 호환된다.
+
+현재 Hero/About/Contact·Experience·Skills는 실제 승인 데이터 연결 완료이며 strict build는 `projects: required` 하나로 차단된다. 프로젝트 상세·측정 수치·P5-R01/전체Phase7/export/배포의 기존 조건을 면제하지 않는다. [프로필 승인](content-intake/2026-10-25/profile-approval.json)과 [검증](content-intake/2026-10-25/PROFILE.md)을 참조한다. 앞 절의 profile 미제공은 당시 이력이다.
+
+## 13. FIVLO 상세 검토본 — 2026-10-25
+
+[FIVLO 검토본 v1](content-intake/2026-10-25/FIVLO.md)에 기존 상세 필드/8블록으로 매핑한 초안을 저장했다. 사용자 직접 진술로 Batch 전반 담당·약10만건·학습 목적 도입·Chunk별 시간/CPU 비교를 확인했다. 현재 로컬 소스와 원격 HEAD 일치를 확인하고 계정 관리 Job/두 Step/Reader/Processor/Writer/트랜잭션 매니저 연결을 정적으로 조사했다. 현재 Chunk 상수는 과거 실험값/최적값이 아니며 이전 성능 수치 공개 보류를 유지한다.
+
+네 역할 영역·결정 주체·실제 회고와 신규 설계/결과 문구의 공개 승인이 부족해 PublicProject/카드/metadata/slug는 생성하지 않았다. MySQL 제공 진술과 PostgreSQL/PostGIS 코드의 차이는 미해결이다. 기존 콘텐츠 계약·승인 게이트·다른 프로젝트 공개 상태를 변경하지 않는다.
+
+## 2026-11-01 현재 공개 콘텐츠
+
+현재 공개 프로젝트는 Murmur 1개다. 사용자 제공 [Notion](https://app.notion.com/p/277af33e560e80f79d0df3be334fa712)과 연결된 상세 페이지를 바탕으로 profile 편집·프로젝트·AI/Mobile skill을 연결했다. 필드 근거와 게시 범위는 [입력 기록](content-intake/2026-11-01/MURMUR.md)을 따른다. 기존 source와 receipt 검증을 유지하며, Backend284/Mobile91은 기존 로컬 기록으로만 표시한다. 앱 출시·실제 모델 검증·운영 성과를 주장하지 않는다. 이전 프로젝트의 입력 자료는 보존하지만 이번 프로젝트 목록에 추가하지 않는다.

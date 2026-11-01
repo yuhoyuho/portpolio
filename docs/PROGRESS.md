@@ -203,3 +203,41 @@
 - Firefox/WebKit 실제 launch는 실행 파일 부재로 실패·미검증. Playwright MCP는 profile 점유 오류로 CLI 대체. 설치/프로필 초기화 없음. VoiceOver/실제200%zoom/실기기·production 성능은 미검증으로 기록했다.
 - 개발 script18개 로컬 gzip 합856339bytes·자체 enhancement gzip2612bytes, 초기800ms non-recent-input layout-shift0, 홈 font/img요청0·console/pageerror/request실패0, title/lang/noindex/canonical부재를 관측했다. React 렌더 프로파일·production 번들 예산/Lighthouse/최종 SEO 달성은 주장하지 않았다. strict npm build는 승인 필수 콘텐츠4항목 부재로 preflight BLOCKED(exit1).
 - 루트TASKS·docs/TASKS에 범위별 판정을 추가했다. T0701~05 기존 본문·수용 기준·체크박스/전체0/5와 콘텐츠/상세/export/배포 게이트 유지. Phase8 미착수, commit/push/배포 없음. 증거와 세부 한계는 [Phase7-A 보고서](phase7-evidence/REPORT.md), 시각 기록은 [검수 보고서](visual-validation/2026-10-25-phase7-a/REPORT.md)에 저장했다.
+
+## 2026-10-25 — 실제 콘텐츠 수령·공개 승인 및 Experience/Skills 부분 연결
+
+- 사용자 제공 Experience·Skills·FIVLO/Deokhugam/Findex를 사실/근거(사용자 진술)/미확인으로 정리했다. 사용자 답변 “제공한 문구·프로젝트명·GitHub 링크 공개 승인”과 측정 자료 “없어”를 [승인 기록](content-intake/2026-10-25/approval.json)에 남겼다. 독립 사실 감사와 공개 승인을 구분했다.
+- 승인 문구로 Experience1·Skills5분류를 src/content에 연결하고 버전·필드 승인/근거 경로·정확한 DTO SHA receipt를 부여했다. 프로젝트 기반 경험을 회사 재직으로 추정하지 않았고 미공개 프로젝트 참조/가짜 slug는 넣지 않았다. profile·projects는 원래 비어 있으며 gate/type/validator/상세/export 정책을 변경하지 않았다.
+- 세 프로젝트의 기간/팀/직무/구현·Deokhugam 원인/수정 사용자 진술을 [콘텐츠 장부](content-intake/2026-10-25/CONTENT.md)에 보관했다. 수치47초→3.2초는 근거 미확보로 공개 성과에서 보류했다. FIVLO/Deokhugam GitHub 공개 페이지 조회, Findex 제공URL 비로그인404 관측. 코드/개인 기여·성과 검증으로 확대하지 않았다.
+- 테스트 수정: 실제 데이터와 별개 empty fixture의 기존4차단 검사 유지, 승인 부분 콘텐츠·미확인 숫자 비노출·남은 profile/projects 차단 검사 추가. 실제 H3 등장/남은 preview 빈 섹션 수에 맞춰 Phase7 계층 검사를 데이터 변화에 대응하도록 보강했다. 기존 P5-R01 assertion/파일 보존.
+- 최종 lint/typecheck exit0·단위14 PASS. 전체 E2E34 PASS/2 FAIL/2 SKIP(exit1), 실패는 기존 상세 기대404·실제500. strict build는 이제profile/projects 부재2항목으로 exit1. 첫 회차 서버충돌/HMR 실패 로그는 보존하고 로컬 서버 단일 재시작 후 재검증했다.
+- 390/1440 실제 Experience/Skills section PNG4개를 이미지 도구로 열어 검토했고 HTML/DOM 관측에서 overflow0·미확인 수치/내부 receipt 노출0을 확인했다. 기존 Chromium320~1920/키보드/대비/fallback/fixture 회귀도 재실행. 시각 검수는 [보고서](visual-validation/2026-10-25-content-intake/REPORT.md)에 기록했다. 타엔진/보조공학/실기기/preview 재실행·production 성능은 이번 완료로 주장하지 않았다.
+- CONTENT_SPEC·루트TASKS·docs/TASKS를 수령/부분 승인 상태로 갱신했다. T0203/T0205·실제 상세/정적export·전체Phase7/G-RELEASE 차단과 기존 수용 기준은 유지, Phase8·commit/push/배포 없음. 현재 증거는 content-intake/2026-10-25/evidence에 저장했다.
+
+## 2026-10-25 — Hero/About/Contact 실제 문구·이메일 연결
+
+- 사용자가 제공한 Hero/About/Contact와 명시한 이메일을 profile 승인 receipt로 연결했다. 표기명 이유호·GitHub·leeyuho123@naver.com, 제공 문구를 유지했고 기존 CTA label/href도 유지했다. Header/Footer도 기존 profile 연동으로 실제 이름이 표시된다.
+- 제공 Contact 소개 문구를 위한 optional contact.intro를 타입·런타임 allowlist·서버 컴포넌트에 함께 반영했다. 필수 연락 수단·필드별 승인/근거/digest·production gate를 유지했다. 새 수치/회사/프로젝트 사실을 만들지 않았다.
+- 최종 lint/typecheck PASS·단위15 PASS, 전체 E2E34 PASS/2 FAIL/2 SKIP. 기존 상세404 기대/500 실제 실패를 유지했다. 초기 fixture가 실제 profile을 상속하던 조건 오류는 명시적 null로 보정했고 로그 보존. 타입 검사의 .next 중복 생성물4개는 원본과 byte 동일/ignored 확인 후 증거로 보존하고 중복만 제거해 재검사 PASS.
+- npm build는 이제 projects: required 한 항목으로 BLOCKED. 실제 profile 콘텐츠 누락은 해소됐지만 상세 필수 정보/P5-R01·Export/전체Phase7·배포 조건은 남는다. 320/390/768/1440 실제 DOM/href/overflow0 assertion·대표 section PNG를 저장하고 모바일 화면을 직접 육안 검토했다.
+- CONTENT_SPEC/COMPONENT_SPEC·TASKS·docs/TASKS 갱신. 승인/검증/초기 오류·측정 한계는 [프로필 보고서](content-intake/2026-10-25/PROFILE.md)에 기록했다. 기존 변경 보존, commit/push/Phase8/배포 없음.
+
+## 2026-10-25 — Phase7-B FIVLO 상세 콘텐츠 준비·검증
+
+- 기존 계약·수령/프로필 장부 및 실제 Git 변경을 확인하고 보존했다. 로컬 FIVLO 소스와 공개 원격 HEAD dbd5073 일치 확인. Job/두 Step·JPA Reader·Processor/Writer·트랜잭션 매니저·스케줄러·Redis 토큰·Flyway·Docker·테스트를 정적 조사했다. 실행/개인 기여 감사로 확대하지 않았다.
+- [FIVLO 검토본 v1](content-intake/2026-10-25/FIVLO.md)에 Overview/역할/기술 과제/구현/검증/Trade-offs/회고를 기존 필드로 매핑했다. 사용자 직접 확인 사실과 코드 사실·기술 해석/새 문구 공개 pending을 분리했다. 현재 Chunk 상수와 과거 실험값을 구분했고 근거 없는 수치 성과는 공개하지 않았다. DB 불일치와 Actions 파일 미발견도 명시했다.
+- 필수 역할/결정 주체·실제 회고 및 신규 문구 공개 승인 부족으로 UI 연결을 보류했다. 공개 DTO/slug·앱·모델·게이트를 변경하지 않았다. 다른 프로젝트 미공개 유지.
+- lint/typecheck PASS·단위15 PASS·공개 개발 데이터 오류0/params0. build는 projects: required로 BLOCKED. 전체 Playwright34 PASS/2 FAIL/기존2 SKIP(exit1), P5-R01 기대404/실제500 유지. sandbox EPERM 초기 로그 보존 후 권한을 받아 재실행했다.
+- Playwright MCP 두 폭 DOM/PNG 확인 및 이미지 육안 검토. /projects/fivlo/ 직접500·빈 params 오류 관측. 승인 연결 후 재검증은 미실행임을 분리했다. git diff --check PASS. [검증 결과와 한계](content-intake/2026-10-25/FIVLO_VALIDATION.md), [화면 기록](visual-validation/2026-10-25-fivlo/REPORT.md). 전체Phase7-B 완료·Phase8 진입·배포 없음.
+
+## 2026-11-01 — Murmur 중심 포트폴리오 페이지 완성
+
+사용자 요청의 Notion 프로필·연결된 Murmur 상세를 읽고 실제 프로젝트1개를 연결했다. Hero/대표 작업/About/Experience/Skills/Contact, 한국어 타이포와 저대비 격자, 모바일 헤더, 이메일 우선 연락 동선과 시스템 일러스트를 구현했다. 상세에는 역할·아키텍처·판단3개·구현·기존 검증 기록·한계·AI 개발 도구 활용·회고를 연결했다. 실제 앱 캡처가 아닌 일러스트임을 명시했다.
+
+실제 Murmur 정적 route 생성으로 빈 params의 기존 차단을 해소했다. 사용자 제공 콘텐츠와 공개 DTO/digest/allowlist 검증은 유지했다. 노션의 다른 프로젝트를 추가하지 않았으며 기존 변경사항·자료를 보존했다.
+
+검증: validate:content/strict build/export·lint·typecheck PASS, 단위/route15 PASS, 최종 production 정적 사이트 E2E39 PASS/중복 검사3 SKIP/0 FAIL. 실제 상세200·reload·홈 왕복·unknown404, 320~1440 상세와320~1920 홈·중단점·키보드/메뉴·reduce/JS off/observer 장애·대비 검사를 수행했다. Production에서 드러난 prefetch 취소 요청과 observer 장애를 수정하고 전체 재검증했다. 중복 생성 타입 사본은 증거로 보존 후 캐시에서 제거해 tsc를 통과시켰다.
+
+모바일 navigation Lighthouse 홈/상세 접근성100·BestPractices100, 의도적noindex로SEO60. 별도390px/CPU4x/Slow4G trace3회 LCP 중앙값 홈1813ms/상세1692ms, CLS모두0. 실제 Provider/실기기/실사용INP 또는 Lighthouse performance 점수 달성으로 확대하지 않는다.
+
+[전체 검증 보고서](visual-validation/2026-11-01-murmur/REPORT.md) · [콘텐츠 근거](content-intake/2026-11-01/MURMUR.md). 도메인·검색 공개·실호스트·공유용 래스터OG·공개용 앱 캡처·보조공학/교차엔진 잔여는 docs/TASKS.md에서 관리한다. 원격 배포·commit/push·패키지 설치·Murmur 코드 변경은 하지 않았다.

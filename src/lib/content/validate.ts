@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
 import type { Content, PublicRecord } from './types.ts';
-export const sections = ['hero', 'about', 'experience', 'projects', 'skills', 'contact'] as const;
+export const sections = ['hero', 'projects', 'about', 'experience', 'skills', 'contact'] as const;
 export function digest(value: unknown) { return createHash('sha256').update(JSON.stringify(value)).digest('hex'); }
 export function validateContent(content: Content, release = true): string[] {
     const errors: string[] = validateShape(content);

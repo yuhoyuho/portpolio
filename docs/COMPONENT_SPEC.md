@@ -76,3 +76,12 @@ desktop 2열·한 카드 내부 세로 흐름, mobile1열. 이미지가 있다�
 skip-link는 `main`으로 이동하며 main은 필요 시 tabindex=-1. 네이티브 앵커를 기본으로 하고 임의 포커스 이동은 최소화한다. mobile details는 summary Enter/Space 열기·닫기, Tab으로 링크 순회. optional enhancement 적용 시 Escape 닫기 후 summary focus 복귀, 링크 선택 시 닫기와 목적지 포커스 보존을 함께 검증한다. modal/overlay가 아니므로 focus trap 금지. JS 미실행 시 details는 열린 채 링크 선택 후에도 사용 가능하다.
 
 화면 폭 전환으로 현재 포커스가 display:none 영역에 숨지 않도록 메뉴 열린 상태와 breakpoint 양쪽을 검증한다. 수정 전 승인 필요한 실제 콘텐츠는 초안→승인 입력 과정으로 해결하며 client에서 private 데이터를 숨기는 방식으로 구현하지 않는다.
+
+
+## 7. 실제 Contact 소개 문구 연결 — 2026-10-25
+
+사용자 제공 소개를 위한 optional `PublicProfile.contact.intro`를 추가했다. Contact는 승인된 소개가 있으면 lead 문단 뒤에 기존 연락 링크 목록을 표시한다. 소개가 없으면 기존 링크 목록만 표시한다. channels의 필수성·승인/근거·digest 검사는 유지하며 연락 수단을 새 필드로 대체하지 않는다.
+
+## 2026-11-01 Murmur 구현 갱신
+
+Projects는 1개일 때 `.project-grid-single`과 `.project-featured`를 사용한다. MurmurVisual은 앱 스크린샷이 아닌 구성 일러스트이며 홈/상세에서 재사용한다. ProjectDetail은 기존8개 블록 계약을 유지하고 Murmur 개요에 시스템 도식과 개발 상태를 추가한다. Header의 native details와 HomeEnhancement는 모든 경로에서 작동하고 pathname 변경 시 listener/observer를 재연결한다. 공개 DTO의 구조를 확장하지 않았다.

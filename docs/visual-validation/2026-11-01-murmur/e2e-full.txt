@@ -1,0 +1,182 @@
+
+> developer-portfolio@0.1.0 test:e2e
+> playwright test --workers=2
+
+
+Running 42 tests using 2 workers
+
+(node:28221) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:28220) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop] › tests/e2e/foundation.spec.ts:2:1 › server foundation and skip link (1.6s)
+  ✓   2 [desktop] › tests/e2e/murmur.spec.ts:4:1 › Murmur publication: featured project, actual detail, reload, return and unknown 404 (2.7s)
+  ✓   4 [desktop] › tests/e2e/murmur.spec.ts:21:1 › actual Murmur detail fits supported widths and text enlargement (1.9s)
+  ✓   5 [desktop] › tests/e2e/phase6.spec.ts:5:1 › motion runs once, remains visible and tracks native section navigation (1.8s)
+  ✓   6 [desktop] › tests/e2e/phase6.spec.ts:29:1 › mobile menu Escape, anchor focus, touch and breakpoint focus transfer (789ms)
+  ✘   3 [desktop] › tests/e2e/phase5.spec.ts:6:1 › six sections, native menus, anchors, empty state and no public fixture (5.8s)
+(node:28502) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   7 [desktop] › tests/e2e/phase6.spec.ts:39:1 › reduce, missing or throwing observer and no JavaScript preserve content (2.9s)
+  ✓   8 [desktop] › tests/e2e/phase5.spec.ts:20:1 › representative widths, focus and computed contrast (3.8s)
+  ✓   9 [desktop] › tests/e2e/phase6.spec.ts:51:1 › responsive semantics, keyboard, contrast and readable empty layout (5.1s)
+  ✓  10 [desktop] › tests/e2e/phase5.spec.ts:35:1 › test-only static detail and populated sections render with long content (3.5s)
+  ✓  12 [desktop] › tests/e2e/phase5.spec.ts:47:1 › unapproved project URL must return 404 rather than a server error (692ms)
+  ✓  13 [desktop] › tests/e2e/phase5.spec.ts:59:1 › no JavaScript and reduced motion keep navigation and sections usable (355ms)
+  ✓  11 [desktop] › tests/e2e/phase6.spec.ts:72:1 › isolated cards expose content on hover and keyboard without clickable container (1.9s)
+  ✓  15 [desktop] › tests/e2e/phase6.spec.ts:81:1 › rapid scroll, tab return and live reduced-motion leave no running movement (596ms)
+  ✓  16 [desktop] › tests/e2e/phase7.spec.ts:9:1 › Phase7 automated accessibility: landmarks, heading order, ARIA and keyboard sequence (571ms)
+  ✓  14 [desktop] › tests/e2e/phase5.spec.ts:60:1 › tablet populated layout and home runtime requests (2.2s)
+(node:29089) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  18 [mobile] › tests/e2e/foundation.spec.ts:2:1 › server foundation and skip link (544ms)
+  ✓  19 [mobile] › tests/e2e/murmur.spec.ts:4:1 › Murmur publication: featured project, actual detail, reload, return and unknown 404 (2.3s)
+  -  20 [mobile] › tests/e2e/murmur.spec.ts:21:1 › actual Murmur detail fits supported widths and text enlargement
+  ✓  17 [desktop] › tests/e2e/phase7.spec.ts:31:1 › Phase7 computed text contrast and all visible touch targets across states (4.7s)
+  ✘  21 [mobile] › tests/e2e/phase5.spec.ts:6:1 › six sections, native menus, anchors, empty state and no public fixture (6.1s)
+  ✘  22 [desktop] › tests/e2e/phase7.spec.ts:54:1 › Phase7 320 through 1920 empty layout, clipping and native anchors (5.9s)
+(node:29463) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29465) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -  23 [mobile] › tests/e2e/phase5.spec.ts:20:1 › representative widths, focus and computed contrast
+  ✓  24 [desktop] › tests/e2e/phase7.spec.ts:66:1 › Phase7 development loading and metadata observation (not production performance) (1.5s)
+  ✓  26 [desktop] › tests/e2e/phase7.spec.ts:75:1 › Phase7 observer observe exception and no-JS native menu keyboard navigation (942ms)
+  ✓  25 [mobile] › tests/e2e/phase5.spec.ts:35:1 › test-only static detail and populated sections render with long content (3.5s)
+  ✓  27 [desktop] › tests/e2e/phase7.spec.ts:84:1 › Phase7 test-process long cards reflow at 320, 768, 1024 and 1920 (1.3s)
+  ✓  28 [mobile] › tests/e2e/phase5.spec.ts:47:1 › unapproved project URL must return 404 rather than a server error (587ms)
+  ✓  29 [mobile] › tests/e2e/phase5.spec.ts:59:1 › no JavaScript and reduced motion keep navigation and sections usable (334ms)
+  -  30 [mobile] › tests/e2e/phase5.spec.ts:60:1 › tablet populated layout and home runtime requests
+(node:29835) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  31 [mobile] › tests/e2e/phase7.spec.ts:9:1 › Phase7 automated accessibility: landmarks, heading order, ARIA and keyboard sequence (757ms)
+  ✓  32 [mobile] › tests/e2e/phase6.spec.ts:5:1 › motion runs once, remains visible and tracks native section navigation (2.4s)
+  ✓  34 [mobile] › tests/e2e/phase6.spec.ts:29:1 › mobile menu Escape, anchor focus, touch and breakpoint focus transfer (1.3s)
+  ✓  33 [mobile] › tests/e2e/phase7.spec.ts:31:1 › Phase7 computed text contrast and all visible touch targets across states (5.0s)
+  ✓  35 [mobile] › tests/e2e/phase6.spec.ts:39:1 › reduce, missing or throwing observer and no JavaScript preserve content (2.8s)
+  ✘  36 [mobile] › tests/e2e/phase7.spec.ts:54:1 › Phase7 320 through 1920 empty layout, clipping and native anchors (5.9s)
+  ✓  37 [mobile] › tests/e2e/phase6.spec.ts:51:1 › responsive semantics, keyboard, contrast and readable empty layout (4.8s)
+(node:30472) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  38 [mobile] › tests/e2e/phase6.spec.ts:72:1 › isolated cards expose content on hover and keyboard without clickable container (2.8s)
+  ✓  39 [mobile] › tests/e2e/phase7.spec.ts:66:1 › Phase7 development loading and metadata observation (not production performance) (2.3s)
+  ✓  40 [mobile] › tests/e2e/phase6.spec.ts:81:1 › rapid scroll, tab return and live reduced-motion leave no running movement (792ms)
+  ✓  41 [mobile] › tests/e2e/phase7.spec.ts:75:1 › Phase7 observer observe exception and no-JS native menu keyboard navigation (1.0s)
+  ✓  42 [mobile] › tests/e2e/phase7.spec.ts:84:1 › Phase7 test-process long cards reflow at 320, 768, 1024 and 1920 (1.2s)
+
+
+  1) [desktop] › tests/e2e/phase5.spec.ts:6:1 › six sections, native menus, anchors, empty state and no public fixture 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('a[href^="/projects/"]')
+    Expected: 1
+    Received: 3
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('a[href^="/projects/"]') with timeout 5000ms
+      - waiting for locator('a[href^="/projects/"]')
+        14 × locator resolved to 3 elements
+           - unexpected value "3"
+
+
+       9 |  expect(await page.locator('main > section').evaluateAll(nodes=>nodes.map(n=>n.id))).toEqual(['hero','projects','about','experience','skills','contact']);
+      10 |  await expect(page.locator('h1')).toHaveCount(1); await expect(page.locator('main h2')).toHaveCount(5);
+    > 11 |  await expect(page.locator('main')).not.toContainText('TEST_FIXTURE_ONLY'); await expect(page.locator('a[href^="/projects/"]')).toHaveCount(1);
+         |                                                                                                                                 ^
+      12 |  const mobile = page.viewportSize()!.width < 768;
+      13 |  if(mobile) { await page.getByText('메뉴',{exact:true}).focus(); await page.keyboard.press('Enter'); await expect(page.locator('details')).toHaveAttribute('open',''); }
+      14 |  const nav = page.getByRole('navigation',{name:mobile?'모바일 주 메뉴':'주 메뉴',exact:true});
+        at /Users/lyh/Desktop/portpolio/tests/e2e/phase5.spec.ts:11:129
+
+    Error Context: test-results/phase5-six-sections-native-b4da4-state-and-no-public-fixture-desktop/error-context.md
+
+  2) [desktop] › tests/e2e/phase7.spec.ts:54:1 › Phase7 320 through 1920 empty layout, clipping and native anchors 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('a[href^="/projects/"]')
+    Expected: 1
+    Received: 3
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('a[href^="/projects/"]') with timeout 5000ms
+      - waiting for locator('a[href^="/projects/"]')
+        14 × locator resolved to 3 elements
+           - unexpected value "3"
+
+
+      57 |  await page.setViewportSize({width,height:900});await page.goto('/');
+      58 |  const row=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,clipped:Array.from(document.querySelectorAll('main h1,main h2,.empty-state,main a')).filter(n=>(n.scrollWidth>n.clientWidth+1&&/hidden|clip/.test(getComputedStyle(n).overflowX))||(n.scrollHeight>n.clientHeight+1&&/hidden|clip/.test(getComputedStyle(n).overflowY))).map(n=>n.outerHTML)}));rows.push(row);expect(row.scroll).toBeLessThanOrEqual(width+1);expect(row.clipped).toEqual([]);
+    > 59 |  await expect(page.locator('.empty-state')).toHaveCount(process.env.LOCAL_CONTENT_PREVIEW === '1' ? emptySectionCount : 0);await expect(page.locator('main')).not.toContainText(/TEST_FIXTURE_ONLY|TODO:|fixture@example/);await expect(page.locator('a[href^="/projects/"]')).toHaveCount(1);
+         |                                                                                                                                                                                                                                                                                ^
+      60 |  await page.getByRole('link',{name:'프로젝트 섹션으로'}).click();const top=await page.locator('#projects').evaluate(n=>n.getBoundingClientRect().top);expect(top).toBeGreaterThanOrEqual(0);expect(top).toBeLessThan(800);await expect(page).toHaveURL(/#projects$/);await page.waitForTimeout(100);expect(await page.locator('#projects').evaluate(n=>n.getBoundingClientRect().top)).toBe(top);
+      61 |  if([320,390,768,1440,1920].includes(width)){await page.goto('/');await page.screenshot({path:`${evidence}/home-${info.project.name}-${width}.png`,fullPage:true});}
+      62 |  }
+        at /Users/lyh/Desktop/portpolio/tests/e2e/phase7.spec.ts:59:272
+
+    Error Context: test-results/phase7-Phase7-320-through--cc003-clipping-and-native-anchors-desktop/error-context.md
+
+  3) [mobile] › tests/e2e/phase5.spec.ts:6:1 › six sections, native menus, anchors, empty state and no public fixture 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('a[href^="/projects/"]')
+    Expected: 1
+    Received: 3
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('a[href^="/projects/"]') with timeout 5000ms
+      - waiting for locator('a[href^="/projects/"]')
+        14 × locator resolved to 3 elements
+           - unexpected value "3"
+
+
+       9 |  expect(await page.locator('main > section').evaluateAll(nodes=>nodes.map(n=>n.id))).toEqual(['hero','projects','about','experience','skills','contact']);
+      10 |  await expect(page.locator('h1')).toHaveCount(1); await expect(page.locator('main h2')).toHaveCount(5);
+    > 11 |  await expect(page.locator('main')).not.toContainText('TEST_FIXTURE_ONLY'); await expect(page.locator('a[href^="/projects/"]')).toHaveCount(1);
+         |                                                                                                                                 ^
+      12 |  const mobile = page.viewportSize()!.width < 768;
+      13 |  if(mobile) { await page.getByText('메뉴',{exact:true}).focus(); await page.keyboard.press('Enter'); await expect(page.locator('details')).toHaveAttribute('open',''); }
+      14 |  const nav = page.getByRole('navigation',{name:mobile?'모바일 주 메뉴':'주 메뉴',exact:true});
+        at /Users/lyh/Desktop/portpolio/tests/e2e/phase5.spec.ts:11:129
+
+    Error Context: test-results/phase5-six-sections-native-b4da4-state-and-no-public-fixture-mobile/error-context.md
+
+  4) [mobile] › tests/e2e/phase7.spec.ts:54:1 › Phase7 320 through 1920 empty layout, clipping and native anchors 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('a[href^="/projects/"]')
+    Expected: 1
+    Received: 3
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('a[href^="/projects/"]') with timeout 5000ms
+      - waiting for locator('a[href^="/projects/"]')
+        14 × locator resolved to 3 elements
+           - unexpected value "3"
+
+
+      57 |  await page.setViewportSize({width,height:900});await page.goto('/');
+      58 |  const row=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,clipped:Array.from(document.querySelectorAll('main h1,main h2,.empty-state,main a')).filter(n=>(n.scrollWidth>n.clientWidth+1&&/hidden|clip/.test(getComputedStyle(n).overflowX))||(n.scrollHeight>n.clientHeight+1&&/hidden|clip/.test(getComputedStyle(n).overflowY))).map(n=>n.outerHTML)}));rows.push(row);expect(row.scroll).toBeLessThanOrEqual(width+1);expect(row.clipped).toEqual([]);
+    > 59 |  await expect(page.locator('.empty-state')).toHaveCount(process.env.LOCAL_CONTENT_PREVIEW === '1' ? emptySectionCount : 0);await expect(page.locator('main')).not.toContainText(/TEST_FIXTURE_ONLY|TODO:|fixture@example/);await expect(page.locator('a[href^="/projects/"]')).toHaveCount(1);
+         |                                                                                                                                                                                                                                                                                ^
+      60 |  await page.getByRole('link',{name:'프로젝트 섹션으로'}).click();const top=await page.locator('#projects').evaluate(n=>n.getBoundingClientRect().top);expect(top).toBeGreaterThanOrEqual(0);expect(top).toBeLessThan(800);await expect(page).toHaveURL(/#projects$/);await page.waitForTimeout(100);expect(await page.locator('#projects').evaluate(n=>n.getBoundingClientRect().top)).toBe(top);
+      61 |  if([320,390,768,1440,1920].includes(width)){await page.goto('/');await page.screenshot({path:`${evidence}/home-${info.project.name}-${width}.png`,fullPage:true});}
+      62 |  }
+        at /Users/lyh/Desktop/portpolio/tests/e2e/phase7.spec.ts:59:272
+
+    Error Context: test-results/phase7-Phase7-320-through--cc003-clipping-and-native-anchors-mobile/error-context.md
+
+  4 failed
+    [desktop] › tests/e2e/phase5.spec.ts:6:1 › six sections, native menus, anchors, empty state and no public fixture 
+    [desktop] › tests/e2e/phase7.spec.ts:54:1 › Phase7 320 through 1920 empty layout, clipping and native anchors 
+    [mobile] › tests/e2e/phase5.spec.ts:6:1 › six sections, native menus, anchors, empty state and no public fixture 
+    [mobile] › tests/e2e/phase7.spec.ts:54:1 › Phase7 320 through 1920 empty layout, clipping and native anchors 
+  3 skipped
+  35 passed (54.6s)

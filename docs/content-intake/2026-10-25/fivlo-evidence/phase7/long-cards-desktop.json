@@ -1,0 +1,26 @@
+[
+  {
+    "width": 320,
+    "scroll": 320,
+    "columns": 1,
+    "clipped": []
+  },
+  {
+    "width": 768,
+    "scroll": 768,
+    "columns": 1,
+    "clipped": []
+  },
+  {
+    "width": 1024,
+    "scroll": 1024,
+    "columns": 2,
+    "clipped": []
+  },
+  {
+    "width": 1920,
+    "scroll": 1920,
+    "columns": 2,
+    "clipped": []
+  }
+]

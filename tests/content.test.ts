@@ -9,8 +9,8 @@ function approved<T>(value: T): PublicRecord<T> { const paths: string[] = []; fu
 else
     Object.entries(v).forEach(([k, x]) => walk(x, p ? `${p}.${k}` : k)); } walk(value, ''); return { value, receipt: { digest: digest(value), approvedPaths: paths, evidencePaths: paths, version: 'synthetic-test-only' } }; }
 const project: PublicProject = { id: 'test', slug: 'test', publicTitle: '합성 검사', summary: '테스트 목적', roleSummary: '테스트 역할', overview: { purpose: '테스트', audience: '테스트', periodLabel: '테스트 기간' }, roles: Object.fromEntries(['frontend', 'backend', 'database', 'integration'].map(k => [k, { status: 'none', description: '실제 업무 아님' }])) as PublicProject['roles'], stack: [{ name: '검사용', usage: '계약 검사' }], problem: ['검사'], constraintsAndDecisions: [{ constraint: '검사', decision: '검사', owner: '검사', reason: '검사' }], implementation: ['검사'], verification: { status: 'notPerformed', statement: '수행하지 않음', limitations: '합성 자료' }, outcome: '합성 자료', outcomeSummary: '합성 자료', retrospective: ['검사'] };
-function sample(): Content { return { ...content, projects: [approved(structuredClone(project))] }; }
-test('empty development is valid, release is blocked, no fake static params', () => { assert.deepEqual(validateContent(content, false), []); assert.equal(validateContent(content).length, 4); assert.deepEqual(selectStaticProjectParams(content), []); });
+function sample(): Content { return { ...content, skills: [], projects: [approved(structuredClone(project))] }; }
+test('empty development is valid, release is blocked, no fake static params', () => { const empty: Content = {profile:null,experiences:[],projects:[],skills:[]}; assert.deepEqual(validateContent(empty, false), []); assert.equal(validateContent(empty).length, 4); assert.deepEqual(selectStaticProjectParams(empty), []); });
 test('approved notPerformed and absent optional fields pass', () => assert.deepEqual(validateContent(sample(), false), []));
 test('changed values invalidate approval', () => { const c = sample(); c.projects[0].value.summary = 'changed'; assert.match(validateContent(c, false).join(), /digest/); });
 test('missing field approval/evidence rejected', () => { const c = sample(); c.projects[0].receipt.approvedPaths = []; c.projects[0].receipt.evidencePaths = []; assert.match(validateContent(c, false).join(), /approval/); assert.match(validateContent(c, false).join(), /evidence/); });
@@ -28,7 +28,7 @@ test('malformed required blocks do not crash validator', () => { assert.ok(valid
 test('fixture route params and cards share the validated project source for 1/3 records', async () => {
     const { selectPublicProjectCards } = await import('../src/lib/content/public-selectors.ts');
     for (const count of [1, 3]) {
-        const data: Content = { ...content, projects: Array.from({ length: count }, (_, i) => approved({ ...structuredClone(project), id: `synthetic-${i}`, slug: `synthetic-${i}` })) };
+        const data: Content = { ...content, profile: null, skills: [], projects: Array.from({ length: count }, (_, i) => approved({ ...structuredClone(project), id: `synthetic-${i}`, slug: `synthetic-${i}` })) };
         const params = selectStaticProjectParams(data);
         const cards = selectPublicProjectCards(data);
         assert.equal(params.length, count);
@@ -57,7 +57,7 @@ test('review and withheld editorial states never become public routes', () => {
         assert.ok(validateContent(c, false).length);
         assert.throws(() => selectStaticProjectParams(c));
     }
-    assert.deepEqual(selectStaticProjectParams(content), []);
+    assert.deepEqual(selectStaticProjectParams(content), [{ slug: 'murmur' }]);
 });
 
 test('invalid public slugs cannot generate params', () => {
@@ -67,4 +67,24 @@ test('invalid public slugs cannot generate params', () => {
         assert.match(validateContent(data, false).join('\n'), /slug/);
         assert.throws(() => selectStaticProjectParams(data), /slug/);
     }
+});
+
+
+test('published portfolio validates and generates only the Murmur route', () => {
+    assert.deepEqual(validateContent(content, false), []);
+    assert.equal(content.experiences.length, 1);
+    assert.equal(content.skills.length, 7);
+    assert.deepEqual(selectStaticProjectParams(content), [{ slug: 'murmur' }]);
+    assert.deepEqual(validateContent(content), []);
+    assert.equal(content.projects.length, 1);
+    assert.doesNotMatch(JSON.stringify(content), /47초|3\.2초|93%|10만|TEST_FIXTURE_ONLY/);
+});
+
+
+test('public contact uses the supplied address and optional intro still requires field approval', () => {
+    assert.equal(content.profile?.value.hero.displayName, '이유호');
+    assert.equal(content.profile?.value.contact.channels.find(c => c.type === 'email')?.href, 'mailto:leeyuho123@naver.com');
+    const changed = structuredClone(content);
+    changed.profile!.receipt.approvedPaths = changed.profile!.receipt.approvedPaths.filter(p => p !== 'contact.intro');
+    assert.match(validateContent(changed, false).join(), /missing field approval/);
 });
