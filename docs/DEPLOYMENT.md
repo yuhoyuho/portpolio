@@ -2,7 +2,7 @@
 
 ## 동작
 
-`.github/workflows/ci-cd.yml`은 main 대상 PR과 main push에서 Node 24로 설치, lint, 타입 검사, 단위/라우트 테스트, production 정적 빌드, Chrome E2E를 실행한다. E2E는 현재 Playwright 설정에 따라 개발 서버에서 실행하며 production 산출물 E2E를 대신하지 않는다.
+`.github/workflows/ci-cd.yml`은 main 대상 PR과 main push에서 Node 24로 설치, lint, 타입 검사, 단위/라우트 테스트, production 정적 빌드, Chrome E2E를 실행한다. CI의 E2E는 앞 단계에서 빌드한 out/을 Python 3 정적 서버로 제공해 검사한다. 없는 URL은 out/404.html과 HTTP 404로 응답한다. 로컬에서도 npm run build 후 E2E_STATIC=1 npm run test:e2e로 동일 모드를 실행한다. 3000번 포트가 비어 있어야 한다. 실제 Vercel 라우팅 검증은 별도다.
 
 main 검사 성공 후 production job만 Vercel에 연결해 같은 커밋을 `vercel build --prod`로 빌드하고 `deploy --prebuilt --prod`로 배포한다. 로컬 검증 빌드와 Vercel production 설정 빌드는 각각 수행한다. PR에는 배포 비밀값을 전달하지 않고 Preview 배포도 생성하지 않는다. main에서 Actions 수동 실행으로도 전체 검사 후 배포할 수 있다.
 

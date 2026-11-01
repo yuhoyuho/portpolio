@@ -196,3 +196,9 @@ UI 구현 및 테스트 검증 증거는 [Phase 5 보고서](phase5-evidence/REP
 - [ ] main 브랜치 보호/필수 Quality checks 설정 및 실제 GitHub Actions 검사·배포 성공 확인.
 - [ ] 깨끗한 CI 환경에서 production 빌드 재검증. 로컬 기존 .next 캐시의 중복 디렉터리 scandir 오류로 이번 빌드 실패.
 - [ ] Production 공개 URL 비로그인 접속·상세 새로고침·404 및 rollback 확인.
+
+
+## CI 정적 E2E 수정 후
+
+- [ ] 수정 push 후 GitHub Actions 전체 E2E·production 배포 성공 확인.
+- [ ] 로컬 중복 캐시 scandir 오류 해소 후 새 build·전체 정적 E2E 재검증.

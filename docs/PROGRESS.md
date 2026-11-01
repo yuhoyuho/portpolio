@@ -248,3 +248,10 @@
 .github/workflows/ci-cd.yml 추가: main PR/push 품질 검사(lint/typecheck/단위 테스트/build/Chrome E2E), 성공한 main 실행만 production environment에서 Vercel CLI 65.9.0 pull/build/prebuilt 배포. contents:read 권한, PR 배포 secret 분리, timeout/concurrency 적용. vercel.json으로 Git 자동 배포를 비활성화하고 npm run build를 명시했다. docs/DEPLOYMENT.md에 최초 연결/secret/브랜치 보호/무료 운영/공개 검증 절차를 기록했다.
 
 검증: lint PASS, 단위/라우트15 PASS, 타입 검사 최초 incremental 캐시 오류 후 incremental 비활성 검사 및 npm run typecheck 재실행 PASS. YAML/JSON 파싱·git diff --check PASS. 로컬 기존 3000번 서버 재사용 E2E39 PASS/3 SKIP. CI=true 실행은 기존 서버 포트 충돌로 미실행; 깨끗한 runner 자체 검증은 아님. 빌드는 콘텐츠 게이트 통과 후 기존 .next/build/chunks 2 scandir 시스템 오류(-11)로 FAIL. 기존 서버/캐시는 유지했다. E2E가 덮어쓴 이번 실행의 기존 증거 파일은 원복하고 새 생성 파일을 제거했다. 계정 secret 등록·원격 Actions·실제 Vercel 배포는 수행하지 않았다.
+
+
+## 2026-11-01 — CI 정적 export E2E 대상 수정
+
+CI 로그에서 next dev가 미승인 상세 URL에 HTTP500을 반환해 404 assertion이 실패함을 확인했다. CI/E2E_STATIC=1에서 scripts/serve-export.py로 out/과 404.html을 제공하도록 Playwright 설정을 변경했다. CI는 앞 단계 빌드 산출물을 사용하고 기존 서버 재사용을 금지한다. 404 assertion·generateStaticParams·공개 콘텐츠는 유지했다. Phase5/6 CI 증거를 test-results로 분리했다.
+
+검증: 변경 설정 ESLint·tsc --noEmit --incremental false PASS. 기존 out/을 별도3005 포트로 제공해 desktop/mobile 미승인404 및 상세 진입·reload·홈 복귀 4개 PASS. 임시 config 제거. 전체42개/원격CI 미실행. 전체 lint는 기존 test-results 중복 디렉터리 scandir(-11), 신규 build는 기존 .next/build/chunks 2 scandir(-11)로 실패. 기존 서버/캐시 유지. 새 빌드 산출물 검증은 아님.

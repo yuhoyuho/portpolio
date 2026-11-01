@@ -21,6 +21,8 @@ jobs:
     timeout-minutes: 20
     env:
       CI: 'true'
+      PHASE5_EVIDENCE_DIR: test-results/phase5
+      PHASE6_EVIDENCE_DIR: test-results/phase6
       PHASE7_EVIDENCE_DIR: test-results/phase7
     steps:
       - uses: actions/checkout@v6
