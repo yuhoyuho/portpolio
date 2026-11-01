@@ -37,3 +37,8 @@ Node24.22.1 사용. `npm ci` 후 `npm run dev`로 실행한다. 내부 미입력
 ## Phase 1 분석 (2026-10-24)
 - REA 6.7.0: binary_session, analyze_javascript_application, inspect_analysis_view, export_evidence_bundle, capture_browser_scenario 실제 호출.
 - 공개 리소스와 REA Evidence·스크린샷은 docs/reference-evidence/2026-10-24/에 보관. 기존 환경 점검은 당시 기록이며 현재 검증 결과는 docs/REFERENCE_ANALYSIS.md와 docs/PROGRESS.md 참조.
+
+
+## CI/CD와 배포
+
+GitHub Actions에서 main PR/push 품질 검사 후 main만 Vercel production으로 배포한다. 최초 Vercel 프로젝트 연결과 GitHub secrets 설정은 [배포 가이드](docs/DEPLOYMENT.md)를 따른다. vercel.json이 Vercel Git 자동 배포를 비활성화하므로 계정 연결 전에는 Actions 배포가 실패할 수 있다.

@@ -241,3 +241,10 @@
 모바일 navigation Lighthouse 홈/상세 접근성100·BestPractices100, 의도적noindex로SEO60. 별도390px/CPU4x/Slow4G trace3회 LCP 중앙값 홈1813ms/상세1692ms, CLS모두0. 실제 Provider/실기기/실사용INP 또는 Lighthouse performance 점수 달성으로 확대하지 않는다.
 
 [전체 검증 보고서](visual-validation/2026-11-01-murmur/REPORT.md) · [콘텐츠 근거](content-intake/2026-11-01/MURMUR.md). 도메인·검색 공개·실호스트·공유용 래스터OG·공개용 앱 캡처·보조공학/교차엔진 잔여는 docs/TASKS.md에서 관리한다. 원격 배포·commit/push·패키지 설치·Murmur 코드 변경은 하지 않았다.
+
+
+## 2026-11-01 — GitHub Actions CI/CD 구성
+
+.github/workflows/ci-cd.yml 추가: main PR/push 품질 검사(lint/typecheck/단위 테스트/build/Chrome E2E), 성공한 main 실행만 production environment에서 Vercel CLI 65.9.0 pull/build/prebuilt 배포. contents:read 권한, PR 배포 secret 분리, timeout/concurrency 적용. vercel.json으로 Git 자동 배포를 비활성화하고 npm run build를 명시했다. docs/DEPLOYMENT.md에 최초 연결/secret/브랜치 보호/무료 운영/공개 검증 절차를 기록했다.
+
+검증: lint PASS, 단위/라우트15 PASS, 타입 검사 최초 incremental 캐시 오류 후 incremental 비활성 검사 및 npm run typecheck 재실행 PASS. YAML/JSON 파싱·git diff --check PASS. 로컬 기존 3000번 서버 재사용 E2E39 PASS/3 SKIP. CI=true 실행은 기존 서버 포트 충돌로 미실행; 깨끗한 runner 자체 검증은 아님. 빌드는 콘텐츠 게이트 통과 후 기존 .next/build/chunks 2 scandir 시스템 오류(-11)로 FAIL. 기존 서버/캐시는 유지했다. E2E가 덮어쓴 이번 실행의 기존 증거 파일은 원복하고 새 생성 파일을 제거했다. 계정 secret 등록·원격 Actions·실제 Vercel 배포는 수행하지 않았다.

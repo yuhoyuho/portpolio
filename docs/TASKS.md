@@ -188,3 +188,11 @@ UI 구현 및 테스트 검증 증거는 [Phase 5 보고서](phase5-evidence/REP
 - [ ] P5-R01 기대404/실제500 유지. 전체 E2E34 PASS/2 FAIL/기존2 SKIP. T0203/T0205·T0404·Phase7-B 전체·G-RELEASE BLOCKED 유지, Phase8 미착수.
 
 [초안](content-intake/2026-10-25/FIVLO.md) · [검증](content-intake/2026-10-25/FIVLO_VALIDATION.md).
+
+
+## CI/CD 계정 연결 — 2026-11-01
+
+- [ ] docs/DEPLOYMENT.md에 따라 Vercel Hobby 프로젝트와 GitHub production environment 연결, VERCEL_TOKEN/VERCEL_ORG_ID/VERCEL_PROJECT_ID 등록.
+- [ ] main 브랜치 보호/필수 Quality checks 설정 및 실제 GitHub Actions 검사·배포 성공 확인.
+- [ ] 깨끗한 CI 환경에서 production 빌드 재검증. 로컬 기존 .next 캐시의 중복 디렉터리 scandir 오류로 이번 빌드 실패.
+- [ ] Production 공개 URL 비로그인 접속·상세 새로고침·404 및 rollback 확인.
