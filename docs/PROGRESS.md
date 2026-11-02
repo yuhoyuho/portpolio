@@ -255,3 +255,17 @@
 CI 로그에서 next dev가 미승인 상세 URL에 HTTP500을 반환해 404 assertion이 실패함을 확인했다. CI/E2E_STATIC=1에서 scripts/serve-export.py로 out/과 404.html을 제공하도록 Playwright 설정을 변경했다. CI는 앞 단계 빌드 산출물을 사용하고 기존 서버 재사용을 금지한다. 404 assertion·generateStaticParams·공개 콘텐츠는 유지했다. Phase5/6 CI 증거를 test-results로 분리했다.
 
 검증: 변경 설정 ESLint·tsc --noEmit --incremental false PASS. 기존 out/을 별도3005 포트로 제공해 desktop/mobile 미승인404 및 상세 진입·reload·홈 복귀 4개 PASS. 임시 config 제거. 전체42개/원격CI 미실행. 전체 lint는 기존 test-results 중복 디렉터리 scandir(-11), 신규 build는 기존 .next/build/chunks 2 scandir(-11)로 실패. 기존 서버/캐시 유지. 새 빌드 산출물 검증은 아님.
+
+
+## 2026-11-02 — "Ink & Paper" UI 리디자인 (레퍼런스: portfolio.ysk9926.site)
+
+레퍼런스 HTML/CSS를 정적으로 수집해 색·배경·섹션 제목·카드·경력·연락 패턴을 분석하고 docs/DESIGN_SPEC.md 10절에 결정을 기록했다. globals.css 전면 재작성(토큰·섹션 톤·pill 버튼·paper-card·sticky header), Hero 중앙 정렬, `~/path` 섹션 제목, Murmur 다크 시스템 비주얼, About 카드 그리드, 경력 accent-bar 카드, Skills 카드, Contact 터미널 링크 카드로 변경했다. 콘텐츠·섹션 순서·JS enhancement 연동 클래스는 유지했다.
+
+검증: 사용자 승인 후 `npm ci` + Playwright Chromium 설치. typecheck/lint/unit15/build PASS. E2E 1차 39 PASS/3 SKIP, 2차 38 PASS/1 FAIL(기존 dev 404→500 문제, 변경 전 코드로도 재현)/3 SKIP. E2E가 덮어쓴 docs/visual-validation/2026-11-01-murmur 증거는 원복했고 새 스크린샷은 docs/visual-validation/2026-11-02-redesign/에 보관했다.
+
+
+## 2026-11-02 — 색상 복원(포레스트 그린) + 컴포넌트별 모션
+
+ink/블랙 팔레트를 이전 딥그린·웜페이퍼 팔레트로 복원하고, HomeEnhancement를 subtree 애니메이션 카운트 방식으로 확장해 Hero·섹션 제목·Projects·About·Experience·Tech Stack·Contact에 1회성 진입 모션과 hover 상호작용을 추가했다(DESIGN_SPEC 10.1).
+
+검증: typecheck/lint/unit15/build PASS. E2E 전체 38 PASS / 3 SKIP / 1 FAIL(기존 dev 404→500, mobile). 1차 실행에서 Murmur 상세 링크 클릭 실패 1건(28px 이동 중 클릭 빗나감)을 확인해 이동 거리 축소·CTA 고정으로 수정, murmur+phase6 4회 반복 병렬 실행 60 PASS / 4 SKIP. 중간 프레임 캡처로 모션 렌더링, 종료 후 motion 클래스 0개 확인. 스크린샷·녹화(webm)는 docs/visual-validation/2026-11-02-redesign/.

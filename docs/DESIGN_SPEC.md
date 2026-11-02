@@ -158,3 +158,42 @@ A02는 토큰/글로벌 스타일·공통 레이아웃/UI·콘텐츠 타입/검�
 어두운 녹색 표지·밝은 본문·연두 강조, 저대비88px 장식 격자, 시스템 sans/mono, 선과 여백을 사용한다. 커스텀 폰트·새 라이브러리·테마 전환·게임은 추가하지 않았다. 일반 흐름 헤더, 단일 행 모바일 메뉴, 데스크톱 상세 목차, 키보드 포커스·짧은 비반복 모션을 적용한다. 모션과 메뉴 enhancement는 경로 변경에 재연결하며 실패 시 본문은 노출된다.
 
 실제 검증과 한계는 [이번 보고서](visual-validation/2026-11-01-murmur/REPORT.md)를 따른다.
+
+## 10. 2026-11-02 리디자인 — "Ink & Paper"
+
+사용자 요청(2026-11-02): https://portfolio.ysk9926.site/ 를 레퍼런스로 UI를 새로 디자인. 1~8절의 녹색·직각 편집형 토큰 중 아래 항목을 이 절로 대체한다. 콘텐츠·섹션 순서·접근성 규칙(9절)과 모션 제약(8절: opacity 유지, 반복 애니메이션 없음)은 그대로 유지한다.
+
+| 요소 | 레퍼런스 관찰(HTML/CSS 정적 수집, 2026-11-02) | 우리 결정 |
+| --- | --- | --- |
+| 색 | ink #0c0b0a, paper #f6f3ee, cream #fbfaf7, terracotta accent #d97757 | ink/paper/cream은 차용, 강조색은 개인 브랜딩으로 sage 녹색(light #1D6B47, dark #7FD8A8) |
+| 배경 | 섹션별 radial glow + 28px 가로 줄무늬 | 동일 원리(.tone-paper/.tone-cream/.tone-inverse), glow 색만 녹색 |
+| 섹션 제목 | 중앙 정렬 mono `~/about` + H2 + 48×4 accent bar | 동일 구성, 경로는 섹션 id 사용 |
+| Hero | 중앙 정렬 풀스크린 다크, 인사말 → 이름 → 한 줄 소개 → pill CTA → 스크롤 화살표(bounce 반복) | 동일 배치. 반복 bounce는 8절 제약으로 미채택, hover 이동만 |
+| Header | fixed 투명 → 스크롤 시 배경, 링크 underline scaleX | sticky 반투명 ink + blur(스크롤 JS 없음), underline scaleX 300ms |
+| 카드 | paper-card: 반투명 흰색 + blur + 1px hairline, radius 16px | 동일. 프로젝트 카드는 hover로 설명을 숨기는 원본 방식 대신 내용 상시 표시 |
+| 경력 | 왼쪽 4px accent bar 카드, `$ ls achievements`, `›` 목록 | 동일 원리(`$ ls responsibilities`) |
+| 연락 | 다크 섹션 링크 카드 + `$ open …` | 동일 원리, 링크 텍스트는 승인된 label 그대로 |
+| 폰트 | Pretendard Variable, IBM Plex Mono(웹폰트) | 웹폰트 로드 없음(테스트 fonts=[] 유지). 로컬 설치 시에만 Pretendard/IBM Plex Mono 사용, 없으면 시스템 폰트 |
+| 버튼 | pill, primary 흰색 | pill, primary = 현재 tone의 text 색(다크에서 밝은 버튼), hover 시 accent |
+
+섹션 톤 순서: Hero ink → Projects paper → About cream → Experience paper → Skills cream → Contact ink → Footer ink.
+
+### 10.1 2026-11-02 후속 — 색상 복원과 컴포넌트 모션
+
+사용자 요청: "메인 컬러가 블랙인 것 같다, 색상은 전과 비슷하게" + "컴포넌트별 적절한 애니메이션".
+
+- **색상:** 10절의 ink(#0C0B0A)/terracotta 계열 대신 이전 팔레트로 복원. light: bg #F5F5EF, cream #FAFAF6, text #202920, muted #526052, accent #315E3A, border #74806D, divider #D6DBCF. inverse(Hero·Contact·Footer·Murmur 비주얼·헤더): bg #18241E, surface #23352B, text #F2F4E9, muted #BDCBBB, accent #C4E8A0, divider #354B3D. 레이아웃·구성은 10절 유지. 최소 텍스트 대비 6.08:1(muted/paper), focus ring 3.80:1.
+- **모션 원칙(8절 갱신):** opacity는 항상 1. transform/filter/clip-path만 사용, 반복 애니메이션 없음, 진입 시 1회. JS·IntersectionObserver 미지원·reduced-motion이면 정지 상태. HomeEnhancement가 `.section-heading`과 `[data-motion]` 요소에 클래스를 붙이고, 해당 요소 subtree의 CSS 애니메이션이 모두 끝나면 제거(안전 타이머 2.4s). 동시 실행 그룹 최대 4.
+- **컴포넌트별 모션:**
+
+| 컴포넌트 | 진입 | hover |
+| --- | --- | --- |
+| Hero | 6개 요소 70ms 간격 상승 + blur 6→0 (320ms, 모바일 240ms) | 버튼 -2px 상승·그림자 |
+| 섹션 제목 | 16px 상승, `~/path` 타이핑(clip), accent bar 가로 드로잉 | — |
+| Projects 카드 | 카드 14px 상승, Murmur 궤도 회전 정착, 노드 순차 상승, 본문 슬라이드(CTA 버튼은 고정) | 카드 -4px·accent 테두리, 궤도 회전, ↗ 이동 |
+| About | 모노그램 pop(overshoot), 원칙 3줄 순차 슬라이드, 사실 카드 순차 상승 | 모노그램 기울기, 카드 상승 |
+| Experience | 카드 상승, 왼쪽 accent rail 세로 드로잉, 담당 업무 순차 슬라이드 | 카드 상승 |
+| Tech Stack | 카드 90ms 간격 순차 상승 | 카드 상승, 칩 배경 |
+| Contact | 제목→소개→링크 카드 순차 상승 | 링크 카드 상승, `$ open` 강조 |
+
+- 이동 거리 제한: 클릭 가능한 요소를 포함한 블록은 최대 14px(모바일 10px)만 이동하고 CTA 버튼 자체는 슬라이드하지 않는다. 28px일 때 병렬 E2E에서 스크롤 직후 클릭이 버튼을 벗어나는 현상을 확인해 줄였다.
