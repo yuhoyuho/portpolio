@@ -102,7 +102,26 @@ export function HomeEnhancement() {
             });
         };
         const reduced = () => { if (reduce.matches) stop(); };
+        const header = document.querySelector<HTMLElement>('.site-header');
+        const scrolled = () => header?.toggleAttribute('data-scrolled', window.scrollY > 8);
+        // Pointer position (-1…1) for the project card spotlight and parallax; mouse only, never with reduced motion.
+        const cards = Array.from(document.querySelectorAll<HTMLElement>('.project-card'));
+        const point = (event: PointerEvent) => {
+            const card = event.currentTarget as HTMLElement;
+            if (event.pointerType !== 'mouse' || reduce.matches) return;
+            const r = card.getBoundingClientRect();
+            card.style.setProperty('--px', ((event.clientX - r.left) / r.width * 2 - 1).toFixed(3));
+            card.style.setProperty('--py', ((event.clientY - r.top) / r.height * 2 - 1).toFixed(3));
+        };
+        const leave = (event: PointerEvent) => {
+            const card = event.currentTarget as HTMLElement;
+            card.style.removeProperty('--px');
+            card.style.removeProperty('--py');
+        };
         hash();
+        scrolled();
+        window.addEventListener('scroll', scrolled, { passive: true });
+        cards.forEach(card => { card.addEventListener('pointermove', point); card.addEventListener('pointerleave', leave); });
         document.addEventListener('animationend', ended);
         document.addEventListener('animationcancel', ended);
         document.addEventListener('focusin', focus);
@@ -138,6 +157,9 @@ export function HomeEnhancement() {
         return () => {
             reveal?.disconnect(); navigation?.disconnect(); stop();
             links.forEach(link => link.removeAttribute('aria-current'));
+            window.removeEventListener('scroll', scrolled);
+            header?.removeAttribute('data-scrolled');
+            cards.forEach(card => { card.removeEventListener('pointermove', point); card.removeEventListener('pointerleave', leave); card.style.removeProperty('--px'); card.style.removeProperty('--py'); });
             document.removeEventListener('animationend', ended);
             document.removeEventListener('animationcancel', ended);
             document.removeEventListener('focusin', focus);

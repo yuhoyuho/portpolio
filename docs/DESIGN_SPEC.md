@@ -197,3 +197,14 @@ A02는 토큰/글로벌 스타일·공통 레이아웃/UI·콘텐츠 타입/검�
 | Contact | 제목→소개→링크 카드 순차 상승 | 링크 카드 상승, `$ open` 강조 |
 
 - 이동 거리 제한: 클릭 가능한 요소를 포함한 블록은 최대 14px(모바일 10px)만 이동하고 CTA 버튼 자체는 슬라이드하지 않는다. 28px일 때 병렬 E2E에서 스크롤 직후 클릭이 버튼을 벗어나는 현상을 확인해 줄였다.
+
+### 10.2 2026-11-02 모션 다양화 (근거: REFERENCE_ANALYSIS §8)
+- 원칙 유지: 1회성, 콘텐츠 텍스트 투명도 불변(장식 링·스포트라이트만 opacity 사용), JS·IntersectionObserver 없음 또는 reduced-motion이면 정지. Hero/섹션 제목의 `home-enter`·`section-reveal` 이름·시간·이징은 E2E 계약이라 그대로 둔다.
+- 추가 이징: `--spring`(linear() 스프링), `--expo`(.16,1,.3,1).
+- Hero: 상태 점 ping 2회, 스크롤 화살표 nudge 1회.
+- Projects: Murmur 패널 clip 와이프, `~/murmur/system` 타이핑, 노드·스택 칩 스프링 팝. hover: 하단 강조선, 칩 색 물결, 포인터 스포트라이트·궤도 시차(마우스만).
+- About: 모노그램 링 ping, 원칙 번호 스프링, 사실 카드 3D flip-up.
+- Experience: 기간·`$ ls responsibilities` 타이핑.
+- Tech Stack: 카드 스프링 상승, 분류명 타이핑, 기술명 슬라이드.
+- Contact: 제목 기울기 상승(title-rise), 카드 스프링, `$ open` 명령 타이핑.
+- Header: 스크롤 시 그림자(`data-scrolled`), CSS scroll-driven 읽기 진행선(`animation-timeline: scroll(root)`, 미지원 브라우저는 표시 안 함).

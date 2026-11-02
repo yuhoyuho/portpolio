@@ -219,3 +219,20 @@ B01/B02는 지원 범위 밖의 완전 복원에 대한 차단이다. T0101~T010
 | T0106 | REA 직접/Playwright 검증/코드 추론/미확인 구분, 후보·제외·위험 정리 | DONE |
 
 대표 화면은 증거 디렉터리의 desktop-hero/works/audio/profile.png, mobile-hero/works/profile.png와 REA 후 대조용 rea-verified-desktop/mobile.png다. Playwright viewport 캡처는 full-page 스크린샷이 아니며 증거 파일에 없는 상태를 봤다고 주장하지 않는다.
+
+## 8. 2026-11-02 모션 런타임 관찰 (Playwright + Chrome)
+
+- 도구: 로컬 Playwright(channel: chrome) 스크립트. REA MCP·Playwright MCP는 이번 세션에 연결되지 않아 사용하지 않았다.
+- 조건: 1440×900, domcontentloaded 후 300ms 표본 → 450px 단위 휠 스크롤(140ms 후 `document.getAnimations()` 표본) → 링크·버튼·카드 hover 450ms 후 computed style 비교. 원본 JSON·녹화는 세션 임시 폴더에만 두었고, 첫 화면은 docs/visual-validation/2026-11-02-motion-v2/ref-*.jpg.
+
+| 대상 | 관찰(측정값) | 이번 재해석 |
+| --- | --- | --- |
+| heavyrain39 프로젝트 카드 | 스크롤 진입 시 `clip-path: inset(0 100% 0 0) → inset(0 0% 0 0)`, 800ms, cubic-bezier(.16,1,.3,1) + opacity 0→1 200ms | Murmur 패널 좌→우 와이프 900ms(투명도 변화 없음) |
+| heavyrain39 Profile | opacity 0→1 450ms, `linear(…)` 스프링 이징(최대 약 1.019 overshoot) | `--spring` linear() 토큰으로 노드·칩·카드 진입 |
+| heavyrain39 썸네일 hover | 이미지 scale 1.5, 포인터 좌표 CSS 변수(기존 §3 관찰과 일치) | 카드 내 포인터 좌표(--px/--py)로 스포트라이트·궤도 시차 |
+| ysk9926 헤더 | 스크롤 시 배경·backdrop blur·하단선 300ms 전환, 활성 메뉴 밑줄 scaleX 0→1 300ms | 스크롤 시 헤더 그림자 + CSS 스크롤 진행선(밑줄은 기존 구현 유지) |
+| ysk9926 프로젝트 카드 hover | 테두리 진하게, 하단 강조선 scaleX 0→1 500ms, 화살표 배지 4px 이동, 태그 칩 색 반전 | 하단 강조선 500ms, 스택 칩 30ms 간격 색 물결 |
+| ysk9926 터미널 블록 | `type-in`: clip-path inset(0 100% 0 0) + translate(-6px) + opacity, 500ms, 줄 단위 | 경력 기간·`$ ls`·`$ open`·기술 분류 타이핑(steps, 투명도 제외) |
+| ysk9926 무한 모션 | bounce-arrow 2s·pulse-dot 2s·caret-blink 1.1s 반복 | 반복 없이 1회성: 상태 점 ping 2회, 스크롤 화살표 nudge 1회 |
+
+- 추측/미확인: 두 사이트의 내부 트리거 구현(IntersectionObserver 여부 등)은 확인하지 않았다. heavyrain39 hover는 일부 요소만 표본화했다.

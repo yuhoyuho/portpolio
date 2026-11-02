@@ -276,3 +276,9 @@ ink/블랙 팔레트를 이전 딥그린·웜페이퍼 팔레트로 복원하고
 GitHub Actions(커밋 3d9862a)에서 phase6 "isolated cards" 테스트 실패: hover 180ms 후 테두리가 160ms 전환 도중 값(rgba(49,93,57,.83))이라 focus-within 값과 불일치. .paper-card의 border-color 전환을 제거해 상태 색을 즉시 바꾸고, 상승·그림자 전환만 유지했다.
 
 검증: lint/typecheck PASS. 해당 테스트 12회 반복×2 프로젝트, 8 workers 24 PASS. 전체 E2E 38 PASS / 3 SKIP / 1 FAIL(기존 dev 서버 404→500, CI 정적 export에서는 통과하는 항목). 원격 CI 재실행은 push 이후 확인 필요.
+
+## 2026-11-02 — 모션 다양화 (레퍼런스 런타임 관찰 기반)
+
+heavyrain39·ysk9926을 실제 Chrome에서 열어 로드·스크롤·hover 애니메이션을 측정하고(REFERENCE_ANALYSIS §8), clip 와이프·스프링 이징·터미널 타이핑·포인터 스포트라이트·카드 하단선·칩 물결·헤더 스크롤 상태/진행선·1회성 ping/nudge·flip-up·title-rise를 추가했다(DESIGN_SPEC 10.2). 변경: globals.css 모션 블록, HomeEnhancement(헤더 data-scrolled, 카드 --px/--py).
+
+검증: lint/typecheck/unit/build PASS. CI와 같은 정적 export 모드(로컬 Python 부재로 serve-export.py와 동일 동작의 Node 서버를 세션 임시 config로 사용) 전체 E2E 39 PASS / 3 SKIP / 0 FAIL. phase6(모션) 5회 반복 60 PASS. 녹화 중 animationstart 로그로 섹션별 새 애니메이션 재생, 종료 후 motion 클래스 0개, 헤더 data-scrolled 확인. E2E가 덮어쓴 2026-11-01-murmur 증거는 원복. 증거: docs/visual-validation/2026-11-02-motion-v2/. 원격 CI는 push 후 확인 필요.

@@ -313,26 +313,41 @@ figcaption{color:var(--muted);font-size:.875rem}
 }
 
 /* ───────────────────────── Motion ─────────────────────────
-   One-shot, transform/filter/clip only: opacity never changes, so every word stays readable mid-animation.
+   One-shot, transform/filter/clip only on content: text opacity never changes, so every word stays readable mid-animation.
    HomeEnhancement adds these classes when a block enters the viewport and removes them once all its animations end.
-   Without JS, without IntersectionObserver, or with prefers-reduced-motion, nothing moves. */
+   Without JS, without IntersectionObserver, or with prefers-reduced-motion, nothing moves.
+   Sources (docs/REFERENCE_ANALYSIS.md §8): clip wipe + spring easing + pointer coordinates from heavyrain39,
+   terminal type-in, hover underline/chip invert, header scroll state from ysk9926. */
+:root{--spring:linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938 16.7%,1.017 19.8%,1.077 23.4%,1.103 27.3%,1.104 30.7%,1.077 36.9%,1.008 49.4%,.985 56.6%,.983 63.3%,1 81.7%,1);--expo:cubic-bezier(.16,1,.3,1)}
 @keyframes home-enter{from{transform:translateY(18px);filter:blur(6px)}to{transform:none;filter:none}}
 @keyframes section-reveal{from{transform:translateY(16px)}to{transform:none}}
 @keyframes path-type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes type-in{from{clip-path:inset(0 100% 0 0);transform:translateX(-6px)}to{clip-path:inset(0 0 0 0);transform:none}}
+@keyframes wipe-in{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes bar-grow{from{transform:scaleX(0)}to{transform:none}}
 @keyframes rail-grow{from{transform:scaleY(0)}to{transform:none}}
 @keyframes item-rise{from{transform:translateY(14px) scale(.985)}to{transform:none}}
 @keyframes slide-in{from{transform:translateX(-14px)}to{transform:none}}
+@keyframes flip-up{from{transform:perspective(900px) rotateX(-22deg) translateY(18px)}to{transform:none}}
+@keyframes title-rise{from{transform:translateY(32px) skewY(3deg)}to{transform:none}}
+@keyframes spring-pop{from{transform:scale(.72)}to{transform:none}}
 @keyframes pop-in{from{transform:scale(.6) rotate(-14deg)}to{transform:none}}
 @keyframes orbit-in{from{transform:scale(.7) rotate(-45deg)}to{transform:none}}
+@keyframes ping{from{transform:scale(1);opacity:.6}to{transform:scale(2.6);opacity:0}}
+@keyframes nudge{0%,100%{transform:none}30%{transform:translateY(8px)}55%{transform:none}75%{transform:translateY(4px)}}
+@keyframes scroll-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
-/* Hero: staggered rise with a soft focus pull */
+/* Hero: staggered rise with a soft focus pull; status dot pings twice, scroll cue nudges once */
 .motion-enter>*{animation:home-enter 320ms var(--ease) backwards}
 .motion-enter>:nth-child(2){animation-delay:70ms}
 .motion-enter>:nth-child(3){animation-delay:140ms}
 .motion-enter>:nth-child(4){animation-delay:210ms}
 .motion-enter>:nth-child(5){animation-delay:280ms}
 .motion-enter>:nth-child(6){animation-delay:350ms}
+.pulse-dot{position:relative}
+.pulse-dot::after{content:'';position:absolute;inset:0;border-radius:50%;background:var(--accent);opacity:0;pointer-events:none}
+.motion-enter .pulse-dot::after{animation:ping 900ms ease-out 420ms 2}
+.hero:has(.motion-enter) .hero-scroll{animation:nudge 1300ms var(--ease) 600ms}
 
 /* Section heading: lift, path label types in, accent bar draws */
 .motion-reveal{animation:section-reveal 320ms var(--ease)}
@@ -349,15 +364,17 @@ figcaption{color:var(--muted);font-size:.875rem}
 .motion-group>:nth-child(6){animation-delay:450ms}
 .motion-group>:nth-child(n+7){animation-delay:540ms}
 
-/* Projects: subhead parts rise; Murmur orbits settle, nodes stack in, copy follows */
+/* Projects: subhead parts rise; Murmur panel wipes open left→right, orbits settle, nodes stack in, copy follows, stack chips spring in */
 .motion-rise.section-subhead{animation:none}
 .motion-rise.section-subhead>*{animation:item-rise 480ms var(--ease) backwards}
 .motion-rise.section-subhead>:nth-child(2){animation-delay:100ms}
+.motion-rise .murmur-visual{animation:wipe-in 900ms var(--expo) backwards}
 .motion-rise .visual-orbit span{animation:orbit-in 1100ms var(--ease) backwards}
 .motion-rise .visual-orbit span:nth-child(2){animation-delay:90ms}
 .motion-rise .visual-orbit span:nth-child(3){animation-delay:180ms}
 .motion-rise .visual-center{animation:item-rise 640ms var(--ease) 120ms backwards}
-.motion-rise .system-nodes>*{animation:item-rise 520ms var(--ease) backwards}
+.motion-rise .visual-label{animation:type-in 520ms steps(16,end) 200ms backwards}
+.motion-rise .system-nodes>*{animation:spring-pop 620ms var(--spring) backwards}
 .motion-rise .system-nodes>:nth-child(1){animation-delay:240ms}
 .motion-rise .system-nodes>:nth-child(2){animation-delay:290ms}
 .motion-rise .system-nodes>:nth-child(3){animation-delay:340ms}
@@ -370,17 +387,32 @@ figcaption{color:var(--muted);font-size:.875rem}
 .motion-rise .project-copy>:nth-child(5){animation-delay:240ms}
 .motion-rise .project-copy>:nth-child(6){animation-delay:300ms}
 .motion-rise .project-copy>:nth-child(n+7){animation-delay:360ms}
+.motion-rise .project-stack li{animation:spring-pop 560ms var(--spring) 360ms backwards}
+.motion-rise .project-stack li:nth-child(2){animation-delay:400ms}
+.motion-rise .project-stack li:nth-child(3){animation-delay:440ms}
+.motion-rise .project-stack li:nth-child(4){animation-delay:480ms}
+.motion-rise .project-stack li:nth-child(5){animation-delay:520ms}
+.motion-rise .project-stack li:nth-child(6){animation-delay:560ms}
+.motion-rise .project-stack li:nth-child(n+7){animation-delay:600ms}
 
-/* About: monogram pops, principles slide in one by one */
+/* About: monogram pops and rings once, principle numbers spring, fact cards flip up */
+.monogram{position:relative}
+.monogram::after{content:'';position:absolute;inset:0;border:2px solid var(--accent);border-radius:50%;opacity:0;pointer-events:none}
 .motion-rise .monogram{animation:pop-in 720ms cubic-bezier(.34,1.56,.64,1) 120ms backwards}
+.motion-rise .monogram::after{animation:ping 1000ms ease-out 560ms}
 .motion-rise .principles li{animation:slide-in 480ms var(--ease) backwards}
-.motion-rise .principles li:nth-child(1){animation-delay:220ms}
-.motion-rise .principles li:nth-child(2){animation-delay:300ms}
-.motion-rise .principles li:nth-child(3){animation-delay:380ms}
-.motion-rise .principles li:nth-child(n+4){animation-delay:460ms}
+.motion-rise .principles li::before{animation:spring-pop 560ms var(--spring) backwards}
+.motion-rise .principles li:nth-child(1),.motion-rise .principles li:nth-child(1)::before{animation-delay:220ms}
+.motion-rise .principles li:nth-child(2),.motion-rise .principles li:nth-child(2)::before{animation-delay:300ms}
+.motion-rise .principles li:nth-child(3),.motion-rise .principles li:nth-child(3)::before{animation-delay:380ms}
+.motion-rise .principles li:nth-child(n+4),.motion-rise .principles li:nth-child(n+4)::before{animation-delay:460ms}
+.fact-cards.motion-group>*{animation-name:flip-up;animation-duration:720ms;transform-origin:50% 0}
 
-/* Experience: accent rail draws top-down, responsibilities slide in */
+.experience-body .eyebrow,.skill-group h3{width:fit-content}
+/* Experience: accent rail draws top-down, period and command type in, responsibilities slide in */
 .motion-rise.experience-row::before{animation:rail-grow 700ms var(--ease) 120ms backwards;transform-origin:top}
+.motion-rise .experience-period{animation:type-in 560ms steps(18,end) 160ms backwards}
+.motion-rise .experience-body .eyebrow{animation:type-in 520ms steps(20,end) 140ms backwards}
 .motion-rise .chevron-list li{animation:slide-in 480ms var(--ease) backwards}
 .motion-rise .chevron-list li:nth-child(1){animation-delay:180ms}
 .motion-rise .chevron-list li:nth-child(2){animation-delay:240ms}
@@ -389,19 +421,40 @@ figcaption{color:var(--muted);font-size:.875rem}
 .motion-rise .chevron-list li:nth-child(5){animation-delay:420ms}
 .motion-rise .chevron-list li:nth-child(n+6){animation-delay:480ms}
 
-/* Contact: link cards follow the headline */
+/* Tech Stack: cards spring up, category label types in after its card */
+.skills-grid.motion-group>*{animation-timing-function:var(--spring);animation-duration:760ms}
+.skills-grid.motion-group .skill-group h3{animation:type-in 520ms steps(16,end) 160ms backwards}
+.skills-grid.motion-group>:nth-child(2) h3{animation-delay:250ms}
+.skills-grid.motion-group>:nth-child(3) h3{animation-delay:340ms}
+.skills-grid.motion-group>:nth-child(n+4) h3{animation-delay:430ms}
+.skills-grid.motion-group .skill-list dt{animation:slide-in 480ms var(--ease) 220ms backwards}
+
+/* Contact: headline lifts out of a slant, link cards spring in, each `$ open` command types itself */
+.motion-group>.contact-title{animation-name:title-rise;animation-duration:720ms}
 .motion-group .contact-links{animation:none}
-.motion-group .contact-links>li{animation:item-rise 560ms var(--ease) backwards}
+.motion-group .contact-links>li{animation:item-rise 680ms var(--spring) backwards}
 .motion-group .contact-links>li:nth-child(1){animation-delay:320ms}
 .motion-group .contact-links>li:nth-child(2){animation-delay:410ms}
 .motion-group .contact-links>li:nth-child(n+3){animation-delay:500ms}
+.motion-group .contact-cmd{animation:type-in 640ms steps(24,end) 620ms backwards}
+.motion-group .contact-links>li:nth-child(2) .contact-cmd{animation-delay:710ms}
+.motion-group .contact-links>li:nth-child(n+3) .contact-cmd{animation-delay:800ms}
 
 @media(max-width:47.999rem){
   @keyframes home-enter{from{transform:translateY(10px);filter:blur(4px)}to{transform:none;filter:none}}
   @keyframes section-reveal{from{transform:translateY(8px)}to{transform:none}}
   @keyframes item-rise{from{transform:translateY(10px)}to{transform:none}}
+  @keyframes title-rise{from{transform:translateY(18px) skewY(2deg)}to{transform:none}}
+  @keyframes flip-up{from{transform:perspective(900px) rotateX(-14deg) translateY(10px)}to{transform:none}}
   .motion-enter>*{animation-duration:240ms}
   .motion-reveal{animation-duration:240ms}
+}
+
+/* Header: shadow once the page scrolls (set by HomeEnhancement) and a CSS scroll-driven reading progress line */
+.site-header{transition:box-shadow 240ms ease-out}
+.site-header[data-scrolled]{box-shadow:0 12px 28px -20px rgb(0 0 0 / .7)}
+@supports (animation-timeline:scroll()){
+  .site-header::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;pointer-events:none;animation:scroll-progress linear both;animation-timeline:scroll(root)}
 }
 
 /* Hover & press micro-interactions (pointer devices only) */
@@ -410,6 +463,18 @@ figcaption{color:var(--muted);font-size:.875rem}
 .monogram,.visual-wordmark>span,.contact-card,.system-nodes>span{transition:transform 260ms var(--ease),border-color 160ms ease-out,color 160ms ease-out}
 .visual-wordmark>span{display:inline-block}
 .visual-orbit span{transition:transform 1200ms var(--ease)}
+/* Project card: accent underline draws on hover/focus; pointer position (--px/--py, -1…1) drives a spotlight and orbit parallax */
+.project-card{position:relative}
+.project-card::after{content:'';position:absolute;left:0;right:0;bottom:0;z-index:2;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform 500ms var(--ease);pointer-events:none}
+.project-card:focus-within::after{transform:scaleX(1)}
+.murmur-visual::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(260px circle at calc(50% + var(--px,0) * 50%) calc(50% + var(--py,0) * 50%),rgb(196 232 160 / .16),transparent 70%);opacity:0;transition:opacity 300ms ease-out}
+.visual-orbit{translate:calc(var(--px,0) * -14px) calc(var(--py,0) * -14px);transition:translate 500ms var(--ease)}
+.visual-center{translate:calc(var(--px,0) * 6px) calc(var(--py,0) * 6px);transition:translate 500ms var(--ease)}
+.project-stack li:nth-child(2){transition-delay:30ms}
+.project-stack li:nth-child(3){transition-delay:60ms}
+.project-stack li:nth-child(4){transition-delay:90ms}
+.project-stack li:nth-child(5){transition-delay:120ms}
+.project-stack li:nth-child(n+6){transition-delay:150ms}
 @media(hover:hover){
   .action:hover{transform:translateY(-2px);box-shadow:0 10px 22px -12px var(--shadow)}
   .action:active{transform:none;box-shadow:none}
@@ -417,6 +482,9 @@ figcaption{color:var(--muted);font-size:.875rem}
   .paper-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 18px 40px -20px var(--shadow),inset 0 1px 0 rgb(255 255 255 / .8)}
   .chip-list li:hover{background:var(--accent-soft);color:var(--text)}
   .badge:hover{border-color:var(--accent);color:var(--text)}
+  .project-card:hover::after{transform:scaleX(1)}
+  .project-card:hover .murmur-visual::after{opacity:1}
+  .project-card:hover .project-stack li{background:var(--accent-soft);color:var(--text)}
   .project-card:hover .visual-orbit span{transform:rotate(18deg) scale(1.04)}
   .project-card:hover .visual-orbit span:nth-child(2){transform:rotate(-24deg) scale(1.06)}
   .project-card:hover .visual-wordmark>span{transform:translate(3px,-3px)}
