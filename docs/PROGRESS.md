@@ -269,3 +269,10 @@ CI 로그에서 next dev가 미승인 상세 URL에 HTTP500을 반환해 404 ass
 ink/블랙 팔레트를 이전 딥그린·웜페이퍼 팔레트로 복원하고, HomeEnhancement를 subtree 애니메이션 카운트 방식으로 확장해 Hero·섹션 제목·Projects·About·Experience·Tech Stack·Contact에 1회성 진입 모션과 hover 상호작용을 추가했다(DESIGN_SPEC 10.1).
 
 검증: typecheck/lint/unit15/build PASS. E2E 전체 38 PASS / 3 SKIP / 1 FAIL(기존 dev 404→500, mobile). 1차 실행에서 Murmur 상세 링크 클릭 실패 1건(28px 이동 중 클릭 빗나감)을 확인해 이동 거리 축소·CTA 고정으로 수정, murmur+phase6 4회 반복 병렬 실행 60 PASS / 4 SKIP. 중간 프레임 캡처로 모션 렌더링, 종료 후 motion 클래스 0개 확인. 스크린샷·녹화(webm)는 docs/visual-validation/2026-11-02-redesign/.
+
+
+## 2026-11-02 — CI 실패 수정: 카드 테두리 전환 타이밍
+
+GitHub Actions(커밋 3d9862a)에서 phase6 "isolated cards" 테스트 실패: hover 180ms 후 테두리가 160ms 전환 도중 값(rgba(49,93,57,.83))이라 focus-within 값과 불일치. .paper-card의 border-color 전환을 제거해 상태 색을 즉시 바꾸고, 상승·그림자 전환만 유지했다.
+
+검증: lint/typecheck PASS. 해당 테스트 12회 반복×2 프로젝트, 8 workers 24 PASS. 전체 E2E 38 PASS / 3 SKIP / 1 FAIL(기존 dev 서버 404→500, CI 정적 export에서는 통과하는 항목). 원격 CI 재실행은 push 이후 확인 필요.
