@@ -282,3 +282,16 @@ GitHub Actions(커밋 3d9862a)에서 phase6 "isolated cards" 테스트 실패: h
 heavyrain39·ysk9926을 실제 Chrome에서 열어 로드·스크롤·hover 애니메이션을 측정하고(REFERENCE_ANALYSIS §8), clip 와이프·스프링 이징·터미널 타이핑·포인터 스포트라이트·카드 하단선·칩 물결·헤더 스크롤 상태/진행선·1회성 ping/nudge·flip-up·title-rise를 추가했다(DESIGN_SPEC 10.2). 변경: globals.css 모션 블록, HomeEnhancement(헤더 data-scrolled, 카드 --px/--py).
 
 검증: lint/typecheck/unit/build PASS. CI와 같은 정적 export 모드(로컬 Python 부재로 serve-export.py와 동일 동작의 Node 서버를 세션 임시 config로 사용) 전체 E2E 39 PASS / 3 SKIP / 0 FAIL. phase6(모션) 5회 반복 60 PASS. 녹화 중 animationstart 로그로 섹션별 새 애니메이션 재생, 종료 후 motion 클래스 0개, 헤더 data-scrolled 확인. E2E가 덮어쓴 2026-11-01-murmur 증거는 원복. 증거: docs/visual-validation/2026-11-02-motion-v2/. 원격 CI는 push 후 확인 필요.
+## 2026-11-04 — Kimi K3.1 Pro 블로그 모션 재해석
+
+Kimi 블로그를 Chrome DevTools MCP로 열어 CSS 키프레임·상태 클래스·canvas를 수집하고(REFERENCE_ANALYSIS §9), 투명도 원칙을 지키는 범위에서 제목 등장·자간 수축, 히어로 이름 문자 롤링+밑줄, 데스크톱 카드 펼침, 스크롤 버튼 빛줄기(3회), primary CTA 화살표 교체, 섹션 먹 번짐 장식을 추가했다(DESIGN_SPEC 10.3). 변경: globals.css, HomeEnhancement.tsx, PortfolioSections.tsx(ink 레이어·data-roll), ActionLink.tsx(primary 화살표).
+
+검증: typecheck/lint/unit 15/build PASS. 로컬 dev 서버 E2E 전체 39 PASS / 3 SKIP / 0 FAIL(첫 실행에서 phase5 404→500 기존 dev 문제 1건과 phase7:54 병렬 부하 타임아웃 1건 발생, 단독 실행 11.3s PASS·변경 전 10.5s, 재실행 전체 PASS). CTA 수정 후 phase6+murmur 2회 반복 30 PASS / 2 SKIP. 브라우저 확인: animationstart 로그로 char-roll·underline-draw·hint-shine·make-room·heading-emerge·cards-spread·ink-enter/leave 재생, 롤링 중간 프레임 캡처, 종료 후 롤링 레이어 제거, 접근성 트리 이름 "이유호" 유지, CTA hover 최종 transform 0, 500px 폭 가로 넘침 없음. E2E가 덮어쓴 기존 증거 파일은 원복. 증거: docs/visual-validation/2026-11-04-kimi-motion/.
+미검증: CI 정적 export 모드 E2E(로컬 Python 부재), 카드 펼침 중간 프레임 캡처(일시정지 시점 맞추지 못해 이벤트 로그로만 확인), Safari/Firefox의 SVG 마스크 렌더링.
+
+## 2026-11-04 — 스크롤 반복 재생 + 전체화면 인트로 커버
+
+진입 모션을 "완전히 벗어났다 다시 들어오면 재생"으로 바꾸고, Kimi 히어로처럼 첫 화면을 SVG 시스템 맵 + 이름 커버로 만들어 스크롤 시 고정·확대·소멸하며 포트폴리오가 위로 올라오게 했다(DESIGN_SPEC 10.4). 변경: HomeEnhancement(반복 IO, 커버 진행률·헤더 상태), IntroCover.tsx 신규, page.tsx, globals.css, phase6 모션 테스트 계약 변경, intro.spec.ts 신규.
+
+검증: typecheck/lint/unit 15/build PASS. 브라우저(1280×800): 스크롤 0/0.25/0.5/0.75/1 화면에서 `--cover-p` 0/.33/.67/1/1, 커버 top 0 고정, 히어로 top 801→601→401→201→1, 헤더 투명→복귀. 이벤트 로그로 Skills 제목 1회 재생→머무는 동안 추가 없음→이탈 후 재진입 시 2회, 맨 위 복귀 시 커버 진입 모션 재생 확인. 390×844 모바일 가로 넘침 0. E2E 전체(workers 2) 43 PASS / 3 SKIP / 0 FAIL, 이후 CSS 수정 뒤 intro+phase6+murmur 2회 반복 38 PASS / 2 SKIP. 기본 병렬 워커 실행에서는 다중 뷰포트 테스트 2건(phase6 responsive, phase7 320–1920)이 dev 서버 부하로 30s 타임아웃 — 단독 실행 9.3s(변경 전 8.0s)·13.3s로 PASS. E2E가 덮어쓴 기존 증거는 원복. 증거: docs/visual-validation/2026-11-04-intro-cover/.
+미검증: CI 정적 export 모드, Safari·Firefox(sticky·background-clip:text), 실기기 iOS 주소창 높이 변화.

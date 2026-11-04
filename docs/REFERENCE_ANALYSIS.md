@@ -236,3 +236,23 @@ B01/B02는 지원 범위 밖의 완전 복원에 대한 차단이다. T0101~T010
 | ysk9926 무한 모션 | bounce-arrow 2s·pulse-dot 2s·caret-blink 1.1s 반복 | 반복 없이 1회성: 상태 점 ping 2회, 스크롤 화살표 nudge 1회 |
 
 - 추측/미확인: 두 사이트의 내부 트리거 구현(IntersectionObserver 여부 등)은 확인하지 않았다. heavyrain39 hover는 일부 요소만 표본화했다.
+## 9. 2026-11-04 Kimi K3.1 Pro 블로그 모션 관찰
+
+- 대상: https://www.kimi.ai/blog/kimi-k3-1-pro (사용자 지정). 도구: ECC chrome-devtools MCP(`evaluate_script`, `take_screenshot`). 조건: 914×869, 로드 직후 `document.getAnimations()`·`document.styleSheets`의 `@keyframes`/규칙·canvas 목록을 수집. REA MCP는 사용하지 않았다.
+- 전역 `gsap`·`THREE`·`lottie`·`Lenis` 없음. 모션은 CSS 모듈(`BlogV2Motion`, `BlogV2AnimatedHero`) + 상태 클래스(`revealPending`→`revealed`, `data-phase`) 전환 방식으로 관찰됐다. 증거: docs/visual-validation/2026-11-04-kimi-motion/kimi-hero.png.
+
+| ID | 효과 | 관찰된 CSS(측정값) |
+| --- | --- | --- |
+| A | 제목 등장 | `heading-emerge`: opacity 0·blur(6px)·translateY(.18em)→원상, 1.8s cubic-bezier(.22,.61,.36,1), 두 번째 strong +.12s |
+| B | 문자 롤링 | `rollingColumn`(overflow hidden, `--rolling-line-height`) 안의 `rollingStrip`(`content: attr(data-characters)`)이 `character-roll` translateY로 최종 글자에 정지. 원문은 `-webkit-text-fill-color: transparent` |
+| C | 접두 공간 만들기 | `heading-make-room`: text-indent −prefix폭→0, .6s ease-in-out .2s, 이어서 제목 등장 .8s 지연 |
+| D | 강조 밑줄 | `underline-draw`: color Secondary→Primary, background-size 0%→100% 2px, 2s ease-out .12s |
+| E | 카드 펼침 | `cards-spread`: translateX(shift×(100%+gap)) scale(.92)→원위치, 1.1s cubic-bezier(.22,1,.36,1), depth×.22s 지연 |
+| F | 스크롤 안내 | `hintShine`: mask-position 50% 0→50% 100%, 3.2s 무한, reduce 아님일 때만 |
+| G | CTA 화살표 | `cta-arrow-rest-exit`(→28px), `cta-arrow-reveal-enter`(−28px→0), `cta-arrow-path-draw`(stroke-dashoffset 100→0) |
+| H | 측면 구름 | canvas 구름 8개, `data-phase=entering`(.8s)/`leaving`(2.4s), `--cloud-direction` 등 변수, ≤700px 축소 |
+| I | 히어로 | 100dvh WebGL2 canvas "Interactive sea of clouds", 조작 버튼 4개, 스크롤 시 섹션 opacity 감소 |
+
+- 모든 효과에 `prefers-reduced-motion: reduce` 대체 규칙 존재(롤링 레이어 숨김, 카드·구름 정지, 히어로 정적 이미지).
+- 미확인: B·E·C가 실제 어떤 DOM에 붙는지는 스크롤 재현으로 확인하지 못했다(로드 시점 `rollingHeading`/`cardsPending` 요소 0개). 구름·히어로의 셰이더/그리기 코드는 분석하지 않았다.
+- 2026-11-04 추가 측정(같은 도구, 914×844): 히어로는 sticky 컨테이너 안 absolute 100dvh 장면. 스크롤 0/0.25/0.5/0.75 화면에서 장면 top 0 고정, opacity 1/0.91/0.40/0, 본문 h1 top 558→519→307→139px. 1.25 화면부터 장면이 함께 스크롤되어 사라짐. 관찰 범위에서 제목 reveal은 1회만 재생(반복 재생은 사용자 요구로 다르게 구현).

@@ -202,3 +202,10 @@ UI 구현 및 테스트 검증 증거는 [Phase 5 보고서](phase5-evidence/REP
 
 - [ ] 수정 push 후 GitHub Actions 전체 E2E·production 배포 성공 확인.
 - [ ] 로컬 중복 캐시 scandir 오류 해소 후 새 build·전체 정적 E2E 재검증.
+
+## 2026-11-04 Kimi 모션 후속
+- [ ] CI 정적 export 모드에서 전체 E2E 확인(push 후 GitHub Actions).
+- [ ] 카드 펼침(E) 중간 프레임 캡처 및 실제 사용 시 겹침 구간 가독성 확인.
+- [ ] Safari·Firefox에서 먹 번짐 SVG 마스크·문자 롤링 위치 확인.
+- [ ] 인트로 커버: CI 정적 export E2E, iOS Safari 주소창 변화 시 고정·진행률, Firefox background-clip:text 확인.
+- [ ] 기본 병렬 워커에서 다중 뷰포트 E2E 2건의 dev 서버 타임아웃 여유 확보 여부 검토(CI 정적 서버 결과로 판단).

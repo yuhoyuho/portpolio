@@ -8,12 +8,12 @@ import { ProjectCard } from '@/components/projects/ProjectCard';
 
 type Tone = 'paper' | 'cream' | 'inverse';
 function Section({ id, title, children, tone = 'paper' }: { id: string; title: string; children: ReactNode; tone?: Tone }) {
-    return <section id={id} aria-labelledby={`${id}-title`} className={`section-frame tone-${tone}`} {...(tone === 'inverse' ? { 'data-tone': 'inverse' } : {})}><Container><SectionHeading id={`${id}-title`} index={`~/${id}`} title={title}/>{children}</Container></section>;
+    return <section id={id} aria-labelledby={`${id}-title`} className={`section-frame tone-${tone}`} {...(tone === 'inverse' ? { 'data-tone': 'inverse' } : {})}><div className="ink-layer" aria-hidden="true"><span className="ink"/></div><Container><SectionHeading id={`${id}-title`} index={`~/${id}`} title={title}/>{children}</Container></section>;
 }
 export function Hero({ hero }: { hero?: PublicProfile['hero'] }) {
     return <section id="hero" aria-labelledby="hero-title" data-tone="inverse" className="section-frame tone-inverse hero"><Container><div className="hero-content">
         <p className="meta hero-status"><span className="pulse-dot" aria-hidden="true"/>Currently building · Murmur</p>
-        <p className="hero-greeting">안녕하세요, <strong>{hero?.displayName ?? '이유호'}</strong>입니다.</p>
+        <p className="hero-greeting">안녕하세요, <strong data-roll="">{hero?.displayName ?? '이유호'}</strong>입니다.</p>
         <h1 id="hero-title">{hero?.headline ?? '기억을 잇고, 신뢰를 만드는 개발자.'}</h1>
         <p className="meta hero-handle">@{hero?.role ?? 'Backend Developer'} <span aria-hidden="true">·</span> Java · Spring · Mobile · AI</p>
         <p className="lead hero-intro">{hero?.intro}</p>

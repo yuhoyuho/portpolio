@@ -334,10 +334,9 @@ figcaption{color:var(--muted);font-size:.875rem}
 @keyframes pop-in{from{transform:scale(.6) rotate(-14deg)}to{transform:none}}
 @keyframes orbit-in{from{transform:scale(.7) rotate(-45deg)}to{transform:none}}
 @keyframes ping{from{transform:scale(1);opacity:.6}to{transform:scale(2.6);opacity:0}}
-@keyframes nudge{0%,100%{transform:none}30%{transform:translateY(8px)}55%{transform:none}75%{transform:translateY(4px)}}
 @keyframes scroll-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
-/* Hero: staggered rise with a soft focus pull; status dot pings twice, scroll cue nudges once */
+/* Hero: staggered rise with a soft focus pull; status dot pings twice (scroll cue shine: see "Kimi" block below) */
 .motion-enter>*{animation:home-enter 320ms var(--ease) backwards}
 .motion-enter>:nth-child(2){animation-delay:70ms}
 .motion-enter>:nth-child(3){animation-delay:140ms}
@@ -347,7 +346,6 @@ figcaption{color:var(--muted);font-size:.875rem}
 .pulse-dot{position:relative}
 .pulse-dot::after{content:'';position:absolute;inset:0;border-radius:50%;background:var(--accent);opacity:0;pointer-events:none}
 .motion-enter .pulse-dot::after{animation:ping 900ms ease-out 420ms 2}
-.hero:has(.motion-enter) .hero-scroll{animation:nudge 1300ms var(--ease) 600ms}
 
 /* Section heading: lift, path label types in, accent bar draws */
 .motion-reveal{animation:section-reveal 320ms var(--ease)}
@@ -440,6 +438,95 @@ figcaption{color:var(--muted);font-size:.875rem}
 .motion-group .contact-links>li:nth-child(2) .contact-cmd{animation-delay:710ms}
 .motion-group .contact-links>li:nth-child(n+3) .contact-cmd{animation-delay:800ms}
 
+/* ── Kimi K3.1 Pro blog reinterpretation (REFERENCE_ANALYSIS §9, DESIGN_SPEC §10.3) ──
+   Kept the opacity rule: headings emerge with blur + lift only, cards spread out from under each other,
+   the hero name rolls through an aria-hidden overlay while the real text stays in the DOM. */
+@keyframes heading-emerge{from{transform:translateY(.18em);filter:blur(6px)}}
+@keyframes make-room{from{letter-spacing:.12em}}
+@keyframes underline-draw{from{color:var(--muted);background-size:0% 2px}}
+@keyframes char-roll{from{transform:translateY(0)}}
+@keyframes cards-spread{from{transform:translateX(calc(var(--card-shift,0) * (100% + var(--card-gap,16px)))) scale(.92)}}
+@keyframes hint-shine{from{background-position:50% 0}40%,to{background-position:50% 100%}}
+@keyframes cta-exit{to{transform:translateX(120%)}}
+@keyframes cta-enter{from{transform:translateX(-120%)}to{transform:none}}
+@keyframes cta-draw{from{stroke-dashoffset:100}}
+@keyframes ink-enter{from{opacity:0;transform:translateX(calc(var(--ink-dir) * -160px)) rotate(var(--ink-rot))}}
+@keyframes ink-leave{to{opacity:0;transform:translateX(calc(var(--ink-dir) * min(420px,40vw))) rotate(var(--ink-rot))}}
+
+/* A + C. Section titles: tracking closes in ("make room") while the title focuses up out of a blur */
+.motion-reveal h2{animation:make-room 700ms ease-in-out 60ms backwards,heading-emerge 1100ms cubic-bezier(.22,.61,.36,1) 120ms backwards}
+
+/* D. Hero name: accent underline draws left→right as the name settles from muted to full colour */
+.hero-greeting strong{position:relative;background:linear-gradient(var(--accent),var(--accent)) 0 100%/100% 2px no-repeat;padding-bottom:2px}
+.motion-enter .hero-greeting strong{animation:underline-draw 1400ms ease-out 260ms backwards}
+
+/* B. Hero name character roll: each glyph scrolls through a strip and stops on the real character */
+.roll-active{-webkit-text-fill-color:transparent}
+.roll-layer{position:absolute;inset:0;pointer-events:none;user-select:none;-webkit-text-fill-color:currentcolor}
+.roll-col{position:absolute;overflow:hidden;text-align:center}
+.roll-strip{display:block;white-space:pre;transform:translateY(calc(var(--roll-steps) * var(--roll-h) * -1));line-height:var(--roll-h);animation:char-roll 900ms cubic-bezier(.2,.6,.3,1) var(--roll-delay,0ms) both}
+
+/* I (reinterpreted) + F. Intro cover: one generated "system map" illustration + short copy, full screen under the
+   header. With [data-cover] (JS ok, motion allowed) it is pinned while --cover-p runs 0→1 over 75% of a viewport:
+   art zooms and fades, copy lifts and blurs, then it is hidden while the opaque sections scroll over it.
+   The cover copy duplicates the hero, so fading it does not hide unique content; without JS it is a static screen. */
+@keyframes intro-rise{from{transform:translateY(22px);filter:blur(8px)}}
+@keyframes caret-blink{50%{background:transparent}}
+.intro{position:relative;z-index:0;display:grid;place-items:center;height:100svh;min-height:520px;margin-top:calc(var(--header-h) * -1 - 1px);overflow:hidden;background:#0A100C;color:var(--text)}
+.intro[data-cover]{position:sticky;top:0}
+.intro[data-gone]{visibility:hidden}
+main>section{z-index:1}
+.intro-art{position:absolute;inset:0;width:100%;height:100%;transform:scale(calc(1 + var(--cover-p,0) * .08));opacity:calc(1 - var(--cover-p,0) * 1.1);transform-origin:50% 60%}
+.intro-art text{font-family:var(--font-meta)}
+.intro-copy{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 var(--gutter);text-align:center;transform:translateY(calc(var(--cover-p,0) * -64px));filter:blur(calc(var(--cover-p,0) * 6px));opacity:calc(1 - var(--cover-p,0) * 1.25)}
+.intro-path{font:600 .8125rem/1.5 var(--font-meta);letter-spacing:.18em;color:var(--accent)}
+.intro-name{display:inline-flex;align-items:center;gap:.08em;font-size:clamp(3.5rem,2.2rem + 6.4vw,7.5rem);font-weight:800;line-height:1.05;letter-spacing:-.045em;text-shadow:0 10px 40px rgb(0 0 0 / .45)}
+.intro-caret{display:inline-block;width:.09em;height:.9em;margin-left:.06em;background:var(--accent)}
+.intro-line{max-width:34rem;font:500 clamp(.875rem,.8rem + .35vw,1.0625rem)/1.7 var(--font-meta);color:var(--muted);text-wrap:balance}
+.intro-hint{position:absolute;left:50%;bottom:max(28px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 12px;transform:translateX(-50%);color:var(--text);font:600 .8125rem/1.5 var(--font-meta);letter-spacing:.08em;text-decoration:none;opacity:calc(1 - var(--cover-p,0) * 2.5)}
+.intro-hint:hover{color:var(--accent);text-decoration:none}
+.intro-play .intro-copy>*{animation:intro-rise 900ms var(--ease) backwards}
+.intro-play .intro-copy>:nth-child(2){animation-delay:120ms}
+.intro-play .intro-copy>:nth-child(3){animation-delay:260ms}
+.intro-play .intro-caret{animation:caret-blink 1s steps(1) 900ms 4}
+/* Shine runs through the glyphs only (text-clipped gradient: muted base, bright band), never a box behind them */
+.intro-play .intro-hint{background:linear-gradient(to top,var(--muted) 38%,#FFFFFF 50%,var(--muted) 62%) 50% 0/100% 300% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hint-shine 3200ms ease-in-out 900ms 3 both}
+.intro-play .intro-hint:hover{background:none;color:var(--accent)}
+
+/* E. Desktop card pairs: the right card slides out from under the left one */
+@media(min-width:48rem){
+  .fact-cards.motion-group>*,.skills-grid.motion-group>*{position:relative;z-index:calc(10 - var(--card-depth,0));animation:cards-spread 1100ms var(--ease) calc(var(--card-depth,0) * 220ms) backwards;transform-origin:50% 50%}
+  .fact-cards>:nth-child(even),.skills-grid>:nth-child(even){--card-shift:-1;--card-depth:1}
+  .fact-cards{--card-gap:12px}
+}
+
+/* G. Primary CTA arrow: resting arrow leaves right, a new one enters from the left and draws its stroke */
+.cta-arrow{position:relative;display:inline-block;flex:none;width:16px;height:16px;overflow:hidden}
+.cta-arrow svg{position:absolute;inset:0;width:16px;height:16px;overflow:visible}
+.cta-arrow svg+svg{transform:translateX(-120%)}
+.cta-arrow path{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100}
+@media(hover:hover){
+  .action:hover .cta-arrow svg:first-child{animation:cta-exit 420ms var(--ease) both}
+  .action:hover .cta-arrow svg+svg{animation:cta-enter 560ms var(--ease) 120ms both}
+  .action:hover .cta-arrow svg+svg path{animation:cta-draw 620ms var(--ease) 140ms both}
+}
+.action:focus-visible .cta-arrow svg:first-child{animation:cta-exit 420ms var(--ease) both}
+.action:focus-visible .cta-arrow svg+svg{animation:cta-enter 560ms var(--ease) 120ms both}
+.action:focus-visible .cta-arrow svg+svg path{animation:cta-draw 620ms var(--ease) 140ms both}
+
+/* H (reinterpreted). Ink wash: a pre-rasterised SVG mask tinted with the section accent drifts in when it
+   reaches the middle of the viewport and drifts away when it leaves (data-phase set by HomeEnhancement). */
+.section-frame{isolation:isolate}
+.ink-layer{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.ink{--ink-dir:-1;--ink-rot:-4deg;position:absolute;top:var(--ink-y,10%);left:calc(100% - min(560px,70vw) * .55);width:min(560px,70vw);aspect-ratio:15/7;background:var(--accent);opacity:var(--ink-peak,.09);visibility:hidden;transform:rotate(var(--ink-rot));
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 280'%3E%3Cfilter id='f' x='-20%25' y='-30%25' width='140%25' height='160%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.011 .028' numOctaves='3' seed='7' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='96' xChannelSelector='R' yChannelSelector='G'/%3E%3CfeGaussianBlur stdDeviation='7'/%3E%3C/filter%3E%3Cg filter='url(%23f)'%3E%3Cellipse cx='300' cy='140' rx='230' ry='66' fill-opacity='.6'/%3E%3Cellipse cx='215' cy='118' rx='130' ry='44' fill-opacity='.55'/%3E%3Cellipse cx='405' cy='162' rx='150' ry='38' fill-opacity='.5'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 280'%3E%3Cfilter id='f' x='-20%25' y='-30%25' width='140%25' height='160%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.011 .028' numOctaves='3' seed='7' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='96' xChannelSelector='R' yChannelSelector='G'/%3E%3CfeGaussianBlur stdDeviation='7'/%3E%3C/filter%3E%3Cg filter='url(%23f)'%3E%3Cellipse cx='300' cy='140' rx='230' ry='66' fill-opacity='.6'/%3E%3Cellipse cx='215' cy='118' rx='130' ry='44' fill-opacity='.55'/%3E%3Cellipse cx='405' cy='162' rx='150' ry='38' fill-opacity='.5'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+main>section:nth-of-type(odd) .ink{--ink-dir:1;--ink-rot:5deg;--ink-y:46%;left:calc(min(560px,70vw) * -.45)}
+[data-tone="inverse"] .ink{--ink-peak:.07}
+.ink[data-phase="entering"]{visibility:visible;animation:ink-enter 1400ms ease-in-out both}
+.ink[data-phase="leaving"]{visibility:visible;animation:ink-leave 2400ms ease-in-out both}
+@media(max-width:47.999rem){.ink{--ink-peak:.06}}
+
 @media(max-width:47.999rem){
   @keyframes home-enter{from{transform:translateY(10px);filter:blur(4px)}to{transform:none;filter:none}}
   @keyframes section-reveal{from{transform:translateY(8px)}to{transform:none}}
@@ -451,10 +538,13 @@ figcaption{color:var(--muted);font-size:.875rem}
 }
 
 /* Header: shadow once the page scrolls (set by HomeEnhancement) and a CSS scroll-driven reading progress line */
-.site-header{transition:box-shadow 240ms ease-out}
+.site-header{transition:box-shadow 240ms ease-out,background-color 240ms ease-out,border-color 240ms ease-out}
 .site-header[data-scrolled]{box-shadow:0 12px 28px -20px rgb(0 0 0 / .7)}
+/* Kimi-style: transparent over the intro cover, back to the frosted bar once the cover is gone */
+.site-header[data-over-cover]{background:transparent;border-bottom-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 @supports (animation-timeline:scroll()){
   .site-header::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;pointer-events:none;animation:scroll-progress linear both;animation-timeline:scroll(root)}
+  .site-header[data-over-cover]::after{visibility:hidden}
 }
 
 /* Hover & press micro-interactions (pointer devices only) */

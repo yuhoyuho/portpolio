@@ -2,24 +2,32 @@ import { test, expect } from '@playwright/test';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 const evidence = process.env.PHASE6_EVIDENCE_DIR ?? 'docs/phase6-evidence';
-test('motion runs once, remains visible and tracks native section navigation', async ({page}, info) => {
+test('motion replays on each re-entry but never while in view, remains visible and tracks native section navigation', async ({page}, info) => {
  await page.addInitScript(() => {
   const events: {name:string; target:string; opacity:string; duration:string; easing:string}[]=[];
   Object.assign(window,{motionEvents:events});
   document.addEventListener('animationstart',event=>{const n=event.target as HTMLElement; if(['home-enter','section-reveal'].includes(event.animationName)){const c=getComputedStyle(n);events.push({name:event.animationName,target:n.closest('section')?.id ?? '',opacity:c.opacity,duration:c.animationDuration,easing:c.animationTimingFunction});}});
  });
  await page.goto('/');
- await expect.poll(()=>page.evaluate(()=>(window as unknown as {motionEvents:unknown[]}).motionEvents.length)).toBeGreaterThan(0);
+ const countFor=(id:string)=>page.evaluate(id=>(window as unknown as {motionEvents:{target:string}[]}).motionEvents.filter(e=>e.target===id).length,id);
+ // The intro cover fills the first screen; the hero entrance plays once the hero itself comes into view.
+ await page.locator('#hero').evaluate(n=>n.scrollIntoView({block:'start'}));
+ await expect.poll(()=>countFor('hero')).toBeGreaterThan(0);
  // Settle Hero first; the enhancement deliberately caps simultaneous motion at four.
  await page.waitForTimeout(400);
  await page.locator('#skills .section-heading').evaluate(n=>n.scrollIntoView({block:'start'}));
- await expect.poll(()=>page.evaluate(()=>(window as unknown as {motionEvents:{target:string}[]}).motionEvents.some(e=>e.target==='skills'))).toBe(true);
+ await expect.poll(()=>countFor('skills')).toBeGreaterThan(0);
  await page.waitForTimeout(400);
- const count=await page.evaluate(()=>(window as unknown as {motionEvents:{target:string}[]}).motionEvents.filter(e=>e.target==='skills').length);
- await page.locator('#hero').scrollIntoViewIfNeeded(); await page.locator('#skills').scrollIntoViewIfNeeded(); await page.waitForTimeout(400);
- expect(await page.evaluate(()=>(window as unknown as {motionEvents:{target:string}[]}).motionEvents.filter(e=>e.target==='skills').length)).toBe(count);
- const reveals=await page.evaluate(()=>(window as unknown as {motionEvents:{name:string;target:string}[]}).motionEvents.filter(e=>e.name==='section-reveal').map(e=>e.target));
- expect(new Set(reveals).size).toBe(reveals.length);
+ const count=await countFor('skills');
+ // Scrolling while the heading stays on screen never replays it.
+ await page.evaluate(()=>scrollBy(0,-40)); await page.waitForTimeout(400);
+ expect(await countFor('skills')).toBe(count);
+ // Leaving it entirely and coming back replays it exactly once more.
+ await page.locator('#hero').evaluate(n=>n.scrollIntoView({block:'start'})); await page.waitForTimeout(300);
+ await page.locator('#skills .section-heading').evaluate(n=>n.scrollIntoView({block:'start'}));
+ await expect.poll(()=>countFor('skills')).toBe(count*2);
+ await page.waitForTimeout(400);
+ expect(await countFor('skills')).toBe(count*2);
  await page.locator('#about').evaluate(n=>n.scrollIntoView({block:'start'}));
  await expect(page.locator('.desktop-nav a[href="/#about"]')).toHaveAttribute('aria-current','location');
  const events=await page.evaluate(()=>(window as unknown as {motionEvents:{opacity:string;duration:string;easing:string}[]}).motionEvents);

@@ -208,3 +208,24 @@ A02는 토큰/글로벌 스타일·공통 레이아웃/UI·콘텐츠 타입/검�
 - Tech Stack: 카드 스프링 상승, 분류명 타이핑, 기술명 슬라이드.
 - Contact: 제목 기울기 상승(title-rise), 카드 스프링, `$ open` 명령 타이핑.
 - Header: 스크롤 시 그림자(`data-scrolled`), CSS scroll-driven 읽기 진행선(`animation-timeline: scroll(root)`, 미지원 브라우저는 표시 안 함).
+### 10.3 2026-11-04 Kimi 블로그 모션 재해석 (근거: REFERENCE_ANALYSIS §9)
+- 사용자 결정: 콘텐츠 텍스트 투명도 불변 원칙 유지, 문자 롤링은 히어로 이름만, 먹 번짐 장식(H 재해석) 포함. WebGL 히어로(I)는 제외.
+- A+C 섹션 제목(h2): `make-room`(letter-spacing .12em→기본, 700ms) + `heading-emerge`(blur 6px·.18em 상승, 1100ms). opacity 없음. `section-reveal` 계약(320ms)은 유지.
+- B 히어로 이름 `[data-roll]`: HomeEnhancement가 글자별 위치를 Range로 재고 aria-hidden 오버레이(장식 음절 6개 + 실제 글자)를 900ms·90ms 간격으로 굴린 뒤 제거. 원문은 DOM에 남아 스크린리더·선택에 영향 없음.
+- D 히어로 이름 밑줄: 정적 accent 2px 밑줄을 기본 상태로 두고, 진입 시 0%→100%·muted→text 1400ms.
+- E 카드 펼침(≥48rem): fact-cards·skills-grid의 짝수 카드가 왼쪽 카드 밑에서 오른쪽으로 펼쳐짐(1100ms, 220ms 지연). 모바일은 기존 상승 모션 유지.
+- F 스크롤 버튼: 무한 대신 3회 빛줄기(3.2s), JS·IntersectionObserver 정상 + reduce 아님일 때만 `data-hint`로 시작. 기존 nudge 대체.
+- G primary CTA: 화살표 아이콘 추가, hover/focus-visible 시 기존 화살표 퇴장·새 화살표 진입·선 그리기.
+- H 먹 번짐: 섹션마다 SVG feTurbulence 마스크(데이터 URI, 1회 래스터화)를 accent 색 6~9% 불투명도로 깔고, 화면 중앙 50% 띠에 들어오면 `entering`(1.4s), 벗어나면 `leaving`(2.4s). 홀/짝 섹션 좌우 교차. 장식만 opacity 사용.
+- 안전 타이머: 최소 2.4s 또는 실제 최장 애니메이션 종료+400ms.
+
+### 10.4 2026-11-04 반복 재생 + 전체화면 인트로 커버 (근거: REFERENCE_ANALYSIS §9 추가 측정)
+- 사용자 결정: 스크롤 모션은 매 진입마다 반복. 커버 이미지는 개발자 느낌의 직접 제작 SVG, 문구는 기본안(이름 / `Backend Developer — 기억을 잇고, 신뢰를 만드는` / `Scroll to explore`), 헤더는 Kimi처럼 커버 위 투명.
+- 반복 규칙: 15% 보이면 재생, 완전히 화면 밖(0%)이 되면 초기화 → 다음 진입 때 재생. 화면 안에 머무는 동안·탭 복귀 시 재생하지 않음. 재생 중 이탈하면 즉시 정리. 동시 4개 제한·포커스 보호·reduce 즉시 정지 유지. 히어로(이름 롤링 포함)도 같은 규칙.
+- 커버(`IntroCover`, `<div class="intro">`): 섹션·제목 태그가 아니어서 `main > section` 6개·h1 1개 계약 유지. 헤더 아래로 -header 높이만큼 겹친 100svh 화면.
+  - 이미지: 인라인 SVG "시스템 맵" — 서비스 노드 그래프(client·api·auth·db·cache·gateway·worker·sse·ai·memory·queue), 원근 그리드 바닥, 지평선 글로우, 흐린 Java 코드·터미널 로그. 외부 요청 0.
+  - JS 정상+reduce 아님일 때 `data-cover`: sticky 고정, `--cover-p`=scrollY/(0.75×화면높이). 이미지 scale 1→1.08·opacity 1→0, 문구 −64px 상승·blur 6px·opacity 감소, p=1이면 `visibility:hidden`. 본문 섹션(z-index 1, 불투명 배경)이 커버 위로 올라옴.
+  - 커버 문구 opacity 변경은 히어로 내용의 중복 표시라 투명도 원칙의 예외로 둔다(스크롤 위치로 언제든 되돌릴 수 있음).
+  - 진입 모션: 문구 blur 상승 900ms, 커서 4회 깜빡임, Scroll to explore 글자에만 빛줄기 3회(10.3의 히어로 스크롤 버튼 빛줄기는 이쪽으로 이동). 맨 위로 돌아오면 다시 재생.
+  - 헤더: `data-over-cover` 동안 배경·테두리·그림자·진행선 숨김, 커버가 사라지면 기존 반투명 바.
+  - JS 없음·reduce: 고정·변화 없는 정적 첫 화면, 일반 스크롤.
