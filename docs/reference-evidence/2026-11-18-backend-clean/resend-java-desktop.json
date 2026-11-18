@@ -1,0 +1,411 @@
+{
+  "at": "2026-11-18T04:39:45.626Z",
+  "tool": "ego-browser",
+  "url": "https://resend.com/",
+  "title": "Resend · Email for developers",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "scrollY": 1887,
+  "documentWidth": 1430,
+  "documentHeight": 12359,
+  "body": {
+    "text": "Features\nCompany\nEnterprise\nHelp\nDocs\nAI\nPricing\nLog in\nGet started\nWhat you missed at Resend Forward\nEmail for\ndevelopers\n\nThe best way to reach humans instead of spam folders. Deliver transactional ",
+    "font": "\"Inter Website\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "size": "16px",
+    "weight": "400",
+    "color": "rgb(240, 240, 240)",
+    "background": "rgb(0, 0, 0)",
+    "width": 1430,
+    "x": 0,
+    "y": -1887
+  },
+  "headings": [
+    {
+      "text": "Email for\ndevelopers",
+      "font": "domaine, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "size": "96px",
+      "weight": "400",
+      "color": "rgb(240, 240, 240)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 480,
+      "x": 163,
+      "y": -1560
+    },
+    {
+      "text": "Integrate this afternoon",
+      "font": "aBCFavorit, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "size": "56px",
+      "weight": "400",
+      "color": "rgb(240, 240, 240)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 1232,
+      "x": 99,
+      "y": 0
+    },
+    {
+      "text": "First-class\ndeveloper experience",
+      "font": "aBCFavorit, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "size": "56px",
+      "weight": "400",
+      "color": "rgb(240, 240, 240)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 1232,
+      "x": 99,
+      "y": 1109.59375
+    },
+    {
+      "text": "Test mode",
+      "font": "aBCFavorit, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "size": "20px",
+      "weight": "400",
+      "color": "rgba(252, 253, 255, 0.937)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 302.125,
+      "x": 140,
+      "y": 1739
+    },
+    {
+      "text": "Modular webhooks",
+      "font": "aBCFavorit, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "size": "20px",
+      "weight": "400",
+      "color": "rgba(252, 253, 255, 0.937)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 322.25,
+      "x": 772,
+      "y": 1739
+    },
+    {
+      "text": "Write using a delightful editor",
+      "font": "aBCFavorit, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "size": "56px",
+      "weight": "400",
+      "color": "rgb(240, 240, 240)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 1232,
+      "x": 99,
+      "y": 2262.171875
+    },
+    {
+      "text": "Go beyond editing",
+      "font": "aBCFavorit, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "size": "56px",
+      "weight": "400",
+      "color": "rgb(240, 240, 240)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 1232,
+      "x": 99,
+      "y": 3434.375
+    },
+    {
+      "text": "Contact management",
+      "font": "aBCFavorit, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "size": "20px",
+      "weight": "400",
+      "color": "rgba(252, 253, 255, 0.937)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 302.125,
+      "x": 140,
+      "y": 3996.578125
+    },
+    {
+      "text": "Broadcast analytics",
+      "font": "aBCFavorit, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "size": "20px",
+      "weight": "400",
+      "color": "rgba(252, 253, 255, 0.937)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 322.25,
+      "x": 772,
+      "y": 3996.578125
+    },
+    {
+      "text": "Develop emails using React",
+      "font": "aBCFavorit, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "size": "56px",
+      "weight": "400",
+      "color": "rgb(240, 240, 240)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 1232,
+      "x": 99,
+      "y": 4519.75
+    },
+    {
+      "text": "Welcome to ACME, user!",
+      "font": "Helvetica",
+      "size": "24px",
+      "weight": "400",
+      "color": "rgba(252, 253, 255, 0.937)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 380,
+      "x": 879.96875,
+      "y": 5033.953125
+    },
+    {
+      "text": "Reach humans, not spam folders",
+      "font": "aBCFavorit, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "size": "56px",
+      "weight": "400",
+      "color": "rgb(240, 240, 240)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 448,
+      "x": 99,
+      "y": 5701.953125
+    },
+    {
+      "text": "Proactive blocklist tracking",
+      "font": "aBCFavorit, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "size": "20px",
+      "weight": "400",
+      "color": "rgba(252, 253, 255, 0.937)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 357.328125,
+      "x": 99,
+      "y": 5944.359375
+    },
+    {
+      "text": "Faster time to inbox",
+      "font": "aBCFavorit, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "size": "20px",
+      "weight": "400",
+      "color": "rgba(252, 253, 255, 0.937)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 357.328125,
+      "x": 536.328125,
+      "y": 5944.359375
+    },
+    {
+      "text": "Build confidence with BIMI",
+      "font": "aBCFavorit, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "size": "20px",
+      "weight": "400",
+      "color": "rgba(252, 253, 255, 0.937)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 357.34375,
+      "x": 973.65625,
+      "y": 5944.359375
+    },
+    {
+      "text": "Managed dedicated IPs",
+      "font": "aBCFavorit, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "size": "20px",
+      "weight": "400",
+      "color": "rgba(252, 253, 255, 0.937)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 357.328125,
+      "x": 99,
+      "y": 6159.53125
+    },
+    {
+      "text": "Dynamic suppression list",
+      "font": "aBCFavorit, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "size": "20px",
+      "weight": "400",
+      "color": "rgba(252, 253, 255, 0.937)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 357.328125,
+      "x": 536.328125,
+      "y": 6159.53125
+    },
+    {
+      "text": "IP and domain monitoring",
+      "font": "aBCFavorit, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "size": "20px",
+      "weight": "400",
+      "color": "rgba(252, 253, 255, 0.937)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 357.34375,
+      "x": 973.65625,
+      "y": 6159.53125
+    },
+    {
+      "text": "Verify DNS records",
+      "font": "aBCFavorit, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "size": "20px",
+      "weight": "400",
+      "color": "rgba(252, 253, 255, 0.937)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 357.328125,
+      "x": 99,
+      "y": 6374.703125
+    },
+    {
+      "text": "Battle-tested infrastructure",
+      "font": "aBCFavorit, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "size": "20px",
+      "weight": "400",
+      "color": "rgba(252, 253, 255, 0.937)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 357.328125,
+      "x": 536.328125,
+      "y": 6374.703125
+    },
+    {
+      "text": "Prevent spoofing with DMARC",
+      "font": "aBCFavorit, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "size": "20px",
+      "weight": "400",
+      "color": "rgba(252, 253, 255, 0.937)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 357.34375,
+      "x": 973.65625,
+      "y": 6374.703125
+    },
+    {
+      "text": "Everything in your control",
+      "font": "aBCFavorit, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "size": "56px",
+      "weight": "400",
+      "color": "rgb(240, 240, 240)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 1232,
+      "x": 99,
+      "y": 7459.265625
+    }
+  ],
+  "links": [
+    {
+      "text": "Pricing",
+      "href": "https://resend.com/pricing"
+    },
+    {
+      "text": "Log in",
+      "href": "https://resend.com/login"
+    },
+    {
+      "text": "Get started",
+      "href": "https://resend.com/signup"
+    },
+    {
+      "text": "What you missed at Resend Forward",
+      "href": "https://resend.com/forward"
+    },
+    {
+      "text": "Get started",
+      "href": "https://resend.com/signup"
+    },
+    {
+      "text": "Documentation",
+      "href": "https://resend.com/docs"
+    },
+    {
+      "text": "Explore Enterprise",
+      "href": "https://resend.com/enterprise"
+    },
+    {
+      "text": "View on GitHub",
+      "href": "https://github.com/resend/resend-java-example"
+    },
+    {
+      "text": "Download ZIP",
+      "href": "https://github.com/resend/resend-java-example/archive/refs/heads/main.zip"
+    },
+    {
+      "text": "Learn more",
+      "href": "https://resend.com/docs/dashboard/emails/send-test-emails"
+    },
+    {
+      "text": "Learn more",
+      "href": "https://resend.com/docs/webhooks/introduction"
+    },
+    {
+      "text": "Learn more",
+      "href": "https://resend.com/features/audiences"
+    },
+    {
+      "text": "Learn more",
+      "href": "https://resend.com/features/broadcasts"
+    },
+    {
+      "text": "Get started",
+      "href": "https://resend.com/signup"
+    },
+    {
+      "text": "Check the docs",
+      "href": "https://react.email/docs"
+    },
+    {
+      "text": "Get Started",
+      "href": "https://resend.com/get-started"
+    },
+    {
+      "text": "Send with Next.js",
+      "href": "https://resend.com/docs/send-with-nextjs"
+    },
+    {
+      "text": "Get started",
+      "href": "https://resend.com/signup"
+    },
+    {
+      "text": "All systems operational",
+      "href": "https://resend.com/status"
+    },
+    {
+      "text": "Automations",
+      "href": "https://resend.com/features/automations"
+    },
+    {
+      "text": "Audiences",
+      "href": "https://resend.com/features/audiences"
+    },
+    {
+      "text": "Broadcasts",
+      "href": "https://resend.com/features/broadcasts"
+    },
+    {
+      "text": "Inbound",
+      "href": "https://resend.com/features/inbound"
+    },
+    {
+      "text": "Inboxes",
+      "href": "https://resend.com/products/inboxes"
+    },
+    {
+      "text": "Templates",
+      "href": "https://resend.com/features/templates"
+    },
+    {
+      "text": "Webhooks",
+      "href": "https://resend.com/features/webhooks"
+    },
+    {
+      "text": "Dedicated IPs",
+      "href": "https://resend.com/features/dedicated-ips"
+    },
+    {
+      "text": "Changelog",
+      "href": "https://resend.com/changelog"
+    },
+    {
+      "text": "Pricing",
+      "href": "https://resend.com/pricing"
+    },
+    {
+      "text": "Enterprise",
+      "href": "https://resend.com/enterprise"
+    },
+    {
+      "text": "Security",
+      "href": "https://resend.com/security"
+    },
+    {
+      "text": "SOC 2",
+      "href": "https://resend.com/security/soc-2"
+    },
+    {
+      "text": "GDPR",
+      "href": "https://resend.com/security/gdpr"
+    },
+    {
+      "text": "Brand",
+      "href": "https://resend.com/brand"
+    },
+    {
+      "text": "About",
+      "href": "https://resend.com/about"
+    }
+  ],
+  "text": "Features\nCompany\nEnterprise\nHelp\nDocs\nAI\nPricing\nLog in\nGet started\nWhat you missed at Resend Forward\nEmail for\ndevelopers\n\nThe best way to reach humans instead of spam folders. Deliver transactional and marketing emails at scale.\n\nGet started\nDocumentation\n\nCompanies of all sizes trust Resend to deliver their most important emails.\n\nExplore Enterprise\nIntegrate this afternoon\n\nA simple, elegant interface so you can start sending emails in minutes. It fits right into your code with SDKs for your favorite programming languages.\n\nNode.js\nServerless\nRuby\nPython\nPHP\nCLI\nGo\nRust\nJava\nElixir\n.NET\nREST\nSMTP\nJava\n1import com.resend.*;\n2import com.resend.core.exception.ResendException;\n3import com.resend.services.emails.model.CreateEmailOptions;\n4import com.resend.services.emails.model.CreateEmailResponse;\n5\n\n6public class Main {\n7    public static void main(String[] args) throws ResendException {\n8        Resend resend = new Resend(\"re_xxxxxxxxx\");\n9\n\n10        CreateEmailOptions params = CreateEmailOptions.builder()\n11                .from(\"onboarding@resend.dev\")\n12                .to(\"delivered@resend.dev\")\n13                .subject(\"Hello World\")\n14                .html(\"<strong>it works!</strong>\")\n15                .build();\n16\n\n17        CreateEmailResponse data = resend.emails().send(params);\n18    }\n19}\nView on GitHub\nDownload ZIP\nFirst-class\ndeveloper experience\n\nWe are a team of engineers who love building tools for other engineers.\nOur goal is to create the email platform we've always wished we had — one that just works.\n\nDelivered\ndelivered@resend.dev\nSend\nHTTP 200:\n{ \"id\": \"26abdd24-36a9-475d-83bf-4d27a31c7def\" }\nHTTP 200:\n{ \"id\": \"cc3817db-d398-4892-8bc0-8bc589a2cfb3\" }\nHTTP 200:\n{ \"id\": \"4ea2f827-c3a2-471e-b0a1-8bb0bcb5c67c\" }\nHTTP 200:\n{ \"id\": \"8e1d73b4-ebe1-485d-bce8-0d7044f1d879\" }\nHTTP 200:\n{ \"id\": \"a08045a6-122a-4e16-ace1-aa81df4278ac\" }\nHTTP 200:\n{ \"id\": \"c3be1838-b80e-457a-9fc5-3abf49c3b33e\" }\nHTTP 200:\n{ \"id\": \"13359f77-466e-436d-9cb2-ff0b0c9a8af4\" }\nTest mode\n\nSimulate events and experiment with our API without the risk of accidentally sending real emails to real people.\n\nLearn more\nDelivered\nNov 18\n01:39:11\nto jackson@figma.com with subjectHello world\non\nagent\nProtonMail\nrunning on\nWindows\nClicked\nNov 18\n01:39:11\nfrom noah@figma.com onMagic Link\non\nagent\nThunderbird\nrunning on\nmacOS\nOpened\nNov 18\n01:39:11\nfrom liam@gmail.com with subjectGet Started\non\nagent\nGmail\nrunning on\nmacOS\nComplained\nNov 18\n01:39:11\nto melia@xerox.com with feedbackSpam\non\nagent\nOutlook\nrunning on\nmacOS\nBounced\nNov 18\n01:39:11\nto jackson@yahoo.com with typeSpam\non\nagent\nYahoo Mail\nrunning on\nWindows\nModular webhooks\n\nReceive real-time notifications directly to your server. Every time an email is delivered, opened, bounces, or a link is clicked.\n\nLearn more\nWrite using a delightful editor\n\nA modern editor that makes it easy for anyone to write, format, and send emails.\nVisually build your email and change the design by adding custom styles.\n\nStyles\nWeekly Acme Newsletter\na day ago\nTest\nSend\nFrom\nyour.name@acme.com\nTo\nNewsletter\nSubscribers\nSubject\nWeekly Newsletter\n\n\n\n\nGo beyond editing\n\nGroup and control your contacts in a simple and intuitive way.\nStraightforward analytics and reporting tools that will help you send better emails.\n\nContact management\n\nImport your list in minutes, regardless the size of your audience. Get full visibility of each contact and their personal attributes.\n\nLearn more\nBroadcast analytics\n\nUnlock powerful insights and understand exactly how your audience is interacting with your broadcast emails.\n\nLearn more\nDevelop emails using React\n\nCreate beautiful templates without having to deal with <table> layouts and HTML.\nPowered by react-email, our open source component library.\n\nGet started\nCheck the docs\nuser-welcome.tsx\nreset-password.tsx\nuser-invite.tsx\nweekly-digest.tsx\n1import {\n2  Body,\n3  Button,\n4  Column,\n5  Container,\n6  Head,\n7  Heading,\n8  Hr,\n9  Html,\n10  Img,\n11  Link,\n12  Preview,\n13  Row,\n14  Section,\n15  Text,\n16  Tailwind,\n17} from 'react-email';\n18import * as React from 'react';\n19\n\n20const WelcomeEmail = ({\n21  username = 'Steve',\n22  company = 'ACME',\n23}: WelcomeEmailProps) => {\n24  const previewText = `Welcome to ${company}, ${username}!`;\n25\n\n26  return (\n27    <Html>\n28      <Head />\n29      <Preview>{previewText}</Preview>\n30      <Tailwind>\n31        <Body className=\"bg-white my-auto mx-auto font-sans\">\n32          <Container className=\"my-10 mx-auto p-5 w-[465px]\">\n33            <Section className=\"mt-8\">\n34              <Img\n35                src={`${baseUrl}/static/example-logo.png`}\n36                width=\"80\"\n37                height=\"80\"\n38                alt=\"Logo Example\"\n39                className=\"my-0 mx-auto\"\n40              />\n41            </Section>\n42            <Heading className=\"text-2xl font-normal text-center p-0 my-8 mx-0\">\n43              Welcome to <strong>{company}</strong>,{' '}\n44              {username}!\n45            </Heading>\n46            <Text className=\"text-sm\">\n47              Hello {username},\n48            </Text>\n49            <Text className=\"text-sm\">\n50              We're excited to have you onboard at{' '}\n51              <strong>{company}</strong>. We hope you enjoy\n52              your journey with us. If you have any\n53              questions or need assistance, feel free to\n54              reach out.\n55            </Text>\n56            <Section className=\"text-center mt-[32px] mb-[32px]\">\n57              <Button\n58                pX={20}\n59                pY={12}\n60                className=\"bg-[#00A3FF] rounded-sm text-white text-xs font-semibold no-underline text-center\"\n61                href={`${baseUrl}/get-started`}\n62              >\n63                Get Started\n64              </Button>\n65            </Section>\n66            <Text className=\"text-sm\">\n67              Cheers,\n68              <br />\n69              The {company} Team\n70            </Text>\n71          </Container>\n72        </Body>\n73      </Tailwind>\n74    </Html>\n75  );\n76};\n77\n\n78interface WelcomeEmailProps {\n79  username?: string;\n80  company?: string;\n81}\n82\n\n83const baseUrl = process.env.URL\n84  ? `https://${process.env.URL}`\n85  : '';\n86\n\n87export default WelcomeEmail;\nWelcome to ACME, user!\n\nHello Steve,\n\nWe're excited to have you onboard at ACME. We hope you enjoy your journey with us. If you have any questions or need assistance, feel free to reach out.\n\nGet Started\n\nCheers,\nThe ACME Team\n\nReach humans, not spam folders\nProactive blocklist tracking\n\nBe the first to know if your domain is added to a DNSBLs such as those offered by Spamhaus with removal requests generated by Resend.\n\nFaster time to inbox\n\nSend emails from the region closest to your users. Reduce delivery latency with North American, South American, European, and Asian regions.\n\nBuild confidence with BIMI\n\nShowcase your logo and company branding with BIMI. Receive guidance to obtain a VMC - the email equivalent of a checkmark on social media.\n\nManaged dedicated IPs\n\nGet a fully managed dedicated IP that automatically warms up and autoscales based on your sending volume, no waiting period.\n\nDynamic suppression list\n\nPrevent repeated sending to recipients who no longer want your email and comply with standards like the CAN-SPAM Act and others.\n\nIP and domain monitoring\n\nMonitor your DNS configuration for any errors or regressions. Be notified of any changes that could hinder your deliverability.\n\nVerify DNS records\n\nProtect your reputation by verifying your identity as a legitimate sender. Secure your email communication using DKIM and SPF.\n\nBattle-tested infrastructure\n\nRely on a platform of reputable IP's used by trustworthy senders with distributed workloads across different IP pools.\n\nPrevent spoofing with DMARC\n\nAvoid impersonation by creating DMARC policies and instructing inbox providers on how to treat unauthenticated email.\n\nResend is transforming email for developers. Simple interface, easy integrations, handy templates. What else could we ask for.\n\nGuillermo Rauch\n\nCEO at Vercel\n\nSend with Next.js\nEverything in your control\n\nAll the features you need to manage your email sending, troubleshoot with\ndetailed logs, and protect your domain reputation – without the friction.\n\nIntuitive analytics\nFull visibility\nDomain authentication\nBeyond expectations\n\nResend is driving remarkable developer experiences that enable success\nstories, empower businesses, and fuel growth across industries and individuals.\n\n\"Our team loves Resend. It makes email sending so easy and reliable. After we switched to Dedicated IPs, our deliverability improved tremendously and we don't hear complaints about emails landing on spam anymore.\"\nVlad Matsiiako\nCo-founder of Infisical\n\"As a developer I love the approach that the Resend team is taking. Its so refreshing. They are also extremely user-centric and helpful in terms of getting you up and running, sending beautiful emails that deliver.\"\nHahnbee Lee\nCo-Founder at Mintlify\n\"We value tools that feel stable, well thought out, and aligned with the standards we expect across our stack. Resend meets those expectations. It lets our team stay focused on building the larger platform rather than getting pulled into the overhead that typically comes with legacy email infrastructure.\"\nBradley Greenwood\nVP of Engineering at MrBeast\n\"Our partnership with Resend has been a great experience. They've made sure we can focus on what we do best—building our product and growing our business.\"\nSahil Lavingia\nCEO of Gumroad\n\"Switching over to Resend from SendGrid marked a significant improvement in our email management. We started with a small test - waitlist emails for our iOS and Windows apps. Within 30 minutes, we were done.\"\nThomas Mann\nFounder & CEO of Raycast\n\"The simplicity and reliability of Resend allowed our engineers to focus on building features rather than troubleshooting email infrastructure.\"\nAmadeo Pellicce\nConnectors, Agents and Automations Lead at Replit\n\"We're a small team with a lot on our plates. Email infrastructure is something we don't want to think about, and with Resend we don't have to.\"\nPeter Suhm\nOps at Tailwind\n\"The best part about taking Resend into production was that there was no friction at all.\"\nTara Nagar\nSoftware Engineer at Braintrust\n\"The flexibility of Resend is what we value most. It allows us to quickly adapt and refine our email communications as our products evolve.\"\nGlauber Costa\nFounder and CEO at Turso\n\"Resend is email with simpler APIs, better webhooks, and best-in-class debugging.\"\nDan Farrelly\nCTO and Co-Founder of Inngest\n\"Our team loves Resend. It makes email sending so easy and reliable. After we switched to Dedicated IPs, our deliverability improved tremendously and we don't hear complaints about emails landing on spam anymore.\"\nVlad Matsiiako\nCo-founder of Infisical\n\"As a developer I love the approach that the Resend team is taking. Its so refreshing. They are also extremely user-centric and helpful in terms of getting you up and running, sending beautiful emails that deliver.\"\nHahnbee Lee\nCo-Founder at Mintlify\n\"We value tools that feel stable, well thought out, and aligned with the standards we expect across our stack. Resend meets those expectations. It lets our team stay focused on building the larger platform rather than getting pulled into the overhead that typically comes with legacy email infrastructure.\"\nBradley Greenwood\nVP of Engineering at MrBeast\n\"Our partnership with Resend has been a great experience. They've made sure we can focus on what we do best—building our product and growing our business.\"\nSahil Lavingia\nCEO of Gumroad\n\"Switching over to Resend from SendGrid marked a significant improvement in our email management. We started with a small test - waitlist emails for our iOS and Windows apps. Within 30 minutes, we were done.\"\nThomas Mann\nFounder & CEO of Raycast\n\"The simplicity and reliability of Resend allowed our engineers to focus on building features ra"
+}

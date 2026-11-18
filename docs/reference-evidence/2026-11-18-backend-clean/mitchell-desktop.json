@@ -1,0 +1,155 @@
+{
+  "at": "2026-11-18T04:39:07.693Z",
+  "tool": "ego-browser",
+  "url": "https://mitchellh.com/",
+  "title": "Mitchell Hashimoto",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "scrollY": 0,
+  "documentWidth": 1440,
+  "documentHeight": 900,
+  "body": {
+    "text": "About\nWriting\nMisc\nMITCHELL HASHIMOTO\n\nI'm a developer living in Los Angeles, CA. I'm currently the co-founder of Superlogical. I previously co-founded HashiCorp.\n\nI started Ghostty and libghostty, a ",
+    "font": "Inter, \"Inter Fallback\", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "size": "16px",
+    "weight": "400",
+    "color": "rgb(255, 255, 255)",
+    "background": "lab(8.11897 0.811279 -12.254)",
+    "width": 1440,
+    "x": 0,
+    "y": 128
+  },
+  "headings": [
+    {
+      "text": "Mitchell Hashimoto",
+      "font": "NimbusSansBold, sans-serif",
+      "size": "17px",
+      "weight": "400",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 0,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "text": "MITCHELL HASHIMOTO",
+      "font": "NimbusSansBold, sans-serif",
+      "size": "17px",
+      "weight": "400",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 824,
+      "x": 408,
+      "y": 135
+    }
+  ],
+  "links": [
+    {
+      "text": "Mitchell Hashimoto",
+      "href": "https://mitchellh.com/"
+    },
+    {
+      "text": "About",
+      "href": "https://mitchellh.com/"
+    },
+    {
+      "text": "Writing",
+      "href": "https://mitchellh.com/writing"
+    },
+    {
+      "text": "Misc",
+      "href": "https://mitchellh.com/misc"
+    },
+    {
+      "text": "MITCHELL HASHIMOTO",
+      "href": "https://mitchellh.com/"
+    },
+    {
+      "text": "Superlogical",
+      "href": "https://www.superlogical.com/"
+    },
+    {
+      "text": "HashiCorp",
+      "href": "https://hashicorp.com/"
+    },
+    {
+      "text": "Ghostty",
+      "href": "https://ghostty.org/"
+    },
+    {
+      "text": "libghostty",
+      "href": "https://libghostty.tip.ghostty.org/"
+    },
+    {
+      "text": "Vagrant",
+      "href": "https://vagrantup.com/"
+    },
+    {
+      "text": "Packer",
+      "href": "https://packer.io/"
+    },
+    {
+      "text": "Consul",
+      "href": "https://consul.io/"
+    },
+    {
+      "text": "Terraform",
+      "href": "https://terraform.io/"
+    },
+    {
+      "text": "Vault",
+      "href": "https://vaultproject.io/"
+    },
+    {
+      "text": "Nomad",
+      "href": "https://nomadproject.io/"
+    },
+    {
+      "text": "Waypoint",
+      "href": "https://waypointproject.io/"
+    },
+    {
+      "text": "individual contributor",
+      "href": "https://www.hashicorp.com/blog/mitchell-s-new-role-at-hashicorp"
+    },
+    {
+      "text": "left the company in 2023",
+      "href": "https://www.hashicorp.com/blog/mitchell-reflects-as-he-departs-hashicorp"
+    },
+    {
+      "text": "shared",
+      "href": "https://x.com/mitchellh/status/1800701592594993408"
+    },
+    {
+      "text": "pictures",
+      "href": "https://x.com/mitchellh/status/1800518570381873654"
+    },
+    {
+      "text": "of my flights",
+      "href": "https://twitter.com/mitchellh/status/1483474950346268673"
+    },
+    {
+      "text": "mail",
+      "href": "mailto:m@mitchellh.com"
+    },
+    {
+      "text": "twitter",
+      "href": "https://twitter.com/mitchellh"
+    },
+    {
+      "text": "mastodon",
+      "href": "https://hachyderm.io/@mitchellh"
+    },
+    {
+      "text": "github",
+      "href": "https://github.com/mitchellh"
+    },
+    {
+      "text": "linkedin",
+      "href": "https://www.linkedin.com/in/mitchellh"
+    }
+  ],
+  "text": "About\nWriting\nMisc\nMITCHELL HASHIMOTO\n\nI'm a developer living in Los Angeles, CA. I'm currently the co-founder of Superlogical. I previously co-founded HashiCorp.\n\nI started Ghostty and libghostty, a standalone and embeddable terminal emulator.\n\nI was part of the initial engineering team behind most of the HashiCorp products, such as Vagrant, Packer, Consul, Terraform, Vault, Nomad, Waypoint, and more. I don't work on any of those projects anymore. I was CEO for ~4 years, CTO for ~5 years, an individual contributor for ~2 years, and then left the company in 2023.\n\nI'm an FAA licensed private pilot ✈️ with an instrument rating (PPL ASEL IR). I most recently flew a Cirrus SF50 Vision Jet and frequently shared pictures of my flights. I stopped flying in 2026 to have more time to focus on family and work.\n\n© 2026 Mitchell Hashimoto.\nmail\ntwitter\nmastodon\ngithub\nlinkedin"
+}

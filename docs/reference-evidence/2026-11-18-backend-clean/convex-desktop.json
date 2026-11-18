@@ -1,0 +1,279 @@
+{
+  "at": "2026-11-18T04:38:05.463Z",
+  "tool": "ego-browser",
+  "url": "https://www.convex.dev/",
+  "title": "Convex | All gas, no breakages",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "scrollY": 0,
+  "documentWidth": 1425,
+  "documentHeight": 4640,
+  "body": {
+    "text": "Skip to main content\n\nAuth built right into your backend\n\nExplore Convex Auth\nProduct\nRealtime\nKeep your app up to date\nAuthentication\nOver 80+ OAuth integrations\nAI Gateway\nCall any major model from ",
+    "font": "gtAmerica, sans-serif",
+    "size": "16px",
+    "weight": "400",
+    "color": "rgb(20, 20, 20)",
+    "background": "rgb(246, 238, 219)",
+    "width": 1425,
+    "x": 0,
+    "y": 0
+  },
+  "headings": [
+    {
+      "text": "ALL GAS NO BREAKAGES",
+      "font": "neue-haas-grotesk-display, gtAmerica, sans-serif",
+      "size": "60px",
+      "weight": "900",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 508.796875,
+      "x": 48,
+      "y": 188
+    },
+    {
+      "text": "TRUSTED BY",
+      "font": "vcr, \"vcr Fallback\", monospace",
+      "size": "10px",
+      "weight": "400",
+      "color": "rgb(20, 20, 20)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 82.59375,
+      "x": 671.203125,
+      "y": 663
+    },
+    {
+      "text": "Solved.",
+      "font": "gtAmerica, sans-serif",
+      "size": "40px",
+      "weight": "700",
+      "color": "rgb(41, 41, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 132.734375,
+      "x": 48,
+      "y": 1039
+    },
+    {
+      "text": "Ready for agentic workloads\n(and everything else)",
+      "font": "gtAmerica, sans-serif",
+      "size": "40px",
+      "weight": "700",
+      "color": "rgb(255, 255, 249)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 529.84375,
+      "x": 48,
+      "y": 1528
+    },
+    {
+      "text": "Customer quotes",
+      "font": "gtAmerica, sans-serif",
+      "size": "16px",
+      "weight": "400",
+      "color": "rgb(20, 20, 20)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 1,
+      "x": -1,
+      "y": 2248
+    },
+    {
+      "text": "We learned how to build and run distributed systems at exabyte scale so you don’t have to",
+      "font": "gtAmerica, sans-serif",
+      "size": "40px",
+      "weight": "700",
+      "color": "rgb(255, 255, 249)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 935.578125,
+      "x": 244.703125,
+      "y": 2844
+    },
+    {
+      "text": "Jamie Turner",
+      "font": "gtAmerica, sans-serif",
+      "size": "20px",
+      "weight": "500",
+      "color": "rgb(246, 238, 219)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 118,
+      "x": 350.703125,
+      "y": 2966
+    },
+    {
+      "text": "James Cowling",
+      "font": "gtAmerica, sans-serif",
+      "size": "20px",
+      "weight": "500",
+      "color": "rgb(246, 238, 219)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 136.921875,
+      "x": 858.5,
+      "y": 2966
+    },
+    {
+      "text": "ENTERPRISE READY",
+      "font": "vcr, \"vcr Fallback\", monospace",
+      "size": "10px",
+      "weight": "400",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 121.359375,
+      "x": 651.8125,
+      "y": 3280
+    },
+    {
+      "text": "Build a production app this afternoon",
+      "font": "gtAmerica, sans-serif",
+      "size": "28px",
+      "weight": "700",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 499.640625,
+      "x": 462.671875,
+      "y": 3535
+    }
+  ],
+  "links": [
+    {
+      "text": "Skip to main content",
+      "href": "https://www.convex.dev/#main-content"
+    },
+    {
+      "text": "Explore Convex Auth",
+      "href": "https://www.convex.dev/auth"
+    },
+    {
+      "text": "Realtime\nKeep your app up to date",
+      "href": "https://www.convex.dev/realtime"
+    },
+    {
+      "text": "Authentication\nOver 80+ OAuth integrations",
+      "href": "https://www.convex.dev/auth"
+    },
+    {
+      "text": "AI Gateway\nCall any major model from one API",
+      "href": "https://www.convex.dev/ai-gateway"
+    },
+    {
+      "text": "Components\nIndependent, modular, TypeScript building blocks for your backend",
+      "href": "https://www.convex.dev/components"
+    },
+    {
+      "text": "AI Coding\nGenerate high quality Convex code with AI",
+      "href": "https://www.convex.dev/ai"
+    },
+    {
+      "text": "Open source\nSelf host and develop locally",
+      "href": "https://www.convex.dev/open-source"
+    },
+    {
+      "text": "Convex vs. Firebase",
+      "href": "https://www.convex.dev/compare/firebase"
+    },
+    {
+      "text": "Convex vs. Supabase",
+      "href": "https://www.convex.dev/compare/supabase"
+    },
+    {
+      "text": "Convex vs. SQL",
+      "href": "https://www.convex.dev/compare/sql"
+    },
+    {
+      "text": "Documentation\nGet started with your favorite frameworks",
+      "href": "https://docs.convex.dev/"
+    },
+    {
+      "text": "Search\nSearch across Docs, Stack, and Discord",
+      "href": "https://search.convex.dev/"
+    },
+    {
+      "text": "Examples\nWorking apps to start your project from",
+      "href": "https://www.convex.dev/examples"
+    },
+    {
+      "text": "Convex Champions\nAmbassadors that support our thriving community",
+      "href": "https://www.convex.dev/champions"
+    },
+    {
+      "text": "Convex for Startups\nStart and scale your company with Convex",
+      "href": "https://www.convex.dev/startups"
+    },
+    {
+      "text": "Convex for Open Source\nSupport for open source projects",
+      "href": "https://www.convex.dev/open-source-program"
+    },
+    {
+      "text": "Convex Community\nShare ideas and ask for help in our community Discord",
+      "href": "https://discord.gg/nk6C2qTeCq"
+    },
+    {
+      "text": "Customers\nMeet the teams building with Convex",
+      "href": "https://www.convex.dev/customers"
+    },
+    {
+      "text": "Stack\n\nStack is the Convex developer portal and blog, sharing bright ideas and techniques for buildi",
+      "href": "https://stack.convex.dev/"
+    },
+    {
+      "text": "Blog",
+      "href": "https://stack.convex.dev/"
+    },
+    {
+      "text": "Changelog",
+      "href": "https://ship.convex.dev/"
+    },
+    {
+      "text": "Docs",
+      "href": "https://docs.convex.dev/"
+    },
+    {
+      "text": "Pricing",
+      "href": "https://www.convex.dev/pricing"
+    },
+    {
+      "text": "npm\n2.8M weekly",
+      "href": "https://www.npmjs.com/package/convex"
+    },
+    {
+      "text": "GitHub\n23,985 stars",
+      "href": "https://github.com/convex"
+    },
+    {
+      "text": "Log in",
+      "href": "https://www.convex.dev/login"
+    },
+    {
+      "text": "Read the docs",
+      "href": "https://docs.convex.dev/"
+    },
+    {
+      "text": "Start building",
+      "href": "https://www.convex.dev/start"
+    },
+    {
+      "text": "Works great with any model, any agent, any editor",
+      "href": "https://docs.convex.dev/ai/overview#plugins"
+    },
+    {
+      "text": "Works great with any model, any agent, any editor",
+      "href": "https://docs.convex.dev/ai/overview#plugins"
+    },
+    {
+      "text": "Customer stories",
+      "href": "https://www.convex.dev/customers"
+    },
+    {
+      "text": "Here’s the proof",
+      "href": "https://www.convex.dev/ai"
+    },
+    {
+      "text": "$ npm install @convex-dev/workpool",
+      "href": "https://www.convex.dev/components/workpool"
+    },
+    {
+      "text": "$ npm install @convex-dev/workflow",
+      "href": "https://www.convex.dev/components/workflow"
+    }
+  ],
+  "text": "Skip to main content\n\nAuth built right into your backend\n\nExplore Convex Auth\nProduct\nRealtime\nKeep your app up to date\nAuthentication\nOver 80+ OAuth integrations\nAI Gateway\nCall any major model from one API\nComponents\nIndependent, modular, TypeScript building blocks for your backend\nAI Coding\nGenerate high quality Convex code with AI\nOpen source\nSelf host and develop locally\nCompare\nConvex vs. Firebase\nConvex vs. Supabase\nConvex vs. SQL\nDevelopers\nDocumentation\nGet started with your favorite frameworks\nSearch\nSearch across Docs, Stack, and Discord\nExamples\nWorking apps to start your project from\nConvex Champions\nAmbassadors that support our thriving community\nConvex for Startups\nStart and scale your company with Convex\nConvex for Open Source\nSupport for open source projects\nConvex Community\nShare ideas and ask for help in our community Discord\nCustomers\nMeet the teams building with Convex\nStack\n\nStack is the Convex developer portal and blog, sharing bright ideas and techniques for building with Convex.\n\nExplore Stack\nBlog\nChangelog\nDocs\nPricing\nnpm\n2.8M weekly\nGitHub\n23,985 stars\nLog in\nALL GAS NO BREAKAGES\n\nThe reactive backend platform that keeps up with you and your agents. Database, functions, workflow, sync, search, file storage, and more. All TypeScript, zero glue.\n\nRead the docs\nStart building\nSET UP CONVEX WITH YOUR AGENT\nCopy the setup prompt for your agent\n\nWorks great with any model, any agent, any editor\nSTART A NEW CONVEX PROJECT\nnpm create convex@latest\n\nBUILD ANYTHING WITH CONVEX\nBuild a multiplayer YouTube app\nTRUSTED BY\nCustomer stories\nSolved.\n\nWe solved the hardest problems in computer science so you and your agent get it right from the start.\n\nACID transactions so concurrent writes never corrupt your data\n\nEnd-to-end type safety so agent hallucinations are caught before they ship\n\nAutomatic caching & scaling so going viral never takes you down\n\nReal-time sync so your users instantly see the latest data\n\nConvex is better than your stack.\n\nHere’s the proof\nBUILT FOR THE FRONTIER\nReady for agentic workloads\n(and everything else)\n\nConvex Components are sandboxed, open-source building blocks for your app. They let you add complex functionality to your app without implementing everything from scratch.\n\nWORKPOOL\nFan out work, on a managed pool\n\nRun model calls and background jobs with built-in retries, backoff, and parallelism.\n\n$ npm install @convex-dev/workpool\nWORKFLOW\nWorkflows that survive anything\n\nMulti-step processes that checkpoint, retry, and resume.\n\n$ npm install @convex-dev/workflow\nAGENTS\nBuild AI agents\n\nBuilt-in threads, context, and vector search.\n\n$ npm install @convex-dev/agent\nStripe\nResend\nTwilio\nWorkOS\nPostHog\nBrowse the full library\nCustomer quotes\n“Convex lets me build at the speed of AI.”\nTHOMAS FORREST\nCOFOUNDER — SENSORY RESEARCH\nPREVIOUSLY / STRIPE • RAMP\n“Convex is the all-in-one solution for building applications. Database, functions, client libraries, end-to-end type safety, observability, integrations. It’s everything.”\nSean Rich\nBlueberry Social\n“Convex is the promised land. This is what I’ve been waiting for.”\nKaran Singhal\nVendPark\nBUILT BY\nWe learned how to build and run distributed systems at exabyte scale so you don’t have to\nJamie Turner\nCO-FOUNDER, CEO\n\nSenior Engineering Director at Dropbox, leading Storage, Databases, and Business Platform engineering. Earlier, Head of Engineering at Bump (acquired by Google); longtime open-source author across databases and networking.\n\nJames Cowling\nCO-FOUNDER, CTO\n\nSenior Principal Engineer at Dropbox; tech lead on the multi-exabyte storage system that migrated Dropbox off S3. MIT PhD under Barbara Liskov, with foundational research on distributed consensus and transaction processing.\n\nENTERPRISE READY\nSOC 2 TYPE 2\nHIPAA\nRBAC & SSO\nCONVEX IN YOUR VPC\nCOMING SOON\nConvex for Enterprise\nBuild a production app this afternoon\n\nScale it for decades.\n\nSET UP CONVEX WITH YOUR AGENT\nCopy the setup prompt for your agent\n\nWorks great with any model, any agent, any editor\nSTART A NEW CONVEX PROJECT\nnpm create convex@latest\n\nBUILD ANYTHING WITH CONVEX\nBuild a multiplayer YouTube app\nRead the docs\nStart building\nProduct\nSync\nRealtime\nAuth\nOpen source\nAI coding\nAI Gateway\nFAQ\nMerch\nEnterprise\nPricing\nDevelopers\nDocs\nBlog\nComponents\nExamples\nCustomers\nConvex for Startups\nConvex for Open Source\nChampions\nPodcasts\nLLMs.txt\nCompany\nAbout us\nBrand\nInvestors\nBecome a partner\nJobs\nNews\nEvents\nSecurity\nLegal\nSocial\nX (Twitter)\nDiscord\nYouTube\nLuma\nLinkedIn\nGitHub\nA Trusted Solution\nSOC 2\nType 2 Compliant\nHIPAA\nCompliant\nGDPR\nVerified\n©2026 Convex, Inc.\n\nWe use third-party cookies to understand how people interact with our site.\n\nSee our Privacy Policy to learn more.\n\nDecline\nAccept"
+}

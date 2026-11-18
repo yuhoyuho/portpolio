@@ -1,0 +1,411 @@
+{
+  "at": "2026-11-18T04:39:06.291Z",
+  "tool": "ego-browser",
+  "url": "https://www.inngest.com/",
+  "title": "Durable Execution for Workflows & AI | Inngest",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "scrollY": 0,
+  "documentWidth": 1433,
+  "documentHeight": 11520,
+  "body": {
+    "text": "Watch our CodeTV episode on YouTube!\n📺\nPLATFORM\nUSE CASES\nCUSTOMERS\nRESOURCES\nDOCS\nPRICING\nOPEN SOURCE\n7.1K\nOPEN SOURCE\n7.1K\nSIGN IN\nSTART FREE\n\nOPEN SOURCE DURABLE EXECUTION\n\nMAKE EVERY\nBACKEND\nUNBR",
+    "font": "CircularXX, Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto",
+    "size": "16px",
+    "weight": "400",
+    "color": "rgb(246, 246, 246)",
+    "background": "rgb(12, 10, 9)",
+    "width": 1425,
+    "x": 0,
+    "y": 0
+  },
+  "headings": [
+    {
+      "text": "MAKE EVERY\nBACKEND\nUNBREAKABLE.",
+      "font": "WhyteV1, Whyte, Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "size": "72px",
+      "weight": "400",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 576,
+      "x": 69.625,
+      "y": 208.296875
+    },
+    {
+      "text": "The DX in durable execution",
+      "font": "WhyteV1, Whyte, Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "size": "64px",
+      "weight": "400",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 756.171875,
+      "x": 334.40625,
+      "y": 1092
+    },
+    {
+      "text": "Everything queues can’t do; everything you don’t want to do.",
+      "font": "WhyteV1, Whyte, Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "size": "64px",
+      "weight": "400",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 1120,
+      "x": 32,
+      "y": 2463.953125
+    },
+    {
+      "text": "Know what happened",
+      "font": "WhyteV1, Whyte, Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "size": "43.2px",
+      "weight": "400",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 480,
+      "x": 72,
+      "y": 2772.34375
+    },
+    {
+      "text": "Know what to run",
+      "font": "WhyteV1, Whyte, Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "size": "43.2px",
+      "weight": "400",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 480,
+      "x": 72,
+      "y": 3443.546875
+    },
+    {
+      "text": "Know what's safe",
+      "font": "WhyteV1, Whyte, Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "size": "43.2px",
+      "weight": "400",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 480,
+      "x": 72,
+      "y": 4087.75
+    },
+    {
+      "text": "Know what works",
+      "font": "WhyteV1, Whyte, Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "size": "43.2px",
+      "weight": "400",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 480,
+      "x": 72,
+      "y": 4731.953125
+    },
+    {
+      "text": "Know what happened",
+      "font": "WhyteV1, Whyte, Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "size": "26px",
+      "weight": "400",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 0,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "text": "Know what to run",
+      "font": "WhyteV1, Whyte, Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "size": "26px",
+      "weight": "400",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 0,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "text": "Know what's safe",
+      "font": "WhyteV1, Whyte, Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "size": "26px",
+      "weight": "400",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 0,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "text": "Know what works",
+      "font": "WhyteV1, Whyte, Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "size": "26px",
+      "weight": "400",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 0,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "text": "Stories from production",
+      "font": "WhyteV1, Whyte, Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "size": "64px",
+      "weight": "400",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 888.140625,
+      "x": 504.859375,
+      "y": 5395.5625
+    },
+    {
+      "text": "Make any code durable,\nobservable, and improvable.",
+      "font": "WhyteV1, Whyte, Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "size": "64px",
+      "weight": "400",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 1361,
+      "x": 32,
+      "y": 6266.1875
+    },
+    {
+      "text": "Background jobs",
+      "font": "WhyteV1, Whyte, Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "size": "26px",
+      "weight": "400",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 395.65625,
+      "x": 53,
+      "y": 6617.984375
+    },
+    {
+      "text": "Messaging queues",
+      "font": "WhyteV1, Whyte, Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "size": "26px",
+      "weight": "400",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 395.671875,
+      "x": 514.65625,
+      "y": 6617.984375
+    },
+    {
+      "text": "Workflow orchestration",
+      "font": "WhyteV1, Whyte, Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "size": "26px",
+      "weight": "400",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 395.65625,
+      "x": 976.328125,
+      "y": 6617.984375
+    },
+    {
+      "text": "Scheduled & cron jobs",
+      "font": "WhyteV1, Whyte, Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "size": "26px",
+      "weight": "400",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 395.65625,
+      "x": 53,
+      "y": 6869.53125
+    },
+    {
+      "text": "Webhooks & Events",
+      "font": "WhyteV1, Whyte, Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "size": "26px",
+      "weight": "400",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 395.671875,
+      "x": 514.65625,
+      "y": 6869.53125
+    },
+    {
+      "text": "Serverless background jobs",
+      "font": "WhyteV1, Whyte, Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "size": "26px",
+      "weight": "400",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 395.65625,
+      "x": 976.328125,
+      "y": 6869.53125
+    },
+    {
+      "text": "It doesn’t\nhave to\nbe hard",
+      "font": "WhyteV1, Whyte, Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "size": "64px",
+      "weight": "400",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 357.734375,
+      "x": 32,
+      "y": 7396.078125
+    },
+    {
+      "text": "Scale instantly, improve constantly",
+      "font": "WhyteV1, Whyte, Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "size": "64px",
+      "weight": "400",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 1297,
+      "x": 64,
+      "y": 8166.390625
+    },
+    {
+      "text": "Stuff your CISO needs to see",
+      "font": "\"Whyte Inktrap\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "size": "40px",
+      "weight": "400",
+      "color": "rgb(255, 255, 255)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 1297,
+      "x": 64,
+      "y": 9167.96875
+    }
+  ],
+  "links": [
+    {
+      "text": "Watch our CodeTV episode on YouTube!\n📺",
+      "href": "https://www.youtube.com/watch?v=pui1mW9sexM&ref=site-banner"
+    },
+    {
+      "text": "CUSTOMERS",
+      "href": "https://www.inngest.com/customers"
+    },
+    {
+      "text": "DOCS",
+      "href": "https://www.inngest.com/docs"
+    },
+    {
+      "text": "PRICING",
+      "href": "https://www.inngest.com/pricing"
+    },
+    {
+      "text": "SIGN IN",
+      "href": "https://app.inngest.com/?ref=nav"
+    },
+    {
+      "text": "START FREE",
+      "href": "https://app.inngest.com/sign-up?ref=nav"
+    },
+    {
+      "text": "Durable ExecutionRun code reliably",
+      "href": "https://www.inngest.com/platform/durable-execution"
+    },
+    {
+      "text": "Queues & Flow ControlScale apps efficiently",
+      "href": "https://www.inngest.com/platform/flow-control"
+    },
+    {
+      "text": "ObservabilityTroubleshoot quickly",
+      "href": "https://www.inngest.com/platform/observability"
+    },
+    {
+      "text": "Agent EvalsChoose the best variant",
+      "href": "https://www.inngest.com/platform/agent-evals"
+    },
+    {
+      "text": "SandboxesOpen betaRun code in isolation",
+      "href": "https://www.inngest.com/platform/sandboxes"
+    },
+    {
+      "text": "ObservabilityLogs and APM tools show when your pipeline breaks, but not why or for whom.",
+      "href": "https://www.inngest.com/platform/observability"
+    },
+    {
+      "text": "AI Workflows & AgentsBuild AI agents with Inngest",
+      "href": "https://www.inngest.com/ai"
+    },
+    {
+      "text": "Webhooks & EventsInngest events from any source, reliably",
+      "href": "https://www.inngest.com/uses/webhooks"
+    },
+    {
+      "text": "Background JobsLearn about background jobs",
+      "href": "https://www.inngest.com/uses/serverless-node-background-jobs"
+    },
+    {
+      "text": "Crons & Scheduled JobsLearn about scheduled and recurring jobs",
+      "href": "https://www.inngest.com/uses/scheduled-jobs"
+    },
+    {
+      "text": "Instantly Durable AI Code.Use functions to checkpoint and offload without extra infrastructure.",
+      "href": "https://www.inngest.com/ai"
+    },
+    {
+      "text": "AboutLearn more about Inngest",
+      "href": "https://www.inngest.com/about"
+    },
+    {
+      "text": "BlogExplore Inngest guides and docs.",
+      "href": "https://www.inngest.com/blog"
+    },
+    {
+      "text": "Event ScheduleStay updated on events & workshops",
+      "href": "https://www.inngest.com/events"
+    },
+    {
+      "text": "ChangelogSee what’s new in Inngest",
+      "href": "https://www.inngest.com/changelog"
+    },
+    {
+      "text": "SupportGet help from the Inngest team",
+      "href": "https://support.inngest.com/"
+    },
+    {
+      "text": "Open SourceExplore our open source projects",
+      "href": "https://github.com/inngest"
+    },
+    {
+      "text": "DocumentationRead the Inngest documentation",
+      "href": "https://www.inngest.com/docs"
+    },
+    {
+      "text": "Inngest vs. TemporalSee how Inngest compares",
+      "href": "https://www.inngest.com/compare-to-temporal"
+    },
+    {
+      "text": "Inngest vs. Traditional QueuesSee how Inngest compares",
+      "href": "https://www.inngest.com/platform/flow-control"
+    },
+    {
+      "text": "AI in Production: The 2026 Benchmark ReportHow engineering teams are building, breaking, and scaling",
+      "href": "https://www.inngest.com/blog/ai-in-production-report-2026"
+    },
+    {
+      "text": "inngest/inngest",
+      "href": "https://github.com/inngest/inngest"
+    },
+    {
+      "text": "inngest/inngest-js",
+      "href": "https://github.com/inngest/inngest-js"
+    },
+    {
+      "text": "inngest/inngest-py",
+      "href": "https://github.com/inngest/inngest-py"
+    },
+    {
+      "text": "inngest/inngestgo",
+      "href": "https://github.com/inngest/inngestgo"
+    },
+    {
+      "text": "inngest/inngest-kt",
+      "href": "https://github.com/inngest/inngest-kt"
+    },
+    {
+      "text": "inngest/agent-kit",
+      "href": "https://github.com/inngest/agent-kit"
+    },
+    {
+      "text": "START FREE",
+      "href": "https://app.inngest.com/sign-up?ref=homepage-hero"
+    },
+    {
+      "text": "READ THE CASE STUDY",
+      "href": "https://www.inngest.com/customers/cubic"
+    }
+  ],
+  "text": "Watch our CodeTV episode on YouTube!\n📺\nPLATFORM\nUSE CASES\nCUSTOMERS\nRESOURCES\nDOCS\nPRICING\nOPEN SOURCE\n7.1K\nOPEN SOURCE\n7.1K\nSIGN IN\nSTART FREE\n\nOPEN SOURCE DURABLE EXECUTION\n\nMAKE EVERY\nBACKEND\nUNBREAKABLE.\n\nInngest is the fastest way to orchestrate all your async code. Wrap functions in steps to handle any event, at any scale. Pause, fan-out, defer, retry, and A/B test—one SDK, zero infra.\n\nnpm install inngest\nSTART FREE\nimport { copyFromURL, upload, list } from \"./s3-client\"\n\nexport default inngest.createFunction(\n  {\n    id: \"import-product-images\",\n    triggers: [{ event: \"shop/product.imported\" }],\n    retries: 3,\n  },\n  async ({ event, step }) => {\n\n    const uploadedImageURLs = await step.run(\n      \"copy-images-to-s3\",\n      async () => copyFromURL(event.data.imageURLs)\n    );\nCOMPLETED | 1.2S\n    const manifestURL = await step.run(\n      \"save-image-manifest\",\n      async () => upload(JSON.stringify(uploadedImageURLs))\n    );\nFAILED | RETRYING 1/3\n    const files = await step.run(\n      \"list-product-files\",\n      async () => list(manifestURL)\n    );\n \n  },\n);\n\nTRUSTED IN PRODUCTION BY\n\nREAD THE CASE STUDY\nREAD THE CASE STUDY\nREAD THE CASE STUDY\nREAD THE CASE STUDY\nREAD THE CASE STUDY\nREAD THE CASE STUDY\nREAD THE CASE STUDY\nREAD THE CASE STUDY\nREAD THE CASE STUDY\nREAD THE CASE STUDY\nREAD THE CASE STUDY\nREAD THE CASE STUDY\nREAD THE CASE STUDY\nREAD THE CASE STUDY\nThe DX in durable execution\n\nHowever it’s written, wherever it runs, Inngest makes it unbreakable. Start locally, scale instantly.\n\nCopy prompt to start locally\nSTART FREE IN CLOUD\nEverything queues can’t do; everything you don’t want to do.\n\nOBSERVABILITY\n\nKnow what happened\n\nNo more bespoke instrumentation. Inngest executes your functions, so you get observability by default. Trace every background job, agent, and event from trigger to completion, and use that data to evaluate outcomes on real production traffic.\n\nSEE DOCS\n→\n\nFLOW CONTROL\n\nKnow what to run\n\nBasic queues don't know what to do when multiple users compete for the same resource. Noisy neighbors, hand-rolled rate limits, wasted compute… Inngest’s flow control ensures every user gets their fair share, without extra work.\n\nSEE DOCS\n→\n\nSANDBOXES\n\nKnow what's safe\n\nSandboxes need durability too. Try a change without putting production traffic behind it. Run a new prompt, model, or code path in an isolated sandbox, on the same triggers and the same data as the real thing, and compare the results before you ship it to anyone.\n\nSEE DOCS\n→\n\nA/B TESTING & SCORING\n\nKnow what works\n\nHow do you know if your agent works? If you want to know which variant actually performed better, you used to have to stitch together data from multiple systems, implement human reviews, and build a layer of instrumentation on top. Inngest captures all of this data by default, so you can add scoring the same way you add retries.\n\nSEE DOCS\n→\nStories from production\n\nInngest is for any human or agent that wants to focus on what code does, not how it fails.\n\nInngest completely transformed how we handle AI orchestration at Cohere. Its intuitive developer experience, built-in multi-tenant concurrency, and flow control allowed us to scale without the complexity of other tools or the need to build custom solutions. What would have taken us a month.\n\nSully Omar\n\nCo-founder - Otto (Acquired by Cohere)\n\nVIEW CASE STUDY\nVIEW ALL\nMake any code durable,\nobservable, and improvable.\n\nAdd durable functions to your existing code, to keep event-driven workflows, background jobs, and agents running. No infrastructure to provision or maintain.\n\nBackground jobs\n\nOne line in your code makes any background job reliable. Automatic retries, recovery, and observability.\n\nLEARN MORE\n→\nMessaging queues\n\nDurable message queues without the infrastructure—no Redis or broker, with built-in flow control.\n\nLEARN MORE\n→\nWorkflow orchestration\n\nMulti-step workflow orchestration in code: functions that checkpoint, wait, and fan out across steps.\n\nLEARN MORE\n→\nScheduled & cron jobs\n\nRun scheduled and cron jobs as functions that sleep, fan out, parallelize, retry, and recover.\n\nLEARN MORE\n→\nWebhooks & Events\n\nHandle webhooks and event-driven functions reliably. Inngest retries failures and shows what happened.\n\nLEARN MORE\n→\nServerless background jobs\n\nReplace your serverless background job stack with one SDK you drop into your existing codebase.\n\nLEARN MORE\n→\nIt doesn’t\nhave to\nbe hard\n\nDurability that runs on top of existing code,\nnot alongside it in separate infrastructure.\n\nBEFORE\nAFTER\nScale instantly, improve constantly\nGuardrails for scale\n\nSet concurrency, ensure fairness, and handle every blip, burst, and bounce without babysitting.\n\nSEE DOCS\n→\nFaster troubleshooting\n\nStore and track everything that happens in your product inside your own OLAP environment.\n\nSEE DOCS\n→\nTraces, metrics, evals\n\nStep-level insights and scores for every run and session.\n\nSEE DOCS\n→\nTotal runs throughput\n0\n3\n6\n9\n12\n15\n16:00\n22:30\n05:00\n11:30\nCreate chat completion\nData warehouse sync\nDelete integration data\nGenerate video\nStuff your CISO needs to see\n\nNo fancy animations here—just the facts. We serve heavily regulated industries, and have the certs to prove it.\n\nSOC 2 Compliant\n\nRegular security audits and compliance with SOC 2 standards. Read more here.\n\nE2E Encryption\n\nEncrypt all data that passes through Inngest with end-to-end encryption middleware.\n\nSSO & SAML\n\nSingle sign-on and SAML support for enterprise customers.\n\n100K+ Executions per second\n\nDesigned for your heavy workloads with capacity for bursting.\n\nLow Latency\n\nInngest is designed to be low latency for all functions.\n\nHIPAA BAA Available\n\nReady to handle sensitive data.\n\nStart Building\n\nPick a quickstart\n\nSTART FREE\nREAD THE DOCS\n\nTYPESCRIPT\n\nNext.js\nGET STARTED→\n\nTYPESCRIPT\n\nNode.js\nGET STARTED→\n\nPYTHON\n\nFastAPI\nGET STARTED→\nAll systems operational\nPlatform\nDurable Execution\nQueues & Flow Control\nObservability\nAgent Evals\nSandboxes\nUse cases\nAI Workflows\nWebhooks & Events\nBackground Jobs\nCrons & Scheduled Jobs\nResources\nBlog\nDocs\nInngest vs. Traditional Queues\nInngest vs. Temporal\nCompany\nAbout\nContact Us\nPricing\nChangelog\nSupport\nCareers\nCommunity\nCommunity Love\nEvents\nX\nGithub\nDiscord\nBluesky\nLinkedIn\n\nInngest is SOC 2 Type II compliant.\n\n©2026 Inngest Inc. All rights reserved.\n\nPrivacy Policy\n|\nTerms\n|\nSecurity"
+}

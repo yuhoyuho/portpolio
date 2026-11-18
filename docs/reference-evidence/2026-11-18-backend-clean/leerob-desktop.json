@@ -1,0 +1,150 @@
+{
+  "at": "2026-11-18T04:36:25.779Z",
+  "tool": "ego-browser",
+  "url": "https://leerob.com/",
+  "title": "Lee Robinson",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "scrollY": 0,
+  "documentWidth": 1430,
+  "documentHeight": 1219,
+  "body": {
+    "text": "@leerob\n\nBio\nDefault\nLong\n\nI’m an engineer and writer. I work on Product at SpaceX (formerly at Cursor), where I help build Grok Bot. Previously, I worked at Vercel on Next.js. I’ve been coding for 15",
+    "font": "\"Iowan Old Style Local\", \"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+    "size": "17px",
+    "weight": "400",
+    "color": "rgb(232, 229, 223)",
+    "background": "rgb(27, 26, 25)",
+    "width": 1430,
+    "x": 0,
+    "y": 0
+  },
+  "headings": [
+    {
+      "text": "@leerob",
+      "font": "\"Iowan Old Style Local\", \"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+      "size": "42.4px",
+      "weight": "600",
+      "color": "rgb(244, 241, 235)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 600,
+      "x": 48.609375,
+      "y": 48.609375
+    },
+    {
+      "text": "Notes",
+      "font": "\"Iowan Old Style Local\", \"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+      "size": "23.2px",
+      "weight": "600",
+      "color": "rgb(244, 241, 235)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 600,
+      "x": 48.609375,
+      "y": 437.3125
+    },
+    {
+      "text": "Blogs",
+      "font": "\"Iowan Old Style Local\", \"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+      "size": "23.2px",
+      "weight": "600",
+      "color": "rgb(244, 241, 235)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 600,
+      "x": 48.609375,
+      "y": 696.859375
+    }
+  ],
+  "links": [
+    {
+      "text": "@leerob",
+      "href": "https://x.com/leerob"
+    },
+    {
+      "text": "Cursor",
+      "href": "https://leerob.com/cursor"
+    },
+    {
+      "text": "Vercel",
+      "href": "https://leerob.com/vercel"
+    },
+    {
+      "text": "angel invest",
+      "href": "mailto:lee@leerob.com"
+    },
+    {
+      "text": "Things I believe",
+      "href": "https://leerob.com/beliefs"
+    },
+    {
+      "text": "Understanding AI",
+      "href": "https://leerob.com/ai"
+    },
+    {
+      "text": "Developer experience",
+      "href": "https://leerob.com/dx"
+    },
+    {
+      "text": "Developer marketing",
+      "href": "https://leerob.com/developer-marketing"
+    },
+    {
+      "text": "Developer relations",
+      "href": "https://leerob.com/devrel"
+    },
+    {
+      "text": "Developer products",
+      "href": "https://leerob.com/devtools"
+    },
+    {
+      "text": "Documentation",
+      "href": "https://leerob.com/docs"
+    },
+    {
+      "text": "Community moderation",
+      "href": "https://leerob.com/moderation"
+    },
+    {
+      "text": "Personal software",
+      "href": "https://leerob.com/personal-software"
+    },
+    {
+      "text": "Product engineers",
+      "href": "https://leerob.com/product-engineers"
+    },
+    {
+      "text": "How we teach AI models\nJuly 2026",
+      "href": "https://leerob.com/model-behavior"
+    },
+    {
+      "text": "Building low-level software with only coding agents\nDecember 2025",
+      "href": "https://leerob.com/pixo"
+    },
+    {
+      "text": "Coding agents and complexity budgets\nDecember 2025",
+      "href": "https://leerob.com/agents"
+    },
+    {
+      "text": "Reflections on the React community\nAugust 2025",
+      "href": "https://leerob.com/reflections"
+    },
+    {
+      "text": "5 things I learned from 5 years at Vercel\nJuly 2025",
+      "href": "https://leerob.com/vercel"
+    },
+    {
+      "text": "How I'm writing CSS\nJanuary 2024",
+      "href": "https://leerob.com/css"
+    },
+    {
+      "text": "The story of Heroku\nMay 2022",
+      "href": "https://leerob.com/heroku"
+    },
+    {
+      "text": "Rust is eating JavaScript\nNovember 2021",
+      "href": "https://leerob.com/rust"
+    }
+  ],
+  "text": "@leerob\n\nBio\nDefault\nLong\n\nI’m an engineer and writer. I work on Product at SpaceX (formerly at Cursor), where I help build Grok Bot. Previously, I worked at Vercel on Next.js. I’ve been coding for 15 years and teaching for the second half.\n\nMy life’s work is to make technology easy to understand and interesting to learn about. I’m a husband to my much cooler wife, a father to two radiant daughters, and a massive music fan. I also advise companies and angel invest.\n\nNotes\nThings I believe\nUnderstanding AI\nDeveloper experience\nDeveloper marketing\nDeveloper relations\nDeveloper products\nDocumentation\nCommunity moderation\nPersonal software\nProduct engineers\nBlogs\nHow we teach AI models\nJuly 2026\nBuilding low-level software with only coding agents\nDecember 2025\nCoding agents and complexity budgets\nDecember 2025\nReflections on the React community\nAugust 2025\n5 things I learned from 5 years at Vercel\nJuly 2025\nHow I'm writing CSS\nJanuary 2024\nThe story of Heroku\nMay 2022\nRust is eating JavaScript\nNovember 2021\nIOWA"
+}

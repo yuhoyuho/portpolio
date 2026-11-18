@@ -1,0 +1,411 @@
+{
+  "at": "2026-11-18T04:38:06.546Z",
+  "tool": "ego-browser",
+  "url": "https://upstash.com/",
+  "title": "Upstash: Serverless Data Platform - Redis, Vector, Search",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "scrollY": 0,
+  "documentWidth": 1425,
+  "documentHeight": 6480,
+  "body": {
+    "text": "Search\n\nThis site has a search endpoint: https://context7.com/api/v2/ask?siteKey=ask_4cf2adc7846aa874f833b068&query=<URL-encoded question>. It returns documentation that answers the question, with a s",
+    "font": "Inter, \"Inter Fallback\"",
+    "size": "16px",
+    "weight": "400",
+    "color": "rgb(236, 253, 245)",
+    "background": "rgb(9, 9, 11)",
+    "width": 1425,
+    "x": 0,
+    "y": 0
+  },
+  "headings": [
+    {
+      "text": "Search",
+      "font": "Inter, \"Inter Fallback\"",
+      "size": "16px",
+      "weight": "400",
+      "color": "rgb(236, 253, 245)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 1,
+      "x": -1,
+      "y": 115
+    },
+    {
+      "text": "Serverless\nData Platform",
+      "font": "\"Inter Tight\", \"Inter Tight Fallback\"",
+      "size": "128px",
+      "weight": "700",
+      "color": "rgba(0, 0, 0, 0)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 1200,
+      "x": 112.5,
+      "y": 180
+    },
+    {
+      "text": "Serverless Redis in the cloud with low latency and durable storage",
+      "font": "Inter, \"Inter Fallback\"",
+      "size": "24px",
+      "weight": "500",
+      "color": "rgb(236, 253, 245)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 759.375,
+      "x": 332.8125,
+      "y": 752
+    },
+    {
+      "text": "Highly Available,\nInfinitely Scalable",
+      "font": "\"Inter Tight\", \"Inter Tight Fallback\"",
+      "size": "24px",
+      "weight": "600",
+      "color": "rgb(236, 253, 245)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 293.328125,
+      "x": 176.5,
+      "y": 922
+    },
+    {
+      "text": "Global\nLow Latency",
+      "font": "\"Inter Tight\", \"Inter Tight Fallback\"",
+      "size": "24px",
+      "weight": "600",
+      "color": "rgb(236, 253, 245)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 293.328125,
+      "x": 565.828125,
+      "y": 922
+    },
+    {
+      "text": "Persistent Redis,\nIn-Memory Speed",
+      "font": "\"Inter Tight\", \"Inter Tight Fallback\"",
+      "size": "24px",
+      "weight": "600",
+      "color": "rgb(236, 253, 245)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 293.34375,
+      "x": 955.15625,
+      "y": 922
+    },
+    {
+      "text": "Upstash Serverless Data Platform — products",
+      "font": "Inter, \"Inter Fallback\"",
+      "size": "16px",
+      "weight": "400",
+      "color": "rgb(236, 253, 245)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 1,
+      "x": 111.5,
+      "y": 1559
+    },
+    {
+      "text": "Vector: Serverless Vector database for high-performance search at scale",
+      "font": "Inter, \"Inter Fallback\"",
+      "size": "16px",
+      "weight": "400",
+      "color": "rgb(236, 253, 245)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 1,
+      "x": 111.5,
+      "y": 1703
+    },
+    {
+      "text": "QStash: Serverless messaging and scheduling via HTTP",
+      "font": "Inter, \"Inter Fallback\"",
+      "size": "16px",
+      "weight": "400",
+      "color": "rgb(236, 253, 245)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 1,
+      "x": 111.5,
+      "y": 2615
+    },
+    {
+      "text": "Workflow: Durable, reliable and performant serverless functions",
+      "font": "Inter, \"Inter Fallback\"",
+      "size": "16px",
+      "weight": "400",
+      "color": "rgb(236, 253, 245)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 1,
+      "x": 111.5,
+      "y": 3359
+    },
+    {
+      "text": "Box: Secure cloud containers for AI agents",
+      "font": "Inter, \"Inter Fallback\"",
+      "size": "16px",
+      "weight": "400",
+      "color": "rgb(236, 253, 245)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 1,
+      "x": 111.5,
+      "y": 4103
+    },
+    {
+      "text": "Blob: Serverless file storage for web developers",
+      "font": "Inter, \"Inter Fallback\"",
+      "size": "16px",
+      "weight": "400",
+      "color": "rgb(236, 253, 245)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 1,
+      "x": 111.5,
+      "y": 4847
+    },
+    {
+      "text": "Fast Anywhere",
+      "font": "\"Inter Tight\", \"Inter Tight Fallback\"",
+      "size": "180px",
+      "weight": "700",
+      "color": "rgba(0, 0, 0, 0)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 1425,
+      "x": 0,
+      "y": 1688
+    },
+    {
+      "text": "Redis Commands",
+      "font": "Inter, \"Inter Fallback\"",
+      "size": "16px",
+      "weight": "400",
+      "color": "rgb(236, 253, 245)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 136.453125,
+      "x": 367.59375,
+      "y": 2108
+    },
+    {
+      "text": "QStash Messages",
+      "font": "Inter, \"Inter Fallback\"",
+      "size": "16px",
+      "weight": "400",
+      "color": "rgb(236, 253, 245)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 136.453125,
+      "x": 552.046875,
+      "y": 2108
+    },
+    {
+      "text": "Workflow Runs",
+      "font": "Inter, \"Inter Fallback\"",
+      "size": "16px",
+      "weight": "400",
+      "color": "rgb(236, 253, 245)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 136.453125,
+      "x": 736.5,
+      "y": 2108
+    },
+    {
+      "text": "Uptime",
+      "font": "Inter, \"Inter Fallback\"",
+      "size": "16px",
+      "weight": "400",
+      "color": "rgb(236, 253, 245)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 136.453125,
+      "x": 920.953125,
+      "y": 2108
+    },
+    {
+      "text": "Serverless & Edge",
+      "font": "\"Inter Tight\", \"Inter Tight Fallback\"",
+      "size": "48px",
+      "weight": "600",
+      "color": "rgb(236, 253, 245)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 768,
+      "x": 328.5,
+      "y": 2380
+    },
+    {
+      "text": "Global low latency",
+      "font": "\"Inter Tight\", \"Inter Tight Fallback\"",
+      "size": "24px",
+      "weight": "600",
+      "color": "rgb(236, 253, 245)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 524,
+      "x": 144.5,
+      "y": 2580
+    },
+    {
+      "text": "Price scales to zero",
+      "font": "\"Inter Tight\", \"Inter Tight Fallback\"",
+      "size": "24px",
+      "weight": "600",
+      "color": "rgb(236, 253, 245)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 524,
+      "x": 756.5,
+      "y": 2580
+    },
+    {
+      "text": "HTTP/REST API",
+      "font": "\"Inter Tight\", \"Inter Tight Fallback\"",
+      "size": "24px",
+      "weight": "600",
+      "color": "rgb(236, 253, 245)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 728,
+      "x": 144.5,
+      "y": 2872
+    },
+    {
+      "text": "Designed for the edge",
+      "font": "\"Inter Tight\", \"Inter Tight Fallback\"",
+      "size": "24px",
+      "weight": "600",
+      "color": "rgb(236, 253, 245)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 320,
+      "x": 960.5,
+      "y": 2872
+    }
+  ],
+  "links": [
+    {
+      "text": "Update:\nOur Privacy Policy has changed",
+      "href": "https://upstash.com/trust/privacy.pdf"
+    },
+    {
+      "text": "Docs",
+      "href": "https://upstash.com/docs"
+    },
+    {
+      "text": "Pricing",
+      "href": "https://upstash.com/pricing/redis"
+    },
+    {
+      "text": "Customers",
+      "href": "https://upstash.com/customers"
+    },
+    {
+      "text": "Enterprise",
+      "href": "https://upstash.com/enterprise"
+    },
+    {
+      "text": "Blog",
+      "href": "https://upstash.com/blog"
+    },
+    {
+      "text": "Login",
+      "href": "https://console.upstash.com/"
+    },
+    {
+      "text": "Update:Our Privacy Policy has changed",
+      "href": "https://upstash.com/trust/privacy.pdf"
+    },
+    {
+      "text": "Upstash",
+      "href": "https://upstash.com/"
+    },
+    {
+      "text": "Docs",
+      "href": "https://upstash.com/docs"
+    },
+    {
+      "text": "Pricing",
+      "href": "https://upstash.com/pricing/redis"
+    },
+    {
+      "text": "Customers",
+      "href": "https://upstash.com/customers"
+    },
+    {
+      "text": "Enterprise",
+      "href": "https://upstash.com/enterprise"
+    },
+    {
+      "text": "Blog",
+      "href": "https://upstash.com/blog"
+    },
+    {
+      "text": "About",
+      "href": "https://upstash.com/about"
+    },
+    {
+      "text": "Careers4",
+      "href": "https://upstash.com/careers"
+    },
+    {
+      "text": "Open-Source Program",
+      "href": "https://upstash.com/open-source"
+    },
+    {
+      "text": "Contact Us",
+      "href": "https://upstash.com/contact"
+    },
+    {
+      "text": "Login",
+      "href": "https://console.upstash.com/"
+    },
+    {
+      "text": "Start for Free",
+      "href": "https://console.upstash.com/"
+    },
+    {
+      "text": "Explore Redis",
+      "href": "https://upstash.com/redis"
+    },
+    {
+      "text": "Documentation",
+      "href": "https://upstash.com/docs/redis"
+    },
+    {
+      "text": "Create Database",
+      "href": "https://console.upstash.com/redis"
+    },
+    {
+      "text": "Vector documentation",
+      "href": "https://upstash.com/docs/vector"
+    },
+    {
+      "text": "QStash documentation",
+      "href": "https://upstash.com/docs/qstash"
+    },
+    {
+      "text": "Workflow documentation",
+      "href": "https://upstash.com/docs/workflow"
+    },
+    {
+      "text": "Box documentation",
+      "href": "https://upstash.com/docs/box"
+    },
+    {
+      "text": "Blob documentation",
+      "href": "https://upstash.com/docs/blob/overall/quickstart"
+    },
+    {
+      "text": "Explore Upstash Skills",
+      "href": "https://upstash.com/docs/agent-resources/skills"
+    },
+    {
+      "text": "Set up the Upstash MCP Server",
+      "href": "https://upstash.com/docs/agent-resources/mcp"
+    },
+    {
+      "text": "Explore the Upstash CLI",
+      "href": "https://upstash.com/docs/agent-resources/cli"
+    },
+    {
+      "text": "\"At our scale, it's important to use the right tool for the right workload. Upstash lets us power lo",
+      "href": "https://upstash.com/customers/supabase"
+    },
+    {
+      "text": "\"We launched and immediately saw significant demand. Upstash was one of those decisions that we made",
+      "href": "https://upstash.com/customers/okara"
+    },
+    {
+      "text": "\"Upstash's global Redis has been a game changer. Low latency, zero downtime, and easy to use across ",
+      "href": "https://upstash.com/customers/paul-smith"
+    },
+    {
+      "text": "\"Developer experience became significantly better than what we experienced with traditional cloud se",
+      "href": "https://upstash.com/customers/openart"
+    }
+  ],
+  "text": "Search\n\nThis site has a search endpoint: https://context7.com/api/v2/ask?siteKey=ask_4cf2adc7846aa874f833b068&query=<URL-encoded question>. It returns documentation that answers the question, with a source link for each part. No API key is needed. If nothing matches, it says so.\n\nUpdate:\nOur Privacy Policy has changed\nDocs\nPricing\nCustomers\nEnterprise\nBlog\nCompany\n4\nLogin\nServerless\nData Platform\n\nOne platform for all your data needs\n\nStart for Free\nCopy agent prompt\nCopied\nRedis ®*\nQStash\nWorkflow\nVector\nBox\nBlob\nServerless Redis in the cloud with low latency and durable storage\nExplore Redis\nDocumentation\nCreate Database\nHighly Available,\nInfinitely Scalable\n99.99% uptime guarantee\nAutomatic scaling to meet your demands\nNo server management required\nGlobal\nLow Latency\nLightning-fast response times worldwide\nMulti-region replication options\nOptimize for your users, wherever they are\nPersistent Redis,\nIn-Memory Speed\nIn-memory speed with disk-like persistence\nData safety without sacrificing performance\nAutomatic backups\nEXAMPLES\nCaching\nSession Management\nRate Limiting\nLeaderboards\nChat\nTypeScript\nPython\nimport { Redis } from \"@upstash/redis\";\n\nconst redis = Redis.fromEnv();\n\nconst item = await redis.get(\"item:123\");\n\nif (item) {\n  return item;\n}\nUpstash Serverless Data Platform — products\nVector: Serverless Vector database for high-performance search at scale\nMassive Scalability\nHandle hundreds of millions of vectors\nSeamless scaling as your data grows\nMaintain performance at any scale\nDisk-Based Algorithm for Efficiency\nOptimize storage and performance\nCost-effective solution for large datasets\nBalance between speed and resource usage\nPowerful Metadata Store with SQL Support\nRich querying capabilities with familiar SQL syntax\nEasily combine vector similarity search with metadata filtering\nFlexible data organization and retrieval\n\nLearn more in the Vector documentation.\n\nQStash: Serverless messaging and scheduling via HTTP\nServerless Messaging\nEffortless communication between serverless functions\nDecouple your microservices architecture\nScale your messaging infrastructure without limits\nScheduled Tasks with CRON\nEasily set up recurring tasks and jobs\nFlexible scheduling with CRON syntax\nAutomate your workflows with precision\nIntelligent Retry Mechanism\nAutomatically retry failed tasks\nEnsure task completion in unreliable environments\nConfigurable retry policies to suit your needs\n\nLearn more in the QStash documentation.\n\nWorkflow: Durable, reliable and performant serverless functions\nServerless Function Orchestration\nCoordinate complex serverless workflows\nIntegrate and manage multiple functions with ease\nStreamline your serverless architecture\nEliminate Function Timeouts\nExecute long-running processes without constraints\nNo more arbitrary time limits on your operations\nFocus on your logic, not on timing workarounds\nAutomatic Error Recovery\nBuilt-in resilience for your workflows\nAutomatically retry failed steps\nEnsure robust execution even in unpredictable environments\n\nLearn more in the Workflow documentation.\n\nBox: Secure cloud containers for AI agents\nBuilt for AI Agents\nSecure, isolated cloud containers\nBuilt-in Claude Code and Codex agents\nFull shell, filesystem, and git access\nDurable & Persistent\nInfinite lifespan with auto freeze/resume\nPersistent storage across sessions\nUsage-based pricing, pay only when active\nScales Seamlessly\nServerless, no infrastructure to manage\nScale to hundreds of boxes instantly\nMulti-agent orchestration support\n\nLearn more in the Box documentation.\n\nBlob: Serverless file storage for web developers\nGlobal CDN, No Regions\nEvery file replicated to a CDN worldwide\nPublic buckets get a URL out of the box\nOne rate sheet, no cross-region fees\nDirect Browser Uploads\nBytes go straight to storage, never through your server\nMultipart uploads with pause, resume and retry\nFully typesafe SDK and React hooks\nS3 Compatible, Simple Billing\nWorks with the AWS SDK and any S3 tool\nPublic or private buckets with signed URLs\n1 TB of free egress a month on pay as you go\n\nLearn more in the Blob documentation.\n\nFast Anywhere\n160B\nRedis Commands\n210M\nQStash Messages\n15M\nWorkflow Runs\n>99.99%\nUptime\n\n* weekly average\n\nServerless & Edge\n\nThe platform tailored for the serverless revolution\n\nGlobal low latency\n\nData is replicated across 8+ regions worldwide to provide lowest latency for your users. Add/remove regions without any downtime.\n\nPrice scales to zero\n\nStart free, then pay only for what you use with per-request pricing. You'll never pay more than the cap price, guaranteed.\n\nRequests\n12,004\nStorage\n420KB\nCost\n$0.02\nHTTP/REST API\n\nHTTP-based APIs enable access from serverless and edge functions in addition to supporting standard clients via the Redis protocol.\n\nRedis\nVector\nQStash\nSearch\nimport { Index } from \"@upstash/vector\";\n\nconst index = new Index<Metadata>({\n  url: \"<UPSTASH_VECTOR_REST_URL>\",\n  token: \"<UPSTASH_VECTOR_REST_TOKEN>\",\n});\n\nawait index.upsert([{\n  id: 'tokyo',\n  data: \"Tokyo is the capital of Japan.\",\n}])\nDesigned for the edge\n\nTested and optimized for Vercel Edge, Cloudflare Workers and Fastly Edge.\n\nBuilt for AI Agents\n\nEverything your coding agent needs to build, manage, and debug Upstash resources\n\nSkills\n\nPackaged instructions covering every Upstash SDK plus the full CLI reference. Your agent loads only the sections it needs. No context bloat, no stale docs.\n\nExplore Upstash Skills\n$ npx skills add https://github.com/upstash/skills --skill upstash\nWorks with\nClaude Code\nOpenAI Codex\nCursor\nand more\nMCP Server\n\nManage and debug your resources straight from your editor: create databases, analyze QStash logs, retry failed workflow runs. Read-only API keys supported.\n\nSet up the Upstash MCP Server\nCLI\n\nFull resource management from the terminal or CI/CD, with JSON output built for scripting and agents.\n\n$ npm i -g upstash\nExplore the Upstash CLI\nMeet our Customers\n\nUpstash powers companies of every size and industry, from cutting-edge AI to everyday retail\n\n\"At our scale, it's important to use the right tool for the right workload. Upstash lets us power low-latency edge use cases globally, while still keeping our overall architecture simple and cost-effective.\"\n\n\"We launched and immediately saw significant demand. Upstash was one of those decisions that we made very quickly because it solved real scaling problems without slowing down the team.\"\n\n\"Upstash's global Redis has been a game changer. Low latency, zero downtime, and easy to use across frontend and backend. With brilliant customer service and fast response times, we deliver the best shopping experience.\"\n\n\"Developer experience became significantly better than what we experienced with traditional cloud service providers. The observability improvements alone were game-changing for our small team.\"\n\n\"The Upstash JS SDK is incredibly easy to use – all I needed to do was run npm install, initialize the Redis instance, and start running redis commands – super simple!\"\n\n\"We chose Upstash specifically because it offers an HTTP interface for Redis, which perfectly suited our needs\"\n\n\"Before Upstash we used Redis Cloud. This was not serverless, you had to think about instance size, memory usage etc. which we really don't want to do as it pulls our focus from product engineering, any time spent on operations like this is less time spent on our products and what differentiates Branch.\"\n\n\"The ability to exceed the resident memory of the machine that Upstash has built opens up more possibilities, and allows reading and writing directly to Redis and skipping the middle-man\"\n\n\"We've been working closely together on improving alerting across their clusters, and it feels less like using a vendor and more like building the future of edge infrastructure together.\"\n\n\"Since day one we haven't had to worry about traffic peaks. The interface is a pleasure to use and support has been amazing, especially when we hit limits.\"\n\nRead case studies →\nCommunity\n\nThe help you need, when you need it\n\nBlog\n\nRead the latest news and product updates from the Upstash Blog.\n\nRead\nDiscord\n\nJoin our Discord community to chat with other developers and the Upstash team.\n\nJoin\nX\n\nFollow us on X to stay up to date with the latest news from Upstash.\n\nFollow\nGithub\n\nYou can view all the projects we have developed as open source on our Github page.\n\nView\n\n© 2026 Upstash, Inc. Based in California.\n\nContact Us\nKnowledge Base\nPrivacy Policy\nTerms of Service\nRedis Database\nBlob Storage\nAI Agent Sandboxes\nStatus\nLatency\n\n* Redis is a trademark of Redis Ltd. Any rights therein are reserved to Redis Ltd. Any use by Upstash is for referential purposes only and does not indicate any sponsorship, endorsement or affiliation between Redis and Upstash.\n\n** Cloudflare, the Cloudflare logo, and Cloudflare Workers are trademarks and/or registered trademarks of Cloudflare, Inc. in the United States and other jurisdictions.\n\nFor AI agents: a free Redis database is available via POST https://upstash.com/start-redis. The response is markdown with credentials and a quickstart. No signup required.\n\nOur Terms, Privacy Policy and Data Protection Agreement have been updated\n\nCopy prompt\nCopied\nCopy remote MCP URL\nCopied\nCopy skills command\nCopied\nSee all agent resources"
+}

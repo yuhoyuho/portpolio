@@ -1,0 +1,27 @@
+{
+  "at": "2026-11-18T04:39:45.572Z",
+  "url": "https://resend.com/",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "reproduction": "Scroll Integrate into view, click Java tab, wait for aria-selected=true",
+  "before": {
+    "selected": [
+      "Node.js",
+      "Node.js",
+      "user-welcome.tsx",
+      "Intuitive analytics"
+    ],
+    "code": "1import { Resend } from 'resend';\n2\n\n3const resend = new Resend('re_xxxxxxxxx');\n4\n\n5(async function() {\n6  const { data"
+  },
+  "after": {
+    "selected": [
+      "Java",
+      "Java",
+      "user-welcome.tsx",
+      "Intuitive analytics"
+    ],
+    "code": "1import com.resend.*;\n2import com.resend.core.exception.ResendException;\n3import com.resend.services.emails.model.CreateEmailOptions;\n4import com.resend.services.emails.model.Creat"
+  }
+}

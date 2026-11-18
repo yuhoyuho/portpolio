@@ -1,0 +1,143 @@
+{
+  "at": "2026-11-18T04:38:08.757Z",
+  "tool": "ego-browser",
+  "url": "https://paco.me/",
+  "title": "Paco Coursey",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "scrollY": 0,
+  "documentWidth": 1435,
+  "documentHeight": 1424,
+  "body": {
+    "text": "Paco Coursey\n\nCrafting interfaces. Building polished software and web experiences. Experimenting with magical details in user interfaces. Webmaster at Linear.\n\nIn the past I’ve developed the Vercel de",
+    "font": "Sohne, Inter, system-ui, sans-serif",
+    "size": "16px",
+    "weight": "400",
+    "color": "rgb(242, 242, 242)",
+    "background": "rgb(26, 26, 26)",
+    "width": 1430,
+    "x": 0,
+    "y": 0
+  },
+  "headings": [
+    {
+      "text": "Paco Coursey",
+      "font": "Inter, system-ui, sans-serif",
+      "size": "16px",
+      "weight": "500",
+      "color": "rgb(229, 229, 229)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 640,
+      "x": 395,
+      "y": 128
+    },
+    {
+      "text": "Building",
+      "font": "Sohne, Inter, system-ui, sans-serif",
+      "size": "14px",
+      "weight": "400",
+      "color": "rgb(160, 160, 160)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 192,
+      "x": 395,
+      "y": 360
+    },
+    {
+      "text": "Projects",
+      "font": "Sohne, Inter, system-ui, sans-serif",
+      "size": "14px",
+      "weight": "400",
+      "color": "rgb(160, 160, 160)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 192,
+      "x": 619,
+      "y": 360
+    },
+    {
+      "text": "Writing",
+      "font": "Sohne, Inter, system-ui, sans-serif",
+      "size": "14px",
+      "weight": "400",
+      "color": "rgb(160, 160, 160)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 192,
+      "x": 843,
+      "y": 360
+    },
+    {
+      "text": "Now",
+      "font": "Inter, system-ui, sans-serif",
+      "size": "16px",
+      "weight": "500",
+      "color": "rgb(229, 229, 229)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 640,
+      "x": 395,
+      "y": 768
+    },
+    {
+      "text": "Connect",
+      "font": "Inter, system-ui, sans-serif",
+      "size": "16px",
+      "weight": "500",
+      "color": "rgb(229, 229, 229)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 640,
+      "x": 395,
+      "y": 1164
+    }
+  ],
+  "links": [
+    {
+      "text": "Linear",
+      "href": "https://linear.app/"
+    },
+    {
+      "text": "Vercel",
+      "href": "https://vercel.com/"
+    },
+    {
+      "text": "Craft",
+      "href": "https://paco.me/craft"
+    },
+    {
+      "text": "⌘K",
+      "href": "https://github.com/pacocoursey/cmdk"
+    },
+    {
+      "text": "Writer",
+      "href": "https://github.com/pacocoursey/writer"
+    },
+    {
+      "text": "Next Themes",
+      "href": "https://github.com/pacocoursey/next-themes"
+    },
+    {
+      "text": "React Hook Getter Pattern",
+      "href": "https://paco.me/writing/hook-getter"
+    },
+    {
+      "text": "Redesign 2021",
+      "href": "https://paco.me/writing/redesign-2021"
+    },
+    {
+      "text": "All writing",
+      "href": "https://paco.me/writing"
+    },
+    {
+      "text": "Deep",
+      "href": "https://www.youtube.com/playlist?list=PLosoS0uWFKCsILMfLRRzAqasL_72xHmir"
+    },
+    {
+      "text": "Drum",
+      "href": "https://www.youtube.com/playlist?list=PLosoS0uWFKCurdaIuYnBDgpoX7lZzt1E8"
+    },
+    {
+      "text": "@pacocoursey",
+      "href": "https://twitter.com/pacocoursey"
+    }
+  ],
+  "text": "Paco Coursey\n\nCrafting interfaces. Building polished software and web experiences. Experimenting with magical details in user interfaces. Webmaster at Linear.\n\nIn the past I’ve developed the Vercel design system, website, and dashboard.\n\nBuilding\nCraft\n\nImplementing interfaces and interactions.\n\nProjects\n⌘K\n\nComposable command menu React component.\n\nWriter\n\nPlain text editor with a focus on performance.\n\nNext Themes\n\nPerfect dark mode in Next.js apps.\n\nWriting\nReact Hook Getter Pattern\n\nSimple, efficient React state hook in 50 lines.\n\nRedesign 2021\n\nReturn to simplicity.\n\nAll writing\n\nInfrequent thoughts on design and code.\n\nNow\n\nDeveloping skill through doing, guiltlessly exploring passion and interests, imbuing quality. Mindful that everything around me is someone’s life work.\n\nAll I want to do is build websites. Typography, motion design, copywriting, performance—the web is an endless medium of opportunity and creativity of which I’ve only scratched the surface.\n\nEnjoying deep, dark, boring dance music: songs that set the pace in the first ten seconds and maintain it for the next ten minutes. Deep is a curation of my favorites. Soothed by the inherent energy of drum and bass—Drum has my favorites.\n\nConnect\n\nReach me at @pacocoursey or .\n\nShine, constantly and steadily.\n2026"
+}

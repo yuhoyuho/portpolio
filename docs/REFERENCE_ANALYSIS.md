@@ -256,3 +256,57 @@ B01/B02는 지원 범위 밖의 완전 복원에 대한 차단이다. T0101~T010
 - 모든 효과에 `prefers-reduced-motion: reduce` 대체 규칙 존재(롤링 레이어 숨김, 카드·구름 정지, 히어로 정적 이미지).
 - 미확인: B·E·C가 실제 어떤 DOM에 붙는지는 스크롤 재현으로 확인하지 못했다(로드 시점 `rollingHeading`/`cardsPending` 요소 0개). 구름·히어로의 셰이더/그리기 코드는 분석하지 않았다.
 - 2026-11-04 추가 측정(같은 도구, 914×844): 히어로는 sticky 컨테이너 안 absolute 100dvh 장면. 스크롤 0/0.25/0.5/0.75 화면에서 장면 top 0 고정, opacity 1/0.91/0.40/0, 본문 h1 top 558→519→307→139px. 1.25 화면부터 장면이 함께 스크롤되어 사라짐. 관찰 범위에서 제목 reveal은 1회만 재생(반복 재생은 사용자 요구로 다르게 구현).
+
+## 10. 2026-11-18 — 깔끔한 스타트업 백엔드 개발자 레퍼런스
+
+사용자 요청: 현재 포트폴리오를 기준으로 더 깔끔한 디자인과 스타트업 백엔드 개발자 인상을 위한 레퍼런스 탐색. 이번 범위는 조사와 제안이며 앱 구현은 변경하지 않았다.
+
+### 10.1 방법과 확인 범위
+
+- 확인 시간: 2026-11-18 13:35–13:40 KST. 각 JSON의 `at`은 UTC ISO 시각이다.
+- 사용 도구: 사용자가 지정한 **ego-browser**(CLI usage guide v2.2.1). Google 검색 → 공개 사이트 직접 탐색 → DOM/계산 스타일/실제 스크린샷 → 일부 상호작용과 모바일 관찰.
+- 이번 세션의 도구 카탈로그에는 REA MCP와 Playwright MCP가 등록되어 있지 않았다. 이전 절의 성공 기록을 이번 실행의 성공으로 취급하지 않는다. REA 정적 분석·번들 복원·Playwright 검증은 미수행이며, ego-browser의 브라우저 관찰로 범위를 한정했다.
+- 대상: 로컬 `http://127.0.0.1:3100/`와 아래 공개 사이트 8곳. 조회 시 로컬 서버가 이미 실행 중이었으며 새 서버·패키지 설치·빌드를 수행하지 않았다.
+- 화면: 데스크톱 **1440×900**, 주요 후보 4곳과 현재 사이트 모바일 **390×844**. Mitchell·Lee Rob·Brandur·Convex는 데스크톱만 확인했다. 브라우저 기본 색상 선호를 변경하지 않았으므로 관찰된 테마를 사이트의 유일한 테마로 단정하지 않는다.
+- [증거 디렉터리](reference-evidence/2026-11-18-backend-clean/). 스크린샷과 같은 이름의 JSON에 실제 URL·시각·뷰포트·문서 폭·제목/본문의 계산 스타일·링크·본문 일부를 저장했다. 원본 문구·이미지·브랜드 자산을 구현에 전용하지 않는다.
+
+### 10.2 현재 포트폴리오 관찰과 해석
+
+| 직접 관찰 | 근거 | 디자인 해석 / 제안 |
+| --- | --- | --- |
+| 첫 화면은 전체화면 시스템 맵·원근 그리드·코드 장식·이름이며, 다음 화면에 별도 Hero가 있다 | [인트로](reference-evidence/2026-11-18-backend-clean/current-intro-desktop.png), [Hero](reference-evidence/2026-11-18-backend-clean/current-hero-desktop.png), `IntroCover.tsx`, `page.tsx` | 소개가 두 단계라 프로젝트를 보기까지의 스크롤이 길다. 이름·역할·기술적 강점·작업 링크를 하나의 첫 화면에 통합하는 방향이 적합하다 |
+| Hero는 중앙 정렬·76px 제목이며, 데스크톱 상단 메뉴 7개와 경로형 라벨·배지가 있다 | Hero PNG/JSON, `globals.css` | 왼쪽 정렬과 작은 메타 정보로 위계를 단순화하고, 메뉴를 Projects / Open Source / Experience / Contact로 압축하는 후보 |
+| Projects에 섹션 제목·대표 프로젝트 제목·설명·큰 시스템 일러스트·태그·스택 칩이 겹쳐 있다 | [현재 Projects](reference-evidence/2026-11-18-backend-clean/current-projects-desktop.png), `ProjectCard.tsx` | 중복 라벨을 줄이고 역할·문제·설계 판단·검증 근거를 가까이 배치하는 편이 백엔드 역량 전달에 맞는다 |
+| 공개 콘텐츠에는 Murmur의 생성·복구·기억 처리와 ECC PR 4건 병합이 있다 | 현재 페이지 DOM, `src/content/profile.ts`, `projects.ts`, `contributions.ts` | 이미 있는 기술적 근거를 첫 화면과 프로젝트 요약에 올릴 수 있다. 출시 전 상태를 유지하고 성능·사용자 수 같은 미확인 수치를 만들지 않는다 |
+
+위 표의 오른쪽은 사용성 실험 결과가 아닌 디자인 판단이다. 현재 화면 전체가 잘못됐다는 뜻이나, 채용 성과가 검증됐다는 뜻은 아니다.
+
+### 10.3 추천 5곳 — 관찰과 가져올 요소
+
+| 추천 | 사이트 / 성격 | 화면에서 확인한 요소 | 현재 포트폴리오에 가져올 부분 | 이미지 |
+| --- | --- | --- | --- | --- |
+| 1 | [Paco Coursey](https://paco.me/) — 인터페이스 개발자 개인 사이트 | 약 640px 본문, 작은 이름과 짧은 소개, Building / Projects / Writing 열, 차콜 바탕과 절제된 링크 | 전체 구성·여백·프로젝트 요약 밀도의 주 레퍼런스. 백엔드 경력 사례로 소개하는 것은 아님 | [PC](reference-evidence/2026-11-18-backend-clean/paco-desktop.png) / [모바일](reference-evidence/2026-11-18-backend-clean/paco-mobile.png) |
+| 2 | [Resend](https://resend.com/) — 개발자 대상 이메일 제품 | 흑백 대비, 왼쪽 정렬 헤드라인, 명확한 두 CTA, 얇은 테두리의 SDK 패널, Java 탭 | 타이포 위계·버튼·기술 패널 마감. 한국어에 영문 세리프 제목을 그대로 이식하거나 큰 장식물을 복제할 필요는 없음 | [PC](reference-evidence/2026-11-18-backend-clean/resend-desktop.png) / [Java 예제](reference-evidence/2026-11-18-backend-clean/resend-java-desktop.png) / [모바일](reference-evidence/2026-11-18-backend-clean/resend-mobile.png) |
+| 3 | [Inngest](https://www.inngest.com/) — 백엔드 실행 흐름 제품 | 설명 왼쪽·코드 오른쪽, 코드 옆 완료/실패/재시도 상태 표시. 모바일은 설명 아래 코드 | Murmur의 생성→실패→복구처럼 기술적 흐름을 설명하는 방식. 실제 구현과 대조한 도식으로 재해석. 노이즈 배경과 거대한 영문 제목은 채택 후보에서 제외 | [PC](reference-evidence/2026-11-18-backend-clean/inngest-desktop.png) / [모바일](reference-evidence/2026-11-18-backend-clean/inngest-mobile.png) |
+| 4 | [Upstash](https://upstash.com/) — 서버리스 데이터 제품 | 어두운 중립 배경, 녹색 CTA·강조색, 제품별 탭과 기술 패널 | 현재 녹색 브랜딩을 유지할 경우의 보조 레퍼런스. 배경 장식을 줄이고 강조색의 역할을 제한하는 방향 | [PC](reference-evidence/2026-11-18-backend-clean/upstash-desktop.png) / [모바일](reference-evidence/2026-11-18-backend-clean/upstash-mobile.png) |
+| 5 | [Mitchell Hashimoto](https://mitchellh.com/) — 시스템 개발자 개인 사이트 | 좌측 소형 내비게이션, 우측 소개·프로젝트 링크, 큰 카드나 전체화면 인트로 없는 간단한 위계 | Experience·About을 간결한 텍스트와 근거 링크로 정리하는 방식. 경력·명성 자체가 신뢰를 주는 사이트이므로 신입/이직 포트폴리오에 같은 정보량을 그대로 적용하지 않는다 | [PC](reference-evidence/2026-11-18-backend-clean/mitchell-desktop.png) |
+
+**추천 조합(제안): Paco의 구성 + Resend의 마감 + Inngest의 기술 설명.** 녹색을 유지하면 Upstash를 색상·상태 표현의 보조 근거로 사용한다. 공식 제품 사이트 세 곳은 개인 포트폴리오와 목적이 다르므로, 가격·고객 로고·가입 유도 구조까지 이식하지 않는다.
+
+추가 검토: [Lee Rob](https://leerob.com/)은 현재 세리프 텍스트와 큰 일러스트의 에세이형 화면이라 보조 후보로 남겼다([증거](reference-evidence/2026-11-18-backend-clean/leerob-desktop.png)). [Brandur](https://brandur.org/)는 글·사진 중심의 개인 출판 구조가 강해 이번 홈 디자인의 주 후보에서 제외했다([증거](reference-evidence/2026-11-18-backend-clean/brandur-desktop.png)). [Convex](https://www.convex.dev/)는 백엔드 제품이지만 굵은 제목·다색 띠·여러 시작 패널의 존재감이 커서, 이번 간결화 방향에서는 우선순위를 낮췄다([증거](reference-evidence/2026-11-18-backend-clean/convex-desktop.png)).
+
+### 10.4 상호작용·반응형 관찰과 재현
+
+| 항목 | 재현 | 확인한 변화 / 종료 상태 | 근거 |
+| --- | --- | --- | --- |
+| Paco 링크 hover | 홈에서 Craft에 포인터 이동 | 밑줄 색이 `rgb(80,80,80)`→`rgb(160,160,160)`으로 밝아지고 transform은 `none` 유지. 포인터 이동으로 표현을 바꾸는 작은 효과 | [측정 JSON](reference-evidence/2026-11-18-backend-clean/paco-interactions.json) |
+| Paco 키보드 focus | Craft focus 후 Tab | 다음 프로젝트 링크 `⌘K`에 실제 포커스, `:focus-visible=true`, outline 표시 | 같은 JSON |
+| Resend SDK 탭 | Integrate 영역 스크롤 → Java 클릭 | 초기 Node.js 선택·JS 코드에서 Java 선택·Java 코드로 교체. `aria-selected=true` 및 실제 코드 내용 변경 확인 | [전후 JSON](reference-evidence/2026-11-18-backend-clean/resend-sdk-interaction.json), Java PNG |
+| Paco 모바일 | 390×844에서 홈 | 소개는 342px 폭. 프로젝트 그룹은 폭이 유지되는 가로 스크롤 표현으로 오른쪽 항목이 잘린다. 모바일 1열로 바뀐다고 주장하지 않는다 | mobile PNG/JSON |
+| Resend 모바일 | 390×844에서 홈 | 중앙 정렬, 64px 제목, CTA를 세로 배치. 상단에 입체 장식이 있음 | mobile PNG/JSON |
+| Inngest 모바일 | 390×844에서 홈 | 44px 제목, 설명·버튼 아래 코드 패널. 코드 일부는 화면 내에서 잘림 | mobile PNG/JSON |
+| Upstash 모바일 | 390×844에서 홈 | 48px 제목, 세로 CTA, 제품 탭과 본문 카드. 하단에 정책 변경 안내가 겹침 | mobile PNG/JSON |
+
+주요 모바일 후보 4곳과 로컬 사이트의 문서 폭은 조회 시 모두 390px이었다. 내부 가로 스크롤·잘림이 없다는 뜻은 아니다. 인터랙션의 런타임 구현 방식이나 Inngest의 전체 애니메이션 타임라인·반복 조건은 분석하지 않았다. 모든 링크 클릭·모바일 메뉴·모든 페이지의 반응형/접근성을 검증한 결과도 아니다.
+
+개인 브랜딩 적용 제안은 [DESIGN_SPEC §11](DESIGN_SPEC.md#11-2026-11-18-스타트업-백엔드-방향-제안-미구현)에 별도로 기록했다.

@@ -1,0 +1,344 @@
+{
+  "at": "2026-11-18T04:38:08.991Z",
+  "tool": "ego-browser",
+  "url": "http://127.0.0.1:3100/#hero",
+  "title": "이유호 | Backend Developer",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "scrollY": 828,
+  "documentWidth": 1425,
+  "documentHeight": 7983,
+  "body": {
+    "text": "본문으로 건너뛰기\n~/\n이유호\nHome\nProjects\nOpen Source\nAbout\nExperience\nSkills\nContact\n\nCurrently building · Murmur\n\nECC Contributor · 4 PRs merged\n— Open Source 섹션으로 이동\n↗\n\n안녕하세요, 이유호입니다.\n\n기억을 잇고,\n신뢰를 만드는 개발자.\n\n@",
+    "font": "\"Pretendard Variable\", Pretendard, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+    "size": "16px",
+    "weight": "400",
+    "color": "rgb(32, 41, 32)",
+    "background": "rgb(245, 245, 239)",
+    "width": 1425,
+    "x": 0,
+    "y": -828
+  },
+  "headings": [
+    {
+      "text": "기억을 잇고,\n신뢰를 만드는 개발자.",
+      "font": "\"Pretendard Variable\", Pretendard, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+      "size": "76px",
+      "weight": "800",
+      "color": "rgb(242, 244, 233)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 709.5,
+      "x": 357.75,
+      "y": 338.484375
+    },
+    {
+      "text": "Projects",
+      "font": "\"Pretendard Variable\", Pretendard, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+      "size": "40px",
+      "weight": "800",
+      "color": "rgb(32, 41, 32)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 149.953125,
+      "x": 637.515625,
+      "y": 1038
+    },
+    {
+      "text": "Murmur",
+      "font": "\"Pretendard Variable\", Pretendard, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+      "size": "44px",
+      "weight": "800",
+      "color": "rgb(32, 41, 32)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 166.8125,
+      "x": 774.515625,
+      "y": 1350.1875
+    },
+    {
+      "text": "Open Source",
+      "font": "\"Pretendard Variable\", Pretendard, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+      "size": "40px",
+      "weight": "800",
+      "color": "rgb(32, 41, 32)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 234.5625,
+      "x": 595.21875,
+      "y": 2172.078125
+    },
+    {
+      "text": "Everything Claude Code\nGitHub 저장소 (새 탭)\n↗",
+      "font": "\"Pretendard Variable\", Pretendard, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+      "size": "36px",
+      "weight": "800",
+      "color": "rgb(32, 41, 32)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 413.28125,
+      "x": 185.5,
+      "y": 2382.265625
+    },
+    {
+      "text": "About Me",
+      "font": "\"Pretendard Variable\", Pretendard, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+      "size": "40px",
+      "weight": "800",
+      "color": "rgb(32, 41, 32)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 186.15625,
+      "x": 619.421875,
+      "y": 3590.265625
+    },
+    {
+      "text": "Experience",
+      "font": "\"Pretendard Variable\", Pretendard, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+      "size": "40px",
+      "weight": "800",
+      "color": "rgb(32, 41, 32)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 202.421875,
+      "x": 611.28125,
+      "y": 4293.015625
+    },
+    {
+      "text": "프로젝트 기반 개발 경험",
+      "font": "\"Pretendard Variable\", Pretendard, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+      "size": "22px",
+      "weight": "700",
+      "color": "rgb(32, 41, 32)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 232.5,
+      "x": 333.5,
+      "y": 4450.015625
+    },
+    {
+      "text": "Tech Stack",
+      "font": "\"Pretendard Variable\", Pretendard, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+      "size": "40px",
+      "weight": "800",
+      "color": "rgb(32, 41, 32)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 196.96875,
+      "x": 614.015625,
+      "y": 5139.703125
+    },
+    {
+      "text": "BACKEND",
+      "font": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+      "size": "12px",
+      "weight": "600",
+      "color": "rgb(49, 94, 58)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 59.625,
+      "x": 161.5,
+      "y": 5288.703125
+    },
+    {
+      "text": "DATABASE & CACHE",
+      "font": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+      "size": "12px",
+      "weight": "600",
+      "color": "rgb(49, 94, 58)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 136.296875,
+      "x": 745.5,
+      "y": 5288.703125
+    },
+    {
+      "text": "DEVOPS & INFRASTRUCTURE",
+      "font": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+      "size": "12px",
+      "weight": "600",
+      "color": "rgb(49, 94, 58)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 195.90625,
+      "x": 161.5,
+      "y": 5511.953125
+    },
+    {
+      "text": "MONITORING & LOGGING",
+      "font": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+      "size": "12px",
+      "weight": "600",
+      "color": "rgb(49, 94, 58)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 170.359375,
+      "x": 745.5,
+      "y": 5511.953125
+    },
+    {
+      "text": "ADDITIONAL EXPERIENCE",
+      "font": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+      "size": "12px",
+      "weight": "600",
+      "color": "rgb(49, 94, 58)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 178.875,
+      "x": 161.5,
+      "y": 5767.953125
+    },
+    {
+      "text": "AI SYSTEMS",
+      "font": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+      "size": "12px",
+      "weight": "600",
+      "color": "rgb(49, 94, 58)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 85.1875,
+      "x": 745.5,
+      "y": 5767.953125
+    },
+    {
+      "text": "MOBILE",
+      "font": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+      "size": "12px",
+      "weight": "600",
+      "color": "rgb(49, 94, 58)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 51.109375,
+      "x": 161.5,
+      "y": 5979.703125
+    },
+    {
+      "text": "Contact",
+      "font": "\"Pretendard Variable\", Pretendard, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+      "size": "40px",
+      "weight": "800",
+      "color": "rgb(242, 244, 233)",
+      "background": "rgba(0, 0, 0, 0)",
+      "width": 142.796875,
+      "x": 641.09375,
+      "y": 6416.453125
+    }
+  ],
+  "links": [
+    {
+      "text": "본문으로 건너뛰기",
+      "href": "http://127.0.0.1:3100/#main"
+    },
+    {
+      "text": "~/\n이유호",
+      "href": "http://127.0.0.1:3100/"
+    },
+    {
+      "text": "Home",
+      "href": "http://127.0.0.1:3100/#hero"
+    },
+    {
+      "text": "Projects",
+      "href": "http://127.0.0.1:3100/#projects"
+    },
+    {
+      "text": "Open Source",
+      "href": "http://127.0.0.1:3100/#open-source"
+    },
+    {
+      "text": "About",
+      "href": "http://127.0.0.1:3100/#about"
+    },
+    {
+      "text": "Experience",
+      "href": "http://127.0.0.1:3100/#experience"
+    },
+    {
+      "text": "Skills",
+      "href": "http://127.0.0.1:3100/#skills"
+    },
+    {
+      "text": "Contact",
+      "href": "http://127.0.0.1:3100/#contact"
+    },
+    {
+      "text": "Home",
+      "href": "http://127.0.0.1:3100/#hero"
+    },
+    {
+      "text": "Projects",
+      "href": "http://127.0.0.1:3100/#projects"
+    },
+    {
+      "text": "Open Source",
+      "href": "http://127.0.0.1:3100/#open-source"
+    },
+    {
+      "text": "About",
+      "href": "http://127.0.0.1:3100/#about"
+    },
+    {
+      "text": "Experience",
+      "href": "http://127.0.0.1:3100/#experience"
+    },
+    {
+      "text": "Skills",
+      "href": "http://127.0.0.1:3100/#skills"
+    },
+    {
+      "text": "Contact",
+      "href": "http://127.0.0.1:3100/#contact"
+    },
+    {
+      "text": "ECC Contributor · 4 PRs merged\n— Open Source 섹션으로 이동\n↗",
+      "href": "http://127.0.0.1:3100/#open-source"
+    },
+    {
+      "text": "프로젝트 섹션으로",
+      "href": "http://127.0.0.1:3100/#projects"
+    },
+    {
+      "text": "연락 섹션으로",
+      "href": "http://127.0.0.1:3100/#contact"
+    },
+    {
+      "text": "↓",
+      "href": "http://127.0.0.1:3100/#projects"
+    },
+    {
+      "text": "Murmur 상세 보기",
+      "href": "http://127.0.0.1:3100/projects/murmur/"
+    },
+    {
+      "text": "Everything Claude Code\nGitHub 저장소 (새 탭)\n↗",
+      "href": "https://github.com/affaan-m/ECC"
+    },
+    {
+      "text": "GitHub에서 PR #3926 보기\n(새 탭)\n↗",
+      "href": "https://github.com/affaan-m/ECC/pull/3926"
+    },
+    {
+      "text": "GitHub에서 PR #3921 보기\n(새 탭)\n↗",
+      "href": "https://github.com/affaan-m/ECC/pull/3921"
+    },
+    {
+      "text": "GitHub에서 PR #3920 보기\n(새 탭)\n↗",
+      "href": "https://github.com/affaan-m/ECC/pull/3920"
+    },
+    {
+      "text": "GitHub에서 PR #3919 보기\n(새 탭)\n↗",
+      "href": "https://github.com/affaan-m/ECC/pull/3919"
+    },
+    {
+      "text": "병합된 PR 전체 보기\n(새 탭)\n↗",
+      "href": "https://github.com/affaan-m/ECC/pulls?q=is%3Apr+is%3Amerged+author%3Ayuhoyuho"
+    },
+    {
+      "text": "Murmur",
+      "href": "http://127.0.0.1:3100/projects/murmur/"
+    },
+    {
+      "text": "Murmur",
+      "href": "http://127.0.0.1:3100/projects/murmur/"
+    },
+    {
+      "text": "leeyuho123@naver.com",
+      "href": "mailto:leeyuho123@naver.com"
+    },
+    {
+      "text": "GitHub",
+      "href": "https://github.com/yuhoyuho"
+    },
+    {
+      "text": "상단으로 ↑",
+      "href": "http://127.0.0.1:3100/#top"
+    }
+  ],
+  "text": "본문으로 건너뛰기\n~/\n이유호\nHome\nProjects\nOpen Source\nAbout\nExperience\nSkills\nContact\n\nCurrently building · Murmur\n\nECC Contributor · 4 PRs merged\n— Open Source 섹션으로 이동\n↗\n\n안녕하세요, 이유호입니다.\n\n기억을 잇고,\n신뢰를 만드는 개발자.\n\n@Backend Developer · Java · Spring · Mobile · AI\n\nJava와 Spring으로 데이터의 흐름을 설계하고, 모바일과 AI를 연결합니다. 기능이 동작하는 순간부터 실패하고 복구하는 과정까지 고민합니다.\n\n프로젝트 섹션으로\n연락 섹션으로\n↓\n~/projects\nProjects\n\nSELECTED WORK / 01—01\n\n대표 프로젝트\n\n만드는 과정까지 설명할 수 있는 작업.\n\n~/murmur/system\nmurmur↗\n\n대화는 지나가도,\n기억은 이어지도록.\n\nEXPO\nMobile\n↔\nSPRING\nAPI · SSE\n↔\nAI + DATA\nMemory\n\n시스템 구성 일러스트 · 실제 앱 화면 아님\n\n01 / Featured project\n\nMurmur\n출시 전 · 개발 중\nBackend & Mobile\nAI Application\n\n대화가 쌓일수록, 관계가 이어지는 AI 캐릭터 채팅 앱. 기억과 감정의 연속성을 모바일 경험으로 연결합니다.\n\nJava·Spring 백엔드와 React Native·Expo 모바일 앱 개발. 인증부터 AI 응답 생성, 복구, 기억과 개인정보 삭제 흐름까지 연결했습니다.\n\nJava 21 · Spring Boot\nPostgreSQL · pgvector\nReact Native · Expo\nOpenAI · SSE\nJUnit · Testcontainers · Jest\n\n생성·복구·기억·안전 검사를 하나의 대화 흐름으로 연결. 현재 출시 전 기능 보완 중.\n\nMurmur 상세 보기\n~/open-source\nOpen Source\n\n~/affaan-m/ECC\n\nEverything Claude Code\nGitHub 저장소 (새 탭)\n↗\nROLE\nOpen Source Contributor\nOUTCOME\n4 PRs merged into main\n\nPostgreSQL 마이그레이션 가이드의 정확성과 데이터 정합성을 개선하고, 파괴적 SQL 감지와 프로세스 출력 처리를 보완했습니다. 재현 SQL과 회귀 테스트를 포함한 PR 4건이 모두 main에 병합되었습니다.\n\n기술 가이드 · 재현 SQL 2건\n실행 코드 · 회귀 테스트 2건\n\nMERGED PULL REQUESTS · 04\n\n#3926\nMerged\n실행 코드 · 회귀 테스트\n프로세스 출력 처리 안정화\n\nstdout·stderr의 출력 보관량을 제한하고 UTF-8 청크 경계의 문자 깨짐을 수정했으며, 대용량 출력과 스트림 회귀 테스트를 추가했습니다.\n\nGitHub에서 PR #3926 보기\n(새 탭)\n↗\n#3921\nMerged\n실행 코드 · 회귀 테스트\n파괴적 SQL 감지 보완\n\nDROP DATABASE, DROP SCHEMA, ALTER TABLE … DROP COLUMN을 파괴적 명령으로 감지하도록 보완하고 회귀 테스트를 추가했습니다.\n\nGitHub에서 PR #3921 보기\n(새 탭)\n↗\n#3920\nMerged\n기술 가이드 · 재현 SQL\n컬럼 변경 과정의 데이터 정합성 개선\n\n동시 쓰기를 보존하도록 이중 쓰기, 백필, 읽기 전환과 롤백 절차를 보완하고 재현 SQL을 추가했습니다.\n\nGitHub에서 PR #3920 보기\n(새 탭)\n↗\n#3919\nMerged\n기술 가이드 · 재현 SQL\nPostgreSQL 컬럼 추가 가이드 교정\n\nADD COLUMN의 잠금, 테이블 재작성, NOT NULL 제약조건 오류를 구분하고 동작을 검증하는 재현 SQL을 추가했습니다.\n\nGitHub에서 PR #3919 보기\n(새 탭)\n↗\n병합된 PR 전체 보기\n(새 탭)\n↗\n~/about\nAbout Me\nYH\n\nWHOAMI\n\n순간의 기억을 기록하는 개발자, 이유호입니다.\n\n$ CAT PRINCIPLES.MD\n\n현상보다 데이터 흐름과 실행 과정을 따라 원인을 찾습니다.\nAI가 제안해도, 최종 상태는 서버의 규칙으로 결정합니다.\n협업에서는 서로의 맥락을 이해하고 판단의 이유를 공유합니다.\n개발 경험\nJava와 Spring을 중심으로 서버 애플리케이션을 개발하고 있으며, ERP·물류 업무 시스템 개발과 다양한 팀 프로젝트를 통해 실무 경험을 쌓았습니다.\n백엔드 관점\nMurmur에서는 백엔드와 모바일을 연결하며 대화 생성·복구, 장기 기억, AI 출력의 안전한 전달을 구현하고 있습니다.\n~/experience\nExperience\n프로젝트 기반 개발 경험\n\n2025.07 — 2025.11\n\nBackend Developer\n\n$ LS RESPONSIBILITIES\n\nSpring 기반 백엔드 개발을 중심으로 루틴 관리 애플리케이션, 독서 커뮤니티, 주가 분석 서비스 개발에 참여했습니다. 인증과 외부 API 연동, 배치 처리, 데이터베이스 마이그레이션, 배포 자동화 및 모니터링 기능을 구현했습니다.\n백엔드 API 및 인증: JWT 인증, 소셜 로그인, Redis 기반 Refresh Token 관리 기능 구현\n데이터 처리: Spring Batch를 활용한 대용량 데이터 처리 및 외부 OpenAPI 데이터 연동\n배포 자동화: Docker, AWS EC2, GitHub Actions 기반 배포 환경 및 CI/CD 파이프라인 구축\n데이터베이스 관리: Flyway를 활용한 데이터베이스 스키마 버전 관리\n모니터링 및 장애 대응: MDC 로그 관리, Prometheus·Grafana 기반 배치 실행 지표 시각화 및 설정 오류 해결\n~/skills\nTech Stack\nBACKEND\nJava · Spring · Spring Batch\n\nJava와 Spring 기반 백엔드 기능 및 비즈니스 로직 개발\n\nSpring Batch를 이용한 대용량 데이터 일괄 처리와 외부 API 데이터 관리\nJWT 인증, 소셜 로그인 및 Refresh Token 관리 기능 구현\nDATABASE & CACHE\nMySQL · PostgreSQL · Redis · Flyway\n\n관계형 데이터베이스를 활용한 서비스 데이터 관리\n\nRedis 기반 Refresh Token 관리\nFlyway를 활용한 DB 스키마 변경 및 마이그레이션 관리\nDEVOPS & INFRASTRUCTURE\nDocker · AWS EC2 · GitHub Actions\n\nDocker를 활용한 애플리케이션 배포 환경 구성\n\nAWS EC2 기반 서비스 배포\nGitHub Actions CI/CD 파이프라인 구축\nDocker 이미지 캐시 및 배포 환경 문제 분석·해결\nMONITORING & LOGGING\nPrometheus · Grafana · MDC\n\nPrometheus와 Grafana를 활용한 Spring Batch 실행 지표 시각화\n\nMDC 기반 로그 헤더 관리\n모니터링 수집 대상 설정 오류 분석 및 해결\nADDITIONAL EXPERIENCE\nJavaScript · Python · React.js\n\nAdditional Experience\n\n프론트엔드 및 기타 애플리케이션 개발 관련 기술 경험\nAI SYSTEMS\nAIProvider · SSE · pgvector\n\nMurmur의 AI 응답 생성·복구와 장기 문맥을 서버 규칙으로 연결\n\nMurmur\nMOBILE\nReact Native · Expo · TypeScript\n\n인증·채팅 스트림·상태 조회·재시도를 연결한 모바일 앱 개발\n\nMurmur\n~/contact\nContact\n\n다음 문제를\n함께 풀어볼까요?\n\n새로운 기술적 문제를 해결하고, 안정적인 서비스를 만드는 팀에서 함께 성장하고 싶습니다.\n\n~/EMAIL\nleeyuho123@naver.com\n$ open leeyuho123@naver.com\n~/GITHUB\nGitHub\n$ open github.com/yuhoyuho\n\n~/ © 2026 이유호\n\n상단으로 ↑"
+}

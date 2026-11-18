@@ -1,0 +1,104 @@
+{
+  "at": "2026-11-18T04:36:29.123Z",
+  "tool": "ego-browser",
+  "url": "https://brandur.org/",
+  "title": "Home — brandur.org",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "scrollY": 0,
+  "documentWidth": 1425,
+  "documentHeight": 1917,
+  "body": {
+    "text": "brandur.org\nARTICLES\nATOMS\nFRAGMENTS\nNEWSLETTER\nSEQUENCES\nNOW\nUSES\nABOUT\nAUTO\n\nI'm Brandur. This site is where I publish words and photos. The section updated most often is atoms, short multimedia par",
+    "font": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "size": "16px",
+    "weight": "400",
+    "color": "rgb(0, 0, 0)",
+    "background": "rgb(30, 41, 59)",
+    "width": 1425,
+    "x": 0,
+    "y": 0
+  },
+  "headings": [],
+  "links": [
+    {
+      "text": "brandur.org",
+      "href": "https://brandur.org/"
+    },
+    {
+      "text": "ARTICLES",
+      "href": "https://brandur.org/articles"
+    },
+    {
+      "text": "ATOMS",
+      "href": "https://brandur.org/atoms"
+    },
+    {
+      "text": "FRAGMENTS",
+      "href": "https://brandur.org/fragments"
+    },
+    {
+      "text": "NEWSLETTER",
+      "href": "https://brandur.org/newsletter"
+    },
+    {
+      "text": "SEQUENCES",
+      "href": "https://brandur.org/sequences"
+    },
+    {
+      "text": "NOW",
+      "href": "https://brandur.org/now"
+    },
+    {
+      "text": "USES",
+      "href": "https://brandur.org/uses"
+    },
+    {
+      "text": "ABOUT",
+      "href": "https://brandur.org/about"
+    },
+    {
+      "text": "atoms",
+      "href": "https://brandur.org/atoms"
+    },
+    {
+      "text": "now page",
+      "href": "https://brandur.org/now"
+    },
+    {
+      "text": "publish a newsletter",
+      "href": "https://brandur.org/newsletter"
+    },
+    {
+      "text": "A couple tiny Codex TUI features",
+      "href": "https://brandur.org/fragments/codex-tui-tiny-features"
+    },
+    {
+      "text": "fragment",
+      "href": "https://brandur.org/fragments"
+    },
+    {
+      "text": "15 years later, a day without Tmux",
+      "href": "https://brandur.org/fragments/tmux-15-years"
+    },
+    {
+      "text": "fragment",
+      "href": "https://brandur.org/fragments"
+    },
+    {
+      "text": "Does anyone run Postgres without PgBouncer?",
+      "href": "https://brandur.org/fragments/postgres-without-pgbouncer"
+    },
+    {
+      "text": "fragment",
+      "href": "https://brandur.org/fragments"
+    },
+    {
+      "text": "atoms",
+      "href": "https://brandur.org/atoms"
+    }
+  ],
+  "text": "brandur.org\nARTICLES\nATOMS\nFRAGMENTS\nNEWSLETTER\nSEQUENCES\nNOW\nUSES\nABOUT\nAUTO\n\nI'm Brandur. This site is where I publish words and photos. The section updated most often is atoms, short multimedia particles reminiscent of a Twitter feed. I update my now page monthly according to what I'm working on and thinking about. I publish a newsletter as often as I can.\n\nA couple tiny Codex TUI features September 17, 2026\nHiding in plain sight: copy the last answer, toggle raw Markdown, and disable Escape as an interrupt. fragment\n15 years later, a day without Tmux September 17, 2026\nA rare, periodic reevaluation of one of the oldest and dearest tools in my kit. fragment\nDoes anyone run Postgres without PgBouncer? August 12, 2026\nAlmost every notable managed Postgres provider bundles a connection pooler, giving us a strong hint that connection management is a product problem rather than a user problem. fragment\n\nThese are a short selection of recently posted writing across all categories. See also atoms for a more frequently updated feed."
+}
