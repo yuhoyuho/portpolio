@@ -10,7 +10,7 @@ test('Phase7 automated accessibility: landmarks, heading order, ARIA and keyboar
  await page.goto('/');
  await expect(page.getByRole('banner')).toHaveCount(1); await expect(page.getByRole('contentinfo')).toHaveCount(1);
  await expect(page.getByRole('main')).toHaveCount(1);
- await expect(page.locator('main h1')).toHaveCount(1);await expect(page.locator('main h2')).toHaveCount(5);
+ await expect(page.locator('main h1')).toHaveCount(1);await expect(page.locator('main h2')).toHaveCount(6);
  const levels=await page.locator('main h1,main h2,main h3').evaluateAll(ns=>ns.map(n=>Number(n.tagName.slice(1))));
  levels.forEach((level,i)=>{if(i)expect(level).toBeLessThanOrEqual(levels[i-1]+1);});
  const invalid = await page.locator('[aria-labelledby]').evaluateAll(ns => ns.filter(n => n.getAttribute('aria-labelledby')!.split(/\s+/).some(id => !document.getElementById(id))).map(n => n.outerHTML)); expect(invalid).toEqual([]);
@@ -20,7 +20,7 @@ test('Phase7 automated accessibility: landmarks, heading order, ARIA and keyboar
  await page.keyboard.press('Tab'); await expect(page.locator('.home-link')).toBeFocused();
  const sequence: string[] = [];
  if(mobile){await page.keyboard.press('Tab');await expect(page.locator('summary')).toBeFocused();await page.keyboard.press('Enter');}
- for (const label of ['Home','Projects','About','Experience','Skills','Contact']) {await page.keyboard.press('Tab');sequence.push(await page.locator(':focus').innerText());expect(sequence.at(-1)).toBe(label);}
+ for (const label of ['Home','Projects','Open Source','About','Experience','Skills','Contact']) {await page.keyboard.press('Tab');sequence.push(await page.locator(':focus').innerText());expect(sequence.at(-1)).toBe(label);}
  await page.keyboard.press('Shift+Tab'); await expect(page.locator(`${mobile?'.mobile-nav':'.desktop-nav'} a[href="/#skills"]`)).toBeFocused();
  if(mobile){await page.keyboard.press('Escape');await expect(page.locator('summary')).toBeFocused();}
  await page.getByRole('link',{name:'프로젝트 섹션으로'}).focus();await page.keyboard.press('Enter');await expect(page).toHaveURL(/#projects$/);
@@ -76,7 +76,7 @@ test('Phase7 observer observe exception and no-JS native menu keyboard navigatio
  for(const mode of ['observe-throws','no-js']){
  const context=await browser.newContext({viewport:{width:390,height:844},javaScriptEnabled:mode!=='no-js'});
  if(mode==='observe-throws')await context.addInitScript(()=>{Object.defineProperty(window,'IntersectionObserver',{value:class {observe(){throw Error('observe unavailable');}disconnect(){}unobserve(){}}});});
- const page=await context.newPage();await page.goto('/');await page.locator('summary').focus();await page.keyboard.press('Enter');await expect(page.locator('details')).toHaveAttribute('open','');await page.keyboard.press('Tab');await expect(page.locator('.mobile-nav a').first()).toBeFocused();await page.locator('.mobile-nav a[href="/#contact"]').focus();await page.keyboard.press('Enter');await expect(page).toHaveURL(/#contact$/);await expect(page.locator('#contact')).toBeVisible();await expect(page.locator('main > section')).toHaveCount(6);await context.close();
+ const page=await context.newPage();await page.goto('/');await page.locator('summary').focus();await page.keyboard.press('Enter');await expect(page.locator('details')).toHaveAttribute('open','');await page.keyboard.press('Tab');await expect(page.locator('.mobile-nav a').first()).toBeFocused();await page.locator('.mobile-nav a[href="/#contact"]').focus();await page.keyboard.press('Enter');await expect(page).toHaveURL(/#contact$/);await expect(page.locator('#contact')).toBeVisible();await expect(page.locator('main > section')).toHaveCount(7);await context.close();
  }
 });
 

@@ -295,3 +295,17 @@ Kimi 블로그를 Chrome DevTools MCP로 열어 CSS 키프레임·상태 클래�
 
 검증: typecheck/lint/unit 15/build PASS. 브라우저(1280×800): 스크롤 0/0.25/0.5/0.75/1 화면에서 `--cover-p` 0/.33/.67/1/1, 커버 top 0 고정, 히어로 top 801→601→401→201→1, 헤더 투명→복귀. 이벤트 로그로 Skills 제목 1회 재생→머무는 동안 추가 없음→이탈 후 재진입 시 2회, 맨 위 복귀 시 커버 진입 모션 재생 확인. 390×844 모바일 가로 넘침 0. E2E 전체(workers 2) 43 PASS / 3 SKIP / 0 FAIL, 이후 CSS 수정 뒤 intro+phase6+murmur 2회 반복 38 PASS / 2 SKIP. 기본 병렬 워커 실행에서는 다중 뷰포트 테스트 2건(phase6 responsive, phase7 320–1920)이 dev 서버 부하로 30s 타임아웃 — 단독 실행 9.3s(변경 전 8.0s)·13.3s로 PASS. E2E가 덮어쓴 기존 증거는 원복. 증거: docs/visual-validation/2026-11-04-intro-cover/.
 미검증: CI 정적 export 모드, Safari·Firefox(sticky·background-clip:text), 실기기 iOS 주소창 높이 변화.
+
+## 2026-11-18 — Open Source 섹션(ECC 기여 4건) + Hero 성과 배지
+
+ECC(`affaan-m/ECC`) 기여를 정적 콘텐츠로 추가했다. PR 4건(#3926·#3921·#3920·#3919)은 GitHub에서 MERGED·base main·작성자 yuhoyuho를 확인했고, 변경 파일과 본문을 공개 문구와 대조했다([입력 기록](content-intake/2026-11-18/ECC.md)). 변경: 콘텐츠 계약(types·schema·validate·public-selectors)에 `contributions` 추가, `src/content/contributions.ts`(receipt digest 생성), `OpenSource` 섹션과 `ContributionCard`, Hero 배지, 헤더/모바일 메뉴 항목, `ActionLink` 새 탭 ↗, globals.css, 단위 테스트 3건, E2E 계약 갱신(섹션 7·h2 6·메뉴 순서·intro 섹션 수), 신규 `open-source.spec.ts`(4 테스트), render-fixture 합성 기여.
+
+검증:
+- typecheck·lint PASS(최초 lint 1건 `no-html-link-for-pages` → 섹션 id 상수 공유로 해결). unit 18/18 PASS. `validate:content` PASS.
+- `npm run build`: 1회차는 정적 생성 완료 후 Next CLI 보안 권고(SecurityFatalError)로 exit 1, 재실행 exit 0(콘텐츠 게이트·TypeScript·정적 생성 4/4). `out/index.html`에 `#open-source` 포함.
+- E2E(Chrome, workers 2), 정적 export(`out/`, 세션 임시 Node 서버 3200): 50 PASS / 4 SKIP / 0 FAIL. 이 중 `127.0.0.1:3000`을 직접 쓰는 2개 테스트(intro:31, phase5:59 × 2 프로젝트)는 3000을 다른 로컬 앱이 점유해 URL만 3200으로 바꾼 임시 사본으로 실행해 PASS.
+- 같은 E2E를 dev 서버(3100)로 돌리면 phase7 접근성·로딩 테스트 4건이 Next dev 오버레이(보안 권고 대화상자·geist 폰트) 때문에 실패하며, 이번 변경과는 무관하다. intro:4의 섹션 수 6 단정은 이 실행에서 발견해 7로 갱신했다.
+- 브라우저 직접 확인(1440·768·390): 배치·줄바꿈·sticky 요약·메뉴 공간·앵커 이동·포커스 링·모션 재생/정리·콘솔 0건. 발견한 3건(↗ 단독 줄바꿈, h4 굵기, 데스크톱 좌측 빈 공간)은 수정 후 재확인. 보고서·스크린샷: docs/visual-validation/2026-11-18-open-source/.
+- E2E가 덮어쓴 `2026-11-01-murmur` 증거 6개는 원복했다. phase5/6/7 증거는 scratchpad로 우회해 기존 파일(미추적 `docs/phase5-evidence/detail-http-*.json` 포함)을 건드리지 않았다.
+
+미검증: 원격 CI·Vercel 배포, Safari·Firefox·실기기, 외부 GitHub 링크를 실제 새 탭으로 여는 동작(href·target만 검사).

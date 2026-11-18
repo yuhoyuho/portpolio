@@ -229,3 +229,11 @@ A02는 토큰/글로벌 스타일·공통 레이아웃/UI·콘텐츠 타입/검�
   - 진입 모션: 문구 blur 상승 900ms, 커서 4회 깜빡임, Scroll to explore 글자에만 빛줄기 3회(10.3의 히어로 스크롤 버튼 빛줄기는 이쪽으로 이동). 맨 위로 돌아오면 다시 재생.
   - 헤더: `data-over-cover` 동안 배경·테두리·그림자·진행선 숨김, 커버가 사라지면 기존 반투명 바.
   - JS 없음·reduce: 고정·변화 없는 정적 첫 화면, 일반 스크롤.
+
+### 10.5 2026-11-18 Open Source 섹션 + Hero 성과 배지
+- 섹션: `tone-paper`(Projects와 같은 작업 영역 톤), 기존 SectionHeading(`~/open-source`, accent bar) 재사용. 섹션이 하나 늘어 `nth-of-type(odd)` 먹 번짐 좌우는 About 이후 섹션에서 반대로 바뀐다(교차 규칙은 유지).
+- 카드: 저장소 1개 = `paper-card` 1개. ≥64rem은 요약(0.92fr, sticky) | PR 목록(1.08fr) 2열이고 하단 버튼은 전체 폭. 그보다 좁으면 1열. 카드 자체는 링크가 아니며, 저장소 제목·각 PR·전체 보기가 각각 목적이 드러나는 이름의 링크다(새 탭은 sr-only "(새 탭)"과 시각용 ↗).
+- PR 항목: `#번호`(mono), `Merged` 알약(accent-soft), 성격 Badge, h4 제목(700), 설명(muted), text 링크. 핵심 설명은 펼치기나 호버 없이 항상 보인다.
+- Hero 배지: 기존 `Currently building · Murmur` 알약과 같은 형태로 나란히 둔다. 링크 높이는 44px이고 알약은 `::before`로 안쪽에 그린다. accent 글자로 주 CTA보다 시각 위계가 낮다. 좁은 폭에서는 두 줄로 가운데 정렬한다.
+- 헤더: 메뉴 7개. 링크 `nowrap`, 간격은 48–64rem 16px / ≥64rem 24px(768px에서 133px 여유).
+- 모션: 카드 `data-motion="rise"`. 경로 type-in, 요약 slide-in, PR 항목 item-rise 순차(160–400ms), Merged 알약 spring-pop. 텍스트 opacity 불변, reduce·JS 없음이면 정지.

@@ -3,11 +3,11 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 const evidence = process.env.PHASE5_EVIDENCE_DIR ?? 'docs/phase5-evidence';
 const render = (mode: string) => execFileSync(process.execPath, ['--import', './tests/support/tsx-hooks.mjs', './tests/support/render-fixture.tsx', mode], { encoding:'utf8' });
-test('six sections, native menus, anchors, empty state and no public fixture', async ({ page }) => {
+test('seven sections, native menus, anchors, empty state and no public fixture', async ({ page }) => {
  const errors: string[] = []; page.on('pageerror',e=>errors.push(e.message));
  await page.goto('/');
- expect(await page.locator('main > section').evaluateAll(nodes=>nodes.map(n=>n.id))).toEqual(['hero','projects','about','experience','skills','contact']);
- await expect(page.locator('h1')).toHaveCount(1); await expect(page.locator('main h2')).toHaveCount(5);
+ expect(await page.locator('main > section').evaluateAll(nodes=>nodes.map(n=>n.id))).toEqual(['hero','projects','open-source','about','experience','skills','contact']);
+ await expect(page.locator('h1')).toHaveCount(1); await expect(page.locator('main h2')).toHaveCount(6);
  await expect(page.locator('main')).not.toContainText('TEST_FIXTURE_ONLY'); await expect(page.locator('#projects a[href^="/projects/"]')).toHaveCount(1);
  const mobile = page.viewportSize()!.width < 768;
  if(mobile) { await page.getByText('메뉴',{exact:true}).focus(); await page.keyboard.press('Enter'); await expect(page.locator('details')).toHaveAttribute('open',''); }
@@ -56,7 +56,7 @@ test('unapproved project URL must return 404 rather than a server error', async 
  expect(detailHeadings).toBe(0);
  expect(status, '미승인 상세 URL은 404여야 하며 알려진 500도 기술 결함으로 실패 처리한다').toBe(404);
 });
-test('no JavaScript and reduced motion keep navigation and sections usable',async({browser})=>{const context=await browser.newContext({javaScriptEnabled:false,reducedMotion:'reduce'});const page=await context.newPage();await page.goto('http://127.0.0.1:3000/');await expect(page.locator('main > section')).toHaveCount(6);await expect(page.locator('#hero h1')).toBeVisible();await context.close();});
+test('no JavaScript and reduced motion keep navigation and sections usable',async({browser})=>{const context=await browser.newContext({javaScriptEnabled:false,reducedMotion:'reduce'});const page=await context.newPage();await page.goto('http://127.0.0.1:3000/');await expect(page.locator('main > section')).toHaveCount(7);await expect(page.locator('#hero h1')).toBeVisible();await context.close();});
 test('tablet populated layout and home runtime requests',async({page},info)=>{
  test.skip(info.project.name !== 'desktop', '대표 폭 검사는 desktop 프로젝트에서 한 번 실행');
  const errors:string[]=[];const failures:string[]=[];

@@ -85,7 +85,7 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 8px)}
 .home-link:hover{color:var(--accent);text-decoration:none}
 .brand-symbol{font:600 1rem/1 var(--font-meta);color:var(--accent)}
 .nav-list{display:flex;gap:28px;list-style:none;margin:0;padding:0}
-.nav-link{position:relative;justify-content:center;color:var(--muted);text-decoration:none;font-size:.875rem;font-weight:500}
+.nav-link{position:relative;justify-content:center;color:var(--muted);text-decoration:none;font-size:.875rem;font-weight:500;white-space:nowrap}
 .nav-link::after{content:'';position:absolute;left:0;right:0;bottom:8px;height:2px;border-radius:var(--radius-pill);background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform 300ms var(--ease)}
 .nav-link:hover,.nav-link[aria-current="location"]{color:var(--text);text-decoration:none}
 .nav-link:hover::after,.nav-link[aria-current="location"]::after{transform:scaleX(1)}
@@ -136,6 +136,14 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 8px)}
 .hero-handle span{color:var(--muted)}
 .hero-intro{max-width:600px;color:var(--muted);font-size:1.0625rem;line-height:1.9}
 .hero .actions{justify-content:center;margin-top:14px}
+/* Status + achievement badge: same pill language, the badge is a 44px-tall link whose visible pill is drawn inside it */
+.hero-badges{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;max-width:100%}
+.hero-badge{position:relative;isolation:isolate;min-height:44px;padding-block:0;border-color:transparent;color:var(--accent);text-decoration:none}
+.hero-badge::before{content:'';position:absolute;inset:6px 0;z-index:-1;border:1px solid rgb(196 232 160 / .32);border-radius:inherit;background:rgb(196 232 160 / .07);transition:border-color 140ms ease-out,background-color 140ms ease-out}
+.hero-badge:hover{color:var(--accent-hover);text-decoration:none}
+.hero-badge:hover::before{border-color:var(--accent);background:rgb(196 232 160 / .12)}
+.hero-badge-arrow{display:inline-block;transition:transform 200ms var(--ease)}
+@media(hover:hover){.hero-badge:hover .hero-badge-arrow{transform:translate(2px,-2px)}}
 .hero-scroll{position:absolute;left:50%;bottom:-72px;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:-22px;border:1px solid var(--hairline);border-radius:50%;color:var(--muted);text-decoration:none;font-family:var(--font-meta);transition:transform 200ms var(--ease),color 140ms ease-out,border-color 140ms ease-out}
 .hero-scroll:hover{color:var(--accent);border-color:var(--accent);transform:translateY(3px);text-decoration:none}
 
@@ -178,6 +186,40 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 8px)}
 .system-nodes>span>span{display:block;margin-top:2px;color:var(--muted);font-weight:400}
 .system-nodes>b{color:var(--accent);font-weight:400;font-size:.875rem}
 .visual-caption{font-size:.6875rem;color:var(--muted)}
+
+/* ───────────────────────── Open Source ─────────────────────────
+   One paper card per repository: summary (left) and merged PR list (right) on desktop, stacked on mobile.
+   The card is not clickable; the repository title, each PR and the footer button are separate, labelled links. */
+.oss-list{display:grid;gap:24px}
+.oss-card{display:grid;min-width:0;overflow:clip}
+.oss-card:focus-within{border-color:var(--accent)}
+.oss-summary{display:flex;flex-direction:column;align-items:flex-start;gap:18px;min-width:0;padding:28px 24px}
+.oss-path{font-size:.75rem;color:var(--accent);overflow-wrap:anywhere}
+.oss-summary h3{font-size:clamp(1.75rem,1.4rem + 1vw,2.25rem);font-weight:800;letter-spacing:-.04em;line-height:1.15}
+/* Inline so the arrow follows the last word when the title wraps (no break opportunity between them);
+   block padding keeps the hit area at least 44px tall without changing the line box. */
+.oss-repo{display:inline;padding-block:.25em;-webkit-box-decoration-break:clone;box-decoration-break:clone;color:var(--text);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:6px}
+.oss-repo:hover{color:var(--accent);text-decoration-thickness:3px}
+.action-external{display:inline-block;font-family:var(--font-meta);font-weight:500;transition:transform 200ms var(--ease)}
+.oss-repo .action-external{display:inline;margin-left:.2em;font-size:.6em;color:var(--accent)}
+.oss-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:12px;width:100%;margin:0}
+.oss-facts>div{min-width:0;padding:14px 16px;border:1px solid var(--hairline);border-radius:12px;background:var(--surface)}
+.oss-facts dd{margin:6px 0 0;font-size:.9375rem;font-weight:700;line-height:1.5}
+.oss-facts code{font:600 .8125rem/1 var(--font-meta);color:var(--accent)}
+.oss-intro{font-size:.9375rem;line-height:1.85;color:var(--muted)}
+.oss-changes{min-width:0;padding:0 24px 4px}
+.pr-list{list-style:none;margin:12px 0 0;padding:0}
+.pr-item{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;padding-block:20px 12px;border-top:1px solid var(--hairline)}
+.pr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.pr-number{font:700 .8125rem/1.6 var(--font-meta);color:var(--text)}
+.pr-status{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:var(--radius-pill);background:var(--accent-soft);color:var(--accent-hover);font:600 .75rem/1.6 var(--font-meta)}
+.pr-status-dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.pr-title{margin:0;font-size:1.1875rem;font-weight:700;line-height:1.45;letter-spacing:-.02em}
+.pr-summary{max-width:62ch;font-size:.9375rem;line-height:1.8;color:var(--muted)}
+.pr-item .action-text{font-size:.875rem}
+.oss-footer{display:flex;padding:20px 24px 28px;border-top:1px solid var(--hairline)}
+.oss-footer .action{max-width:100%}
+@media(hover:hover){.oss-repo:hover .action-external,.action:hover .action-external{transform:translate(2px,-2px)}}
 
 /* ───────────────────────── About ───────────────────────── */
 .about-grid{display:grid;gap:24px}
@@ -282,6 +324,11 @@ figcaption{color:var(--muted);font-size:.875rem}
   .fact-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .experience-row{padding:32px 36px 32px 40px}
+  /* Seven anchors must fit beside the name from 768px up */
+  .desktop-nav .nav-list{gap:16px}
+  .oss-summary{padding:36px 36px 28px}
+  .oss-changes{padding:0 36px 4px}
+  .oss-footer{padding:24px 36px 32px}
   .contact-links{grid-template-columns:repeat(2,minmax(0,1fr))}
   .fact-list>div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:24px}
   .fact-list dd{margin:0}
@@ -294,6 +341,12 @@ figcaption{color:var(--muted);font-size:.875rem}
   .project-featured{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
   .project-featured .murmur-visual{min-height:100%;padding:40px}
   .project-featured .project-copy{padding:48px;justify-content:center}
+  .desktop-nav .nav-list{gap:24px}
+  .oss-card{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}
+  /* Summary stays in view while the longer PR list scrolls past it */
+  .oss-summary{position:sticky;top:calc(var(--header-h) + 16px);align-self:start;padding:48px}
+  .oss-changes{padding:40px 48px 8px;border-left:1px solid var(--hairline)}
+  .oss-footer{grid-column:1/-1;justify-content:flex-start;padding:24px 48px 32px}
   .about-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:start}
   .fact-cards{grid-template-columns:minmax(0,1fr)}
   .detail-layout{grid-template-columns:210px minmax(0,760px);gap:80px}
@@ -392,6 +445,20 @@ figcaption{color:var(--muted);font-size:.875rem}
 .motion-rise .project-stack li:nth-child(5){animation-delay:520ms}
 .motion-rise .project-stack li:nth-child(6){animation-delay:560ms}
 .motion-rise .project-stack li:nth-child(n+7){animation-delay:600ms}
+
+/* Open Source: repository path types in, summary slides in, each merged PR rises one after another */
+.motion-rise .oss-summary>*{animation:slide-in 520ms var(--ease) backwards}
+.motion-rise .oss-summary>:nth-child(2){animation-delay:60ms}
+.motion-rise .oss-summary>:nth-child(3){animation-delay:120ms}
+.motion-rise .oss-summary>:nth-child(4){animation-delay:180ms}
+.motion-rise .oss-summary>:nth-child(n+5){animation-delay:240ms}
+.motion-rise .oss-summary>.oss-path{animation:type-in 520ms steps(18,end) 80ms backwards}
+.motion-rise .pr-item{animation:item-rise 560ms var(--ease) backwards}
+.motion-rise .pr-item:nth-child(1){animation-delay:160ms}
+.motion-rise .pr-item:nth-child(2){animation-delay:240ms}
+.motion-rise .pr-item:nth-child(3){animation-delay:320ms}
+.motion-rise .pr-item:nth-child(n+4){animation-delay:400ms}
+.motion-rise .pr-status{animation:spring-pop 560ms var(--spring) 420ms backwards}
 
 /* About: monogram pops and rings once, principle numbers spring, fact cards flip up */
 .monogram{position:relative}

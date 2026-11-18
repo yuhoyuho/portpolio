@@ -1,18 +1,23 @@
 import type { ReactNode } from 'react';
-import type { PublicProfile, PublicExperience, PublicSkill, PublicProject, PublicProjectCard, Period } from '@/lib/content/types';
+import type { PublicProfile, PublicExperience, PublicSkill, PublicProject, PublicProjectCard, PublicContribution, Period } from '@/lib/content/types';
 import { Container } from '@/components/layout/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ActionLink } from '@/components/ui/ActionLink';
 import { ProjectCard } from '@/components/projects/ProjectCard';
+import { ContributionCard } from '@/components/open-source/ContributionCard';
+import { mergedLabel } from '@/lib/content/public-selectors';
 
 type Tone = 'paper' | 'cream' | 'inverse';
 function Section({ id, title, children, tone = 'paper' }: { id: string; title: string; children: ReactNode; tone?: Tone }) {
     return <section id={id} aria-labelledby={`${id}-title`} className={`section-frame tone-${tone}`} {...(tone === 'inverse' ? { 'data-tone': 'inverse' } : {})}><div className="ink-layer" aria-hidden="true"><span className="ink"/></div><Container><SectionHeading id={`${id}-title`} index={`~/${id}`} title={title}/>{children}</Container></section>;
 }
-export function Hero({ hero }: { hero?: PublicProfile['hero'] }) {
+export function Hero({ hero, contribution }: { hero?: PublicProfile['hero']; contribution?: PublicContribution }) {
     return <section id="hero" aria-labelledby="hero-title" data-tone="inverse" className="section-frame tone-inverse hero"><Container><div className="hero-content">
-        <p className="meta hero-status"><span className="pulse-dot" aria-hidden="true"/>Currently building · Murmur</p>
+        <div className="hero-badges">
+            <p className="meta hero-status"><span className="pulse-dot" aria-hidden="true"/>Currently building · Murmur</p>
+            {contribution && <a className="meta hero-status hero-badge" href={`/#${OPEN_SOURCE_ID}`}>{contribution.shortName} Contributor · {mergedLabel(contribution)}<span className="sr-only"> — Open Source 섹션으로 이동</span><span className="hero-badge-arrow" aria-hidden="true">↗</span></a>}
+        </div>
         <p className="hero-greeting">안녕하세요, <strong data-roll="">{hero?.displayName ?? '이유호'}</strong>입니다.</p>
         <h1 id="hero-title">{hero?.headline ?? '기억을 잇고, 신뢰를 만드는 개발자.'}</h1>
         <p className="meta hero-handle">@{hero?.role ?? 'Backend Developer'} <span aria-hidden="true">·</span> Java · Spring · Mobile · AI</p>
@@ -34,6 +39,11 @@ export function Experience({ experiences, projects }: { experiences: PublicExper
 }
 export function Projects({ projects }: { projects: PublicProjectCard[] }) {
     return <Section id="projects" title="Projects"><div className="section-subhead" data-motion="rise"><div><p className="eyebrow">selected work / 01—{String(projects.length).padStart(2, '0')}</p><p className="subhead-title">대표 프로젝트</p></div><p className="section-intro">만드는 과정까지 설명할 수 있는 작업.</p></div>{projects.length ? <div className={`project-grid${projects.length === 1 ? ' project-grid-single' : ''}`}>{projects.map((project, i) => <ProjectCard key={project.id} project={project} index={i + 1}/>)}</div> : <EmptyState sectionName="Projects" missingFields={['공개 프로젝트', '역할', '기술', '검증 결과']}/>}</Section>;
+}
+/** Shared by the section id and the hero badge anchor so the two can never drift apart. */
+const OPEN_SOURCE_ID = 'open-source';
+export function OpenSource({ contributions }: { contributions: PublicContribution[] }) {
+    return <Section id={OPEN_SOURCE_ID} title="Open Source">{contributions.length ? <div className="oss-list">{contributions.map(c => <ContributionCard key={c.id} contribution={c}/>)}</div> : <EmptyState sectionName="Open Source" missingFields={['기여 저장소', '병합된 PR', '공개 승인']}/>}</Section>;
 }
 export function Skills({ skills, projects }: { skills: PublicSkill[]; projects: PublicProject[] }) {
     const categories = [...new Set(skills.map(s => s.category ?? '기술 및 활용'))];

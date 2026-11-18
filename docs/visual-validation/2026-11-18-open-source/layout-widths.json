@@ -1,0 +1,102 @@
+[
+  {
+    "width": 320,
+    "scroll": 320,
+    "columns": 1,
+    "navVisible": false,
+    "navFits": true,
+    "clipped": 0,
+    "badgeRows": 2,
+    "badgeOverflow": false
+  },
+  {
+    "width": 360,
+    "scroll": 360,
+    "columns": 1,
+    "navVisible": false,
+    "navFits": true,
+    "clipped": 0,
+    "badgeRows": 2,
+    "badgeOverflow": false
+  },
+  {
+    "width": 390,
+    "scroll": 390,
+    "columns": 1,
+    "navVisible": false,
+    "navFits": true,
+    "clipped": 0,
+    "badgeRows": 2,
+    "badgeOverflow": false
+  },
+  {
+    "width": 767,
+    "scroll": 767,
+    "columns": 1,
+    "navVisible": false,
+    "navFits": true,
+    "clipped": 0,
+    "badgeRows": 2,
+    "badgeOverflow": false
+  },
+  {
+    "width": 768,
+    "scroll": 768,
+    "columns": 1,
+    "navVisible": true,
+    "navFits": true,
+    "clipped": 0,
+    "badgeRows": 2,
+    "badgeOverflow": false
+  },
+  {
+    "width": 1023,
+    "scroll": 1023,
+    "columns": 1,
+    "navVisible": true,
+    "navFits": true,
+    "clipped": 0,
+    "badgeRows": 2,
+    "badgeOverflow": false
+  },
+  {
+    "width": 1024,
+    "scroll": 1024,
+    "columns": 2,
+    "navVisible": true,
+    "navFits": true,
+    "clipped": 0,
+    "badgeRows": 2,
+    "badgeOverflow": false
+  },
+  {
+    "width": 1280,
+    "scroll": 1280,
+    "columns": 2,
+    "navVisible": true,
+    "navFits": true,
+    "clipped": 0,
+    "badgeRows": 2,
+    "badgeOverflow": false
+  },
+  {
+    "width": 1440,
+    "scroll": 1440,
+    "columns": 2,
+    "navVisible": true,
+    "navFits": true,
+    "clipped": 0,
+    "badgeRows": 2,
+    "badgeOverflow": false
+  },
+  {
+    "width": 1920,
+    "scroll": 1920,
+    "columns": 2,
+    "navVisible": true,
+    "navFits": true,
+    "clipped": 0,
+    "badgeRows": 2,
+    "badgeOverflow": false
+  }
+]

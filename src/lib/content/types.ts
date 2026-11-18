@@ -135,6 +135,28 @@ export type PublicSkill = {
     category?: string;
     experiencePeriod?: Period;
 };
+/** guide: technical guide + reproduction SQL; code: runtime code + regression tests. */
+export type ContributionKind = 'guide' | 'code';
+export type PublicContributionChange = {
+    number: number;
+    title: string;
+    summary: string;
+    kind: ContributionKind;
+    /** Only merged pull requests are publishable; the validator rejects any other state. */
+    status: 'merged';
+    href: string;
+};
+export type PublicContribution = {
+    id: string;
+    /** Short label for the hero badge, e.g. "ECC". */
+    shortName: string;
+    repository: PublicLink & { fullName: string };
+    role: string;
+    summary: string;
+    targetBranch: string;
+    changes: PublicContributionChange[];
+    allChangesLink: PublicLink;
+};
 // Internal editorial records stay outside src/content and are never UI props.
 export type EditorialRecord<T> = {
     id: string;
@@ -168,4 +190,5 @@ export type Content = {
     experiences: PublicRecord<PublicExperience>[];
     projects: PublicRecord<PublicProject>[];
     skills: PublicRecord<PublicSkill>[];
+    contributions: PublicRecord<PublicContribution>[];
 };

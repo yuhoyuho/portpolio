@@ -3,7 +3,8 @@ import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
 import type { Content, PublicRecord } from './types.ts';
-export const sections = ['hero', 'projects', 'about', 'experience', 'skills', 'contact'] as const;
+export const sections = ['hero', 'projects', 'open-source', 'about', 'experience', 'skills', 'contact'] as const;
+export const contributionKinds = ['guide', 'code'] as const;
 export function digest(value: unknown) { return createHash('sha256').update(JSON.stringify(value)).digest('hex'); }
 export function validateContent(content: Content, release = true): string[] {
     const errors: string[] = validateShape(content);
@@ -141,6 +142,37 @@ export function validateContent(content: Content, release = true): string[] {
         for (const ref of s.evidenceRefs)
             if (ref.type === 'project' ? !projectIds.has(ref.id) : ref.type !== 'statement' || !ref.description)
                 fail(s.id, 'invalid skill evidence');
+    }
+    for (const r of content.contributions) {
+        record(r, 'contribution');
+        const c = r.value;
+        identity(c.id);
+        for (const key of ['shortName', 'role', 'summary', 'targetBranch', 'changes'] as const)
+            required(c[key], `contribution.${key}`);
+        for (const key of ['label', 'href', 'fullName'] as const)
+            required(c.repository[key], `repository.${key}`);
+        const repo = c.repository.href.replace(/\/+$/, '');
+        if (!/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/.test(repo) || repo !== `https://github.com/${c.repository.fullName}`)
+            fail(c.id, 'repository URL/fullName mismatch');
+        if (!c.allChangesLink.href.startsWith(`${repo}/pulls?`))
+            fail(c.id, 'all-changes link outside repository');
+        const numbers = new Set<number>();
+        for (const change of c.changes) {
+            const path = `${c.id}#${change.number}`;
+            for (const key of ['title', 'summary'] as const)
+                required(change[key], `change.${key}`);
+            if (!Number.isInteger(change.number) || change.number < 1 || numbers.has(change.number))
+                fail(path, 'invalid/duplicate change number');
+            numbers.add(change.number);
+            // Only merged work is publishable: open, closed or draft pull requests never reach the page.
+            if (change.status !== 'merged')
+                fail(path, 'unmerged change');
+            if (!contributionKinds.includes(change.kind))
+                fail(path, 'unknown change kind');
+            // The visible number and the link must point at the same pull request.
+            if (change.href !== `${repo}/pull/${change.number}`)
+                fail(path, 'change URL/number mismatch');
+        }
     }
     return errors;
 }

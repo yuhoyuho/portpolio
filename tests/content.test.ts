@@ -10,7 +10,7 @@ else
     Object.entries(v).forEach(([k, x]) => walk(x, p ? `${p}.${k}` : k)); } walk(value, ''); return { value, receipt: { digest: digest(value), approvedPaths: paths, evidencePaths: paths, version: 'synthetic-test-only' } }; }
 const project: PublicProject = { id: 'test', slug: 'test', publicTitle: '합성 검사', summary: '테스트 목적', roleSummary: '테스트 역할', overview: { purpose: '테스트', audience: '테스트', periodLabel: '테스트 기간' }, roles: Object.fromEntries(['frontend', 'backend', 'database', 'integration'].map(k => [k, { status: 'none', description: '실제 업무 아님' }])) as PublicProject['roles'], stack: [{ name: '검사용', usage: '계약 검사' }], problem: ['검사'], constraintsAndDecisions: [{ constraint: '검사', decision: '검사', owner: '검사', reason: '검사' }], implementation: ['검사'], verification: { status: 'notPerformed', statement: '수행하지 않음', limitations: '합성 자료' }, outcome: '합성 자료', outcomeSummary: '합성 자료', retrospective: ['검사'] };
 function sample(): Content { return { ...content, skills: [], projects: [approved(structuredClone(project))] }; }
-test('empty development is valid, release is blocked, no fake static params', () => { const empty: Content = {profile:null,experiences:[],projects:[],skills:[]}; assert.deepEqual(validateContent(empty, false), []); assert.equal(validateContent(empty).length, 4); assert.deepEqual(selectStaticProjectParams(empty), []); });
+test('empty development is valid, release is blocked, no fake static params', () => { const empty: Content = {profile:null,experiences:[],projects:[],skills:[],contributions:[]}; assert.deepEqual(validateContent(empty, false), []); assert.equal(validateContent(empty).length, 4); assert.deepEqual(selectStaticProjectParams(empty), []); });
 test('approved notPerformed and absent optional fields pass', () => assert.deepEqual(validateContent(sample(), false), []));
 test('changed values invalidate approval', () => { const c = sample(); c.projects[0].value.summary = 'changed'; assert.match(validateContent(c, false).join(), /digest/); });
 test('missing field approval/evidence rejected', () => { const c = sample(); c.projects[0].receipt.approvedPaths = []; c.projects[0].receipt.evidencePaths = []; assert.match(validateContent(c, false).join(), /approval/); assert.match(validateContent(c, false).join(), /evidence/); });
@@ -87,4 +87,56 @@ test('public contact uses the supplied address and optional intro still requires
     const changed = structuredClone(content);
     changed.profile!.receipt.approvedPaths = changed.profile!.receipt.approvedPaths.filter(p => p !== 'contact.intro');
     assert.match(validateContent(changed, false).join(), /missing field approval/);
+});
+
+test('published ECC contribution: four merged PRs in display order, links derived from the same records', async () => {
+    const { mergedChanges, mergedLabel, selectPublicContent } = await import('../src/lib/content/public-selectors.ts');
+    const [ecc] = selectPublicContent(content).contributions;
+    assert.equal(content.contributions.length, 1);
+    assert.equal(ecc.repository.href, 'https://github.com/affaan-m/ECC');
+    assert.deepEqual(ecc.changes.map(c => c.number), [3926, 3921, 3920, 3919]);
+    ecc.changes.forEach(c => { assert.equal(c.status, 'merged'); assert.equal(c.href, `https://github.com/affaan-m/ECC/pull/${c.number}`); });
+    // Two guide/reproduction-SQL contributions and two runtime-code/test contributions.
+    assert.deepEqual(ecc.changes.map(c => c.kind), ['code', 'code', 'guide', 'guide']);
+    assert.equal(mergedChanges(ecc).length, 4);
+    assert.equal(mergedLabel(ecc), '4 PRs merged');
+    assert.equal(ecc.allChangesLink.href, 'https://github.com/affaan-m/ECC/pulls?q=is%3Apr+is%3Amerged+author%3Ayuhoyuho');
+    // No unverified outcome claims (incident reduction, performance rates, user counts, a full-suite pass).
+    assert.doesNotMatch(JSON.stringify(ecc), /%(?!3A)|장애 감소|성능 개선|사용자 수|전체 테스트 통과/);
+});
+
+test('contribution contract rejects unmerged, mismatched, duplicate, unknown-kind and unapproved changes', () => {
+    const base = () => structuredClone(content.contributions[0].value);
+    const cases: [string, (c: ReturnType<typeof base>) => void, RegExp][] = [
+        ['open PR', c => Object.assign(c.changes[0], { status: 'open' }), /unmerged change/],
+        ['number/link mismatch', c => { c.changes[0].href = 'https://github.com/affaan-m/ECC/pull/1'; }, /URL\/number mismatch/],
+        ['other repository', c => { c.changes[1].href = `https://github.com/someone/else/pull/${c.changes[1].number}`; }, /URL\/number mismatch/],
+        ['duplicate number', c => { c.changes[1] = { ...c.changes[0] }; }, /duplicate change number/],
+        ['unknown kind', c => Object.assign(c.changes[0], { kind: 'docs' }), /unknown change kind/],
+        ['repo/fullName mismatch', c => { c.repository.fullName = 'affaan-m/other'; }, /repository URL\/fullName mismatch/],
+        ['unsafe all-changes link', c => { c.allChangesLink.href = 'javascript:alert(1)'; }, /unsafe\/unknown URL/],
+        ['all-changes link elsewhere', c => { c.allChangesLink.href = 'https://example.com/pulls?q=x'; }, /all-changes link outside repository/],
+        ['private key', c => Object.assign(c, { private: 'secret' }), /unknown\/private property/],
+    ];
+    for (const [name, change, expected] of cases) {
+        const value = base();
+        change(value);
+        assert.match(validateContent({ ...content, contributions: [approved(value)] }, false).join('\n'), expected, name);
+    }
+    // Editing a published value without a new approval invalidates the receipt.
+    const edited = structuredClone(content);
+    edited.contributions[0].value.changes[0].title = '변경된 제목';
+    assert.match(validateContent(edited, false).join(), /digest/);
+    const unapproved = structuredClone(content);
+    unapproved.contributions[0].receipt.approvedPaths = unapproved.contributions[0].receipt.approvedPaths.filter(p => p !== 'changes.0.summary');
+    assert.match(validateContent(unapproved, false).join(), /missing field approval/);
+    assert.throws(() => selectStaticProjectParams(unapproved), /missing field approval/);
+});
+
+test('hero badge anchor to the open-source section is an allowed internal link', () => {
+    const value = structuredClone(content.contributions[0].value);
+    value.allChangesLink.href = '/#open-source';
+    assert.doesNotMatch(validateContent({ ...content, contributions: [approved(value)] }, false).join(), /unsafe/);
+    value.allChangesLink.href = '/#not-a-section';
+    assert.match(validateContent({ ...content, contributions: [approved(value)] }, false).join(), /unsafe\/unknown URL/);
 });

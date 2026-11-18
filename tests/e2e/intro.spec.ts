@@ -7,7 +7,7 @@ test('intro cover pins, scrubs, hides and returns with the transparent header', 
   const header = page.locator('.site-header');
   await expect(cover).toHaveAttribute('data-cover', '');
   await expect(header).toHaveAttribute('data-over-cover', '');
-  expect(await page.locator('main > section').count()).toBe(6);
+  expect(await page.locator('main > section').count()).toBe(7);
   await expect(page.locator('h1')).toHaveCount(1);
 
   await page.evaluate(() => scrollTo(0, innerHeight * .375));

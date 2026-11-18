@@ -15,6 +15,7 @@ const shapes: Record<string, Shape> = {
     projects: project,
     experiences: { id: 'string', organizationLabel: 'string', period, position: 'string', responsibilities: ['string'], 'projectIds?': ['string'], 'employmentType?': 'string' },
     skills: { id: 'string', name: 'string', usageContext: 'string', evidenceRefs: [{ type: 'string', 'id?': 'string', 'description?': 'string' }], 'category?': 'string', 'experiencePeriod?': period },
+    contributions: { id: 'string', shortName: 'string', repository: { label: 'string', href: 'string', fullName: 'string' }, role: 'string', summary: 'string', targetBranch: 'string', changes: [{ number: 'number', title: 'string', summary: 'string', kind: 'string', status: 'string', href: 'string' }], allChangesLink: link },
 };
 function check(value: unknown, shape: Shape, path: string, errors: string[]) {
     if (typeof shape === 'string') {

@@ -85,3 +85,7 @@ skip-link는 `main`으로 이동하며 main은 필요 시 tabindex=-1. 네이티
 ## 2026-11-01 Murmur 구현 갱신
 
 Projects는 1개일 때 `.project-grid-single`과 `.project-featured`를 사용한다. MurmurVisual은 앱 스크린샷이 아닌 구성 일러스트이며 홈/상세에서 재사용한다. ProjectDetail은 기존8개 블록 계약을 유지하고 Murmur 개요에 시스템 도식과 개발 상태를 추가한다. Header의 native details와 HomeEnhancement는 모든 경로에서 작동하고 pathname 변경 시 listener/observer를 재연결한다. 공개 DTO의 구조를 확장하지 않았다.
+
+## 2026-11-18 Open Source 구현
+
+`OpenSource`(PortfolioSections)는 `contributions` 배열을 받아 `ContributionCard`(`src/components/open-source/`)를 렌더링하고, 비어 있으면 기존 EmptyState 규칙을 따른다. `Hero`는 선택 prop `contribution`이 있을 때만 `/#open-source` 배지를 표시한다. 섹션 id와 배지 링크는 같은 상수를 쓴다. 건수·라벨은 `mergedChanges`/`mergedLabel`(public-selectors)에서만 계산한다. `ActionLink`의 `newTab`은 sr-only "(새 탭)"과 aria-hidden ↗를 함께 출력한다. 제목 계층은 h2 섹션 → h3 저장소 → h4 PR이다.

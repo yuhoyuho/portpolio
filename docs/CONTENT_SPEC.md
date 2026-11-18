@@ -239,3 +239,13 @@ Contact의 제공 소개 문구를 보존하기 위해 공개 계약에 optional
 ## 2026-11-01 현재 공개 콘텐츠
 
 현재 공개 프로젝트는 Murmur 1개다. 사용자 제공 [Notion](https://app.notion.com/p/277af33e560e80f79d0df3be334fa712)과 연결된 상세 페이지를 바탕으로 profile 편집·프로젝트·AI/Mobile skill을 연결했다. 필드 근거와 게시 범위는 [입력 기록](content-intake/2026-11-01/MURMUR.md)을 따른다. 기존 source와 receipt 검증을 유지하며, Backend284/Mobile91은 기존 로컬 기록으로만 표시한다. 앱 출시·실제 모델 검증·운영 성과를 주장하지 않는다. 이전 프로젝트의 입력 자료는 보존하지만 이번 프로젝트 목록에 추가하지 않는다.
+
+## 2026-11-18 Open Source 기여 콘텐츠
+
+섹션 순서를 Hero → Projects → **Open Source** → About → Experience → Skills → Contact로 확장했다(사용자 요청). 공개 데이터는 새 컬렉션 `contributions`(`PublicRecord<PublicContribution>`)이며, 다른 컬렉션과 같은 runtime allowlist·필드별 승인·digest 계약을 따른다. 현재 공개 항목은 ECC(`affaan-m/ECC`) 1건이고, PR 원문 대조와 공개 범위는 [입력 기록](content-intake/2026-11-18/ECC.md)에 있다.
+
+- 필드: `id`, `shortName`(Hero 배지용), `repository{label, href, fullName}`, `role`, `summary`, `targetBranch`, `changes[{number, title, summary, kind, status, href}]`, `allChangesLink{label, href}`.
+- `kind`: `guide`(기술 가이드 · 재현 SQL) / `code`(실행 코드 · 회귀 테스트). 화면 표기는 컴포넌트의 고정 라벨을 쓴다.
+- 게시 조건(validator): `status`는 `merged`만 허용, PR `href`는 `{repository.href}/pull/{number}`와 정확히 일치, 번호 중복 금지, `repository.href`는 `https://github.com/{fullName}`, 전체 보기 링크는 같은 저장소의 `/pulls?` 검색만 허용, `/#open-source`는 허용된 내부 앵커.
+- 같은 데이터에서 파생: Hero 배지 문구(`{shortName} Contributor · {n} PRs merged`), 카드 성과(`{n} PRs merged into {targetBranch}`), 성격별 건수, PR 목록 순서(데이터 순서 그대로 #3926 → #3921 → #3920 → #3919). 런타임 GitHub API 호출은 없다.
+- 쓰지 않는 주장: 운영 장애 감소·성능 개선율·사용자 수, ECC 전체 테스트 통과.
