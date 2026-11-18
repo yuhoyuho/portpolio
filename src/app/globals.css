@@ -192,8 +192,8 @@ html[data-theme-ready] .theme-toggle{display:inline-grid}
 .oss-summary{display:flex;flex-direction:column;align-items:flex-start;gap:16px;min-width:0;padding:24px}
 .oss-path{overflow-wrap:anywhere}
 .oss-summary h3{max-width:100%}
-/* Inline so the arrow follows the last word when the title wraps; padding keeps the link ≥44px tall */
-.oss-repo{display:inline;padding-block:.5em;-webkit-box-decoration-break:clone;box-decoration-break:clone;color:var(--text);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:6px}
+/* Inline so the arrow follows the last word when the title wraps; padding keeps the link ≥44px tall with any fallback font (CI Linux measured 42px at .5em) */
+.oss-repo{display:inline;padding-block:.7em;-webkit-box-decoration-break:clone;box-decoration-break:clone;color:var(--text);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:6px}
 .oss-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:12px;width:100%;margin:0}
 .oss-facts dd{margin:4px 0 0;font-size:.9375rem;font-weight:600}
 .oss-intro{font-size:.9375rem;color:var(--muted)}

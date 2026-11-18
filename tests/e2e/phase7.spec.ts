@@ -32,10 +32,11 @@ test('Phase7 automated accessibility: landmarks, heading order, ARIA and keyboar
 for (const colorScheme of ['light','dark'] as const) test(`Phase7 computed text contrast and all visible touch targets across states (${colorScheme})`, async ({page},info)=>{
  await page.emulateMedia({reducedMotion:'reduce',colorScheme});await page.goto('/');
  if(page.viewportSize()!.width<768)await page.locator('summary').click();
- // Prevent state sampling clicks from navigating or closing native details.
+ // Prevent state sampling clicks from navigating or closing native details. The theme switch is left out:
+ // pressing it would flip the theme mid-sample (its size and states are covered by theme.spec).
  await page.evaluate(()=>document.addEventListener('click',e=>e.preventDefault(),true));
  const failures: unknown[]=[];const rows=[];
- const links=page.locator('header a,header summary,header button,main a,footer a');
+ const links=page.locator('header a,header summary,main a,footer a');
  for(let i=0;i<await links.count();i++){
  const link=links.nth(i);if(!await link.isVisible())continue;
  for(const state of ['default','hover','focus','active']){
