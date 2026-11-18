@@ -1,21 +1,33 @@
 import Image from 'next/image';
 import type { PublicProjectCard } from '@/lib/content/types';
 import { ActionLink } from '@/components/ui/ActionLink';
-import { Badge } from '@/components/ui/Badge';
-import { MurmurVisual } from './MurmurVisual';
-export function ProjectCard({ project, index = 1 }: { project: PublicProjectCard; index?: number }) {
-  const featured = project.slug === 'murmur';
-  return <article className={`project-card paper-card${featured ? ' project-featured' : ''}`} data-motion="rise">
-    {featured ? <MurmurVisual/> : project.thumbnail && <Image src={project.thumbnail.src} alt={project.thumbnail.alt} width={project.thumbnail.width} height={project.thumbnail.height} loading="lazy"/>}
-    <div className="project-copy">
-      <p className="meta project-index">{String(index).padStart(2, '0')} / {project.period ?? 'Featured project'}</p>
-      <h3>{project.publicTitle}</h3>
-      {!!project.tags?.length && <div className="badge-list">{project.tags.map(tag => <Badge key={tag} text={tag}/>)}</div>}
+import { ProjectFlow } from './ProjectFlow';
+
+/** Problem → role → decision → evidence, with the execution flow beside it. The card is not a link; every link names its target. */
+export function ProjectCard({ project }: { project: PublicProjectCard }) {
+  const [status, ...tags] = project.tags ?? [];
+  const titleId = `project-${project.slug}-title`;
+  return <article id={`project-${project.slug}`} className="project-card paper-card" aria-labelledby={titleId}>
+    <header className="project-head">
+      <p className="project-meta"><span className="meta">{project.period}</span>{status && <span className="status-pill"><span className="status-dot" aria-hidden="true"/>{status}</span>}</p>
+      <h3 id={titleId}>{project.publicTitle}</h3>
       <p className="project-summary">{project.summary}</p>
-      <p className="project-role">{project.roleSummary}</p>
-      <ul className="project-stack chip-list">{project.stack.map(tech => <li key={tech.name}>{tech.name}</li>)}</ul>
-      <p className="project-outcome">{project.outcomeSummary}</p>
+      {!!tags.length && <p className="meta project-tags">{tags.join(' · ')}</p>}
+    </header>
+    {project.thumbnail && <Image src={project.thumbnail.src} alt={project.thumbnail.alt} width={project.thumbnail.width} height={project.thumbnail.height} loading="lazy"/>}
+    <div className="project-body">
+      <dl className="project-facts">
+        <div><dt>문제</dt><dd><ol className="numbered">{project.problems.map((text, i) => <li key={i}>{text}</li>)}</ol></dd></div>
+        <div><dt>역할</dt><dd><p>{project.roleSummary}</p></dd></div>
+        <div><dt>설계 판단</dt><dd><ol className="numbered">{project.decisions.map((text, i) => <li key={i}>{text}</li>)}</ol></dd></div>
+        <div><dt>검증 근거</dt><dd><p>{project.evidence.observations ?? project.evidence.statement}</p>{project.evidence.conditions && <p className="evidence-note">{project.evidence.conditions}</p>}</dd></div>
+      </dl>
+      <ProjectFlow slug={project.slug}/>
+    </div>
+    <ul className="project-stack" aria-label="기술 스택">{project.stack.map(tech => <li key={tech.name}>{tech.name}</li>)}</ul>
+    <div className="project-actions">
       <ActionLink href={`/projects/${project.slug}/`} label={`${project.publicTitle} 상세 보기`} variant="primary"/>
+      {project.links?.map(link => <ActionLink key={link.href} {...link} newTab/>)}
     </div>
   </article>;
 }

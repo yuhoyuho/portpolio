@@ -237,3 +237,28 @@ A02는 토큰/글로벌 스타일·공통 레이아웃/UI·콘텐츠 타입/검�
 - Hero 배지: 기존 `Currently building · Murmur` 알약과 같은 형태로 나란히 둔다. 링크 높이는 44px이고 알약은 `::before`로 안쪽에 그린다. accent 글자로 주 CTA보다 시각 위계가 낮다. 좁은 폭에서는 두 줄로 가운데 정렬한다.
 - 헤더: 메뉴 7개. 링크 `nowrap`, 간격은 48–64rem 16px / ≥64rem 24px(768px에서 133px 여유).
 - 모션: 카드 `data-motion="rise"`. 경로 type-in, 요약 slide-in, PR 항목 item-rise 순차(160–400ms), Merged 알약 spring-pop. 텍스트 opacity 불변, reduce·JS 없음이면 정지.
+
+## 11. 2026-11-18 스타트업 백엔드 방향 제안 (미구현)
+
+근거: [REFERENCE_ANALYSIS §10](REFERENCE_ANALYSIS.md#10-2026-11-18--깔끔한-스타트업-백엔드-개발자-레퍼런스). 아래는 레퍼런스 탐색에 따른 제안이다. 기존에 확정·구현된 §10의 디자인이나 모션 계약을 이번 조사만으로 대체하지 않는다.
+
+- 구성: **Paco**의 간결한 소개·작업 요약을 기본으로, **Resend**의 타이포·CTA·기술 패널 마감, **Inngest**의 실행 상태 설명을 결합한다. 녹색 유지 시 **Upstash**의 강조색 분배를 보조 근거로 삼는다.
+- 첫 화면: 전체화면 인트로와 Hero를 하나로 통합하는 후보. 이름·Backend Developer·Java/Spring 강점·대표 작업 링크를 왼쪽 정렬로 묶고, ECC 기여 배지를 작은 신뢰 근거로 둔다. 대표 프로젝트의 시작이 첫 화면 끝 또는 바로 다음 스크롤에서 보이도록 설계한다.
+- 색·장식: 차콜/오프화이트 중심의 중립색에 녹색 한 가지를 강조색으로 제한하는 방향. 배경 맵·원근 그리드·먹 번짐·반복 문자 롤링을 줄인다. 라이트/다크 기본값과 정확한 색상 토큰은 아직 확정하지 않았다.
+- 정보 구조 후보: Intro → Selected Project(Murmur) → Open Source(ECC) → Experience → 짧은 About/Skills → Contact. 상단 메뉴는 Projects / Open Source / Experience / Contact로 압축한다.
+- 프로젝트 표현: 장식 일러스트의 비중을 줄이고, 역할·핵심 문제·설계 판단·검증 근거를 먼저 읽게 한다. 생성·복구·기억 처리 도식은 실제 Murmur 구현과 대조해 만들며 출시 전 상태·본인 역할·기존 공개 근거를 유지한다. 미확인 사용자 수·성능 수치는 추가하지 않는다.
+- 모바일: 첫 화면의 정보량을 조절하고 카드·기술 요약을 1열로 배치하는 후보. Paco의 가로 스크롤 프로젝트 그룹과 Inngest의 잘리는 긴 코드는 그대로 적용하지 않는다.
+- 모션: 텍스트가 안정적으로 읽히는 상태를 기본으로 하고, 작은 밑줄·테두리 변화와 짧은 진입 효과만 사용하는 후보. 기존 반복 재생 요구와 변경 범위는 구현 요청 시 함께 정리한다.
+- 문구·콘텐츠: 새 헤드라인이나 요약문은 제안 단계다. 승인된 콘텐츠/receipt를 이번 조사에서 변경하지 않았다.
+
+## 12. 2026-11-18 Backend Clean 구현 (§10.1–10.5의 시각·모션 결정을 대체)
+
+근거: [REDESIGN_IMPLEMENTATION_PLAN](REDESIGN_IMPLEMENTATION_PLAN.md), 사용자 결정(테마 선택 가능 / 반복 재생은 범위 축소 유지 / Hero 문구 위임 / Murmur 저장소 제공 / StayGate 추가). 검증: [보고서](visual-validation/2026-11-18-backend-clean/REPORT.md).
+
+- **대체되는 항목:** 섹션 톤 교차(paper·cream·inverse), 전체화면 인트로 커버와 시스템 맵, 먹 번짐, 이름 문자 롤링, 카드 펼침·flip-up·스포트라이트·진행선 등 §10.1–10.5의 컴포넌트별 모션, 메뉴 7개, `~/path` 섹션 라벨과 accent bar. §9 접근성 규칙과 “텍스트 opacity 불변” 원칙은 유지한다.
+- **구성:** `main > section` 6개(hero·projects·open-source·experience·about·contact), h2 5개. Skills는 About 안의 Stack 표로 흡수. 메뉴 4개(Projects / Open Source / Experience / Contact) + 테마 버튼.
+- **첫 화면:** 이름·역할·“Java · Spring”·h1(승인 문구)·소개·CTA(“프로젝트 보기”/“연락하기”)를 왼쪽 정렬, 근거 3줄(StayGate·Murmur·ECC)을 ≥64rem에서 오른쪽 열에 둔다. 1440×900에서 첫 카드 top 674px.
+- **테마:** 같은 토큰 이름에 라이트(`#FAFAF8`, accent `#1F7A4D`)와 다크(`#0F1110`, accent `#7FD8A8`) 2벌. 첫 방문은 OS 설정, 버튼 선택은 `localStorage['theme']`, `<head>` 동기 script가 첫 페인트 전에 적용. JS 없으면 버튼 숨김·OS 테마. 라이트 `--subtle`은 계획의 `#6B726B`(대비 약 4.7)보다 여유를 두려고 `#646B64`로 정했다.
+- **프로젝트 카드:** 문제(제약) → 역할 → 설계 판단 → 검증 근거(관찰 + 조건) 4행과 실행 흐름 패널. 흐름 단계는 승인 콘텐츠를 그대로 인용하거나 코드 근거를 가진다(`flows.ts`, 단위 테스트로 인용 대조).
+- **모션:** Hero·섹션 제목만 8px·240ms 상승, 매 재진입 시 재생(15% 진입·0% 초기화). 그 외 hover는 테두리·밑줄·화살표 2px뿐.
+- **간격·형태:** 컨테이너 1040px, 텍스트 열 40rem, 섹션 64/96px, 카드 radius 12px, 버튼 radius 8px·높이 44px, 그림자·blur 없음.

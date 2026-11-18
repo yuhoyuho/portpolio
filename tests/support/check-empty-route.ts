@@ -2,9 +2,11 @@
 import assert from 'node:assert/strict';
 import ProjectPage, { generateStaticParams, generateMetadata, dynamicParams } from '../../src/app/projects/[slug]/page';
 assert.equal(dynamicParams, false);
-assert.deepEqual(generateStaticParams(), [{ slug: 'murmur' }]);
+assert.deepEqual(generateStaticParams(), [{ slug: 'staygate' }, { slug: 'murmur' }]);
 assert.match(String((await generateMetadata({ params: Promise.resolve({ slug: 'murmur' }) })).title), /Murmur/);
 assert.ok(await ProjectPage({ params: Promise.resolve({ slug: 'murmur' }) }));
+assert.match(String((await generateMetadata({ params: Promise.resolve({ slug: 'staygate' }) })).title), /StayGate/);
+assert.ok(await ProjectPage({ params: Promise.resolve({ slug: 'staygate' }) }));
 const observations = [];
 for (const slug of ['not-approved', 'UpperCase', 'invalid_slug']) {
     for (const [name, fn] of [['page', ProjectPage], ['metadata', generateMetadata]] as const) {

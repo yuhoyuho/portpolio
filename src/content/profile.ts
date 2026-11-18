@@ -7,11 +7,11 @@ export const profile: Content['profile'] = {
       "headline": "기억을 잇고,\n신뢰를 만드는 개발자.",
       "intro": "Java와 Spring으로 데이터의 흐름을 설계하고, 모바일과 AI를 연결합니다. 기능이 동작하는 순간부터 실패하고 복구하는 과정까지 고민합니다.",
       "primaryCTA": {
-        "label": "프로젝트 섹션으로",
+        "label": "프로젝트 보기",
         "href": "/#projects"
       },
       "secondaryCTA": {
-        "label": "연락 섹션으로",
+        "label": "연락하기",
         "href": "/#contact"
       }
     },
@@ -42,7 +42,7 @@ export const profile: Content['profile'] = {
     }
   },
   "receipt": {
-    "digest": "5bbf565bbe433585797e175d3b93f61ad03f7581763b7861f9590514e6f90531",
+    "digest": "c5c1e5effac48217c54607c380ddf438623468a681117d5471c4b5f9bd29d95d",
     "approvedPaths": [
       "hero.displayName",
       "hero.role",
@@ -89,6 +89,6 @@ export const profile: Content['profile'] = {
       "contact.channels.1.label",
       "contact.channels.1.href"
     ],
-    "version": "user-requested-notion-2026-11-01-v1"
+    "version": "user-delegated-2026-11-18-redesign-v1"
   }
 };

@@ -1,5 +1,314 @@
 import type { Content } from '../lib/content/types.ts';
+// StayGate sources were checked in the private vacatio repository on 2026-11-18 (docs/content-intake/2026-11-18/STAYGATE.md).
 export const projects: Content['projects'] = [
+  {
+    "value": {
+      "id": "staygate",
+      "slug": "staygate",
+      "publicTitle": "StayGate",
+      "summary": "여러 판매 채널에 동시에 노출되는 숙박 재고를 하나의 규칙으로 맞추는 정합성 엔진. 가상 채널 8개에 장애를 주입하며, 어떤 조건에서 초과 확정을 막고 외부 실패를 어떻게 복구하는지 실험으로 확인합니다.",
+      "roleSummary": "개인 프로젝트. Kotlin·Spring Boot 백엔드와 MongoDB 트랜잭션 설계, 별도 프로세스 채널 시뮬레이터, 독립 정합성 검사기, k6 장애 주입 실험까지 직접 설계·구현했습니다.",
+      "overview": {
+        "purpose": "재고가 여러 채널에 동시에 노출될 때, 초과 확정을 막을 수 있는 조건과 막을 수 없는 외부 실패를 탐지·복구하는 방법을 수치로 설명합니다.",
+        "audience": "숙박 예약 관리(PMS)·채널 매니저처럼 외부 시스템과 재고를 계속 맞춰야 하는 백엔드 도메인",
+        "periodLabel": "2026.11 — 진행 중 (Phase 0–2 완료)",
+        "teamSize": "1인"
+      },
+      "roles": {
+        "frontend": {
+          "status": "none",
+          "description": "프론트엔드 UI는 범위에서 제외했습니다. API와 운영 지표로 동작을 확인합니다."
+        },
+        "backend": {
+          "status": "direct",
+          "description": "Kotlin·Spring Boot(MVC) 기반 견적·HOLD·확정·만료·취소 API, 멱등성 처리, Outbox 전달 워커와 대사를 구현했습니다."
+        },
+        "database": {
+          "status": "direct",
+          "description": "MongoDB replica set의 멀티 도큐먼트 트랜잭션으로 재고·예약·멱등 기록·원장·Outbox를 함께 관리하고, Redis는 캐시와 레이트리밋에만 사용합니다."
+        },
+        "integration": {
+          "status": "direct",
+          "description": "가상 채널 계약과 별도 프로세스 시뮬레이터, HMAC 서명, 런타임 장애 주입 API, 리소스 버전 기반 상태 전송을 구성했습니다."
+        }
+      },
+      "stack": [
+        {
+          "name": "Kotlin · JDK 21 · Spring Boot 4",
+          "usage": "동기 MVC 기반 예약·재고 도메인과 API"
+        },
+        {
+          "name": "MongoDB 7.0 · Redis",
+          "usage": "단일 트랜잭션 재고 차감과 멱등 응답 캐시·레이트리밋"
+        },
+        {
+          "name": "JUnit 5 · MockK · Testcontainers",
+          "usage": "실제 DB 동시성·장애 테스트와 독립 검사기 판정"
+        },
+        {
+          "name": "k6 · Micrometer · Prometheus · Grafana",
+          "usage": "부하·장애 주입 실험과 전파 지연 계측"
+        },
+        {
+          "name": "Docker Compose · GitHub Actions",
+          "usage": "실험 환경 구성과 CI"
+        }
+      ],
+      "problem": [
+        "하나의 객실 재고가 여러 채널에 동시에 노출되면, 동시 요청이나 동기화 실패가 겹칠 때 같은 재고가 초과 확정될 수 있습니다.",
+        "외부 전송은 지연·타임아웃·재시도로 순서가 뒤바뀝니다. 늦게 도착한 오래된 명령이 최신 상태를 덮어쓰지 않아야 했습니다.",
+        "“오버부킹 0”은 채널이 언제 확정하느냐에 따라 보장 범위가 달라집니다. 조건 없이 말하면 주장이 성립하지 않습니다."
+      ],
+      "constraintsAndDecisions": [
+        {
+          "constraint": "여러 숙박일의 재고 차감과 예약·멱등 기록·이벤트가 함께 남아야 하는 조건",
+          "decision": "재고 차감·예약 상태 전이·멱등 기록·원장·Outbox를 하나의 MongoDB 멀티 도큐먼트 트랜잭션으로 묶고, 날짜별 차감은 조건부 갱신으로 처리했습니다.",
+          "owner": "백엔드 설계",
+          "reason": "이중 쓰기 없이 “전부 되거나 전부 안 된다”로 정합성을 설명할 수 있습니다. Redis를 비워도 결과가 같아야 하며, 같은 날짜에 요청이 몰릴 때 쓰기 충돌 재시도가 늘어나는 비용을 감수합니다."
+        },
+        {
+          "constraint": "지연·중복·순서 역전이 섞이는 외부 채널 전송",
+          "decision": "Transactional Outbox와 폴링 워커로 전달하고, 이벤트 내용 대신 보내기 직전의 최신 상태를 리소스 버전과 함께 보냅니다. 명령 ID는 대상·리소스·버전으로 만들고 수신 측은 오래된 버전을 거절합니다.",
+          "owner": "백엔드·연동 설계",
+          "reason": "오래된 재시도가 최신 값을 되돌리지 못합니다. 대신 폴링 주기만큼 전파 지연이 생깁니다."
+        },
+        {
+          "constraint": "채널이 승인 후 확정하는지, 스스로 확정한 뒤 알려 주는지에 따라 달라지는 보장 범위",
+          "decision": "중앙 승인 모델(A)과 채널 선확정 모델(B)을 나누고, “초과 확정 0”은 모델 A에서만 주장합니다. 모델 B는 탐지·확정 보류·운영자 처리를 목표로 둡니다.",
+          "owner": "도메인 설계",
+          "reason": "보장할 수 있는 것과 없는 것을 구분해 설명할 수 있습니다. 모델 B 구현은 다음 단계입니다."
+        }
+      ],
+      "implementation": [
+        "여러 숙박일의 HOLD를 원자적으로 차감하고, 마지막 날만 매진이면 앞의 날짜 차감도 되돌립니다. 확정과 만료가 동시에 일어나도 재고 반환은 한 번만 일어나도록 상태 전이를 조건부로 처리했습니다.",
+        "같은 멱등키의 동시 요청은 트랜잭션 재시도 후 커밋된 멱등 기록을 짧게 대기 조회해 같은 결과를 돌려줍니다. 같은 키에 다른 내용이면 거절합니다.",
+        "가격은 견적(Quote)으로 발급하고, 유효한 견적으로만 HOLD해 예약의 가격 스냅샷을 고정합니다.",
+        "디스패처가 트랜잭션 밖에서 채널별 전달 작업으로 나누고, 리소스마다 작업 하나를 최신 버전으로 합칩니다. 채널별 실행기를 분리해 한 채널의 장애가 다른 채널 전파를 막지 않게 했습니다.",
+        "30초 주기 대사가 core 재고와 채널 노출 재고를 비교해 수렴시키고, 재시도를 다 쓴 작업도 다시 엽니다.",
+        "core에 의존하지 않는 독립 검사기가 같은 DB를 읽어 재고·원장·채널 수렴 불변식을 판정하고, 동시성 테스트와 실험의 최종 판정에 사용합니다."
+      ],
+      "verification": {
+        "status": "performed",
+        "method": "Testcontainers 기반 동시성·장애 테스트(GitHub Actions 통과), 독립 정합성 검사기, k6 부하와 시뮬레이터 장애 주입 실험",
+        "conditions": "2026-11-12 로컬 단일 PC(Windows · WSL2 Docker, 단일 노드 MongoDB 7.0 replica set)에서 가상 채널 계약으로 실행한 저장소 실험 기록입니다. 이번 포트폴리오 작업에서 재실행한 결과는 아닙니다.",
+        "observations": "재고 10인 날짜에 1,000건 동시 요청 시 확정 10건 이하·재고 음수 0을 테스트로 확인했습니다. 장애 주입 실험(50 VU · 10분)에서 중앙 승인 모델 기준 초과 확정 0, 장애 해제 후 4초 안에 채널 재고 수렴, 중복 적용 0이었습니다. 장애 없는 50 VU의 전파 지연 p95는 약 10초로 목표(2초 미만)에 미달했습니다.",
+        "limitations": "실제 OTA API가 아닌 가상 채널 계약이며 로컬 단일 PC 결과입니다. p95는 히스토그램 버킷 상한 기준입니다. 채널 선확정 모델, 도어락 출입권한, 가격 배치는 아직 구현 전입니다."
+      },
+      "outcome": "중앙 승인 모델에서 초과 확정을 막는 경로와 장애 후 수렴을 테스트와 실험으로 확인했습니다. 처리량 목표는 미달이어서, 목표를 낮추지 않고 기록한 뒤 다음 단계의 첫 작업으로 전달 구조를 개선하고 있습니다.",
+      "outcomeSummary": "중앙 승인 모델 초과 확정 0 · 장애 후 4초 수렴 확인. 50 VU 전파 지연은 목표 미달로 개선 중.",
+      "retrospective": [
+        "“오버부킹 0”을 조건 없이 쓰지 않도록 보장 범위를 먼저 정의한 것이 설계와 테스트의 기준이 됐습니다.",
+        "정합성이 검증된 결과를 먼저 고정하고, 성능 미달은 검증 조건을 바꾸지 않고 기록한 채 다음 단계로 넘겼습니다.",
+        "다음 과제는 전달 디스패처의 처리량, 채널 선확정 모델의 탐지·보류, 예약 상태와 도어락 출입권한의 연동입니다."
+      ],
+      "metrics": [
+        {
+          "value": 0,
+          "unit": "건 · 초과 확정",
+          "measuredAt": "2026-11-12",
+          "environment": "2026-11-12 로컬 단일 PC(Windows · WSL2 Docker, 단일 노드 MongoDB 7.0 replica set)에서 가상 채널 계약으로 실행한 저장소 실험 기록입니다. 이번 포트폴리오 작업에서 재실행한 결과는 아닙니다.",
+          "method": "k6 50 VU · 10분, 수신 실패 20% · 타임아웃 10% · 응답 유실 5% · 순서 역전 10% · 중복 전송 15% 주입, 종료 후 독립 검사기 판정",
+          "baseline": "목표: 중앙 승인 모델에서 초과 확정 0",
+          "sourceLabel": "StayGate 실험 리포트 02 (비공개 저장소)"
+        },
+        {
+          "value": 4,
+          "unit": "초 · 장애 해제 후 수렴",
+          "measuredAt": "2026-11-12",
+          "environment": "2026-11-12 로컬 단일 PC(Windows · WSL2 Docker, 단일 노드 MongoDB 7.0 replica set)에서 가상 채널 계약으로 실행한 저장소 실험 기록입니다. 이번 포트폴리오 작업에서 재실행한 결과는 아닙니다.",
+          "method": "같은 장애 주입 실행에서 “남은 HOLD 0건 + 검사기 위반 0”이 처음 성립한 시각(10초 간격 확인)",
+          "baseline": "목표: 2분 이내",
+          "sourceLabel": "StayGate 실험 리포트 02 (비공개 저장소)"
+        },
+        {
+          "value": 10,
+          "unit": "초 · 정상 50 VU 전파 지연 p95(근사)",
+          "measuredAt": "2026-11-12",
+          "environment": "2026-11-12 로컬 단일 PC(Windows · WSL2 Docker, 단일 노드 MongoDB 7.0 replica set)에서 가상 채널 계약으로 실행한 저장소 실험 기록입니다. 이번 포트폴리오 작업에서 재실행한 결과는 아닙니다.",
+          "method": "장애 없는 k6 50 VU · 2분, Micrometer 히스토그램 버킷 상한 기준",
+          "baseline": "목표: 2초 미만 — 미달, 개선 진행 중",
+          "sourceLabel": "StayGate 실험 리포트 02 (비공개 저장소)"
+        }
+      ],
+      "tags": [
+        "개발 중 · Phase 3",
+        "Backend · Kotlin",
+        "정합성 실험"
+      ]
+    },
+    "receipt": {
+      "digest": "58125de71de82a3e61f7e38b234c23d8362914527ac8fdb3f6c96a5905ff22f5",
+      "approvedPaths": [
+        "id",
+        "slug",
+        "publicTitle",
+        "summary",
+        "roleSummary",
+        "overview.purpose",
+        "overview.audience",
+        "overview.periodLabel",
+        "overview.teamSize",
+        "roles.frontend.status",
+        "roles.frontend.description",
+        "roles.backend.status",
+        "roles.backend.description",
+        "roles.database.status",
+        "roles.database.description",
+        "roles.integration.status",
+        "roles.integration.description",
+        "stack.0.name",
+        "stack.0.usage",
+        "stack.1.name",
+        "stack.1.usage",
+        "stack.2.name",
+        "stack.2.usage",
+        "stack.3.name",
+        "stack.3.usage",
+        "stack.4.name",
+        "stack.4.usage",
+        "problem.0",
+        "problem.1",
+        "problem.2",
+        "constraintsAndDecisions.0.constraint",
+        "constraintsAndDecisions.0.decision",
+        "constraintsAndDecisions.0.owner",
+        "constraintsAndDecisions.0.reason",
+        "constraintsAndDecisions.1.constraint",
+        "constraintsAndDecisions.1.decision",
+        "constraintsAndDecisions.1.owner",
+        "constraintsAndDecisions.1.reason",
+        "constraintsAndDecisions.2.constraint",
+        "constraintsAndDecisions.2.decision",
+        "constraintsAndDecisions.2.owner",
+        "constraintsAndDecisions.2.reason",
+        "implementation.0",
+        "implementation.1",
+        "implementation.2",
+        "implementation.3",
+        "implementation.4",
+        "implementation.5",
+        "verification.status",
+        "verification.method",
+        "verification.conditions",
+        "verification.observations",
+        "verification.limitations",
+        "outcome",
+        "outcomeSummary",
+        "retrospective.0",
+        "retrospective.1",
+        "retrospective.2",
+        "metrics.0.value",
+        "metrics.0.unit",
+        "metrics.0.measuredAt",
+        "metrics.0.environment",
+        "metrics.0.method",
+        "metrics.0.baseline",
+        "metrics.0.sourceLabel",
+        "metrics.1.value",
+        "metrics.1.unit",
+        "metrics.1.measuredAt",
+        "metrics.1.environment",
+        "metrics.1.method",
+        "metrics.1.baseline",
+        "metrics.1.sourceLabel",
+        "metrics.2.value",
+        "metrics.2.unit",
+        "metrics.2.measuredAt",
+        "metrics.2.environment",
+        "metrics.2.method",
+        "metrics.2.baseline",
+        "metrics.2.sourceLabel",
+        "tags.0",
+        "tags.1",
+        "tags.2"
+      ],
+      "evidencePaths": [
+        "id",
+        "slug",
+        "publicTitle",
+        "summary",
+        "roleSummary",
+        "overview.purpose",
+        "overview.audience",
+        "overview.periodLabel",
+        "overview.teamSize",
+        "roles.frontend.status",
+        "roles.frontend.description",
+        "roles.backend.status",
+        "roles.backend.description",
+        "roles.database.status",
+        "roles.database.description",
+        "roles.integration.status",
+        "roles.integration.description",
+        "stack.0.name",
+        "stack.0.usage",
+        "stack.1.name",
+        "stack.1.usage",
+        "stack.2.name",
+        "stack.2.usage",
+        "stack.3.name",
+        "stack.3.usage",
+        "stack.4.name",
+        "stack.4.usage",
+        "problem.0",
+        "problem.1",
+        "problem.2",
+        "constraintsAndDecisions.0.constraint",
+        "constraintsAndDecisions.0.decision",
+        "constraintsAndDecisions.0.owner",
+        "constraintsAndDecisions.0.reason",
+        "constraintsAndDecisions.1.constraint",
+        "constraintsAndDecisions.1.decision",
+        "constraintsAndDecisions.1.owner",
+        "constraintsAndDecisions.1.reason",
+        "constraintsAndDecisions.2.constraint",
+        "constraintsAndDecisions.2.decision",
+        "constraintsAndDecisions.2.owner",
+        "constraintsAndDecisions.2.reason",
+        "implementation.0",
+        "implementation.1",
+        "implementation.2",
+        "implementation.3",
+        "implementation.4",
+        "implementation.5",
+        "verification.status",
+        "verification.method",
+        "verification.conditions",
+        "verification.observations",
+        "verification.limitations",
+        "outcome",
+        "outcomeSummary",
+        "retrospective.0",
+        "retrospective.1",
+        "retrospective.2",
+        "metrics.0.value",
+        "metrics.0.unit",
+        "metrics.0.measuredAt",
+        "metrics.0.environment",
+        "metrics.0.method",
+        "metrics.0.baseline",
+        "metrics.0.sourceLabel",
+        "metrics.1.value",
+        "metrics.1.unit",
+        "metrics.1.measuredAt",
+        "metrics.1.environment",
+        "metrics.1.method",
+        "metrics.1.baseline",
+        "metrics.1.sourceLabel",
+        "metrics.2.value",
+        "metrics.2.unit",
+        "metrics.2.measuredAt",
+        "metrics.2.environment",
+        "metrics.2.method",
+        "metrics.2.baseline",
+        "metrics.2.sourceLabel",
+        "tags.0",
+        "tags.1",
+        "tags.2"
+      ],
+      "version": "user-requested-2026-11-18-staygate-v1"
+    }
+  },
   {
     "value": {
       "id": "murmur",

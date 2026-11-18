@@ -10,26 +10,26 @@ test('motion replays on each re-entry but never while in view, remains visible a
  });
  await page.goto('/');
  const countFor=(id:string)=>page.evaluate(id=>(window as unknown as {motionEvents:{target:string}[]}).motionEvents.filter(e=>e.target===id).length,id);
- // The intro cover fills the first screen; the hero entrance plays once the hero itself comes into view.
+ // The hero is the first screen; its entrance plays on load.
  await page.locator('#hero').evaluate(n=>n.scrollIntoView({block:'start'}));
  await expect.poll(()=>countFor('hero')).toBeGreaterThan(0);
  // Settle Hero first; the enhancement deliberately caps simultaneous motion at four.
  await page.waitForTimeout(400);
- await page.locator('#skills .section-heading').evaluate(n=>n.scrollIntoView({block:'start'}));
- await expect.poll(()=>countFor('skills')).toBeGreaterThan(0);
+ await page.locator('#about .section-heading').evaluate(n=>n.scrollIntoView({block:'start'}));
+ await expect.poll(()=>countFor('about')).toBeGreaterThan(0);
  await page.waitForTimeout(400);
- const count=await countFor('skills');
+ const count=await countFor('about');
  // Scrolling while the heading stays on screen never replays it.
  await page.evaluate(()=>scrollBy(0,-40)); await page.waitForTimeout(400);
- expect(await countFor('skills')).toBe(count);
+ expect(await countFor('about')).toBe(count);
  // Leaving it entirely and coming back replays it exactly once more.
  await page.locator('#hero').evaluate(n=>n.scrollIntoView({block:'start'})); await page.waitForTimeout(300);
- await page.locator('#skills .section-heading').evaluate(n=>n.scrollIntoView({block:'start'}));
- await expect.poll(()=>countFor('skills')).toBe(count*2);
+ await page.locator('#about .section-heading').evaluate(n=>n.scrollIntoView({block:'start'}));
+ await expect.poll(()=>countFor('about')).toBe(count*2);
  await page.waitForTimeout(400);
- expect(await countFor('skills')).toBe(count*2);
- await page.locator('#about').evaluate(n=>n.scrollIntoView({block:'start'}));
- await expect(page.locator('.desktop-nav a[href="/#about"]')).toHaveAttribute('aria-current','location');
+ expect(await countFor('about')).toBe(count*2);
+ await page.locator('#experience').evaluate(n=>n.scrollIntoView({block:'start'}));
+ await expect(page.locator('.desktop-nav a[href="/#experience"]')).toHaveAttribute('aria-current','location');
  const events=await page.evaluate(()=>(window as unknown as {motionEvents:{opacity:string;duration:string;easing:string}[]}).motionEvents);
  events.forEach(e=>{expect(e.opacity).toBe('1');expect(['0.2s','0.24s','0.32s']).toContain(e.duration);expect(e.easing).toBe('cubic-bezier(0.22, 1, 0.36, 1)');});
  mkdirSync(evidence,{recursive:true});writeFileSync(`${evidence}/motion-${info.project.name}.json`,JSON.stringify(events,null,2));
@@ -50,7 +50,7 @@ test('reduce, missing or throwing observer and no JavaScript preserve content', 
  if(mode==='missing')await context.addInitScript(()=>{Object.defineProperty(window,'IntersectionObserver',{value:undefined});});
  if(mode==='throws')await context.addInitScript(()=>{Object.defineProperty(window,'IntersectionObserver',{value:class{constructor(){throw Error('observer unavailable');}}});});
  const page=await context.newPage();await page.goto('/');
- for(const id of ['hero','about','experience','projects','open-source','skills','contact']){const n=page.locator(`#${id}`);await n.scrollIntoViewIfNeeded();await expect(n).toBeVisible();expect(await n.evaluate(n=>getComputedStyle(n).opacity)).toBe('1');}
+ for(const id of ['hero','projects','open-source','experience','about','contact']){const n=page.locator(`#${id}`);await n.scrollIntoViewIfNeeded();await expect(n).toBeVisible();expect(await n.evaluate(n=>getComputedStyle(n).opacity)).toBe('1');}
  expect(await page.locator('main').evaluate(n=>n.getAnimations({subtree:true}).filter(a=>a.playState==='running').length)).toBe(0);
  if(mode==='no-js'){await page.locator('summary').evaluate(n=>(n.closest('details') as HTMLDetailsElement).open=true);}
  await context.close();
@@ -61,9 +61,9 @@ test('responsive semantics, keyboard, contrast and readable empty layout',async(
  for(const width of [320,390,767,768,769,1023,1024,1025,1279,1280,1281,1440]){
  await page.setViewportSize({width,height:900});await page.goto('/');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
- await expect(page.locator('main')).toHaveCount(1);await expect(page.locator('h1')).toHaveCount(1);await expect(page.locator('main h2')).toHaveCount(6);
+ await expect(page.locator('main')).toHaveCount(1);await expect(page.locator('h1')).toHaveCount(1);await expect(page.locator('main h2')).toHaveCount(5);
  await page.keyboard.press('Tab');await expect(page.locator('.skip-link')).toBeFocused();await page.keyboard.press('Enter');await expect(page.locator('main')).toBeFocused();
- const action=page.getByRole('link',{name:'프로젝트 섹션으로'});await action.focus();
+ const action=page.getByRole('link',{name:'프로젝트 보기'});await action.focus();
  const contrast=await action.evaluate(n=>{const c=getComputedStyle(n);return {fg:c.color,bg:c.backgroundColor,ring:c.outlineColor,height:n.getBoundingClientRect().height,outside:getComputedStyle(n.closest('section')!).backgroundColor};});expect(contrast.height).toBeGreaterThanOrEqual(44);
  function lum(s:string){const v=s.match(/[\d.]+/g)!.slice(0,3).map(Number).map(x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4;});return v[0]*.2126+v[1]*.7152+v[2]*.0722;}
  function ratio(a:string,b:string){const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
@@ -73,7 +73,7 @@ test('responsive semantics, keyboard, contrast and readable empty layout',async(
  if([390,768,1440].includes(width)){await page.goto('/');await page.screenshot({path:`${evidence}/home-${info.project.name}-${width}.png`,fullPage:true});}
  }
  // Text-only 200% enlargement, distinct from an actual browser zoom audit.
- await page.setViewportSize({width:320,height:800});await page.goto('/');await page.addStyleTag({content:'html{font-size:200%}'});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);await expect(page.getByRole('link',{name:'프로젝트 섹션으로'})).toBeVisible();
+ await page.setViewportSize({width:320,height:800});await page.goto('/');await page.addStyleTag({content:'html{font-size:200%}'});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);await expect(page.getByRole('link',{name:'프로젝트 보기'})).toBeVisible();
  mkdirSync(evidence,{recursive:true});writeFileSync(`${evidence}/responsive-${info.project.name}.json`,JSON.stringify(rows,null,2));
 });
 

@@ -309,3 +309,29 @@ ECC(`affaan-m/ECC`) 기여를 정적 콘텐츠로 추가했다. PR 4건(#3926·#
 - E2E가 덮어쓴 `2026-11-01-murmur` 증거 6개는 원복했다. phase5/6/7 증거는 scratchpad로 우회해 기존 파일(미추적 `docs/phase5-evidence/detail-http-*.json` 포함)을 건드리지 않았다.
 
 미검증: 원격 CI·Vercel 배포, Safari·Firefox·실기기, 외부 GitHub 링크를 실제 새 탭으로 여는 동작(href·target만 검사).
+
+## 2026-11-18 — 스타트업 백엔드 디자인 레퍼런스 조사
+
+사용자 지정 ego-browser로 현재 로컬 화면·코드·Git 상태와 공개 사이트 8곳을 조사했다. Paco / Resend / Inngest / Upstash / Mitchell Hashimoto를 추천 후보로 선정하고, Lee Rob / Brandur / Convex는 보조 후보 또는 낮은 우선순위로 분리했다. 관찰과 판단은 REFERENCE_ANALYSIS §10, 미구현 디자인 제안은 DESIGN_SPEC §11, 남은 구현 항목은 TASKS에 기록했다.
+
+실제 확인: 데스크톱 1440×900, 주요 후보 4곳과 로컬 모바일 390×844 스크린샷·DOM·계산 스타일 수집. Paco 링크 hover/Tab focus, Resend Java SDK 탭의 선택·코드 교체를 확인했다. 스크린샷을 직접 열어 초기 모션 프레임을 발견한 뒤 주요 데스크톱 캡처는 안정 상태로 다시 저장했다. 증거: `docs/reference-evidence/2026-11-18-backend-clean/`의 PNG·JSON. 브라우저 작업 후 임시 TaskSpace를 종료했다.
+
+제한: 이번 세션에는 REA/Playwright MCP가 등록되어 있지 않아 ego-browser로 관찰했고, 번들 분석·전체 상호작용·전체 애니메이션 시간선·다중 브라우저·실기기는 검증하지 않았다. 앱 소스·콘텐츠·패키지·기존 미추적 phase5 증거는 변경하지 않았다. 앱 구현이 없는 조사 작업이므로 빌드·테스트는 실행하지 않았다.
+
+## 2026-11-18 — Backend Clean 재구성 + StayGate 추가
+
+[계획](REDESIGN_IMPLEMENTATION_PLAN.md)의 R1–R9를 구현했다(DESIGN_SPEC §12).
+
+- R1 테스트 위생: 하드코딩 `127.0.0.1:3000` 2곳 → baseURL, Murmur 증거 경로 `MURMUR_EVIDENCE_DIR`.
+- R2 콘텐츠: StayGate 레코드 추가(비공개 `yuhoyuho/vacatio` main `c6b8521`의 PLAN·ADR·실험 리포트 02·테스트로 확인, [입력 기록](content-intake/2026-11-18/STAYGATE.md)), 카드 selector에 문제·설계 판단·검증 근거 파생, 내부 앵커 허용 목록에서 `skills` 제거. Hero CTA 라벨 변경(“프로젝트 보기”/“연락하기”, receipt 재생성).
+- R3 실행 흐름: `flows.ts` + `ProjectFlow`. Murmur는 비공개 저장소 dev `3f14637`과 코드 대조([기록](content-intake/2026-11-18/MURMUR_FLOW.md)), 공개 문구 인용을 단위 테스트로 대조(문구 변경 시 실패하는 것 1회 확인).
+- R4–R8 화면: IntroCover·MurmurVisual 삭제, 라이트·다크 토큰과 ThemeToggle, Hero 통합, 섹션 6개·메뉴 4개, About+Stack, 모션 축소, HomeEnhancement 277→약 160줄, globals.css 655→약 330줄, 상세 페이지 토큰화.
+- 계획과 다른 점: R4–R8은 CSS·컴포넌트가 맞물려 한 번에 구현하고 단계별 완료 조건을 마지막에 함께 확인했다.
+
+검증:
+- typecheck·lint PASS, unit 21/21, `validate:content` PASS, `npm run build` 1회차 Next 보안 권고로 exit 1 → 재실행 exit 0(기존과 같은 동작, 업그레이드하지 않음). 정적 경로 `/`, `/projects/staygate/`, `/projects/murmur/`.
+- E2E(Chrome, workers 2, 정적 export·세션 임시 Node 서버 3200, 증거는 scratchpad로): **62 PASS / 4 SKIP / 0 FAIL**. 신규 `hero.spec`(첫 화면 위치·정렬·근거 링크·페이지 끝 메뉴 상태·reduce/no-JS), `theme.spec`(OS·전환·유지·첫 페인트·저장소 차단·no-JS), 대비·터치 대상 테스트를 라이트·다크 각각 실행.
+- 화면 검증: [보고서](visual-validation/2026-11-18-backend-clean/REPORT.md). 발견 4건(V1–V4)을 수정 후 재확인, 콘솔 0건.
+- 추적 중인 기존 증거(`docs/phase*-evidence`, `docs/visual-validation/2026-11-01-murmur` 등)와 미추적 `docs/phase5-evidence/detail-http-*.json`은 변경하지 않았다.
+
+미검증: Safari·Firefox·실기기, 원격 CI·Vercel 배포, StayGate·Murmur 저장소 테스트 재실행(코드·문서 읽기만 함).

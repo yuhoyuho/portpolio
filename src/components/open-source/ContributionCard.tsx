@@ -12,9 +12,9 @@ export function ContributionCard({ contribution: c }: { contribution: PublicCont
     const merged = mergedChanges(c);
     const kinds = kindOrder.map(kind => ({ kind, count: merged.filter(change => change.kind === kind).length })).filter(k => k.count);
     const titleId = `oss-${c.id}-title`;
-    return <article className="oss-card paper-card" aria-labelledby={titleId} data-motion="rise">
+    return <article className="oss-card paper-card" aria-labelledby={titleId}>
         <div className="oss-summary">
-            <p className="meta oss-path">~/{c.repository.fullName}</p>
+            <p className="meta oss-path">{c.repository.fullName}</p>
             <h3 id={titleId}><a className="oss-repo" href={c.repository.href} target="_blank" rel="noopener noreferrer">{c.repository.label}<span className="sr-only"> GitHub 저장소 (새 탭)</span><span className="action-external" aria-hidden="true">↗</span></a></h3>
             <dl className="oss-facts">
                 <div><dt className="eyebrow eyebrow-muted">Role</dt><dd>{c.role}</dd></div>

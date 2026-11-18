@@ -3,7 +3,8 @@ import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
 import type { Content, PublicRecord } from './types.ts';
-export const sections = ['hero', 'projects', 'open-source', 'about', 'experience', 'skills', 'contact'] as const;
+// Internal anchors a public link may target. Skills lives inside About, so #skills is not a target.
+export const sections = ['hero', 'projects', 'open-source', 'experience', 'about', 'contact'] as const;
 export const contributionKinds = ['guide', 'code'] as const;
 export function digest(value: unknown) { return createHash('sha256').update(JSON.stringify(value)).digest('hex'); }
 export function validateContent(content: Content, release = true): string[] {

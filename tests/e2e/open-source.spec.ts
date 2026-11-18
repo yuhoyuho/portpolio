@@ -12,7 +12,6 @@ test('open source section: position, card content, PR order and link targets com
  await page.goto('/');
  const section = page.locator('#open-source');
  await expect(section.getByRole('heading', { level: 2 })).toHaveText('Open Source');
- await expect(section.locator('.section-path')).toHaveText('~/open-source');
  const card = section.locator('article.oss-card');
  await expect(card).toHaveCount(1);
  await expect(card).not.toHaveAttribute('tabindex');
@@ -42,21 +41,21 @@ test('open source section: position, card content, PR order and link targets com
  await expect(all).toHaveAccessibleName('병합된 PR 전체 보기 (새 탭)');
  await expect(all).toHaveAttribute('href', ecc.allChangesLink.href);
  // Main page order is unchanged around the new section.
- expect(await page.locator('main > section').evaluateAll(ns => ns.map(n => n.id))).toEqual(['hero', 'projects', 'open-source', 'about', 'experience', 'skills', 'contact']);
+ expect(await page.locator('main > section').evaluateAll(ns => ns.map(n => n.id))).toEqual(['hero', 'projects', 'open-source', 'experience', 'about', 'contact']);
  expect(errors).toEqual([]);
 });
 
-test('hero badge and menu anchors move to the open source section with keyboard and pointer', async ({ page }) => {
+test('hero evidence link and menu anchors move to the open source section with keyboard and pointer', async ({ page }) => {
  const errors = errorsOf(page);
  await page.goto('/');
- const badge = page.locator('#hero a.hero-badge');
+ const badge = page.locator('#hero a.hero-proof[href="/#open-source"]');
  await expect(badge).toHaveAttribute('href', '/#open-source');
- await expect(badge).toHaveAccessibleName('ECC Contributor · 4 PRs merged — Open Source 섹션으로 이동');
+ await expect(badge).toHaveAccessibleName('ECC Open Source Contributor · 4 PRs merged — Open Source 섹션으로 이동');
  const box = (await badge.boundingBox())!;
  expect(box.height).toBeGreaterThanOrEqual(44);
- // Primary CTA keeps visual priority over the badge.
- const cta = (await page.getByRole('link', { name: '프로젝트 섹션으로' }).boundingBox())!;
- expect(cta.height).toBeGreaterThan(box.height);
+ // The primary CTA stays the strongest control; the evidence row is a full-width list link.
+ const cta = page.getByRole('link', { name: '프로젝트 보기' });
+ expect(await cta.evaluate(n => getComputedStyle(n).backgroundColor)).not.toBe(await badge.evaluate(n => getComputedStyle(n).backgroundColor));
  await badge.focus();
  expect(await badge.evaluate(n => getComputedStyle(n).outlineStyle)).not.toBe('none');
  await page.keyboard.press('Enter');
@@ -75,7 +74,7 @@ test('hero badge and menu anchors move to the open source section with keyboard 
  expect(errors).toEqual([]);
 });
 
-test('layout across widths: no horizontal overflow, header fits seven anchors, card stacks on mobile', async ({ page }, info) => {
+test('layout across widths: no horizontal overflow, header fits four anchors and the theme switch, card stacks on mobile', async ({ page }, info) => {
  test.skip(info.project.name !== 'desktop', '폭 순회는 desktop 프로젝트에서 한 번 실행');
  await page.emulateMedia({ reducedMotion: 'reduce' });
  const rows = [];
@@ -86,7 +85,7 @@ test('layout across widths: no horizontal overflow, header fits seven anchors, c
    const list = document.querySelector('.desktop-nav .nav-list');
    const header = document.querySelector('.header-inner')!.getBoundingClientRect();
    const navBox = list?.getBoundingClientRect();
-   const badges = Array.from(document.querySelectorAll('.hero-badges > *')).map(n => n.getBoundingClientRect());
+   const badges = Array.from(document.querySelectorAll('.hero-proof-list > li')).map(n => n.getBoundingClientRect());
    return {
     width: innerWidth, scroll: document.documentElement.scrollWidth,
     columns: getComputedStyle(card).gridTemplateColumns.split(' ').length,

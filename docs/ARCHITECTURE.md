@@ -41,6 +41,8 @@ src/components/layout/             # Header, Footer, Container
 src/components/sections/           # Hero, About, Experience, Projects, Skills, Contact
 src/components/projects/          # ProjectCard, ProjectDetail, RoleList, EvidenceSummary
 src/components/ui/                # SectionHeading, ActionLink, Badge, EmptyState
+src/components/projects/          # ProjectCard, ProjectDetail, ProjectFlow + flows.ts (2026-11-18)
+src/components/layout/            # Header, Footer, Container, ThemeToggle (2026-11-18)
 src/components/enhancements/      # RevealEnhancement.client.tsx (필요 시)
 src/content/                      # profile.ts, experience.ts, projects.ts, skills.ts
 src/lib/content/                  # types.ts, validate.ts, public-selectors.ts

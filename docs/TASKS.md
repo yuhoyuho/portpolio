@@ -216,3 +216,21 @@ UI 구현 및 테스트 검증 증거는 [Phase 5 보고서](phase5-evidence/REP
 - [ ] `tests/e2e/intro.spec.ts:35`, `phase5.spec.ts:59`의 `http://127.0.0.1:3000` 하드코딩을 baseURL 기준으로 바꿀지 검토(로컬 3000 점유 시 오탐).
 - [ ] 커밋·push 후 GitHub Actions 정적 E2E와 Vercel 배포 화면에서 Open Source 섹션·배지 확인.
 - [ ] Safari·Firefox에서 sticky 요약(`overflow:clip`)과 inline 제목 링크 밑줄, 실기기 터치 확인.
+
+## 2026-11-18 스타트업 백엔드 디자인 후속 (레퍼런스 조사 완료, 구현 미착수)
+
+- [ ] 리디자인 요청 시 REFERENCE_ANALYSIS §10 / DESIGN_SPEC §11을 기준으로 채택할 방향과 기본 테마를 구체화.
+- [ ] 인트로·Hero 통합, 내비게이션 압축, 프로젝트/기여 요약의 정보 위계 개선을 작은 작업 단위로 구현.
+- [ ] Murmur 기술 도식을 실제 구현 근거와 대조하고, 기존 공개 상태·콘텐츠 계약·모션 요구의 변경 범위를 점검.
+- [ ] 구현 후 실제 데스크톱/모바일·키보드·앵커 이동·reduced motion·콘솔을 검증. 이번 레퍼런스 조사 결과를 구현 검증으로 대체하지 않음.
+
+## 2026-11-18 Backend Clean 재구성 후속
+
+- [ ] (사용자 검토) StayGate 공개 문구 전문([입력 기록](content-intake/2026-11-18/STAYGATE.md))과 측정값 3개·미달 표기를 화면에서 확인. 회사명 비공개·외부 링크 없음 기본안 유지 여부.
+- [ ] (사용자 검토) Murmur 실행 흐름에 상태 이름(`QUEUED`·`GENERATING`·`FAILED`)을 공개하는 것에 동의하는지. 원하지 않으면 한국어 설명으로 교체.
+- [ ] 커밋·push 후 GitHub Actions 정적 E2E(Linux, python 서버)와 Vercel 배포 화면 확인.
+- [ ] Safari·Firefox에서 테마 script·`color-scheme`·sticky 헤더 확인, iOS 실기기 터치.
+- [ ] 모바일 홈 길이(390px 기준 약 10,000px): 프로젝트 카드 2개가 길다. 카드 4행을 줄일지 화면 검토 후 결정.
+- [ ] StayGate Phase 3 병합 또는 Murmur 저장소 변경 시 콘텐츠·흐름 도식 재대조(각 intake의 커밋 해시 기준).
+- [ ] Notion `vacatio` 진행표는 Phase 0까지만 갱신되어 있다(저장소는 Phase 2까지 병합). 포트폴리오 범위 밖이라 수정하지 않았다.
+- 해결됨: 2026-11-18 Open Source 후속의 “하드코딩 3000 → baseURL” 항목, 스타트업 백엔드 디자인 후속 4개 항목.

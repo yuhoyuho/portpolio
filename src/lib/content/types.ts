@@ -84,10 +84,14 @@ export type PublicProject = {
     media?: Media[];
     tags?: string[];
 };
-export type PublicProjectCard = Pick<PublicProject, 'id' | 'slug' | 'publicTitle' | 'summary' | 'roleSummary' | 'stack' | 'outcomeSummary' | 'tags'> & {
+export type PublicProjectCard = Pick<PublicProject, 'id' | 'slug' | 'publicTitle' | 'summary' | 'roleSummary' | 'stack' | 'outcomeSummary' | 'tags' | 'links'> & {
     detailRef: string;
     thumbnail?: Media;
-    period?: string;
+    period: string;
+    /** Problem → role → decision → evidence rows, all derived from the same approved project record. */
+    problems: string[];
+    decisions: string[];
+    evidence: { observations?: string; conditions?: string; statement?: string };
 };
 export type PublicProfile = {
     hero: {

@@ -57,7 +57,7 @@ test('review and withheld editorial states never become public routes', () => {
         assert.ok(validateContent(c, false).length);
         assert.throws(() => selectStaticProjectParams(c));
     }
-    assert.deepEqual(selectStaticProjectParams(content), [{ slug: 'murmur' }]);
+    assert.deepEqual(selectStaticProjectParams(content), [{ slug: 'staygate' }, { slug: 'murmur' }]);
 });
 
 test('invalid public slugs cannot generate params', () => {
@@ -70,14 +70,60 @@ test('invalid public slugs cannot generate params', () => {
 });
 
 
-test('published portfolio validates and generates only the Murmur route', () => {
+test('published portfolio validates and generates only the StayGate and Murmur routes', () => {
     assert.deepEqual(validateContent(content, false), []);
     assert.equal(content.experiences.length, 1);
     assert.equal(content.skills.length, 7);
-    assert.deepEqual(selectStaticProjectParams(content), [{ slug: 'murmur' }]);
+    assert.deepEqual(selectStaticProjectParams(content), [{ slug: 'staygate' }, { slug: 'murmur' }]);
     assert.deepEqual(validateContent(content), []);
-    assert.equal(content.projects.length, 1);
+    assert.equal(content.projects.length, 2);
     assert.doesNotMatch(JSON.stringify(content), /47초|3\.2초|93%|10만|TEST_FIXTURE_ONLY/);
+});
+
+test('StayGate keeps its guarantee scope, measured conditions and shortfall public, and names no company or real channel', () => {
+    const staygate = content.projects.find(p => p.value.id === 'staygate')!.value;
+    // Private repository and a recruiting-specific Notion page: no outbound links (docs/content-intake/2026-11-18/STAYGATE.md).
+    assert.equal(staygate.links, undefined);
+    assert.equal(staygate.verification.status, 'performed');
+    if (staygate.verification.status === 'performed') assert.match(staygate.verification.conditions, /재실행한 결과는 아닙니다/);
+    assert.match(staygate.verification.observations, /중앙 승인 모델 기준 초과 확정 0/);
+    assert.match(staygate.verification.observations, /미달/);
+    assert.match(staygate.verification.limitations, /가상 채널/);
+    assert.deepEqual(staygate.metrics?.map(m => [m.value, m.measuredAt]), [[0, '2026-11-12'], [4, '2026-11-12'], [10, '2026-11-12']]);
+    assert.match(staygate.metrics![2].baseline, /미달/);
+    // Features still on the plan are never presented as built.
+    assert.doesNotMatch(staygate.stack.map(s => s.name).join(), /Batch/);
+    assert.doesNotMatch(JSON.stringify(staygate), /바카티오|vacatio|네이버|야놀자|여기어때|에어비앤비|Booking\.com|Agoda|Expedia|Trip\.com/i);
+});
+
+test('every flow step quoting a project cites text that exists verbatim in that approved record', async () => {
+    const { projectFlows } = await import('../src/components/projects/flows.ts');
+    const at = (value: unknown, path: string) => path.split('.').reduce<unknown>((v, key) => (v as Record<string, unknown> | undefined)?.[key], value);
+    for (const [slug, flow] of Object.entries(projectFlows)) {
+        const record = content.projects.find(p => p.value.slug === slug);
+        assert.ok(record, `${slug} flow has no published project`);
+        const quoted = flow.steps.flatMap(step => [step, ...(step.branches ?? [])]);
+        // Each node is backed by the public record, by code, or both; never by neither.
+        quoted.forEach(node => assert.ok(node.content || node.code, `${slug}: ${node.detail} has no source`));
+        for (const { content: quote } of quoted.filter(node => node.content)) {
+            const text = at(record.value, quote!.path);
+            assert.equal(typeof text, 'string', `${slug}: ${quote!.path} is not a text field`);
+            assert.ok((text as string).includes(quote!.text), `${slug}: "${quote!.text}" not in ${quote!.path}`);
+        }
+    }
+});
+
+test('project cards derive the problem, decision and evidence rows from the approved record', async () => {
+    const { selectPublicContent, selectPublicProjectCards } = await import('../src/lib/content/public-selectors.ts');
+    const projects = selectPublicContent(content).projects;
+    selectPublicProjectCards(content).forEach((card, i) => {
+        const p = projects[i];
+        assert.equal(card.period, p.overview.periodLabel);
+        assert.deepEqual(card.problems, p.constraintsAndDecisions.map(d => d.constraint));
+        assert.deepEqual(card.decisions, p.constraintsAndDecisions.map(d => d.decision));
+        assert.deepEqual(card.evidence, p.verification.status === 'performed' ? { observations: p.verification.observations, conditions: p.verification.conditions } : { statement: p.verification.statement });
+        assert.deepEqual(card.links, p.links?.length ? p.links : undefined);
+    });
 });
 
 
@@ -138,5 +184,8 @@ test('hero badge anchor to the open-source section is an allowed internal link',
     value.allChangesLink.href = '/#open-source';
     assert.doesNotMatch(validateContent({ ...content, contributions: [approved(value)] }, false).join(), /unsafe/);
     value.allChangesLink.href = '/#not-a-section';
+    assert.match(validateContent({ ...content, contributions: [approved(value)] }, false).join(), /unsafe\/unknown URL/);
+    // Skills was folded into About, so the old anchor is no longer a valid target.
+    value.allChangesLink.href = '/#skills';
     assert.match(validateContent({ ...content, contributions: [approved(value)] }, false).join(), /unsafe\/unknown URL/);
 });

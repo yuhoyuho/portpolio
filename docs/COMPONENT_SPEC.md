@@ -21,7 +21,7 @@ RootLayout (Server)
 | 컴포넌트 | 입력/책임 | 의미·상태·경계 |
 | --- | --- | --- |
 | Container | children, 폭 variant(default/readable) | 콘텐츠 폭/여백만, 데이터 조회 없음 |
-| SectionHeading | id, index, title, optional description | section aria-labelledby 연결, index aria-hidden, 가짜 통계 없음 |
+| SectionHeading | id, title, optional description | section aria-labelledby 연결, 왼쪽 정렬 제목만(2026-11-18 경로 라벨 제거), 가짜 통계 없음 |
 | ActionLink | 실제 href, label, primary/secondary/text | 탐색은 a/Next Link, 동작은 button. 과한 polymorphic API 없이 구분. 접근성 이름에 목적 포함 |
 | Badge | text | span, 기술·역할 텍스트, 버튼처럼 꾸미지 않음 |
 | Header | 승인 표기명, 정적 navItems | nav label, native details/summary. ≥768px inline, mobile44px summary. 시각적 이중 nav 중 하나만 접근성 트리에 노출 |
@@ -83,6 +83,8 @@ skip-link는 `main`으로 이동하며 main은 필요 시 tabindex=-1. 네이티
 사용자 제공 소개를 위한 optional `PublicProfile.contact.intro`를 추가했다. Contact는 승인된 소개가 있으면 lead 문단 뒤에 기존 연락 링크 목록을 표시한다. 소개가 없으면 기존 링크 목록만 표시한다. channels의 필수성·승인/근거·digest 검사는 유지하며 연락 수단을 새 필드로 대체하지 않는다.
 
 ## 2026-11-01 Murmur 구현 갱신
+
+> 2026-11-18 갱신: 아래 문단의 `.project-grid-single`·`.project-featured`·MurmurVisual은 삭제되었다. 현재 Projects는 카드 1열(문제·역할·설계 판단·검증 근거 + ProjectFlow)이며 상세는 DESIGN_SPEC §12를 따른다.
 
 Projects는 1개일 때 `.project-grid-single`과 `.project-featured`를 사용한다. MurmurVisual은 앱 스크린샷이 아닌 구성 일러스트이며 홈/상세에서 재사용한다. ProjectDetail은 기존8개 블록 계약을 유지하고 Murmur 개요에 시스템 도식과 개발 상태를 추가한다. Header의 native details와 HomeEnhancement는 모든 경로에서 작동하고 pathname 변경 시 listener/observer를 재연결한다. 공개 DTO의 구조를 확장하지 않았다.
 

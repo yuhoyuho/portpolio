@@ -1,0 +1,111 @@
+{
+  "console": [],
+  "widths": [
+    {
+      "width": 320,
+      "scroll": 320,
+      "headerOneRow": true,
+      "projectBodyCols": 1,
+      "heroCols": 1,
+      "firstCardTop": 1013,
+      "hiddenOverflow": 0
+    },
+    {
+      "width": 767,
+      "scroll": 767,
+      "headerOneRow": true,
+      "projectBodyCols": 1,
+      "heroCols": 1,
+      "firstCardTop": 925,
+      "hiddenOverflow": 0
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "headerOneRow": true,
+      "projectBodyCols": 1,
+      "heroCols": 1,
+      "firstCardTop": 964,
+      "hiddenOverflow": 0
+    },
+    {
+      "width": 1023,
+      "scroll": 1023,
+      "headerOneRow": true,
+      "projectBodyCols": 1,
+      "heroCols": 1,
+      "firstCardTop": 981,
+      "hiddenOverflow": 0
+    },
+    {
+      "width": 1024,
+      "scroll": 1024,
+      "headerOneRow": true,
+      "projectBodyCols": 2,
+      "heroCols": 2,
+      "firstCardTop": 697,
+      "hiddenOverflow": 0
+    },
+    {
+      "width": 1920,
+      "scroll": 1920,
+      "headerOneRow": true,
+      "projectBodyCols": 2,
+      "heroCols": 2,
+      "firstCardTop": 674,
+      "hiddenOverflow": 0
+    }
+  ],
+  "interactions": {
+    "proofHoverBg": "rgb(242, 243, 239)",
+    "firstTab": "skip-link",
+    "tabOrder": [
+      "이유호",
+      "Projects",
+      "Open Source",
+      "Experience",
+      "Contact",
+      "다크 모드",
+      "프로젝트 보기"
+    ],
+    "cardHoverBorder": "rgba(22, 25, 23, 0.24)",
+    "cardFocusBorder": "rgba(22, 25, 23, 0.24)",
+    "anchor-projects": {
+      "top": 72,
+      "current": "/#projects"
+    },
+    "anchor-open-source": {
+      "top": 72,
+      "current": "/#open-source"
+    },
+    "anchor-experience": {
+      "top": 72,
+      "current": "/#experience"
+    },
+    "anchor-contact": {
+      "top": 383,
+      "current": "/#contact"
+    },
+    "themeAfterClick": [
+      "dark",
+      "rgb(15, 17, 16)"
+    ],
+    "mobileMenuLinks": [
+      "Projects",
+      "Open Source",
+      "Experience",
+      "Contact"
+    ],
+    "mobileAfterTap": {
+      "open": false,
+      "focused": "experience",
+      "top": 72
+    },
+    "noJs": {
+      "toggleVisible": false,
+      "sections": 6,
+      "bg": "rgb(15, 17, 16)"
+    }
+  },
+  "version": "157.0.8103.40"
+}
