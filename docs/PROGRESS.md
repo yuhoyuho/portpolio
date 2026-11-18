@@ -335,3 +335,11 @@ ECC(`affaan-m/ECC`) 기여를 정적 콘텐츠로 추가했다. PR 4건(#3926·#
 - 추적 중인 기존 증거(`docs/phase*-evidence`, `docs/visual-validation/2026-11-01-murmur` 등)와 미추적 `docs/phase5-evidence/detail-http-*.json`은 변경하지 않았다.
 
 미검증: Safari·Firefox·실기기, 원격 CI·Vercel 배포, StayGate·Murmur 저장소 테스트 재실행(코드·문서 읽기만 함).
+
+### 2026-11-18 — 커밋·push와 원격 CI
+
+- `67bc4fd`(레퍼런스 조사 기록), `6155a8a`(재구성 구현)를 main에 push. 첫 GitHub Actions 실행 [44249648589](https://github.com/yuhoyuho/portpolio/actions/runs/44249648589)은 Quality checks 실패(58 PASS / 4 FAIL, phase7 대비·터치 대상), 배포는 건너뜀.
+  - 원인 1: Linux CI 대체 폰트에서 Open Source 저장소 제목 링크가 42px(로컬 Windows 44px). 인라인 padding .5em → .7em.
+  - 원인 2: 상태 표본 루프가 테마 버튼까지 눌러 light 실행이 다크 색으로 측정됨. 루프에서 버튼 제외(theme.spec이 크기·동작 검사).
+- 수정 `3b93a3c` push 후 실행 [44250471635](https://github.com/yuhoyuho/portpolio/actions/runs/44250471635): **Quality checks 성공(정적 export E2E 포함), Deploy production 성공.**
+- 미검증: 배포된 production 화면의 직접 확인(브라우저로 열어 보지 않음).
