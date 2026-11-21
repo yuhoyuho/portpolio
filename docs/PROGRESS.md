@@ -359,5 +359,9 @@ ECC(`affaan-m/ECC`) 기여를 정적 콘텐츠로 추가했다. PR 4건(#3926·#
 - 화면: 1440 라이트·390 다크에서 카드 닫힘/열림과 토글 버튼을 캡처해 직접 확인.
 - 첫 E2E 실행이 기본 경로로 `docs/phase*-evidence`, `docs/visual-validation`을 덮어써 HEAD로 되돌리고 새로 생긴 JSON 4개를 삭제했다(이번 실행 산출물만).
 
-미검증: Safari·Firefox의 find-in-page 자동 펼침, 실기기, 원격 CI·배포(아래 기록 예정).
+미검증: Safari·Firefox의 find-in-page 자동 펼침, 실기기, 배포된 production 화면의 직접 확인.
+
+### 2026-11-21 — 커밋·push와 원격 CI
+
+- `0584012` main push 후 GitHub Actions [44896730310](https://github.com/yuhoyuho/portpolio/actions/runs/44896730310): **Quality checks 성공(정적 export E2E 포함), Deploy production 성공.**
 
