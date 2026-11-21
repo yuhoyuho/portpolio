@@ -343,3 +343,21 @@ ECC(`affaan-m/ECC`) 기여를 정적 콘텐츠로 추가했다. PR 4건(#3926·#
   - 원인 2: 상태 표본 루프가 테마 버튼까지 눌러 light 실행이 다크 색으로 측정됨. 루프에서 버튼 제외(theme.spec이 크기·동작 검사).
 - 수정 `3b93a3c` push 후 실행 [44250471635](https://github.com/yuhoyuho/portpolio/actions/runs/44250471635): **Quality checks 성공(정적 export E2E 포함), Deploy production 성공.**
 - 미검증: 배포된 production 화면의 직접 확인(브라우저로 열어 보지 않음).
+
+## 2026-11-21 — 프로젝트 카드 “자세히 보기” 접기
+
+요청: 배포 사이트의 프로젝트별 설명이 길어 카드에는 2~3줄 요약만 두고 나머지는 “자세히 보기”로 펼치기. 결정: 성과 한 줄은 접힌 상태에도 노출, 실행 흐름 도식은 접힌 영역 안(계획 추천안, 사용자 진행 승인).
+
+- `ProjectCard.tsx`: 헤더에 `outcomeSummary` 한 줄 추가, `.project-body`(4행 + ProjectFlow)를 네이티브 `<details class="project-more">`로 감쌈. summary는 `action action-secondary` 스타일, “자세히 보기 ↓” / “접기 ↑”(화살표는 CSS `::before`, aria-hidden), sr-only로 프로젝트명 포함.
+- `globals.css`: `.project-outcome`, `.project-more*` 규칙 추가. 회전 transform 화살표는 작은 크기에서 어색하게 보여 문자 교체로 바꿨다.
+- 콘텐츠(`src/content/projects.ts`)와 승인 receipt는 변경하지 않았다. StayGate 요약은 1440px에서 2줄, 390px에서 5줄이다.
+- 테스트: 신규 `tests/e2e/project-disclosure.spec.ts`(기본 닫힘, 클릭·Enter로 펼침/닫힘, no-JS, 44px, 접근 이름). 기존 hero·open-source·phase5·phase6·phase7 스펙의 범위 없는 `summary`/`details` 선택자가 카드 details까지 잡아 strict mode로 실패해 `.mobile-nav`로 한정했다.
+
+검증(로컬):
+- lint·typecheck PASS, unit 21/21, `npm run build` PASS(1회차는 기존과 같은 Next 보안 권고로 exit 1, 재실행 exit 0, 업그레이드하지 않음).
+- E2E(Chrome, `CI=true` 정적 export, 증거 경로는 모두 `test-results/`): **68 PASS / 4 SKIP / 0 FAIL**.
+- 화면: 1440 라이트·390 다크에서 카드 닫힘/열림과 토글 버튼을 캡처해 직접 확인.
+- 첫 E2E 실행이 기본 경로로 `docs/phase*-evidence`, `docs/visual-validation`을 덮어써 HEAD로 되돌리고 새로 생긴 JSON 4개를 삭제했다(이번 실행 산출물만).
+
+미검증: Safari·Firefox의 find-in-page 자동 펼침, 실기기, 원격 CI·배포(아래 기록 예정).
+

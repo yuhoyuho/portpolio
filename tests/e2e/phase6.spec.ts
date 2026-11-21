@@ -36,13 +36,13 @@ test('motion replays on each re-entry but never while in view, remains visible a
 });
 test('mobile menu Escape, anchor focus, touch and breakpoint focus transfer', async({page,browser})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('/');
- const summary=page.locator('summary');await summary.focus();await page.keyboard.press('Space');await expect(page.locator('details')).toHaveAttribute('open','');
- await page.keyboard.press('Tab');await page.keyboard.press('Escape');await expect(summary).toBeFocused();await expect(page.locator('details')).not.toHaveAttribute('open','');
+ const summary=page.locator('.mobile-nav summary');await summary.focus();await page.keyboard.press('Space');await expect(page.locator('.mobile-nav')).toHaveAttribute('open','');
+ await page.keyboard.press('Tab');await page.keyboard.press('Escape');await expect(summary).toBeFocused();await expect(page.locator('.mobile-nav')).not.toHaveAttribute('open','');
  await summary.press('Enter');const link=page.locator('.mobile-nav a[href="/#projects"]');await link.focus();await page.keyboard.press('Enter');
- await expect(page.locator('#projects')).toBeFocused();await expect(page).toHaveURL(/#projects$/);await expect(page.locator('details')).not.toHaveAttribute('open','');
+ await expect(page.locator('#projects')).toBeFocused();await expect(page).toHaveURL(/#projects$/);await expect(page.locator('.mobile-nav')).not.toHaveAttribute('open','');
  await summary.press('Enter');await link.focus();await page.setViewportSize({width:768,height:1024});await expect(page.locator('.desktop-nav a[href="/#projects"]')).toBeFocused();
  await page.setViewportSize({width:767,height:900});await expect(summary).toBeFocused();
- const touch=await browser.newContext({hasTouch:true,viewport:{width:390,height:844}});const p=await touch.newPage();await p.goto('/');await p.locator('summary').tap();await p.locator('.mobile-nav a[href="/#contact"]').tap();await expect(p.locator('#contact')).toBeFocused();await touch.close();
+ const touch=await browser.newContext({hasTouch:true,viewport:{width:390,height:844}});const p=await touch.newPage();await p.goto('/');await p.locator('.mobile-nav summary').tap();await p.locator('.mobile-nav a[href="/#contact"]').tap();await expect(p.locator('#contact')).toBeFocused();await touch.close();
 });
 test('reduce, missing or throwing observer and no JavaScript preserve content', async({browser})=>{
  for(const mode of ['reduce','missing','throws','no-js']){
@@ -52,7 +52,7 @@ test('reduce, missing or throwing observer and no JavaScript preserve content', 
  const page=await context.newPage();await page.goto('/');
  for(const id of ['hero','projects','open-source','experience','about','contact']){const n=page.locator(`#${id}`);await n.scrollIntoViewIfNeeded();await expect(n).toBeVisible();expect(await n.evaluate(n=>getComputedStyle(n).opacity)).toBe('1');}
  expect(await page.locator('main').evaluate(n=>n.getAnimations({subtree:true}).filter(a=>a.playState==='running').length)).toBe(0);
- if(mode==='no-js'){await page.locator('summary').evaluate(n=>(n.closest('details') as HTMLDetailsElement).open=true);}
+ if(mode==='no-js'){await page.locator('.mobile-nav summary').evaluate(n=>(n.closest('details') as HTMLDetailsElement).open=true);}
  await context.close();
  }
 });

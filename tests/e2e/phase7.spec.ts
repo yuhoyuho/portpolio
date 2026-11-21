@@ -20,10 +20,10 @@ test('Phase7 automated accessibility: landmarks, heading order, ARIA and keyboar
  await page.keyboard.press('Tab'); await expect(page.locator('.home-link')).toBeFocused();
  const sequence: string[] = [];
  // Mobile: name → theme switch → menu. Desktop: name → four links (the theme switch follows them).
- if(mobile){await page.keyboard.press('Tab');await expect(page.locator('.theme-toggle')).toBeFocused();await page.keyboard.press('Tab');await expect(page.locator('summary')).toBeFocused();await page.keyboard.press('Enter');}
+ if(mobile){await page.keyboard.press('Tab');await expect(page.locator('.theme-toggle')).toBeFocused();await page.keyboard.press('Tab');await expect(page.locator('.mobile-nav summary')).toBeFocused();await page.keyboard.press('Enter');}
  for (const label of ['Projects','Open Source','Experience','Contact']) {await page.keyboard.press('Tab');sequence.push(await page.locator(':focus').innerText());expect(sequence.at(-1)).toBe(label);}
  await page.keyboard.press('Shift+Tab'); await expect(page.locator(`${mobile?'.mobile-nav':'.desktop-nav'} a[href="/#experience"]`)).toBeFocused();
- if(mobile){await page.keyboard.press('Escape');await expect(page.locator('summary')).toBeFocused();}
+ if(mobile){await page.keyboard.press('Escape');await expect(page.locator('.mobile-nav summary')).toBeFocused();}
  await page.getByRole('link',{name:'프로젝트 보기'}).focus();await page.keyboard.press('Enter');await expect(page).toHaveURL(/#projects$/);
  await expect(page.locator(`${mobile?'.mobile-nav':'.desktop-nav'} a[href="/#projects"]`)).toHaveAttribute('aria-current','location');
  save(`semantics-${info.project.name}`, {sequence, invalid});
@@ -31,7 +31,7 @@ test('Phase7 automated accessibility: landmarks, heading order, ARIA and keyboar
 
 for (const colorScheme of ['light','dark'] as const) test(`Phase7 computed text contrast and all visible touch targets across states (${colorScheme})`, async ({page},info)=>{
  await page.emulateMedia({reducedMotion:'reduce',colorScheme});await page.goto('/');
- if(page.viewportSize()!.width<768)await page.locator('summary').click();
+ if(page.viewportSize()!.width<768)await page.locator('.mobile-nav summary').click();
  // Prevent state sampling clicks from navigating or closing native details. The theme switch is left out:
  // pressing it would flip the theme mid-sample (its size and states are covered by theme.spec).
  await page.evaluate(()=>document.addEventListener('click',e=>e.preventDefault(),true));
@@ -78,7 +78,7 @@ test('Phase7 observer observe exception and no-JS native menu keyboard navigatio
  for(const mode of ['observe-throws','no-js']){
  const context=await browser.newContext({viewport:{width:390,height:844},javaScriptEnabled:mode!=='no-js'});
  if(mode==='observe-throws')await context.addInitScript(()=>{Object.defineProperty(window,'IntersectionObserver',{value:class {observe(){throw Error('observe unavailable');}disconnect(){}unobserve(){}}});});
- const page=await context.newPage();await page.goto('/');await page.locator('summary').focus();await page.keyboard.press('Enter');await expect(page.locator('details')).toHaveAttribute('open','');await page.keyboard.press('Tab');await expect(page.locator('.mobile-nav a').first()).toBeFocused();await page.locator('.mobile-nav a[href="/#contact"]').focus();await page.keyboard.press('Enter');await expect(page).toHaveURL(/#contact$/);await expect(page.locator('#contact')).toBeVisible();await expect(page.locator('main > section')).toHaveCount(6);await context.close();
+ const page=await context.newPage();await page.goto('/');await page.locator('.mobile-nav summary').focus();await page.keyboard.press('Enter');await expect(page.locator('.mobile-nav')).toHaveAttribute('open','');await page.keyboard.press('Tab');await expect(page.locator('.mobile-nav a').first()).toBeFocused();await page.locator('.mobile-nav a[href="/#contact"]').focus();await page.keyboard.press('Enter');await expect(page).toHaveURL(/#contact$/);await expect(page.locator('#contact')).toBeVisible();await expect(page.locator('main > section')).toHaveCount(6);await context.close();
  }
 });
 

@@ -65,12 +65,12 @@ test('hero evidence link and menu anchors move to the open source section with k
  expect(top).toBeLessThan(120);
  await page.goto('/');
  const mobile = page.viewportSize()!.width < 768;
- if (mobile) await page.locator('summary').click();
+ if (mobile) await page.locator('.mobile-nav summary').click();
  const nav = page.getByRole('navigation', { name: mobile ? '모바일 주 메뉴' : '주 메뉴', exact: true });
  await nav.getByRole('link', { name: 'Open Source', exact: true }).click();
  await expect(page).toHaveURL(/#open-source$/);
  await expect(page.locator(`${mobile ? '.mobile-nav' : '.desktop-nav'} a[href="/#open-source"]`)).toHaveAttribute('aria-current', 'location');
- if (mobile) await expect(page.locator('details')).not.toHaveAttribute('open', '');
+ if (mobile) await expect(page.locator('.mobile-nav')).not.toHaveAttribute('open', '');
  expect(errors).toEqual([]);
 });
 

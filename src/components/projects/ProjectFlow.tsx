@@ -2,7 +2,8 @@ import { projectFlows } from './flows';
 
 const branchLabel = { recover: '복구', fail: '실패 시' } as const;
 
-/** Static execution flow (server-rendered, no JS). Every branch is always visible: nothing hides behind hover or toggles. */
+/** Static execution flow (server-rendered, no JS). Every branch inside the flow is visible at once: nothing hides behind hover.
+ *  On the home card the whole flow sits inside the "자세히 보기" disclosure; the detail page always shows it. */
 export function ProjectFlow({ slug }: { slug: string }) {
     const flow = projectFlows[slug];
     if (!flow) return null;

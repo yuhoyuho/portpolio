@@ -43,7 +43,7 @@ test('one left-aligned first screen leads straight into the first project', asyn
 test('the last menu target stays current at the bottom of the page, where it cannot scroll to the top', async ({ page }) => {
   await page.goto('/');
   const mobile = page.viewportSize()!.width < 768;
-  if (mobile) await page.locator('summary').click();
+  if (mobile) await page.locator('.mobile-nav summary').click();
   const nav = mobile ? '.mobile-nav' : '.desktop-nav';
   await page.locator(`${nav} a[href="/#contact"]`).click();
   await expect(page).toHaveURL(/#contact$/);
