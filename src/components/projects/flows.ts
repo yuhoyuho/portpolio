@@ -5,17 +5,17 @@
  * and STAYGATE.md). No step may describe behaviour that neither source confirms.
  */
 export type FlowQuote = { path: string; text: string };
-export type FlowBranch = { kind: 'recover' | 'fail'; label: string; detail: string; content?: FlowQuote; code?: string };
-export type FlowStep = { title: string; detail: string; content?: FlowQuote; code?: string; branches?: FlowBranch[] };
+export type FlowBranch = { kind: 'recover' | 'fail'; label: string; detail: string; preview?: string; content?: FlowQuote; code?: string };
+export type FlowStep = { title: string; detail: string; preview?: string; content?: FlowQuote; code?: string; branches?: FlowBranch[] };
 export type ProjectFlow = { caption: string; steps: FlowStep[] };
 
 export const projectFlows: Record<string, ProjectFlow> = {
     staygate: {
         caption: 'main 브랜치 기준 설계 흐름 · 가상 채널 · 개발 중',
         steps: [
-            { title: '견적', detail: '유효한 견적(Quote)으로만 HOLD해 가격 스냅샷을 고정', content: { path: 'implementation.2', text: '유효한 견적으로만 HOLD' }, code: 'ADR 0007, HoldQuoteValidationTest' },
+            { title: '견적', preview: '견적 확인', detail: '유효한 견적(Quote)으로만 HOLD해 가격 스냅샷을 고정', content: { path: 'implementation.2', text: '유효한 견적으로만 HOLD' }, code: 'ADR 0007, HoldQuoteValidationTest' },
             {
-                title: 'HOLD 트랜잭션', detail: '날짜별 조건부 차감 · 예약 · 멱등 기록 · 원장 · Outbox를 한 트랜잭션으로', content: { path: 'constraintsAndDecisions.0.decision', text: '하나의 MongoDB 멀티 도큐먼트 트랜잭션' }, code: 'ADR 0001, HoldAtomicityTest',
+                title: 'HOLD 트랜잭션', preview: 'HOLD 트랜잭션', detail: '날짜별 조건부 차감 · 예약 · 멱등 기록 · 원장 · Outbox를 한 트랜잭션으로', content: { path: 'constraintsAndDecisions.0.decision', text: '하나의 MongoDB 멀티 도큐먼트 트랜잭션' }, code: 'ADR 0001, HoldAtomicityTest',
                 branches: [
                     { kind: 'fail', label: '하루라도 매진', detail: '앞 날짜 차감까지 모두 되돌림', content: { path: 'implementation.0', text: '앞의 날짜 차감도 되돌립니다' } },
                     { kind: 'recover', label: '같은 멱등키 재요청', detail: '커밋된 기록을 찾아 같은 결과 반환', content: { path: 'implementation.1', text: '같은 결과를 돌려줍니다' }, code: 'HoldIdempotencyConcurrencyTest' },
@@ -23,14 +23,14 @@ export const projectFlows: Record<string, ProjectFlow> = {
             },
             { title: '분배', detail: '트랜잭션 밖 디스패처가 채널별 작업으로 나누고 리소스당 최신 버전 1건으로 합침', content: { path: 'implementation.3', text: '리소스마다 작업 하나를 최신 버전으로 합칩니다' }, code: 'ADR 0008, OutboxDispatcherTest' },
             {
-                title: '전송', detail: '보내기 직전 최신 상태를 리소스 버전과 함께 전송', content: { path: 'constraintsAndDecisions.1.decision', text: '보내기 직전의 최신 상태를 리소스 버전과 함께' }, code: 'ADR 0003, DeliveryVersionTest',
+                title: '전송', preview: 'Outbox 전파', detail: '보내기 직전 최신 상태를 리소스 버전과 함께 전송', content: { path: 'constraintsAndDecisions.1.decision', text: '보내기 직전의 최신 상태를 리소스 버전과 함께' }, code: 'ADR 0003, DeliveryVersionTest',
                 branches: [
                     { kind: 'recover', label: '오래된 버전 도착', detail: '수신 측이 거절해 최신 값 유지', content: { path: 'constraintsAndDecisions.1.decision', text: '수신 측은 오래된 버전을 거절' } },
                     { kind: 'fail', label: '한 채널 장애', detail: '채널별 실행기 분리로 다른 채널 전파는 계속', content: { path: 'implementation.3', text: '한 채널의 장애가 다른 채널 전파를 막지 않게' }, code: 'ChannelIsolationTest' },
                 ],
             },
             {
-                title: '대사', detail: '30초 주기로 core 재고와 채널 노출 재고를 비교해 수렴', content: { path: 'implementation.4', text: '30초 주기 대사' }, code: 'ChannelReconcilerTest',
+                title: '대사', preview: '채널 재고 수렴', detail: '30초 주기로 core 재고와 채널 노출 재고를 비교해 수렴', content: { path: 'implementation.4', text: '30초 주기 대사' }, code: 'ChannelReconcilerTest',
                 branches: [{ kind: 'recover', label: '재시도 소진', detail: '대사가 작업을 다시 엶', content: { path: 'implementation.4', text: '재시도를 다 쓴 작업도 다시 엽니다' } }],
             },
             { title: '판정', detail: '독립 검사기가 같은 DB를 읽어 재고 · 원장 · 수렴 불변식을 판정', content: { path: 'implementation.5', text: '독립 검사기' }, code: 'checker 모듈, IndependentChecker' },
@@ -39,10 +39,10 @@ export const projectFlows: Record<string, ProjectFlow> = {
     murmur: {
         caption: 'dev 브랜치 코드와 공개 기록 기준 설계 흐름 · 출시 전',
         steps: [
-            { title: '전송', detail: '대화 행 잠금 · 소유권 확인, 같은 멱등성 키는 기존 결과 반환, 진행 중 생성은 거절, Generation을 QUEUED로 저장', content: { path: 'implementation.1', text: '멱등성을 검사' }, code: 'PrimaryChatPersistence.prepare' },
+            { title: '전송', preview: '요청 저장', detail: '대화 행 잠금 · 소유권 확인, 같은 멱등성 키는 기존 결과 반환, 진행 중 생성은 거절, Generation을 QUEUED로 저장', content: { path: 'implementation.1', text: '멱등성을 검사' }, code: 'PrimaryChatPersistence.prepare' },
             {
-                title: '구독', detail: 'SSE 구독 시 QUEUED → GENERATING 조건부 갱신으로 실행을 한 번만 선점', content: { path: 'constraintsAndDecisions.0.decision', text: '전송과 SSE 구독을 분리' }, code: 'GenerationStreamService.subscribe, PrimaryChatPersistence.markGenerating',
-                branches: [{ kind: 'recover', label: '재구독', detail: '완료된 생성은 저장된 응답을 다시 보내고 새 AI 호출을 하지 않음', content: { path: 'constraintsAndDecisions.0.reason', text: '재접속을 새로운 AI 호출로 취급하지 않도록' }, code: 'GenerationStreamService.subscribe (COMPLETED)' }],
+                title: '구독', preview: 'SSE 실행 선점', detail: 'SSE 구독 시 QUEUED → GENERATING 조건부 갱신으로 실행을 한 번만 선점', content: { path: 'constraintsAndDecisions.0.decision', text: '전송과 SSE 구독을 분리' }, code: 'GenerationStreamService.subscribe, PrimaryChatPersistence.markGenerating',
+                branches: [{ kind: 'recover', label: '재구독', preview: '저장된 완료 응답 전송', detail: '완료된 생성은 저장된 응답을 다시 보내고 새 AI 호출을 하지 않음', content: { path: 'constraintsAndDecisions.0.reason', text: '재접속을 새로운 AI 호출로 취급하지 않도록' }, code: 'GenerationStreamService.subscribe (COMPLETED)' }],
             },
             { title: '입력 검사', detail: '입력이 위반이면 생성 없이 안전 응답으로 대체', code: 'GenerationStreamService.execute → SafetyGateway.checkInput' },
             {
@@ -50,7 +50,7 @@ export const projectFlows: Record<string, ProjectFlow> = {
                 branches: [{ kind: 'recover', label: '기억 검색 실패', detail: '빈 목록으로 대화를 계속하고 누락 임베딩은 다음 턴에 재시도', content: { path: 'constraintsAndDecisions.2.decision', text: '임베딩 실패는 대화 실패와 분리' }, code: 'MemoryService.relevant, retryMissingEmbeddings' }],
             },
             {
-                title: '출력', detail: '문장 경계 · 창 단위로 모아 검사를 통과한 부분만 SSE로 전송', content: { path: 'constraintsAndDecisions.1.decision', text: 'SafetyGateway를 통과한 구간만' }, code: 'SafeStreamBuffer.accept/flush',
+                title: '출력', preview: '안전 검사 후 스트리밍', detail: '문장 경계 · 창 단위로 모아 검사를 통과한 부분만 SSE로 전송', content: { path: 'constraintsAndDecisions.1.decision', text: 'SafetyGateway를 통과한 구간만' }, code: 'SafeStreamBuffer.accept/flush',
                 branches: [{ kind: 'fail', label: '차단', detail: '이후 내용은 보내지 않고 안전한 대체 응답을 저장', content: { path: 'implementation.3', text: '미전송 내용을 버리고 대체 응답' }, code: 'GenerationStreamService.execute (buffer.blocked)' }],
             },
             {

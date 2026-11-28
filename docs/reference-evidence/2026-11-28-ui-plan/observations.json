@@ -1,0 +1,929 @@
+{
+  "browser": "Ego Lite Chromium via ego-browser",
+  "dateKST": "2026-11-28",
+  "initialPreferences": {
+    "theme": "light",
+    "motion": "reduce"
+  },
+  "current": [
+    {
+      "name": "current-hero-desktop",
+      "url": "http://127.0.0.1:3317/",
+      "at": "2026-11-28T06:05:08.760Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440,
+      "responseStatus": 200,
+      "scrollY": 0,
+      "selector": "#hero",
+      "selectedBox": [
+        0,
+        57,
+        1440,
+        452
+      ],
+      "headingStyle": {
+        "font": "\"Pretendard Variable\", Pretendard, -apple-system, \"system-ui\", \"Segoe UI\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+        "size": "48px",
+        "weight": "700"
+      }
+    },
+    {
+      "name": "current-hero-mobile",
+      "url": "http://127.0.0.1:3317/",
+      "at": "2026-11-28T06:05:10.068Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "documentWidth": 390,
+      "responseStatus": 200,
+      "scrollY": 0,
+      "selector": "#hero",
+      "selectedBox": [
+        0,
+        57,
+        390,
+        742
+      ],
+      "headingStyle": {
+        "font": "\"Pretendard Variable\", Pretendard, -apple-system, \"system-ui\", \"Segoe UI\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+        "size": "30.16px",
+        "weight": "700"
+      }
+    },
+    {
+      "name": "current-hero-dark-mobile",
+      "url": "http://127.0.0.1:3317/#projects",
+      "at": "2026-11-28T06:06:52.588Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "documentWidth": 390,
+      "responseStatus": 200,
+      "scrollY": 0,
+      "selector": "#hero",
+      "selectedBox": [
+        0,
+        57,
+        390,
+        742
+      ],
+      "headingStyle": {
+        "font": "\"Pretendard Variable\", Pretendard, -apple-system, \"system-ui\", \"Segoe UI\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+        "size": "30.16px",
+        "weight": "700"
+      }
+    },
+    {
+      "name": "current-projects-desktop",
+      "url": "http://127.0.0.1:3317/",
+      "at": "2026-11-28T06:05:08.879Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440,
+      "responseStatus": 200,
+      "scrollY": 437,
+      "selector": "#projects",
+      "selectedBox": [
+        0,
+        72,
+        1440,
+        1203
+      ],
+      "headingStyle": {
+        "font": "\"Pretendard Variable\", Pretendard, -apple-system, \"system-ui\", \"Segoe UI\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+        "size": "28px",
+        "weight": "700"
+      }
+    },
+    {
+      "name": "current-projects-mobile",
+      "url": "http://127.0.0.1:3317/",
+      "at": "2026-11-28T06:05:10.132Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "documentWidth": 390,
+      "responseStatus": 200,
+      "scrollY": 727,
+      "selector": "#projects",
+      "selectedBox": [
+        0,
+        72,
+        390,
+        1545
+      ],
+      "headingStyle": {
+        "font": "\"Pretendard Variable\", Pretendard, -apple-system, \"system-ui\", \"Segoe UI\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+        "size": "24px",
+        "weight": "700"
+      }
+    },
+    {
+      "name": "current-project-toggle-mobile",
+      "url": "http://127.0.0.1:3317/#projects",
+      "at": "2026-11-28T06:06:52.419Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "documentWidth": 390,
+      "responseStatus": 200,
+      "scrollY": 1246,
+      "selector": "#project-staygate summary",
+      "selectedBox": [
+        45,
+        72,
+        81,
+        44
+      ]
+    },
+    {
+      "name": "current-open-source-desktop",
+      "url": "http://127.0.0.1:3317/",
+      "at": "2026-11-28T06:05:08.949Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440,
+      "responseStatus": 200,
+      "scrollY": 1640,
+      "selector": "#open-source",
+      "selectedBox": [
+        0,
+        72,
+        1440,
+        1199
+      ],
+      "headingStyle": {
+        "font": "\"Pretendard Variable\", Pretendard, -apple-system, \"system-ui\", \"Segoe UI\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+        "size": "28px",
+        "weight": "700"
+      }
+    },
+    {
+      "name": "current-experience-desktop",
+      "url": "http://127.0.0.1:3317/",
+      "at": "2026-11-28T06:05:09.018Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440,
+      "responseStatus": 200,
+      "scrollY": 2839,
+      "selector": "#experience",
+      "selectedBox": [
+        0,
+        72,
+        1440,
+        553
+      ],
+      "headingStyle": {
+        "font": "\"Pretendard Variable\", Pretendard, -apple-system, \"system-ui\", \"Segoe UI\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+        "size": "28px",
+        "weight": "700"
+      }
+    },
+    {
+      "name": "current-about-desktop",
+      "url": "http://127.0.0.1:3317/",
+      "at": "2026-11-28T06:05:09.085Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440,
+      "responseStatus": 200,
+      "scrollY": 3392,
+      "selector": "#about",
+      "selectedBox": [
+        0,
+        72,
+        1440,
+        700
+      ],
+      "headingStyle": {
+        "font": "\"Pretendard Variable\", Pretendard, -apple-system, \"system-ui\", \"Segoe UI\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+        "size": "28px",
+        "weight": "700"
+      }
+    },
+    {
+      "name": "current-contact-desktop",
+      "url": "http://127.0.0.1:3317/",
+      "at": "2026-11-28T06:05:09.152Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440,
+      "responseStatus": 200,
+      "scrollY": 3750,
+      "selector": "#contact",
+      "selectedBox": [
+        0,
+        413,
+        1440,
+        418
+      ],
+      "headingStyle": {
+        "font": "\"Pretendard Variable\", Pretendard, -apple-system, \"system-ui\", \"Segoe UI\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+        "size": "28px",
+        "weight": "700"
+      }
+    },
+    {
+      "name": "current-staygate-desktop",
+      "url": "http://127.0.0.1:3317/projects/staygate/",
+      "at": "2026-11-28T06:05:09.316Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440,
+      "responseStatus": 200,
+      "scrollY": 0,
+      "headingStyle": {
+        "font": "\"Pretendard Variable\", Pretendard, -apple-system, \"system-ui\", \"Segoe UI\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+        "size": "56px",
+        "weight": "700"
+      }
+    },
+    {
+      "name": "current-staygate-flow-desktop",
+      "url": "http://127.0.0.1:3317/projects/staygate/",
+      "at": "2026-11-28T06:05:09.413Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440,
+      "responseStatus": 200,
+      "scrollY": 3640,
+      "selector": "#implementation",
+      "selectedBox": [
+        464,
+        72,
+        736,
+        1086
+      ],
+      "headingStyle": {
+        "font": "\"Pretendard Variable\", Pretendard, -apple-system, \"system-ui\", \"Segoe UI\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+        "size": "26px",
+        "weight": "700"
+      }
+    },
+    {
+      "name": "current-staygate-mobile",
+      "url": "http://127.0.0.1:3317/projects/staygate/",
+      "at": "2026-11-28T06:05:10.386Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "documentWidth": 390,
+      "responseStatus": 200,
+      "scrollY": 0,
+      "headingStyle": {
+        "font": "\"Pretendard Variable\", Pretendard, -apple-system, \"system-ui\", \"Segoe UI\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+        "size": "37.3px",
+        "weight": "700"
+      }
+    },
+    {
+      "name": "current-staygate-verification-mobile",
+      "url": "http://127.0.0.1:3317/projects/staygate/#verification",
+      "at": "2026-11-28T06:07:23.577Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "documentWidth": 390,
+      "responseStatus": 200,
+      "scrollY": 6428,
+      "selector": "#verification",
+      "selectedBox": [
+        20,
+        72,
+        350,
+        2844
+      ],
+      "headingStyle": {
+        "font": "\"Pretendard Variable\", Pretendard, -apple-system, \"system-ui\", \"Segoe UI\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+        "size": "22px",
+        "weight": "700"
+      }
+    },
+    {
+      "name": "current-murmur-desktop",
+      "url": "http://127.0.0.1:3317/projects/murmur/",
+      "at": "2026-11-28T06:05:09.548Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440,
+      "responseStatus": 200,
+      "scrollY": 0,
+      "headingStyle": {
+        "font": "\"Pretendard Variable\", Pretendard, -apple-system, \"system-ui\", \"Segoe UI\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+        "size": "56px",
+        "weight": "700"
+      }
+    },
+    {
+      "name": "current-murmur-flow-desktop",
+      "url": "http://127.0.0.1:3317/projects/murmur/",
+      "at": "2026-11-28T06:05:09.617Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440,
+      "responseStatus": 200,
+      "scrollY": 3869,
+      "selector": "#implementation",
+      "selectedBox": [
+        464,
+        72,
+        736,
+        1128
+      ],
+      "headingStyle": {
+        "font": "\"Pretendard Variable\", Pretendard, -apple-system, \"system-ui\", \"Segoe UI\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+        "size": "26px",
+        "weight": "700"
+      }
+    },
+    {
+      "name": "current-murmur-mobile",
+      "url": "http://127.0.0.1:3317/projects/murmur/",
+      "at": "2026-11-28T06:05:10.551Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "documentWidth": 390,
+      "responseStatus": 200,
+      "scrollY": 0,
+      "headingStyle": {
+        "font": "\"Pretendard Variable\", Pretendard, -apple-system, \"system-ui\", \"Segoe UI\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+        "size": "37.3px",
+        "weight": "700"
+      }
+    },
+    {
+      "name": "current-murmur-verification-mobile",
+      "url": "http://127.0.0.1:3317/projects/murmur/#verification",
+      "at": "2026-11-28T06:07:23.872Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "documentWidth": 390,
+      "responseStatus": 200,
+      "scrollY": 6618,
+      "selector": "#verification",
+      "selectedBox": [
+        20,
+        72,
+        350,
+        665
+      ],
+      "headingStyle": {
+        "font": "\"Pretendard Variable\", Pretendard, -apple-system, \"system-ui\", \"Segoe UI\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+        "size": "22px",
+        "weight": "700"
+      }
+    },
+    {
+      "name": "current-404-desktop",
+      "url": "http://127.0.0.1:3317/missing-ui-reference/",
+      "at": "2026-11-28T06:05:09.775Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440,
+      "responseStatus": 404,
+      "scrollY": 0,
+      "headingStyle": {
+        "font": "\"Pretendard Variable\", Pretendard, -apple-system, \"system-ui\", \"Segoe UI\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+        "size": "48px",
+        "weight": "700"
+      }
+    }
+  ],
+  "references": [
+    {
+      "name": "heavyrain-desktop",
+      "url": "https://heavyrain39.github.io/portfolio/",
+      "at": "2026-11-28T06:05:30.882Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440,
+      "responseStatus": 200,
+      "scrollY": 0,
+      "headingStyle": {
+        "font": "Syne, \"SUIT Variable\", SUIT, sans-serif",
+        "size": "72px",
+        "weight": "700"
+      }
+    },
+    {
+      "name": "brittany-desktop",
+      "url": "https://brittanychiang.com/",
+      "at": "2026-11-28T06:05:32.181Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440,
+      "responseStatus": 200,
+      "scrollY": 0,
+      "headingStyle": {
+        "font": "__inter_20b187, __inter_Fallback_20b187, ui-sans-serif, system-ui, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "size": "14px",
+        "weight": "700"
+      }
+    },
+    {
+      "name": "brittany-projects-desktop",
+      "url": "https://brittanychiang.com/#projects",
+      "at": "2026-11-28T06:06:49.992Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440,
+      "responseStatus": 200,
+      "scrollY": 2100,
+      "selector": "#projects",
+      "selectedBox": [
+        705,
+        96,
+        607,
+        702
+      ],
+      "headingStyle": {
+        "font": "__inter_20b187, __inter_Fallback_20b187, ui-sans-serif, system-ui, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "size": "14px",
+        "weight": "700"
+      }
+    },
+    {
+      "name": "brittany-projects-mobile",
+      "url": "https://brittanychiang.com/#projects",
+      "at": "2026-11-28T06:06:50.383Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "documentWidth": 390,
+      "responseStatus": 200,
+      "scrollY": 3003,
+      "selector": "#projects",
+      "selectedBox": [
+        24,
+        64,
+        342,
+        1439
+      ],
+      "headingStyle": {
+        "font": "__inter_20b187, __inter_Fallback_20b187, ui-sans-serif, system-ui, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "size": "14px",
+        "weight": "700"
+      }
+    },
+    {
+      "name": "brittany-experience-desktop",
+      "url": "https://brittanychiang.com/",
+      "at": "2026-11-28T06:05:32.410Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440,
+      "responseStatus": 200,
+      "scrollY": 512,
+      "selector": "#experience",
+      "selectedBox": [
+        705,
+        96,
+        607,
+        1445
+      ],
+      "headingStyle": {
+        "font": "__inter_20b187, __inter_Fallback_20b187, ui-sans-serif, system-ui, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "size": "14px",
+        "weight": "700"
+      }
+    },
+    {
+      "name": "github-changelog-desktop",
+      "url": "https://github.blog/changelog/",
+      "at": "2026-11-28T06:05:33.758Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440,
+      "responseStatus": 200,
+      "scrollY": 1,
+      "selector": "main",
+      "selectedBox": [
+        0,
+        80,
+        1440,
+        11684
+      ],
+      "headingStyle": {
+        "font": "\"Mona Sans\", \"Mona Sans Fallback\", -apple-system, \"system-ui\", \"Segoe UI\", Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+        "size": "48px",
+        "weight": "600"
+      }
+    },
+    {
+      "name": "ecc-pr-desktop",
+      "url": "https://github.com/affaan-m/ECC/pull/3926",
+      "at": "2026-11-28T06:05:38.737Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440,
+      "responseStatus": 200,
+      "scrollY": 68,
+      "selector": "main",
+      "selectedBox": [
+        0,
+        0,
+        1440,
+        5256
+      ],
+      "headingStyle": {
+        "font": "\"Mona Sans VF\", -apple-system, \"system-ui\", \"Segoe UI\", \"Noto Sans Backtick Fix\", \"Noto Sans\", Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"",
+        "size": "24px",
+        "weight": "600"
+      }
+    },
+    {
+      "name": "mitchell-desktop",
+      "url": "https://mitchellh.com/",
+      "at": "2026-11-28T06:05:32.881Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440,
+      "responseStatus": 200,
+      "scrollY": 0,
+      "headingStyle": {
+        "font": "NimbusSansBold, sans-serif",
+        "size": "17px",
+        "weight": "400"
+      }
+    },
+    {
+      "name": "robin-about-desktop",
+      "url": "https://robinrendle.com/about/",
+      "at": "2026-11-28T06:07:18.704Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440,
+      "responseStatus": 200,
+      "scrollY": 0,
+      "headingStyle": {
+        "font": "\"MD UI\", \"SF Pro Text\", -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+        "size": "20px",
+        "weight": "525"
+      }
+    },
+    {
+      "name": "stripe-desktop",
+      "url": "https://stripe.com/blog/idempotency",
+      "at": "2026-11-28T06:05:42.235Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440,
+      "responseStatus": 200,
+      "scrollY": 0,
+      "headingStyle": {
+        "font": "sohne-var, \"Helvetica Neue\", Arial, sans-serif",
+        "size": "56px",
+        "weight": "425"
+      }
+    },
+    {
+      "name": "stripe-failure-desktop",
+      "url": "https://stripe.com/blog/idempotency",
+      "at": "2026-11-28T06:06:47.993Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440,
+      "responseStatus": 200,
+      "scrollY": 883,
+      "selector": "article h2",
+      "selectedBox": [
+        450,
+        0,
+        810,
+        48
+      ]
+    },
+    {
+      "name": "stripe-mobile",
+      "url": "https://stripe.com/blog/idempotency",
+      "at": "2026-11-28T06:07:23.317Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "documentWidth": 390,
+      "responseStatus": 200,
+      "scrollY": 0,
+      "headingStyle": {
+        "font": "sohne-var, \"Helvetica Neue\", Arial, sans-serif",
+        "size": "42px",
+        "weight": "425"
+      }
+    },
+    {
+      "name": "inngest-desktop",
+      "url": "https://www.inngest.com/",
+      "at": "2026-11-28T06:05:44.394Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440,
+      "responseStatus": 200,
+      "scrollY": 0,
+      "headingStyle": {
+        "font": "WhyteV1, Whyte, Inter, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, sans-serif",
+        "size": "72px",
+        "weight": "400"
+      }
+    },
+    {
+      "name": "vercel-sse-desktop",
+      "url": "https://vercel.com/i/websocket-vs-server-sent-events",
+      "at": "2026-11-28T06:06:48.726Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440,
+      "responseStatus": 200,
+      "scrollY": 0,
+      "headingStyle": {
+        "font": "GeistSans, \"GeistSans Fallback\"",
+        "size": "48px",
+        "weight": "450"
+      }
+    },
+    {
+      "name": "vercel-reconnect-desktop",
+      "url": "https://vercel.com/i/websocket-vs-server-sent-events#reconnection-is-built-into-sse-but-absent-from-websocket",
+      "at": "2026-11-28T06:07:21.875Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440,
+      "responseStatus": 200,
+      "scrollY": 3088,
+      "selector": "#reconnection-is-built-into-sse-but-absent-from-websocket",
+      "selectedBox": [
+        378,
+        90,
+        684,
+        71
+      ]
+    },
+    {
+      "name": "vercel-sse-mobile",
+      "url": "https://vercel.com/i/websocket-vs-server-sent-events",
+      "at": "2026-11-28T06:06:50.744Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "documentWidth": 390,
+      "responseStatus": 200,
+      "scrollY": 0,
+      "headingStyle": {
+        "font": "GeistSans, \"GeistSans Fallback\"",
+        "size": "40px",
+        "weight": "450"
+      }
+    },
+    {
+      "name": "mdn-404-desktop",
+      "url": "https://developer.mozilla.org/en-US/portfolio-reference-not-found",
+      "at": "2026-11-28T06:05:49.393Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "documentWidth": 1440,
+      "responseStatus": 404,
+      "scrollY": 0,
+      "headingStyle": {
+        "font": "Inter, sans-serif",
+        "size": "40px",
+        "weight": "400"
+      }
+    }
+  ],
+  "interactions": {
+    "at": "2026-11-28T06:06:53.720Z",
+    "brittany": {
+      "before": {
+        "focused": false,
+        "hovered": false,
+        "parent": false,
+        "headingColor": "rgb(226, 232, 240)",
+        "cardBackground": "rgba(0, 0, 0, 0)",
+        "activeNav": [
+          "About"
+        ]
+      },
+      "hover": {
+        "focused": false,
+        "hovered": true,
+        "parent": true,
+        "headingColor": "rgb(94, 234, 212)",
+        "cardBackground": "rgba(0, 0, 0, 0)",
+        "activeNav": [
+          "About"
+        ]
+      },
+      "focus": {
+        "focused": true,
+        "hovered": false,
+        "parent": false,
+        "headingColor": "rgb(226, 232, 240)",
+        "cardBackground": "rgba(0, 0, 0, 0)",
+        "activeNav": [
+          "About"
+        ]
+      }
+    },
+    "current": {
+      "initial": {
+        "width": 390,
+        "height": 844,
+        "pageWidth": 390,
+        "scheme": "light",
+        "anchor": "",
+        "currentNav": [],
+        "menuOpen": false,
+        "detailsOpen": false,
+        "projectsTop": 864,
+        "firstCardTop": 927,
+        "actionTop": 1563
+      },
+      "menuOpen": {
+        "width": 390,
+        "height": 844,
+        "pageWidth": 390,
+        "scheme": "light",
+        "anchor": "",
+        "currentNav": [],
+        "menuOpen": true,
+        "detailsOpen": false,
+        "projectsTop": 864,
+        "firstCardTop": 927,
+        "actionTop": 1563
+      },
+      "jumped": {
+        "width": 390,
+        "height": 844,
+        "pageWidth": 390,
+        "scheme": "light",
+        "anchor": "#projects",
+        "currentNav": [
+          "Projects",
+          "Projects"
+        ],
+        "menuOpen": false,
+        "detailsOpen": false,
+        "projectsTop": 864,
+        "firstCardTop": 927,
+        "actionTop": 1563
+      },
+      "expanded": {
+        "width": 390,
+        "height": 844,
+        "pageWidth": 390,
+        "scheme": "light",
+        "anchor": "#projects",
+        "currentNav": [
+          "Projects",
+          "Projects"
+        ],
+        "menuOpen": false,
+        "detailsOpen": true,
+        "projectsTop": 864,
+        "firstCardTop": 927,
+        "actionTop": 3576
+      },
+      "collapsed": {
+        "width": 390,
+        "height": 844,
+        "pageWidth": 390,
+        "scheme": "light",
+        "anchor": "#projects",
+        "currentNav": [
+          "Projects",
+          "Projects"
+        ],
+        "menuOpen": false,
+        "detailsOpen": false,
+        "projectsTop": 864,
+        "firstCardTop": 927,
+        "actionTop": 1563
+      },
+      "dark": {
+        "width": 390,
+        "height": 844,
+        "pageWidth": 390,
+        "scheme": "dark",
+        "anchor": "#projects",
+        "currentNav": [
+          "Projects",
+          "Projects"
+        ],
+        "menuOpen": false,
+        "detailsOpen": false,
+        "projectsTop": 864,
+        "firstCardTop": 927,
+        "actionTop": 1563
+      }
+    }
+  },
+  "routes": {
+    "at": "2026-11-28T06:08:34.350Z",
+    "detail": {
+      "url": "http://127.0.0.1:3317/projects/staygate/#verification",
+      "heading": "검증과 결과",
+      "y": 72
+    },
+    "missing": {
+      "status": 404,
+      "heading": "페이지를 찾을 수 없어"
+    },
+    "returned": "http://127.0.0.1:3317/"
+  },
+  "pullRequests": {
+    "at": "2026-11-28T06:08:57.559Z",
+    "results": [
+      {
+        "number": 3926,
+        "url": "https://github.com/affaan-m/ECC/pull/3926",
+        "status": 200,
+        "title": "fix(control-pane): bound action output capture and preserve streamed UTF-8\n- #3926",
+        "merged": true
+      },
+      {
+        "number": 3921,
+        "url": "https://github.com/affaan-m/ECC/pull/3921",
+        "status": 200,
+        "title": "fix(gateguard): gate DROP DATABASE, DROP SCHEMA and ALTER TABLE ... DROP COLUMN\n- #3921",
+        "merged": true
+      },
+      {
+        "number": 3920,
+        "url": "https://github.com/affaan-m/ECC/pull/3920",
+        "status": 200,
+        "title": "fix(skills): preserve concurrent writes during column rename rollout\n- #3920",
+        "merged": true
+      },
+      {
+        "number": 3919,
+        "url": "https://github.com/affaan-m/ECC/pull/3919",
+        "status": 200,
+        "title": "fix(skills): correct PostgreSQL ADD COLUMN migration guidance\n- #3919",
+        "merged": true
+      }
+    ]
+  }
+}

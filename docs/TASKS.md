@@ -235,3 +235,12 @@ UI 구현 및 테스트 검증 증거는 [Phase 5 보고서](phase5-evidence/REP
 - [ ] StayGate Phase 3 병합 또는 Murmur 저장소 변경 시 콘텐츠·흐름 도식 재대조(각 intake의 커밋 해시 기준).
 - [ ] Notion `vacatio` 진행표는 Phase 0까지만 갱신되어 있다(저장소는 Phase 2까지 병합). 포트폴리오 범위 밖이라 수정하지 않았다.
 - 해결됨: 2026-11-18 Open Source 후속의 “하드코딩 3000 → baseURL” 항목, 스타트업 백엔드 디자인 후속 4개 항목.
+
+## 2026-11-28 화면별 UI 개선 후속
+
+세부 화면과 수용 조건은 [DESIGN_SPEC §13](DESIGN_SPEC.md#13-2026-11-28-화면별-ui-개선안)에 정리했다.
+
+- [x] P0. 공통 헤더·Hero와 프로젝트 카드의 링크/토글 순서를 정리하고 데스크톱·390px 화면을 검증했다.
+- [x] P1. StayGate 검증과 Murmur 생성·재연결 흐름을 상단에 요약했다. 기존 상세 경로와 본문 앵커를 확인했다.
+- [x] P2. PR, 경력, 소개·스택, 연락 및 복귀 링크의 정보 위계를 맞췄다.
+- [x] 320·390·768·1440px 두 테마, 키보드·터치·해시·no-JS·reduced motion과 정적 export를 검증하고 lint·typecheck·단위 테스트·E2E를 실행했다. [화면 검증 보고서](visual-validation/2026-11-28-ui/REPORT.md)

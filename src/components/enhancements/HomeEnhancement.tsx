@@ -69,7 +69,6 @@ export function HomeEnhancement() {
             if (menu?.contains(link)) {
                 menu.open = false;
                 // Keep the native anchor scroll, but move focus out of the closed menu.
-                target.tabIndex = -1;
                 target.focus({ preventScroll: true });
             }
             if (sections.includes(target)) mark(target.id);

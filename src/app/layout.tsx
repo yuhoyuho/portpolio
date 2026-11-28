@@ -12,6 +12,13 @@ export const metadata: Metadata = { title: '이유호 | Backend Developer', desc
  * and marks that the theme switch can work. Without JavaScript the OS preference applies and the switch stays hidden.
  */
 const themeScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t)}catch(e){}d.setAttribute('data-theme-ready','')})()`;
+const navItems = [
+    { id: 'projects', label: 'Projects' },
+    { id: 'open-source', label: 'Open Source' },
+    { id: 'experience', label: 'Experience' },
+    { id: 'about', label: 'About' },
+    { id: 'contact', label: 'Contact' },
+];
 export default function RootLayout({ children }: Readonly<{
     children: React.ReactNode;
 }>) {
@@ -23,5 +30,5 @@ export default function RootLayout({ children }: Readonly<{
     }
     const profile = selectPublicContent(content).profile;
     // suppressHydrationWarning covers only <html>'s own attributes, which the theme script sets before React hydrates.
-    return <html lang="ko" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: themeScript }}/></head><body id="top"><HomeEnhancement/><a className="skip-link" href="#main">본문으로 건너뛰기</a><Header displayName={profile?.hero.displayName} navItems={[{ id: 'projects', label: 'Projects' }, { id: 'open-source', label: 'Open Source' }, { id: 'experience', label: 'Experience' }, { id: 'contact', label: 'Contact' }]}/><main id="main" tabIndex={-1}>{children}</main><Footer displayName={profile?.hero.displayName} year={Number(new Intl.DateTimeFormat('en', { year: 'numeric', timeZone: 'Asia/Seoul' }).format(new Date()))}/></body></html>;
+    return <html lang="ko" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: themeScript }}/></head><body id="top"><HomeEnhancement/><a className="skip-link" href="#main">본문으로 건너뛰기</a><Header displayName={profile?.hero.displayName} navItems={navItems}/><main id="main" tabIndex={-1}>{children}</main><Footer displayName={profile?.hero.displayName} year={Number(new Intl.DateTimeFormat('en', { year: 'numeric', timeZone: 'Asia/Seoul' }).format(new Date()))}/></body></html>;
 }

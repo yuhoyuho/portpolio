@@ -40,7 +40,8 @@ test('test-only static detail and populated sections render with long content',a
  await expect(page.locator('h1')).toHaveCount(1);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
  if(mode.startsWith('home')){await expect(page.locator('.project-card')).toHaveCount(mode==='home-three'?3:1);await expect(page.locator('#experience')).toContainText('2020 — 2021.02');await expect(page.locator('#about a')).toHaveAttribute('href','/projects/test-0/');}
  else {await expect(page.locator('.detail-body h2')).toHaveCount(8);await expect(page.locator('.metric')).toHaveCount(0);await expect(page.locator('figure')).toHaveCount(0);await expect(page.locator('#roles')).toContainText('공동 담당');await expect(page.locator('#verification')).toContainText(mode==='performed'?'합성 관찰':'실제 검증을 수행하지 않은');
- const toc=page.getByRole('navigation',{name:'프로젝트 목차'});await toc.getByRole('link',{name:'회고',exact:true}).focus();await page.keyboard.press('Enter');await expect(page).toHaveURL(/#retrospective$/);
+ const desktop=page.viewportSize()!.width>=1024;const toc=page.getByRole('navigation',{name:desktop?'프로젝트 목차':'프로젝트 주요 목차',exact:true});
+ await toc.getByRole('link',{name:desktop?'회고':'검증',exact:true}).press('Enter');await expect(page).toHaveURL(desktop?/#retrospective$/:/#verification$/);
  if(mode==='detail'){mkdirSync(evidence,{recursive:true});await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:`${evidence}/detail-test-only-${info.project.name}.png`,fullPage:true});}}
  }
 });
@@ -55,6 +56,9 @@ test('unapproved project URL must return 404 rather than a server error', async 
  await expect(page.locator('body')).not.toContainText('TEST_FIXTURE_ONLY');
  expect(detailHeadings).toBe(0);
  expect(status, '미승인 상세 URL은 404여야 하며 알려진 500도 기술 결함으로 실패 처리한다').toBe(404);
+ await expect(page.getByRole('main').getByRole('link',{name:'홈으로 돌아가기'})).toHaveAttribute('href','/');
+ await page.getByRole('main').getByRole('link',{name:'프로젝트 목록 보기'}).click();
+ await expect(page).toHaveURL(/\/#projects$/);
 });
 test('no JavaScript and reduced motion keep navigation and sections usable',async({browser})=>{const context=await browser.newContext({javaScriptEnabled:false,reducedMotion:'reduce',baseURL:test.info().project.use.baseURL});const page=await context.newPage();await page.goto('/');await expect(page.locator('main > section')).toHaveCount(6);await expect(page.locator('#hero h1')).toBeVisible();await context.close();});
 test('tablet populated layout and home runtime requests',async({page},info)=>{

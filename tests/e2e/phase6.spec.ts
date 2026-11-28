@@ -42,6 +42,9 @@ test('mobile menu Escape, anchor focus, touch and breakpoint focus transfer', as
  await expect(page.locator('#projects')).toBeFocused();await expect(page).toHaveURL(/#projects$/);await expect(page.locator('.mobile-nav')).not.toHaveAttribute('open','');
  await summary.press('Enter');await link.focus();await page.setViewportSize({width:768,height:1024});await expect(page.locator('.desktop-nav a[href="/#projects"]')).toBeFocused();
  await page.setViewportSize({width:767,height:900});await expect(summary).toBeFocused();
+ await page.goto('/projects/murmur/');await summary.press('Enter');await page.locator('.mobile-nav a[href="/#about"]').press('Enter');
+ await expect(page).toHaveURL(/\/#about$/);await expect(page.locator('#about')).toBeFocused();
+ await expect(page.locator('.mobile-nav')).not.toHaveAttribute('open','');
  const touch=await browser.newContext({hasTouch:true,viewport:{width:390,height:844}});const p=await touch.newPage();await p.goto('/');await p.locator('.mobile-nav summary').tap();await p.locator('.mobile-nav a[href="/#contact"]').tap();await expect(p.locator('#contact')).toBeFocused();await touch.close();
 });
 test('reduce, missing or throwing observer and no JavaScript preserve content', async({browser})=>{

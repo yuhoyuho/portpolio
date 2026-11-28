@@ -7,7 +7,7 @@
 디자인과 비게임 인터랙션을 개인 브랜딩으로 재해석한다. 개발 기술은 Next.js, TypeScript, Tailwind CSS이며 게임 기능은 구현하지 않는다.
 
 ## 현재 상태
-2026-11-18 기준: 정적 export 포트폴리오. 홈은 Hero → Projects(StayGate·Murmur) → Open Source(ECC) → Experience → About(Stack 포함) → Contact, 라이트·다크 테마 선택, 프로젝트 상세 `/projects/staygate/`·`/projects/murmur/`. 디자인 결정은 [DESIGN_SPEC §12](docs/DESIGN_SPEC.md), 구현 계획은 [REDESIGN_IMPLEMENTATION_PLAN](docs/REDESIGN_IMPLEMENTATION_PLAN.md), 검증 결과는 [PROGRESS](docs/PROGRESS.md)를 따른다. 아래 Phase 1·환경 점검 절은 당시 기록이다.
+2026-11-28 기준 정적 export 포트폴리오다. 홈은 Hero → Projects(StayGate·Murmur) → Open Source(ECC) → Experience → About(Stack 포함) → Contact 순서다. 라이트·다크 테마를 지원하고, 프로젝트 상세 `/projects/staygate/`·`/projects/murmur/`에서 검증 요약과 핵심 흐름을 먼저 보여 준다. 최신 [디자인 명세](docs/DESIGN_SPEC.md#13-2026-11-28-화면별-ui-개선안)와 [화면 검증](docs/visual-validation/2026-11-28-ui/REPORT.md)을 참고한다. 아래 Phase 1·환경 점검 절은 당시 기록이다.
 
 Node24.22.1 사용. `npm ci` 후 `npm run dev`로 실행한다. 내부 미입력 표시가 필요하면 `.env.example`을 `.env.local`로 복사한다. 이 설정은 development에서만 동작한다.
 

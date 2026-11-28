@@ -1,26 +1,32 @@
 import { test, expect, type Page } from '@playwright/test';
 
-/** Home cards show a short summary; problem/role/decision/evidence and the flow open behind "자세히 보기". */
+/** The case-study link stays above the native disclosure, next to the preview. */
 async function checkDisclosure(page: Page, open: (toggle: ReturnType<Page['locator']>) => Promise<void>) {
-  await page.goto('/');
+  await page.goto('/#projects');
   const cards = page.locator('.project-card');
   await expect(cards).toHaveCount(2);
+  await expect(cards.first().getByRole('link', { name: 'StayGate 상세 보기', exact: true })).toBeInViewport({ ratio: 1 });
   for (const card of await cards.all()) {
     const title = (await card.locator('h3').innerText()).trim();
     const facts = card.locator('.project-facts');
     const toggle = card.locator('summary.project-more-toggle');
+    const link = card.getByRole('link', { name: `${title} 상세 보기`, exact: true });
+    const linkOffset = () => link.evaluate(node => node.getBoundingClientRect().top - node.closest('article')!.getBoundingClientRect().top);
     await expect(card.locator('.project-summary')).toBeVisible();
     await expect(card.locator('.project-outcome')).toBeVisible();
+    await expect(card.locator('.flow-preview')).toBeVisible();
     await expect(facts).toBeHidden();
     await expect(card.locator('.exec-flow')).toBeHidden();
-    await expect(toggle).toHaveAccessibleName(new RegExp(`^자세히 보기\\s*:\\s*${title}$`));
+    await expect(toggle).toHaveAccessibleName(new RegExp(`^설계·검증 펼치기\\s*:\\s*${title}$`));
     const box = await toggle.boundingBox();
     expect(box!.height).toBeGreaterThanOrEqual(44);
+    const offsetBefore = await linkOffset();
+    expect((await link.boundingBox())!.y).toBeLessThan(box!.y);
     await open(toggle);
     await expect(facts).toBeVisible();
     await expect(card.locator('details.project-more')).toHaveAttribute('open', '');
-    await expect(toggle).toHaveAccessibleName(new RegExp(`^접기\\s*:\\s*${title}$`));
-    await expect(card.getByRole('link', { name: `${title} 상세 보기`, exact: true })).toBeVisible();
+    await expect(toggle).toHaveAccessibleName(new RegExp(`^설계·검증 접기\\s*:\\s*${title}$`));
+    expect(await linkOffset()).toBeCloseTo(offsetBefore, 1);
   }
 }
 

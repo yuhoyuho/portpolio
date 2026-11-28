@@ -9,6 +9,12 @@ test('Murmur publication: featured project, actual detail, reload, return and un
   await page.getByRole('link', { name: 'Murmur 상세 보기', exact: true }).click();
   await expect(page).toHaveURL(/\/projects\/murmur\/$/);
   await expect(page.getByRole('heading', { name: 'Murmur', exact: true })).toBeVisible();
+  const results = page.locator('.case-results');
+  await expect(results).toBeInViewport({ ratio: 1 });
+  await expect(results).toContainText('Backend 284개·Mobile 91개');
+  await expect(results).toContainText('Fake Provider');
+  await expect(results).toContainText('운영 배포');
+  await expect(page.locator('.detail-header .flow-preview-branch')).toHaveText('재구독 · 저장된 완료 응답 전송');
   expect((await page.reload())?.status()).toBe(200);
   await expect(page.locator('.decision')).toHaveCount(3);
   await expect(page.locator('#verification')).toContainText('실제 AI Provider 종합 평가');
@@ -44,6 +50,14 @@ test('StayGate detail: measured results keep their conditions and shortfall, and
   await page.getByRole('link', { name: 'StayGate 상세 보기', exact: true }).click();
   await expect(page).toHaveURL(/\/projects\/staygate\/$/);
   await expect(page.getByRole('heading', { level: 1, name: 'StayGate', exact: true })).toBeVisible();
+  const results = page.locator('.case-results');
+  await expect(results).toBeInViewport({ ratio: 1 });
+  await expect(results).toContainText('중앙 승인 모델 · 로컬 가상 채널 · 장애 주입 50 VU, 10분');
+  await expect(results.locator('dd')).toHaveText(['0건', '4초 이내']);
+  await expect(results.locator('.case-limit')).toContainText('무장애 50 VU 전파 지연 p95 약 10초');
+  await expect(results.locator('.case-limit')).toContainText('2초 미만 — 미달');
+  const sectionIds = await page.locator('.detail-body > section').evaluateAll(sections => sections.map(section => section.id));
+  expect(sectionIds).toEqual(['problem', 'decisions', 'implementation', 'verification', 'retrospective', 'overview', 'roles', 'stack']);
   await expect(page.locator('.decision')).toHaveCount(3);
   await expect(page.locator('.metric')).toHaveCount(3);
   const verification = page.locator('#verification');

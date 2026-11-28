@@ -1,8 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { content } from '../../src/content/index';
 
-// Single first screen (DESIGN_SPEC §12): no separate intro cover; the first project starts at or just below the fold.
-test('one left-aligned first screen leads straight into the first project', async ({ page }, info) => {
+test('one left-aligned first screen leads straight into the first project', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
@@ -17,19 +16,19 @@ test('one left-aligned first screen leads straight into the first project', asyn
     const padding = parseFloat(getComputedStyle(inner).paddingLeft);
     return {
       h1Left: Math.round(h1.getBoundingClientRect().left), contentLeft: Math.round(inner.getBoundingClientRect().left + padding), align: getComputedStyle(h1).textAlign,
-      projectsTop: document.querySelector('#projects')!.getBoundingClientRect().top, cardTop: document.querySelector('.project-card')!.getBoundingClientRect().top, height: innerHeight,
+      projectTitleBottom: document.querySelector('.project-card h3')!.getBoundingClientRect().bottom, height: innerHeight,
     };
   });
   expect(layout.align).toBe('start');
   expect(Math.abs(layout.h1Left - layout.contentLeft)).toBeLessThanOrEqual(1);
-  if (info.project.name === 'desktop') expect(layout.cardTop).toBeLessThan(layout.height);
-  else expect(layout.projectsTop).toBeLessThan(layout.height * 1.15);
+  expect(layout.projectTitleBottom).toBeLessThanOrEqual(layout.height);
   // One evidence link per published project plus the open source contribution, each a real anchor target.
   const proofs = page.locator('#hero a.hero-proof');
   await expect(proofs).toHaveCount(content.projects.length + content.contributions.length);
   for (const [i, { value }] of content.projects.entries()) {
     await expect(proofs.nth(i)).toHaveAttribute('href', `/#project-${value.slug}`);
-    await expect(proofs.nth(i)).toHaveAccessibleName(new RegExp(`^${value.publicTitle} .+ — ${value.publicTitle} 프로젝트로 이동$`));
+    await expect(proofs.nth(i)).toHaveAccessibleName(`${value.publicTitle} — ${value.publicTitle} 프로젝트로 이동`);
+    await expect(proofs.nth(i)).toHaveAccessibleDescription(value.summary.split('. ', 1)[0] + '.');
     expect((await proofs.nth(i).boundingBox())!.height).toBeGreaterThanOrEqual(44);
   }
   await proofs.first().click();
