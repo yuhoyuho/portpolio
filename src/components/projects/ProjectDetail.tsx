@@ -6,6 +6,7 @@ import { ActionLink } from '@/components/ui/ActionLink';
 import { firstSentence } from '@/lib/content/public-selectors';
 import type { PublicProject } from '@/lib/content/types';
 import { ProjectFlow, ProjectFlowPreview } from './ProjectFlow';
+import { ProjectProgress } from './ProjectProgress';
 
 const blocks = [
     ['problem', '해결할 문제'],
@@ -40,22 +41,27 @@ function Paragraphs({ values }: { values: string[] }) {
 function VerificationSummary({ project }: { project: PublicProject }) {
     const { verification } = project;
     const stayGateMetrics = project.slug === 'staygate' ? project.metrics : undefined;
-    const overbooking = stayGateMetrics?.find(metric => metric.unit === '건 · 초과 확정');
-    const recovery = stayGateMetrics?.find(metric => metric.unit === '초 · 장애 해제 후 수렴');
-    const latency = stayGateMetrics?.find(metric => metric.unit.includes('p95'));
+    const metric = (unit: string) => stayGateMetrics?.find(m => m.unit === unit);
+    const overbooking = metric('건 · 초과 확정');
+    const recovery = metric('초 · 장애 해제 후 수렴');
+    const doorlock = metric('초 · 도어락 전면 장애 해제 후 수렴');
+    const pricing = metric('건 · 가격 변경 중 예약 스냅샷 = 사용한 견적');
+    const latency = stayGateMetrics?.find(m => m.unit.includes('2초 안 전파'));
 
     return <div className="case-results">
         <h2>검증 요약</h2>
         {verification.status === 'performed'
-            ? overbooking && recovery && latency
+            ? overbooking && recovery && doorlock && pricing && latency
                 ? <>
-                    <p className="case-context">중앙 승인 모델 · 로컬 가상 채널 · 장애 주입 50 VU, 10분</p>
+                    <p className="case-context">가상 채널·도어락 계약 · 장애 주입 실험 · 독립 검사기 판정</p>
                     <dl className="case-metrics">
-                        <div><dt>초과 확정</dt><dd>{overbooking.value}<span>건</span></dd></div>
-                        <div><dt>장애 해제 후 수렴</dt><dd>{recovery.value}<span>초 이내</span></dd></div>
+                        <div><dt>초과 확정(중앙 승인)</dt><dd>{overbooking.value}<span>건</span></dd></div>
+                        <div><dt>채널 장애 해제 후 수렴</dt><dd>{recovery.value}<span>초 이내</span></dd></div>
+                        <div><dt>도어락 전면 장애 후 수렴</dt><dd>{doorlock.value}<span>초</span></dd></div>
+                        <div><dt>가격 변경 중 스냅샷 일치</dt><dd>{pricing.value}<span>/ {pricing.value}건</span></dd></div>
                     </dl>
                     <p className="case-limit">
-                        <strong>무장애 50 VU 전파 지연 p95 약 {latency.value}초</strong>{' '}
+                        <strong>정상 50 VU 2초 안 전파 최고 {latency.value}% (EC2)</strong>{' '}
                         <span>{latency.baseline}</span>
                     </p>
                 </>
@@ -102,6 +108,7 @@ export function ProjectDetail({ project: p }: { project: PublicProject }) {
                     <ul role="list">{quickLinks.map(([id, label]) => <li key={id}><a href={`#${id}`}>{label}</a></li>)}</ul>
                 </nav>
                 <ProjectFlowPreview slug={p.slug}/>
+                <ProjectProgress slug={p.slug}/>
                 {!!p.links?.length && <ul className="related-links detail-external-links">
                     {p.links.map(link => <li key={link.href}><ActionLink {...link}/></li>)}
                 </ul>}

@@ -89,10 +89,13 @@ test('StayGate keeps its guarantee scope, measured conditions and shortfall publ
     assert.match(staygate.verification.observations, /중앙 승인 모델 기준 초과 확정 0/);
     assert.match(staygate.verification.observations, /미달/);
     assert.match(staygate.verification.limitations, /가상 채널/);
-    assert.deepEqual(staygate.metrics?.map(m => [m.value, m.measuredAt]), [[0, '2026-11-12'], [4, '2026-11-12'], [10, '2026-11-12']]);
+    assert.deepEqual(staygate.metrics?.map(m => [m.value, m.measuredAt]), [[0, '2026-11-12'], [4, '2026-11-12'], [85, '2026-12-04'], [73, '2026-11-23'], [500, '2026-11-28']]);
+    // The propagation target stays a public shortfall in both environments (ADR 0016): never reported as met.
     assert.match(staygate.metrics![2].baseline, /미달/);
-    // Features still on the plan are never presented as built.
-    assert.doesNotMatch(staygate.stack.map(s => s.name).join(), /Batch/);
+    assert.match(staygate.verification.limitations, /미달/);
+    assert.doesNotMatch(JSON.stringify(staygate), /달성/);
+    // Every metric states that this portfolio did not rerun it.
+    staygate.metrics!.forEach(m => assert.match(m.environment, /재실행한 결과는 아닙니다/));
     assert.doesNotMatch(JSON.stringify(staygate), /바카티오|vacatio|네이버|야놀자|여기어때|에어비앤비|Booking\.com|Agoda|Expedia|Trip\.com/i);
 });
 
@@ -110,6 +113,19 @@ test('every flow step quoting a project cites text that exists verbatim in that 
             assert.equal(typeof text, 'string', `${slug}: ${quote!.path} is not a text field`);
             assert.ok((text as string).includes(quote!.text), `${slug}: "${quote!.text}" not in ${quote!.path}`);
         }
+    }
+});
+
+test('every published project has a progress track ordered done → current → next with one current stage', async () => {
+    const { projectProgress } = await import('../src/components/projects/progress.ts');
+    const order = { done: 0, current: 1, next: 2 } as const;
+    for (const { value: p } of content.projects) {
+        const track = projectProgress[p.slug];
+        assert.ok(track, `${p.slug} has no progress track`);
+        const ranks = track.stages.map(s => order[s.status]);
+        assert.deepEqual(ranks, [...ranks].sort((a, b) => a - b), `${p.slug} stages out of order`);
+        assert.equal(track.stages.filter(s => s.status === 'current').length, 1);
+        track.stages.filter(s => s.status !== 'done').forEach(s => assert.equal(s.date, undefined, `${p.slug} ${s.index} dated before it is done`));
     }
 });
 

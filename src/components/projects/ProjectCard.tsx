@@ -3,6 +3,7 @@ import { firstSentence } from '@/lib/content/public-selectors';
 import type { PublicProjectCard } from '@/lib/content/types';
 import { ActionLink } from '@/components/ui/ActionLink';
 import { ProjectFlow, ProjectFlowPreview } from './ProjectFlow';
+import { ProjectProgress } from './ProjectProgress';
 
 export function ProjectCard({ project }: { project: PublicProjectCard }) {
   const [status, ...tags] = project.tags ?? [];
@@ -29,6 +30,7 @@ export function ProjectCard({ project }: { project: PublicProjectCard }) {
         ? <Image className="project-thumbnail" src={project.thumbnail.src} alt={project.thumbnail.alt} width={project.thumbnail.width} height={project.thumbnail.height} loading="lazy"/>
         : <ProjectFlowPreview slug={project.slug}/>}
     </div>
+    <ProjectProgress slug={project.slug}/>
     <details className="project-more">
       <summary className="action action-secondary project-more-toggle">
         <span className="project-more-open">설계·검증 펼치기</span>

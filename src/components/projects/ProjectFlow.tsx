@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { projectFlows } from './flows';
 
 const branchLabel = { recover: '복구', fail: '실패 시' } as const;
@@ -10,7 +11,7 @@ export function ProjectFlowPreview({ slug }: { slug: string }) {
     return <figure className="flow-preview">
         <figcaption>핵심 흐름</figcaption>
         <ol className="flow-preview-steps" role="list">
-            {steps.map(step => <li key={step.title} className="flow-preview-step">
+            {steps.map((step, i) => <li key={step.title} className="flow-preview-step" style={{ '--i': i } as CSSProperties}>
                 <span>{step.preview}</span>
                 {step.branches?.filter(branch => branch.preview).map(branch => <p className={`flow-preview-branch flow-preview-${branch.kind}`} key={branch.label}>
                     <strong>{branch.label}</strong> · {branch.preview}

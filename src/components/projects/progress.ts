@@ -1,0 +1,43 @@
+/**
+ * Progress tracks shown on each project card and detail header. Every stage cites where its status came from
+ * (checked 2026-12-04, docs/content-intake/2026-12-04/PROJECTS.md):
+ * - StayGate: private repository `docs/PLAN.md` phase titles; done dates are the PR merge dates (#1–#6, KST).
+ *   Phase 6 is the open `phase/6-application-materials` branch; Phase 7 is optional in the plan.
+ * - Murmur: `.claude/plans/production-release.plan.md` milestones and `docs/agent-progress/CURRENT_GOAL.md`
+ *   on local dev `fa43629` (M0, M1 done; M2 in progress with the event item left).
+ */
+export type StageStatus = 'done' | 'current' | 'next';
+export type ProgressStage = { index: string; label: string; status: StageStatus; date?: string };
+export type ProjectProgress = { label: string; asOf: string; stages: ProgressStage[] };
+
+export const projectProgress: Record<string, ProjectProgress> = {
+    staygate: {
+        label: 'Phase 0–5 완료 · 지원 자료 연결 중',
+        asOf: '2026-12-04',
+        stages: [
+            { index: '0', label: '범위·뼈대', status: 'done', date: '11.05' },
+            { index: '1', label: '예약·재고', status: 'done', date: '11.09' },
+            { index: '2', label: '채널 연동', status: 'done', date: '11.12' },
+            { index: '3', label: '선확정·운영자', status: 'done', date: '11.20' },
+            { index: '4', label: '도어락', status: 'done', date: '11.23' },
+            { index: '5', label: '가격 배치', status: 'done', date: '11.28' },
+            { index: '6', label: '지원 자료', status: 'current' },
+            { index: '7', label: '개선(선택)', status: 'next' },
+        ],
+    },
+    murmur: {
+        label: '기능 Phase 1–17 완료 · 출시 계획 M2 진행 중',
+        asOf: '2026-11-01',
+        stages: [
+            { index: 'P', label: '기능 1–17', status: 'done', date: '10.31' },
+            { index: 'M0', label: '기준선', status: 'done' },
+            { index: 'M1', label: '출시 차단', status: 'done', date: '11.01' },
+            { index: 'M2', label: '결함 보완', status: 'current' },
+            { index: 'M3', label: 'UX', status: 'next' },
+            { index: 'M4', label: '성능', status: 'next' },
+            { index: 'M5', label: 'AI 평가', status: 'next' },
+            { index: 'M6', label: '운영 준비', status: 'next' },
+            { index: 'M7', label: '출시 게이트', status: 'next' },
+        ],
+    },
+};
