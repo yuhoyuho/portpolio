@@ -68,7 +68,7 @@ focus는 accent, 2px outline + 3px offset, 그림자와 색만으로 상태를 �
 - 컨테이너 max-width 1200px(안쪽 콘텐츠 폭), 좌우 gutter mobile20 / tablet32 / desktop48px. 섹션 수직 padding64/80/112px.
 - mobile <48rem(768px): 1열. tablet ≥48rem: 소개/경력 4:8 보조 그리드 가능, 프로젝트는 1열. desktop ≥64rem(1024px): 12열/24px gap, 프로젝트 2열/32px gap. ≥80rem에서도 최대 폭 유지. 48/64/80rem이 우리 breakpoint이며 원본 기본값 복사가 아니다.
 - Hero는 min-height: min(760px, 90svh) 제안, height 고정 금지·내용만큼 확장. 320px/확대에서 CTA 아래 잘림 금지.
-- border 1px solid border, divider 1px solid divider. radius button4px / card8px / badge4px. pill·큰 곡면·블러 제외.
+- border 1px solid border, divider 1px solid divider. radius 0(2026-12-04, 모든 카드·버튼·배지 각진 모서리). 원형 상태 점만 예외. pill·곡면·블러 제외.
 - shadow 기본 none, hover 카드에 0 4px 16px rgb(0 0 0 / .08)만 선택 적용. 그림자 없이도 경계 식별. z-index header20, skip-link40; modal 없음.
 - overflow-x:hidden으로 문제를 덮지 않는다. grid 자식 min-width:0, 이미지 max-width:100%, 상세 코드·도식만 독립 overflow:auto 허용.
 

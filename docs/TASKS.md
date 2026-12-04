@@ -244,3 +244,8 @@ UI 구현 및 테스트 검증 증거는 [Phase 5 보고서](phase5-evidence/REP
 - [x] P1. StayGate 검증과 Murmur 생성·재연결 흐름을 상단에 요약했다. 기존 상세 경로와 본문 앵커를 확인했다.
 - [x] P2. PR, 경력, 소개·스택, 연락 및 복귀 링크의 정보 위계를 맞췄다.
 - [x] 320·390·768·1440px 두 테마, 키보드·터치·해시·no-JS·reduced motion과 정적 export를 검증하고 lint·typecheck·단위 테스트·E2E를 실행했다. [화면 검증 보고서](visual-validation/2026-11-28-ui/REPORT.md)
+
+## 2026-12-04 — 프로젝트 최신화 후속
+
+- [ ] StayGate·Murmur 최신화 문구와 진행 단계 트랙을 화면에서 사용자 검토 (docs/content-intake/2026-12-04/PROJECTS.md)
+- [ ] `docs/visual-validation/2026-11-01-murmur/detail-*.png` 5장: 2026-12-04 디버그 E2E가 증거 경로 없이 실행돼 덮어씀. 유지 또는 `git checkout`으로 복원 결정 필요

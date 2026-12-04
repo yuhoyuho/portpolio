@@ -377,3 +377,35 @@ ECC(`affaan-m/ECC`) 기여를 정적 콘텐츠로 추가했다. PR 4건(#3926·#
 - ECC 기여 유형, 경험 주제, 스택 활용처를 정리했다. 이메일에 우선순위를 주고 404에 프로젝트 목록 복귀를 추가했다.
 - lint·typecheck·콘텐츠 게이트·정적 빌드 성공, 단위·라우트 21개 통과, 정적 E2E 68개 통과 및 중복 뷰포트 검사 4개 건너뜀. 두 테마와 4개 폭에서 화면과 조작을 확인했다. [화면 검증 보고서](visual-validation/2026-11-28-ui/REPORT.md)
 
+
+## 2026-12-04 — 각진 모서리·단정한 톤 정리 (레퍼런스: gunwoo-platform-portfolio.vercel.app)
+
+- 레퍼런스 실측(Chrome DevTools, 1440×900): 모든 요소 border-radius 0, 그림자 없음, 1px 구분선과 섹션 배경 교차, 제목 weight 600·음수 자간, 사각 단색 버튼(12×22px, 14px/600).
+- `globals.css`만 변경: radius 토큰(card·control·pill)과 하드코딩 반경(10px·6px)을 0으로. 원형 상태 점만 유지.
+- 초록 틴트 패널(`--tint`)을 무채색으로 바꿔 흐름 패널·About 사례·배지를 단정하게 정리. 상태 배지는 채움 pill → 1px 테두리 사각 태그.
+- 제목 weight 700→600, 자간 축소. 섹션 제목 최대 2.375rem, 제목-콘텐츠 간격 32px.
+- primary 버튼을 accent 채움 → 텍스트색 단색(다크에서 밝은 버튼)으로, hover 시 accent. 버튼 좌우 padding 22px, 글자 14px.
+
+검증(로컬):
+- lint·typecheck PASS, unit 21/21, `npm run build` PASS(1회차 Next 보안 권고로 exit 1, 재실행 exit 0, 업그레이드하지 않음).
+- dev 서버에서 홈(다크·라이트, 1440)과 `/projects/staygate/` 확인: 계산된 border-radius가 0이 아닌 요소는 `status-dot`(50%)뿐, 가로 오버플로 없음.
+
+미검증: Playwright E2E 미실행, 모바일 390 폭 스크린샷 비교 미실시(창 최소폭 때문에 500px에서 오버플로만 확인).
+
+## 2026-12-04 — 프로젝트 내용 최신화와 진행 단계·드로잉 모션
+
+근거: [content-intake/2026-12-04/PROJECTS.md](content-intake/2026-12-04/PROJECTS.md)
+
+- StayGate(`main` 9a92815, PR #1–#7): Phase 3 모델 B 탐지·운영자 API, Phase 4 객실 배정·도어락 권한, Phase 5 요금 버전·가격 배치(Spring Batch), EC2 4대 재측정(전파 지연 미달 확정, 병목 Mongo CPU)을 반영. 제약·판단 3→5개, 지표 3→5개.
+- Murmur(`~/Desktop/murmur` dev fa43629): 기억 대체·중복 병합, 요약 경계, 요청 제한, 캐릭터 이미지 연결을 구현에 추가. 검증 기록 Backend 284→329개.
+- 레퍼런스(진입 시 그려지는 도식·기간 막대) 재해석:
+  - 카드·상세 헤더에 **진행 단계 트랙** 추가(`progress.ts`, `ProjectProgress.tsx`). 완료=잉크, 진행 중=accent, 예정=점선. 완료일은 PR 병합일·커밋일.
+  - 핵심 흐름과 진행 트랙이 화면에 들어오면 **선·점·막대가 순서대로 그려짐**(`motion-draw`, 기존 IntersectionObserver 재사용). 텍스트 투명도 불변, reduced-motion·JS 없음에서는 정적.
+  - StayGate 상세 검증 요약을 4개 수치 + 전파 지연 미달 문구로 교체.
+
+검증(로컬):
+- lint·typecheck·콘텐츠 게이트 PASS, unit 22/22(진행 트랙 순서 테스트 추가), `npm run build` PASS.
+- E2E(Chrome, `CI=true` 정적 export, 증거는 `test-results/evidence-2026-12-04/`): **68 PASS / 4 SKIP / 0 FAIL**. 첫 실행 4건 실패는 이전 빌드의 `out/`을 서빙한 탓이었고, 재빌드 후 통과.
+- dev 서버 1440: 홈(라이트) StayGate 카드, StayGate 상세(다크) 캡처 확인. 드로잉은 진입 시 하위 애니메이션 15개가 실행되고 종료 후 클래스가 제거됨을 스크립트로 확인.
+
+미검증: 실기기, Safari·Firefox, 390 폭 스크린샷 비교(E2E 폭 검사로 가로 넘침만 확인).
