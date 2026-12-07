@@ -5,6 +5,9 @@
  *   Phase 6 is the open `phase/6-application-materials` branch; Phase 7 is optional in the plan.
  * - Murmur: `.claude/plans/production-release.plan.md` milestones and `docs/agent-progress/CURRENT_GOAL.md`
  *   on local dev `fa43629` (M0, M1 done; M2 in progress with the event item left).
+ * - WE-TRADE (checked 2026-12-07, docs/content-intake/2026-12-07/WE-TRADE.md): stage order follows the user's
+ *   portfolio document and the local work files; no dates because only file modification times exist. The
+ *   current stage (send history) is the latest work file; confirm with the user before treating it as final.
  */
 export type StageStatus = 'done' | 'current' | 'next';
 export type ProgressStage = { index: string; label: string; status: StageStatus; date?: string };
@@ -38,6 +41,19 @@ export const projectProgress: Record<string, ProjectProgress> = {
             { index: 'M5', label: 'AI 평가', status: 'next' },
             { index: 'M6', label: '운영 준비', status: 'next' },
             { index: 'M7', label: '출시 게이트', status: 'next' },
+        ],
+    },
+    'we-trade': {
+        label: 'ERP 연계 기능 구현 · 전송 이력 정리 중',
+        asOf: '2026-12-07',
+        stages: [
+            { index: '1', label: '발주 연계', status: 'done' },
+            { index: '2', label: '결제·B/L', status: 'done' },
+            { index: '3', label: '연계 흐름 검증', status: 'done' },
+            { index: '4', label: '입고 전표', status: 'done' },
+            { index: '5', label: '세액 전표', status: 'done' },
+            { index: '6', label: '부대비용 차수', status: 'done' },
+            { index: '7', label: '전송 이력', status: 'current' },
         ],
     },
 };

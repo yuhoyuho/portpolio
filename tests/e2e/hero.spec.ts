@@ -1,14 +1,15 @@
 import { test, expect } from '@playwright/test';
 import { content } from '../../src/content/index';
 
-test('one left-aligned first screen leads straight into the first project', async ({ page }) => {
+// Single first screen (DESIGN_SPEC §12): no separate intro cover; About starts at or just below the fold.
+test('one left-aligned first screen leads straight into About', async ({ page }, info) => {
   const errors: string[] = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
   await page.goto('/');
   await expect(page.locator('.intro')).toHaveCount(0);
   await expect(page.locator('.site-header')).not.toHaveAttribute('data-over-cover', '');
-  expect(await page.locator('main > section').evaluateAll(ns => ns.map(n => n.id))).toEqual(['hero', 'projects', 'open-source', 'experience', 'about', 'contact']);
+  expect(await page.locator('main > section').evaluateAll(ns => ns.map(n => n.id))).toEqual(['hero', 'about', 'projects', 'open-source', 'experience', 'contact']);
   await expect(page.locator('h1')).toHaveCount(1);
   const layout = await page.evaluate(() => {
     const h1 = document.querySelector('#hero h1')!;
@@ -16,12 +17,14 @@ test('one left-aligned first screen leads straight into the first project', asyn
     const padding = parseFloat(getComputedStyle(inner).paddingLeft);
     return {
       h1Left: Math.round(h1.getBoundingClientRect().left), contentLeft: Math.round(inner.getBoundingClientRect().left + padding), align: getComputedStyle(h1).textAlign,
-      projectTitleBottom: document.querySelector('.project-card h3')!.getBoundingClientRect().bottom, height: innerHeight,
+      aboutTop: document.querySelector('#about')!.getBoundingClientRect().top, height: innerHeight,
     };
   });
   expect(layout.align).toBe('start');
   expect(Math.abs(layout.h1Left - layout.contentLeft)).toBeLessThanOrEqual(1);
-  expect(layout.projectTitleBottom).toBeLessThanOrEqual(layout.height);
+  // About (featured work) now follows the hero directly and starts at or just below the fold.
+  if (info.project.name === 'desktop') expect(layout.aboutTop).toBeLessThan(layout.height);
+  else expect(layout.aboutTop).toBeLessThan(layout.height * 1.15);
   // One evidence link per published project plus the open source contribution, each a real anchor target.
   const proofs = page.locator('#hero a.hero-proof');
   await expect(proofs).toHaveCount(content.projects.length + content.contributions.length);

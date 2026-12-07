@@ -13,10 +13,10 @@ export const metadata: Metadata = { title: '이유호 | Backend Developer', desc
  */
 const themeScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t)}catch(e){}d.setAttribute('data-theme-ready','')})()`;
 const navItems = [
+    { id: 'about', label: 'About' },
     { id: 'projects', label: 'Projects' },
     { id: 'open-source', label: 'Open Source' },
     { id: 'experience', label: 'Experience' },
-    { id: 'about', label: 'About' },
     { id: 'contact', label: 'Contact' },
 ];
 export default function RootLayout({ children }: Readonly<{

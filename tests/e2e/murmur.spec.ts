@@ -5,7 +5,7 @@ test('Murmur publication: featured project, actual detail, reload, return and un
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/');
-  await expect(page.locator('.project-card')).toHaveCount(2);
+  await expect(page.locator('.project-card')).toHaveCount(3);
   await page.getByRole('link', { name: 'Murmur 상세 보기', exact: true }).click();
   await expect(page).toHaveURL(/\/projects\/murmur\/$/);
   await expect(page.getByRole('heading', { name: 'Murmur', exact: true })).toBeVisible();

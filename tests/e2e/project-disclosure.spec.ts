@@ -1,11 +1,11 @@
 import { test, expect, type Page } from '@playwright/test';
 
-/** The case-study link stays above the native disclosure, next to the preview. */
+/** The case-study link stays above the native disclosure, next to the preview. Work projects come first, so WE-TRADE leads. */
 async function checkDisclosure(page: Page, open: (toggle: ReturnType<Page['locator']>) => Promise<void>) {
   await page.goto('/#projects');
   const cards = page.locator('.project-card');
-  await expect(cards).toHaveCount(2);
-  await expect(cards.first().getByRole('link', { name: 'StayGate 상세 보기', exact: true })).toBeInViewport({ ratio: 1 });
+  await expect(cards).toHaveCount(3);
+  await expect(cards.first().getByRole('link', { name: 'WE-TRADE 상세 보기', exact: true })).toBeInViewport({ ratio: 1 });
   for (const card of await cards.all()) {
     const title = (await card.locator('h3').innerText()).trim();
     const facts = card.locator('.project-facts');

@@ -6,6 +6,7 @@ import type { Content, PublicRecord } from './types.ts';
 // Internal anchors a public link may target. Skills lives inside About, so #skills is not a target.
 export const sections = ['hero', 'projects', 'open-source', 'experience', 'about', 'contact'] as const;
 export const contributionKinds = ['guide', 'code'] as const;
+export const projectCategories = ['work', 'personal'] as const;
 export function digest(value: unknown) { return createHash('sha256').update(JSON.stringify(value)).digest('hex'); }
 export function validateContent(content: Content, release = true): string[] {
     const errors: string[] = validateShape(content);
@@ -89,6 +90,8 @@ export function validateContent(content: Content, release = true): string[] {
         if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.slug) || slugs.has(p.slug))
             fail('slug', 'invalid/duplicate slug');
         slugs.add(p.slug);
+        if (!projectCategories.includes(p.category))
+            fail(p.id, 'unknown project category');
         for (const key of ['publicTitle', 'summary', 'roleSummary', 'stack', 'problem', 'constraintsAndDecisions', 'implementation', 'outcome', 'outcomeSummary', 'retrospective'] as const)
             required(p[key], key);
         for (const key of ['purpose', 'audience', 'periodLabel'] as const)
@@ -121,6 +124,9 @@ export function validateContent(content: Content, release = true): string[] {
                 required(m[key], `metrics.${key}`);
     }
     const projectIds = new Set(content.projects.map(r => r.value.id));
+    for (const id of content.profile?.value.about.featuredProjectIds ?? [])
+        if (!projectIds.has(id))
+            fail(id, 'unpublished featured project');
     for (const r of content.experiences) {
         record(r, 'experience');
         const e = r.value;

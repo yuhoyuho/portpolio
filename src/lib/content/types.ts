@@ -31,8 +31,11 @@ export type Period = {
     current: false;
     end: PeriodDate;
 });
+export type ProjectCategory = 'work' | 'personal';
 export type PublicProject = {
     id: string;
+    /** work: company project (실무), personal: personal or team project. */
+    category: ProjectCategory;
     slug: string;
     publicTitle: string;
     summary: string;
@@ -84,7 +87,7 @@ export type PublicProject = {
     media?: Media[];
     tags?: string[];
 };
-export type PublicProjectCard = Pick<PublicProject, 'id' | 'slug' | 'publicTitle' | 'summary' | 'roleSummary' | 'stack' | 'outcomeSummary' | 'tags' | 'links'> & {
+export type PublicProjectCard = Pick<PublicProject, 'id' | 'category' | 'slug' | 'publicTitle' | 'summary' | 'roleSummary' | 'stack' | 'outcomeSummary' | 'tags' | 'links'> & {
     detailRef: string;
     thumbnail?: Media;
     period: string;
@@ -108,6 +111,8 @@ export type PublicProfile = {
         fullstackContext: string;
         backendFocus: string;
         workingPrinciples?: string[];
+        /** Projects introduced in About, in display order. Every id must be a published project. */
+        featuredProjectIds?: string[];
     };
     contact: {
         intro?: string;

@@ -142,6 +142,8 @@ html[data-theme-ready] .theme-toggle{display:inline-grid}
 
 /* ───────────────────────── Projects ───────────────────────── */
 .project-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.project-group+.project-group{margin-top:48px}
+.project-group-title{margin:0 0 12px}
 .project-card{min-width:0;padding:20px}
 .project-preview,.project-head{display:grid;min-width:0;align-items:start}
 .project-preview{gap:20px}
@@ -252,6 +254,9 @@ html[data-theme-ready] .theme-toggle{display:inline-grid}
 .principles li::marker{color:var(--accent)}
 .about-case{margin-top:20px;padding:14px 16px;border:1px solid var(--border);border-radius:var(--radius-control);background:var(--tint);font-size:.9375rem}
 .about-case .action{margin-top:4px}
+.about-featured{list-style:none;margin:12px 0 0;padding:0;display:grid}
+.about-featured li{padding:10px 0;border-top:1px solid var(--border)}
+.about-featured-summary{margin-top:2px;color:var(--muted)}
 .stack-block{min-width:0}
 .stack-block h3{margin-bottom:10px;font-size:1.0625rem}
 .stack-list{margin:0}
