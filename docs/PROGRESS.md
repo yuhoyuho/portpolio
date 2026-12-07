@@ -343,3 +343,69 @@ ECC(`affaan-m/ECC`) 기여를 정적 콘텐츠로 추가했다. PR 4건(#3926·#
   - 원인 2: 상태 표본 루프가 테마 버튼까지 눌러 light 실행이 다크 색으로 측정됨. 루프에서 버튼 제외(theme.spec이 크기·동작 검사).
 - 수정 `3b93a3c` push 후 실행 [44250471635](https://github.com/yuhoyuho/portpolio/actions/runs/44250471635): **Quality checks 성공(정적 export E2E 포함), Deploy production 성공.**
 - 미검증: 배포된 production 화면의 직접 확인(브라우저로 열어 보지 않음).
+
+## 2026-11-21 — 프로젝트 카드 “자세히 보기” 접기
+
+요청: 배포 사이트의 프로젝트별 설명이 길어 카드에는 2~3줄 요약만 두고 나머지는 “자세히 보기”로 펼치기. 결정: 성과 한 줄은 접힌 상태에도 노출, 실행 흐름 도식은 접힌 영역 안(계획 추천안, 사용자 진행 승인).
+
+- `ProjectCard.tsx`: 헤더에 `outcomeSummary` 한 줄 추가, `.project-body`(4행 + ProjectFlow)를 네이티브 `<details class="project-more">`로 감쌈. summary는 `action action-secondary` 스타일, “자세히 보기 ↓” / “접기 ↑”(화살표는 CSS `::before`, aria-hidden), sr-only로 프로젝트명 포함.
+- `globals.css`: `.project-outcome`, `.project-more*` 규칙 추가. 회전 transform 화살표는 작은 크기에서 어색하게 보여 문자 교체로 바꿨다.
+- 콘텐츠(`src/content/projects.ts`)와 승인 receipt는 변경하지 않았다. StayGate 요약은 1440px에서 2줄, 390px에서 5줄이다.
+- 테스트: 신규 `tests/e2e/project-disclosure.spec.ts`(기본 닫힘, 클릭·Enter로 펼침/닫힘, no-JS, 44px, 접근 이름). 기존 hero·open-source·phase5·phase6·phase7 스펙의 범위 없는 `summary`/`details` 선택자가 카드 details까지 잡아 strict mode로 실패해 `.mobile-nav`로 한정했다.
+
+검증(로컬):
+- lint·typecheck PASS, unit 21/21, `npm run build` PASS(1회차는 기존과 같은 Next 보안 권고로 exit 1, 재실행 exit 0, 업그레이드하지 않음).
+- E2E(Chrome, `CI=true` 정적 export, 증거 경로는 모두 `test-results/`): **68 PASS / 4 SKIP / 0 FAIL**.
+- 화면: 1440 라이트·390 다크에서 카드 닫힘/열림과 토글 버튼을 캡처해 직접 확인.
+- 첫 E2E 실행이 기본 경로로 `docs/phase*-evidence`, `docs/visual-validation`을 덮어써 HEAD로 되돌리고 새로 생긴 JSON 4개를 삭제했다(이번 실행 산출물만).
+
+미검증: Safari·Firefox의 find-in-page 자동 펼침, 실기기, 배포된 production 화면의 직접 확인.
+
+### 2026-11-21 — 커밋·push와 원격 CI
+
+- `0584012` main push 후 GitHub Actions [44896730310](https://github.com/yuhoyuho/portpolio/actions/runs/44896730310): **Quality checks 성공(정적 export E2E 포함), Deploy production 성공.**
+
+## 2026-11-28 — 화면별 UI 레퍼런스 조사와 개선 계획 작성
+
+- ego-browser로 기존 정적 export의 홈 6개 섹션, 프로젝트 상세 2개, 404를 열었다. 390×844에서 메뉴 이동·카드 토글·테마 전환·상세 목차와 404 복귀를 확인했다.
+- 화면별 외부 레퍼런스를 직접 열고 비교 캡처, URL, 재현 경로와 측정값을 [REFERENCE_ANALYSIS §11](REFERENCE_ANALYSIS.md#11-2026-11-28--화면별-ui-개선-레퍼런스)에 기록했다. 화면 변경안과 구현 우선순위를 [DESIGN_SPEC §13](DESIGN_SPEC.md#13-2026-11-28-화면별-ui-개선안)에 작성했다.
+
+## 2026-11-28 — 화면별 UI 개선 구현 및 검증
+
+- Hero를 압축하고 모바일 첫 화면에 StayGate 제목이 보이도록 조정했다. 프로젝트 상세 링크를 네이티브 펼침 버튼 위에 두고, 카드·상세 상단에 공통 데이터의 처리 흐름을 표시한다.
+- StayGate의 실험 조건·확정·수렴·p95 목표 미달과 Murmur의 로컬 테스트·출시 전 상태를 상세 상단에 배치했다. 경로와 본문 앵커를 확인했고, 모바일 목차를 키보드로 누르면 해당 본문이 포커스를 받는다.
+- ECC 기여 유형, 경험 주제, 스택 활용처를 정리했다. 이메일에 우선순위를 주고 404에 프로젝트 목록 복귀를 추가했다.
+- lint·typecheck·콘텐츠 게이트·정적 빌드 성공, 단위·라우트 21개 통과, 정적 E2E 68개 통과 및 중복 뷰포트 검사 4개 건너뜀. 두 테마와 4개 폭에서 화면과 조작을 확인했다. [화면 검증 보고서](visual-validation/2026-11-28-ui/REPORT.md)
+
+
+## 2026-12-04 — 각진 모서리·단정한 톤 정리 (레퍼런스: gunwoo-platform-portfolio.vercel.app)
+
+- 레퍼런스 실측(Chrome DevTools, 1440×900): 모든 요소 border-radius 0, 그림자 없음, 1px 구분선과 섹션 배경 교차, 제목 weight 600·음수 자간, 사각 단색 버튼(12×22px, 14px/600).
+- `globals.css`만 변경: radius 토큰(card·control·pill)과 하드코딩 반경(10px·6px)을 0으로. 원형 상태 점만 유지.
+- 초록 틴트 패널(`--tint`)을 무채색으로 바꿔 흐름 패널·About 사례·배지를 단정하게 정리. 상태 배지는 채움 pill → 1px 테두리 사각 태그.
+- 제목 weight 700→600, 자간 축소. 섹션 제목 최대 2.375rem, 제목-콘텐츠 간격 32px.
+- primary 버튼을 accent 채움 → 텍스트색 단색(다크에서 밝은 버튼)으로, hover 시 accent. 버튼 좌우 padding 22px, 글자 14px.
+
+검증(로컬):
+- lint·typecheck PASS, unit 21/21, `npm run build` PASS(1회차 Next 보안 권고로 exit 1, 재실행 exit 0, 업그레이드하지 않음).
+- dev 서버에서 홈(다크·라이트, 1440)과 `/projects/staygate/` 확인: 계산된 border-radius가 0이 아닌 요소는 `status-dot`(50%)뿐, 가로 오버플로 없음.
+
+미검증: Playwright E2E 미실행, 모바일 390 폭 스크린샷 비교 미실시(창 최소폭 때문에 500px에서 오버플로만 확인).
+
+## 2026-12-04 — 프로젝트 내용 최신화와 진행 단계·드로잉 모션
+
+근거: [content-intake/2026-12-04/PROJECTS.md](content-intake/2026-12-04/PROJECTS.md)
+
+- StayGate(`main` 9a92815, PR #1–#7): Phase 3 모델 B 탐지·운영자 API, Phase 4 객실 배정·도어락 권한, Phase 5 요금 버전·가격 배치(Spring Batch), EC2 4대 재측정(전파 지연 미달 확정, 병목 Mongo CPU)을 반영. 제약·판단 3→5개, 지표 3→5개.
+- Murmur(`~/Desktop/murmur` dev fa43629): 기억 대체·중복 병합, 요약 경계, 요청 제한, 캐릭터 이미지 연결을 구현에 추가. 검증 기록 Backend 284→329개.
+- 레퍼런스(진입 시 그려지는 도식·기간 막대) 재해석:
+  - 카드·상세 헤더에 **진행 단계 트랙** 추가(`progress.ts`, `ProjectProgress.tsx`). 완료=잉크, 진행 중=accent, 예정=점선. 완료일은 PR 병합일·커밋일.
+  - 핵심 흐름과 진행 트랙이 화면에 들어오면 **선·점·막대가 순서대로 그려짐**(`motion-draw`, 기존 IntersectionObserver 재사용). 텍스트 투명도 불변, reduced-motion·JS 없음에서는 정적.
+  - StayGate 상세 검증 요약을 4개 수치 + 전파 지연 미달 문구로 교체.
+
+검증(로컬):
+- lint·typecheck·콘텐츠 게이트 PASS, unit 22/22(진행 트랙 순서 테스트 추가), `npm run build` PASS.
+- E2E(Chrome, `CI=true` 정적 export, 증거는 `test-results/evidence-2026-12-04/`): **68 PASS / 4 SKIP / 0 FAIL**. 첫 실행 4건 실패는 이전 빌드의 `out/`을 서빙한 탓이었고, 재빌드 후 통과.
+- dev 서버 1440: 홈(라이트) StayGate 카드, StayGate 상세(다크) 캡처 확인. 드로잉은 진입 시 하위 애니메이션 15개가 실행되고 종료 후 클래스가 제거됨을 스크립트로 확인.
+
+미검증: 실기기, Safari·Firefox, 390 폭 스크린샷 비교(E2E 폭 검사로 가로 넘침만 확인).

@@ -19,12 +19,14 @@ export function HomeEnhancement() {
         const header = document.querySelector<HTMLElement>('.site-header');
         const desktop = window.matchMedia('(min-width: 48rem)');
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-        const targets = Array.from(document.querySelectorAll<HTMLElement>('.hero-content, .section-heading'));
+        // Flow previews and progress tracks "draw" in (lines, dots, bars only) the same way headings rise.
+        const drawSelector = '.flow-preview, .progress-track';
+        const targets = Array.from(document.querySelectorAll<HTMLElement>(`.hero-content, .section-heading, ${drawSelector}`));
         // Nodes currently on screen. Leaving the viewport entirely removes a node, so the next entry replays its motion.
         const inView = new Set<Element>();
         const running = new Set<HTMLElement>();
         const timers = new Map<HTMLElement, number>();
-        const motionClasses = ['motion-enter', 'motion-reveal'];
+        const motionClasses = ['motion-enter', 'motion-reveal', 'motion-draw'];
         let reveal: IntersectionObserver | undefined;
         let navigation: IntersectionObserver | undefined;
         let lastFocus: Element | null = document.activeElement;
@@ -42,14 +44,18 @@ export function HomeEnhancement() {
         const play = (node: HTMLElement) => {
             if (reduce.matches || document.hidden || running.size >= 4 || node.contains(document.activeElement)) return;
             running.add(node);
-            node.classList.add(node.classList.contains('hero-content') ? 'motion-enter' : 'motion-reveal');
-            const animations = node.getAnimations().filter(a => a instanceof CSSAnimation);
+            const draw = node.matches(drawSelector);
+            node.classList.add(node.classList.contains('hero-content') ? 'motion-enter' : draw ? 'motion-draw' : 'motion-reveal');
+            // Draw animations run on children and pseudo-elements, so collect the whole subtree.
+            const animations = node.getAnimations({ subtree: draw }).filter(a => a instanceof CSSAnimation);
             if (!animations.length) { finish(node); return; }
             // Safety net: never leave a motion class behind if an end event is lost.
-            timers.set(node, window.setTimeout(() => finish(node), 1200));
+            timers.set(node, window.setTimeout(() => finish(node), draw ? 2400 : 1200));
+            if (draw) Promise.all(animations.map(a => a.finished)).then(() => { if (running.has(node)) finish(node); }, () => {});
         };
         const ended = (event: AnimationEvent) => {
-            if (event.target instanceof HTMLElement && running.has(event.target)) finish(event.target);
+            // Draw targets finish when every staggered part has ended (above), not on the first part's event.
+            if (event.target instanceof HTMLElement && running.has(event.target) && !event.target.matches(drawSelector)) finish(event.target);
         };
         const focus = (event: FocusEvent) => {
             lastFocus = event.target instanceof Element ? event.target : null;
@@ -69,7 +75,6 @@ export function HomeEnhancement() {
             if (menu?.contains(link)) {
                 menu.open = false;
                 // Keep the native anchor scroll, but move focus out of the closed menu.
-                target.tabIndex = -1;
                 target.focus({ preventScroll: true });
             }
             if (sections.includes(target)) mark(target.id);

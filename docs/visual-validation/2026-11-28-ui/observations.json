@@ -1,0 +1,712 @@
+{
+  "at": "2026-11-28T06:47:49.754Z",
+  "browser": "158.0.8127.88",
+  "rows": [
+    {
+      "route": "/",
+      "status": 200,
+      "viewport": [
+        320,
+        844
+      ],
+      "scroll": 320,
+      "theme": "light",
+      "titleCount": 1,
+      "projectsHeading": [
+        663,
+        694
+      ],
+      "projectCard": [
+        718,
+        1398
+      ],
+      "projectTitle": [
+        739,
+        772
+      ],
+      "summary": null,
+      "activeAnimations": 0
+    },
+    {
+      "route": "/projects/staygate/",
+      "status": 200,
+      "viewport": [
+        320,
+        844
+      ],
+      "scroll": 320,
+      "theme": "light",
+      "titleCount": 1,
+      "projectsHeading": null,
+      "projectCard": null,
+      "projectTitle": null,
+      "summary": [
+        446,
+        672
+      ],
+      "activeAnimations": 0
+    },
+    {
+      "route": "/projects/murmur/",
+      "status": 200,
+      "viewport": [
+        320,
+        844
+      ],
+      "scroll": 320,
+      "theme": "light",
+      "titleCount": 1,
+      "projectsHeading": null,
+      "projectCard": null,
+      "projectTitle": null,
+      "summary": [
+        369,
+        562
+      ],
+      "activeAnimations": 0
+    },
+    {
+      "route": "/missing-ui-validation/",
+      "status": 404,
+      "viewport": [
+        320,
+        844
+      ],
+      "scroll": 320,
+      "theme": "light",
+      "titleCount": 1,
+      "projectsHeading": null,
+      "projectCard": null,
+      "projectTitle": null,
+      "summary": null,
+      "activeAnimations": 0
+    },
+    {
+      "route": "/",
+      "status": 200,
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 390,
+      "theme": "light",
+      "titleCount": 1,
+      "projectsHeading": [
+        564,
+        595
+      ],
+      "projectCard": [
+        619,
+        1224
+      ],
+      "projectTitle": [
+        640,
+        674
+      ],
+      "summary": null,
+      "activeAnimations": 0
+    },
+    {
+      "route": "/projects/staygate/",
+      "status": 200,
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 390,
+      "theme": "light",
+      "titleCount": 1,
+      "projectsHeading": null,
+      "projectCard": null,
+      "projectTitle": null,
+      "summary": [
+        398,
+        602
+      ],
+      "activeAnimations": 0
+    },
+    {
+      "route": "/projects/murmur/",
+      "status": 200,
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 390,
+      "theme": "light",
+      "titleCount": 1,
+      "projectsHeading": null,
+      "projectCard": null,
+      "projectTitle": null,
+      "summary": [
+        347,
+        540
+      ],
+      "activeAnimations": 0
+    },
+    {
+      "route": "/missing-ui-validation/",
+      "status": 404,
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 390,
+      "theme": "light",
+      "titleCount": 1,
+      "projectsHeading": null,
+      "projectCard": null,
+      "projectTitle": null,
+      "summary": null,
+      "activeAnimations": 0
+    },
+    {
+      "route": "/",
+      "status": 200,
+      "viewport": [
+        768,
+        844
+      ],
+      "scroll": 768,
+      "theme": "light",
+      "titleCount": 1,
+      "projectsHeading": [
+        636,
+        671
+      ],
+      "projectCard": [
+        699,
+        1127
+      ],
+      "projectTitle": [
+        728,
+        769
+      ],
+      "summary": null,
+      "activeAnimations": 0
+    },
+    {
+      "route": "/projects/staygate/",
+      "status": 200,
+      "viewport": [
+        768,
+        844
+      ],
+      "scroll": 768,
+      "theme": "light",
+      "titleCount": 1,
+      "projectsHeading": null,
+      "projectCard": null,
+      "projectTitle": null,
+      "summary": [
+        131,
+        358
+      ],
+      "activeAnimations": 0
+    },
+    {
+      "route": "/projects/murmur/",
+      "status": 200,
+      "viewport": [
+        768,
+        844
+      ],
+      "scroll": 768,
+      "theme": "light",
+      "titleCount": 1,
+      "projectsHeading": null,
+      "projectCard": null,
+      "projectTitle": null,
+      "summary": [
+        131,
+        324
+      ],
+      "activeAnimations": 0
+    },
+    {
+      "route": "/missing-ui-validation/",
+      "status": 404,
+      "viewport": [
+        768,
+        844
+      ],
+      "scroll": 768,
+      "theme": "light",
+      "titleCount": 1,
+      "projectsHeading": null,
+      "projectCard": null,
+      "projectTitle": null,
+      "summary": null,
+      "activeAnimations": 0
+    },
+    {
+      "route": "/",
+      "status": 200,
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1440,
+      "theme": "light",
+      "titleCount": 1,
+      "projectsHeading": [
+        596,
+        637
+      ],
+      "projectCard": [
+        665,
+        1019
+      ],
+      "projectTitle": [
+        694,
+        742
+      ],
+      "summary": null,
+      "activeAnimations": 0
+    },
+    {
+      "route": "/projects/staygate/",
+      "status": 200,
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1440,
+      "theme": "light",
+      "titleCount": 1,
+      "projectsHeading": null,
+      "projectCard": null,
+      "projectTitle": null,
+      "summary": [
+        181,
+        389
+      ],
+      "activeAnimations": 0
+    },
+    {
+      "route": "/projects/murmur/",
+      "status": 200,
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1440,
+      "theme": "light",
+      "titleCount": 1,
+      "projectsHeading": null,
+      "projectCard": null,
+      "projectTitle": null,
+      "summary": [
+        205,
+        357
+      ],
+      "activeAnimations": 0
+    },
+    {
+      "route": "/missing-ui-validation/",
+      "status": 404,
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1440,
+      "theme": "light",
+      "titleCount": 1,
+      "projectsHeading": null,
+      "projectCard": null,
+      "projectTitle": null,
+      "summary": null,
+      "activeAnimations": 0
+    },
+    {
+      "route": "/",
+      "status": 200,
+      "viewport": [
+        320,
+        844
+      ],
+      "scroll": 320,
+      "theme": "dark",
+      "titleCount": 1,
+      "projectsHeading": [
+        663,
+        694
+      ],
+      "projectCard": [
+        718,
+        1398
+      ],
+      "projectTitle": [
+        739,
+        772
+      ],
+      "summary": null,
+      "activeAnimations": 0
+    },
+    {
+      "route": "/projects/staygate/",
+      "status": 200,
+      "viewport": [
+        320,
+        844
+      ],
+      "scroll": 320,
+      "theme": "dark",
+      "titleCount": 1,
+      "projectsHeading": null,
+      "projectCard": null,
+      "projectTitle": null,
+      "summary": [
+        446,
+        672
+      ],
+      "activeAnimations": 0
+    },
+    {
+      "route": "/projects/murmur/",
+      "status": 200,
+      "viewport": [
+        320,
+        844
+      ],
+      "scroll": 320,
+      "theme": "dark",
+      "titleCount": 1,
+      "projectsHeading": null,
+      "projectCard": null,
+      "projectTitle": null,
+      "summary": [
+        369,
+        562
+      ],
+      "activeAnimations": 0
+    },
+    {
+      "route": "/missing-ui-validation/",
+      "status": 404,
+      "viewport": [
+        320,
+        844
+      ],
+      "scroll": 320,
+      "theme": "dark",
+      "titleCount": 1,
+      "projectsHeading": null,
+      "projectCard": null,
+      "projectTitle": null,
+      "summary": null,
+      "activeAnimations": 0
+    },
+    {
+      "route": "/",
+      "status": 200,
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 390,
+      "theme": "dark",
+      "titleCount": 1,
+      "projectsHeading": [
+        564,
+        595
+      ],
+      "projectCard": [
+        619,
+        1224
+      ],
+      "projectTitle": [
+        640,
+        674
+      ],
+      "summary": null,
+      "activeAnimations": 0
+    },
+    {
+      "route": "/projects/staygate/",
+      "status": 200,
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 390,
+      "theme": "dark",
+      "titleCount": 1,
+      "projectsHeading": null,
+      "projectCard": null,
+      "projectTitle": null,
+      "summary": [
+        398,
+        602
+      ],
+      "activeAnimations": 0
+    },
+    {
+      "route": "/projects/murmur/",
+      "status": 200,
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 390,
+      "theme": "dark",
+      "titleCount": 1,
+      "projectsHeading": null,
+      "projectCard": null,
+      "projectTitle": null,
+      "summary": [
+        347,
+        540
+      ],
+      "activeAnimations": 0
+    },
+    {
+      "route": "/missing-ui-validation/",
+      "status": 404,
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 390,
+      "theme": "dark",
+      "titleCount": 1,
+      "projectsHeading": null,
+      "projectCard": null,
+      "projectTitle": null,
+      "summary": null,
+      "activeAnimations": 0
+    },
+    {
+      "route": "/",
+      "status": 200,
+      "viewport": [
+        768,
+        844
+      ],
+      "scroll": 768,
+      "theme": "dark",
+      "titleCount": 1,
+      "projectsHeading": [
+        636,
+        671
+      ],
+      "projectCard": [
+        699,
+        1127
+      ],
+      "projectTitle": [
+        728,
+        769
+      ],
+      "summary": null,
+      "activeAnimations": 0
+    },
+    {
+      "route": "/projects/staygate/",
+      "status": 200,
+      "viewport": [
+        768,
+        844
+      ],
+      "scroll": 768,
+      "theme": "dark",
+      "titleCount": 1,
+      "projectsHeading": null,
+      "projectCard": null,
+      "projectTitle": null,
+      "summary": [
+        131,
+        358
+      ],
+      "activeAnimations": 0
+    },
+    {
+      "route": "/projects/murmur/",
+      "status": 200,
+      "viewport": [
+        768,
+        844
+      ],
+      "scroll": 768,
+      "theme": "dark",
+      "titleCount": 1,
+      "projectsHeading": null,
+      "projectCard": null,
+      "projectTitle": null,
+      "summary": [
+        131,
+        324
+      ],
+      "activeAnimations": 0
+    },
+    {
+      "route": "/missing-ui-validation/",
+      "status": 404,
+      "viewport": [
+        768,
+        844
+      ],
+      "scroll": 768,
+      "theme": "dark",
+      "titleCount": 1,
+      "projectsHeading": null,
+      "projectCard": null,
+      "projectTitle": null,
+      "summary": null,
+      "activeAnimations": 0
+    },
+    {
+      "route": "/",
+      "status": 200,
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1440,
+      "theme": "dark",
+      "titleCount": 1,
+      "projectsHeading": [
+        596,
+        637
+      ],
+      "projectCard": [
+        665,
+        1019
+      ],
+      "projectTitle": [
+        694,
+        742
+      ],
+      "summary": null,
+      "activeAnimations": 0
+    },
+    {
+      "route": "/projects/staygate/",
+      "status": 200,
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1440,
+      "theme": "dark",
+      "titleCount": 1,
+      "projectsHeading": null,
+      "projectCard": null,
+      "projectTitle": null,
+      "summary": [
+        181,
+        389
+      ],
+      "activeAnimations": 0
+    },
+    {
+      "route": "/projects/murmur/",
+      "status": 200,
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1440,
+      "theme": "dark",
+      "titleCount": 1,
+      "projectsHeading": null,
+      "projectCard": null,
+      "projectTitle": null,
+      "summary": [
+        205,
+        357
+      ],
+      "activeAnimations": 0
+    },
+    {
+      "route": "/missing-ui-validation/",
+      "status": 404,
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1440,
+      "theme": "dark",
+      "titleCount": 1,
+      "projectsHeading": null,
+      "projectCard": null,
+      "projectTitle": null,
+      "summary": null,
+      "activeAnimations": 0
+    }
+  ],
+  "zoom": [
+    {
+      "route": "/",
+      "width": 320,
+      "scroll": 320
+    },
+    {
+      "route": "/projects/staygate/",
+      "width": 320,
+      "scroll": 320
+    },
+    {
+      "route": "/projects/murmur/",
+      "width": 320,
+      "scroll": 320
+    },
+    {
+      "route": "/missing-ui-validation/",
+      "width": 320,
+      "scroll": 320
+    }
+  ],
+  "interactions": {
+    "crossRouteFocus": {
+      "id": "about",
+      "targetY": 72,
+      "menuOpen": false
+    },
+    "buttonBox": {
+      "x": 41,
+      "y": 442.453125,
+      "width": 183.1796875,
+      "height": 44
+    },
+    "actionOffset": [
+      262,
+      262
+    ],
+    "verification": {
+      "id": "verification",
+      "y": 72,
+      "hash": "#verification"
+    }
+  },
+  "issues": [],
+  "unexpected": [],
+  "heroControl": {
+    "initial": "rgb(31, 122, 77)",
+    "hover": "rgb(25, 104, 65)",
+    "focus": {
+      "visible": true,
+      "color": "rgb(31, 122, 77)"
+    }
+  },
+  "additionalInteractions": {
+    "menu": {
+      "hash": "#about",
+      "focus": "about",
+      "menuOpen": null
+    },
+    "skip": "#main",
+    "returnAnchor": "#projects",
+    "recoveryAnchor": "#projects",
+    "contactLinks": [
+      {
+        "kind": "mailto",
+        "height": 67
+      },
+      {
+        "kind": "https",
+        "height": 44
+      }
+    ]
+  }
+}

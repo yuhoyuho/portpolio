@@ -1,8 +1,26 @@
+import type { CSSProperties } from 'react';
 import { projectFlows } from './flows';
 
 const branchLabel = { recover: '복구', fail: '실패 시' } as const;
 
-/** Static execution flow (server-rendered, no JS). Every branch is always visible: nothing hides behind hover or toggles. */
+/** The preview and full flow use the same source steps. Both render as readable lists without client code. */
+export function ProjectFlowPreview({ slug }: { slug: string }) {
+    const steps = projectFlows[slug]?.steps.filter(step => step.preview);
+    if (!steps?.length) return null;
+
+    return <figure className="flow-preview">
+        <figcaption>핵심 흐름</figcaption>
+        <ol className="flow-preview-steps" role="list">
+            {steps.map((step, i) => <li key={step.title} className="flow-preview-step" style={{ '--i': i } as CSSProperties}>
+                <span>{step.preview}</span>
+                {step.branches?.filter(branch => branch.preview).map(branch => <p className={`flow-preview-branch flow-preview-${branch.kind}`} key={branch.label}>
+                    <strong>{branch.label}</strong> · {branch.preview}
+                </p>)}
+            </li>)}
+        </ol>
+    </figure>;
+}
+
 export function ProjectFlow({ slug }: { slug: string }) {
     const flow = projectFlows[slug];
     if (!flow) return null;

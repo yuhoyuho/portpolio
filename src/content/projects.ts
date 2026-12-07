@@ -1,5 +1,6 @@
 import type { Content } from '../lib/content/types.ts';
-// StayGate sources were checked in the private vacatio repository on 2026-11-18 (docs/content-intake/2026-11-18/STAYGATE.md).
+// StayGate: private vacatio repository main 9a92815 (PR #1–#7), checked 2026-12-04 (docs/content-intake/2026-12-04/PROJECTS.md).
+// Murmur: local dev fa43629 plus the 2026-11-01 Notion record, checked 2026-12-04 (same intake note).
 export const projects: Content['projects'] = [
   {
     "value": {
@@ -7,12 +8,12 @@ export const projects: Content['projects'] = [
       "category": "personal",
       "slug": "staygate",
       "publicTitle": "StayGate",
-      "summary": "여러 판매 채널에 동시에 노출되는 숙박 재고를 하나의 규칙으로 맞추는 정합성 엔진. 가상 채널 8개에 장애를 주입하며, 어떤 조건에서 초과 확정을 막고 외부 실패를 어떻게 복구하는지 실험으로 확인합니다.",
-      "roleSummary": "개인 프로젝트. Kotlin·Spring Boot 백엔드와 MongoDB 트랜잭션 설계, 별도 프로세스 채널 시뮬레이터, 독립 정합성 검사기, k6 장애 주입 실험까지 직접 설계·구현했습니다.",
+      "summary": "여러 판매 채널에 동시에 노출되는 숙박 재고를 하나의 규칙으로 맞추는 정합성 엔진. 가상 채널 8개와 도어락 게이트웨이에 장애를 주입하며, 초과 확정을 막는 조건과 막지 못하는 외부 판매를 탐지·복구하는 방법을 실험으로 확인합니다.",
+      "roleSummary": "개인 프로젝트. Kotlin·Spring Boot 백엔드와 MongoDB 트랜잭션 설계, 채널·도어락 시뮬레이터, 독립 정합성 검사기, Spring Batch 가격 배치, k6 장애 주입 실험과 AWS EC2 분리 환경 재측정까지 직접 설계·구현했습니다.",
       "overview": {
         "purpose": "재고가 여러 채널에 동시에 노출될 때, 초과 확정을 막을 수 있는 조건과 막을 수 없는 외부 실패를 탐지·복구하는 방법을 수치로 설명합니다.",
         "audience": "숙박 예약 관리(PMS)·채널 매니저처럼 외부 시스템과 재고를 계속 맞춰야 하는 백엔드 도메인",
-        "periodLabel": "2026.11 — 진행 중 (Phase 0–2 완료)",
+        "periodLabel": "2026.11 — 진행 중 (Phase 0–5 완료)",
         "teamSize": "1인"
       },
       "roles": {
@@ -22,25 +23,29 @@ export const projects: Content['projects'] = [
         },
         "backend": {
           "status": "direct",
-          "description": "Kotlin·Spring Boot(MVC) 기반 견적·HOLD·확정·만료·취소 API, 멱등성 처리, Outbox 전달 워커와 대사를 구현했습니다."
+          "description": "Kotlin·Spring Boot(MVC) 기반 견적·HOLD·확정·취소 API, 멱등성 처리, Outbox 전달 워커와 대사, 채널 선확정 웹훅 수신·리뷰 큐·운영자 API, 객실 배정과 출입 권한 발급·회수를 구현했습니다."
         },
         "database": {
           "status": "direct",
-          "description": "MongoDB replica set의 멀티 도큐먼트 트랜잭션으로 재고·예약·멱등 기록·원장·Outbox를 함께 관리하고, Redis는 캐시와 레이트리밋에만 사용합니다."
+          "description": "MongoDB replica set의 멀티 도큐먼트 트랜잭션으로 재고·예약·멱등 기록·원장·Outbox를 함께 관리하고, 요금은 추가만 하는 버전으로 남깁니다. Redis는 캐시와 레이트리밋에만 사용합니다."
         },
         "integration": {
           "status": "direct",
-          "description": "가상 채널 계약과 별도 프로세스 시뮬레이터, HMAC 서명, 런타임 장애 주입 API, 리소스 버전 기반 상태 전송을 구성했습니다."
+          "description": "가상 채널 계약과 채널·도어락 시뮬레이터(별도 프로세스), HMAC 서명, 런타임 장애 주입 API, 리소스 버전 기반 상태 전송을 구성했습니다."
         }
       },
       "stack": [
         {
-          "name": "Kotlin · JDK 21 · Spring Boot 4",
-          "usage": "동기 MVC 기반 예약·재고 도메인과 API"
+          "name": "Kotlin 2.3 · JDK 21 · Spring Boot 4.1",
+          "usage": "동기 MVC 기반 예약·재고·운영자 API"
         },
         {
           "name": "MongoDB 7.0 · Redis",
           "usage": "단일 트랜잭션 재고 차감과 멱등 응답 캐시·레이트리밋"
+        },
+        {
+          "name": "Spring Batch 6",
+          "usage": "점유율 기반 일일 가격 배치와 재시작(Mongo JobRepository)"
         },
         {
           "name": "JUnit 5 · MockK · Testcontainers",
@@ -51,14 +56,15 @@ export const projects: Content['projects'] = [
           "usage": "부하·장애 주입 실험과 전파 지연 계측"
         },
         {
-          "name": "Docker Compose · GitHub Actions",
-          "usage": "실험 환경 구성과 CI"
+          "name": "Docker Compose · AWS EC2 · GitHub Actions",
+          "usage": "실험 환경 구성, 다중 인스턴스 재측정과 CI"
         }
       ],
       "problem": [
         "하나의 객실 재고가 여러 채널에 동시에 노출되면, 동시 요청이나 동기화 실패가 겹칠 때 같은 재고가 초과 확정될 수 있습니다.",
         "외부 전송은 지연·타임아웃·재시도로 순서가 뒤바뀝니다. 늦게 도착한 오래된 명령이 최신 상태를 덮어쓰지 않아야 했습니다.",
-        "“오버부킹 0”은 채널이 언제 확정하느냐에 따라 보장 범위가 달라집니다. 조건 없이 말하면 주장이 성립하지 않습니다."
+        "“오버부킹 0”은 채널이 언제 확정하느냐에 따라 보장 범위가 달라집니다. 조건 없이 말하면 주장이 성립하지 않습니다.",
+        "예약 상태와 도어락 출입 권한이 어긋나면, 취소된 예약의 권한이 늦게 도착한 발급 명령으로 되살아나거나 손님이 문 앞에서 막힐 수 있습니다."
       ],
       "constraintsAndDecisions": [
         {
@@ -75,9 +81,21 @@ export const projects: Content['projects'] = [
         },
         {
           "constraint": "채널이 승인 후 확정하는지, 스스로 확정한 뒤 알려 주는지에 따라 달라지는 보장 범위",
-          "decision": "중앙 승인 모델(A)과 채널 선확정 모델(B)을 나누고, “초과 확정 0”은 모델 A에서만 주장합니다. 모델 B는 탐지·확정 보류·운영자 처리를 목표로 둡니다.",
+          "decision": "중앙 승인 모델(A)과 채널 선확정 모델(B)을 나눴습니다. “초과 확정 0”은 모델 A에서만 주장하고, 모델 B는 재고를 확보하지 못한 외부 판매를 PENDING_REVIEW로 빠짐없이 탐지해 운영자가 수용·거절하게 했습니다.",
           "owner": "도메인 설계",
-          "reason": "보장할 수 있는 것과 없는 것을 구분해 설명할 수 있습니다. 모델 B 구현은 다음 단계입니다."
+          "reason": "보장할 수 있는 것과 없는 것을 구분해 설명할 수 있습니다. 모델 B는 초과 판매 자체를 막지 못하고, 순서 역전 방지는 채널이 외부 예약마다 단조 증가 버전을 준다는 전제 위에 있습니다."
+        },
+        {
+          "constraint": "취소·체크아웃 뒤에도 늦게 도착한 발급 명령이 출입 권한을 되살릴 수 있는 도어락 연동",
+          "decision": "권한마다 단조 증가 버전을 두고, 회수 뒤에는 도어락이 회수 묘비를 남겨 낮은 버전의 발급을 거절합니다. 객실은 체크인 당일 체크인 순으로 배정하고, 권한 유효기간은 체크인일 15:00부터 체크아웃일 11:00까지로 제한했습니다.",
+          "owner": "백엔드·연동 설계",
+          "reason": "되살아난 권한과 이중 배정을 구조로 막습니다. 대신 장애 중에는 회수가 확인될 때까지 출입할 수 있는 창이 생겨, 2분 미확인 경보와 15분 운영자 큐로 관리합니다."
+        },
+        {
+          "constraint": "가격 배치가 도는 중에 예약이 들어오거나, 배치가 중간에 죽고 다시 시작되는 조건",
+          "decision": "HOLD는 견적에서만 가격을 가져오고, 요금은 추가만 하는 버전으로 남깁니다. 배치는 청크 쓰기와 읽은 위치를 한 트랜잭션에 묶고 실행 키에 고유 인덱스를 두었습니다.",
+          "owner": "백엔드 설계",
+          "reason": "가격이 바뀌어도 예약 금액은 사용한 견적과 같고, 재시작해도 날짜마다 요금 버전이 하나만 생깁니다. 시작 시 중단된 실행 정리는 단일 인스턴스를 전제로 합니다."
         }
       ],
       "implementation": [
@@ -86,21 +104,25 @@ export const projects: Content['projects'] = [
         "가격은 견적(Quote)으로 발급하고, 유효한 견적으로만 HOLD해 예약의 가격 스냅샷을 고정합니다.",
         "디스패처가 트랜잭션 밖에서 채널별 전달 작업으로 나누고, 리소스마다 작업 하나를 최신 버전으로 합칩니다. 채널별 실행기를 분리해 한 채널의 장애가 다른 채널 전파를 막지 않게 했습니다.",
         "30초 주기 대사가 core 재고와 채널 노출 재고를 비교해 수렴시키고, 재시도를 다 쓴 작업도 다시 엽니다.",
-        "core에 의존하지 않는 독립 검사기가 같은 DB를 읽어 재고·원장·채널 수렴 불변식을 판정하고, 동시성 테스트와 실험의 최종 판정에 사용합니다."
+        "core에 의존하지 않는 독립 검사기가 같은 DB를 읽어 재고·원장·채널 수렴, 객실 배정·권한, 가격 스냅샷 불변식을 판정하고, 동시성 테스트와 실험의 최종 판정에 사용합니다.",
+        "채널 선확정 웹훅은 받은 이벤트 기록과 외부 예약 버전으로 중복·순서 역전을 걸러 내, 취소 v2가 생성 v1보다 먼저 와도 예약을 만들지 않습니다. 운영자 API로 리뷰 큐 처리, 전달 재처리, 예약 타임라인 조회를 제공합니다.",
+        "체크인 당일 배정 워커가 객실을 배정하고 출입 권한을 Outbox로 도어락에 전달합니다. 1분 주기 도어락 대사와 30초 주기 회수 확인 감시가 장애 뒤 상태를 맞춥니다.",
+        "매일 00:10 Spring Batch가 점유율 구간에 따라 다음 요금 버전을 추가하고, 운영자 API로도 같은 배치를 실행할 수 있습니다."
       ],
       "verification": {
         "status": "performed",
-        "method": "Testcontainers 기반 동시성·장애 테스트(GitHub Actions 통과), 독립 정합성 검사기, k6 부하와 시뮬레이터 장애 주입 실험",
-        "conditions": "2026-11-12 로컬 단일 PC(Windows · WSL2 Docker, 단일 노드 MongoDB 7.0 replica set)에서 가상 채널 계약으로 실행한 저장소 실험 기록입니다. 이번 포트폴리오 작업에서 재실행한 결과는 아닙니다.",
-        "observations": "재고 10인 날짜에 1,000건 동시 요청 시 확정 10건 이하·재고 음수 0을 테스트로 확인했습니다. 장애 주입 실험(50 VU · 10분)에서 중앙 승인 모델 기준 초과 확정 0, 장애 해제 후 4초 안에 채널 재고 수렴, 중복 적용 0이었습니다. 장애 없는 50 VU의 전파 지연 p95는 약 10초로 목표(2초 미만)에 미달했습니다.",
-        "limitations": "실제 OTA API가 아닌 가상 채널 계약이며 로컬 단일 PC 결과입니다. p95는 히스토그램 버킷 상한 기준입니다. 채널 선확정 모델, 도어락 출입권한, 가격 배치는 아직 구현 전입니다."
+        "method": "Testcontainers 기반 동시성·장애 테스트(GitHub Actions 통과), 독립 정합성 검사기, k6 부하와 채널·도어락 시뮬레이터 장애 주입 실험, 배치 도중 강제 종료 실험, AWS EC2 분리 환경 재측정",
+        "conditions": "2026-11-12부터 2026-12-04까지의 저장소 실험 리포트 01–06 기준입니다. 로컬 단일 PC(Docker, 단일 노드 MongoDB 7.0 replica set)와 AWS EC2 4대(각 2 vCPU) 분리 환경에서 가상 채널·도어락 계약으로 실행했습니다. 이번 포트폴리오 작업에서 재실행한 결과는 아닙니다.",
+        "observations": "장애 주입 실험(50 VU · 10분)에서 중앙 승인 모델 기준 초과 확정 0, 장애 해제 후 4초 안에 채널 재고 수렴, 중복 적용 0이었고 EC2 분리 환경에서도 정합성이 유지됐습니다. 채널 선확정 모델에서는 외부 판매 531건을 모두 기록했고, 재고를 확보하지 못한 303건이 모두 운영자 검토로 넘어갔습니다. 도어락 전면 장애 10분을 해제한 뒤 73초에 수렴했고 되살아난 권한·이중 배정은 0, 가격 변경 중 예약 500건의 금액은 모두 사용한 견적과 같았습니다. 정상 50 VU 전파 지연 목표(2초 안 95%)는 로컬과 EC2 모두 미달입니다.",
+        "limitations": "실제 OTA·도어락이 아닌 가상 채널·도어락 계약입니다. 전파 지연 목표는 EC2 2 vCPU 분리 환경에서 2초 안 전파 71~85%로 미달이며, 병목은 Mongo CPU였습니다. 채널 선확정 모델은 초과 판매 자체를 막지 못하고, 필드명·호출 제한이 다른 채널 어댑터 유형은 아직 구현 전입니다."
       },
-      "outcome": "중앙 승인 모델에서 초과 확정을 막는 경로와 장애 후 수렴을 테스트와 실험으로 확인했습니다. 처리량 목표는 미달이어서, 목표를 낮추지 않고 기록한 뒤 다음 단계의 첫 작업으로 전달 구조를 개선하고 있습니다.",
-      "outcomeSummary": "중앙 승인 모델 초과 확정 0 · 장애 후 4초 수렴 확인. 50 VU 전파 지연은 목표 미달로 개선 중.",
+      "outcome": "중앙 승인 모델에서 초과 확정을 막는 경로, 채널 선확정 모델의 탐지·보류, 도어락 권한과 가격 배치의 안전성을 테스트와 실험으로 확인했습니다. 전파 지연 목표는 두 환경에서 미달로 확정 기록하고 기준을 낮추지 않았으며, 개선안(채널 일괄 전송, 리소스 단위 전달 상태)은 다음 단계 후보로 비교해 두었습니다.",
+      "outcomeSummary": "중앙 승인 모델 초과 확정 0 · 도어락 장애 해제 후 73초 수렴 · 가격 스냅샷 500/500 일치. 전파 지연은 EC2 재측정에서도 미달, 병목은 Mongo CPU.",
       "retrospective": [
         "“오버부킹 0”을 조건 없이 쓰지 않도록 보장 범위를 먼저 정의한 것이 설계와 테스트의 기준이 됐습니다.",
-        "정합성이 검증된 결과를 먼저 고정하고, 성능 미달은 검증 조건을 바꾸지 않고 기록한 채 다음 단계로 넘겼습니다.",
-        "다음 과제는 전달 디스패처의 처리량, 채널 선확정 모델의 탐지·보류, 예약 상태와 도어락 출입권한의 연동입니다."
+        "성능 미달을 로컬 CPU 경합 탓으로 넘기지 않고 EC2 4대로 나눠 다시 쟀습니다. 경합이 사라지자 2 vCPU Mongo가 먼저 포화된다는 병목 위치가 드러났습니다.",
+        "재측정 중 검사기가 메모리 부족을 “위반”으로 끝내는 결함을 찾아 “판정 불가”로 구분하게 고쳤습니다. 판정 도구도 검증 대상이었습니다.",
+        "다음 과제는 전파 지연 개선안(채널 일괄 전송, 리소스 단위 전달 상태)의 전후 비교와, 필드명·호출 제한이 다른 채널 어댑터 유형입니다."
       ],
       "metrics": [
         {
@@ -122,23 +144,41 @@ export const projects: Content['projects'] = [
           "sourceLabel": "StayGate 실험 리포트 02 (비공개 저장소)"
         },
         {
-          "value": 10,
-          "unit": "초 · 정상 50 VU 전파 지연 p95(근사)",
-          "measuredAt": "2026-11-12",
-          "environment": "2026-11-12 로컬 단일 PC(Windows · WSL2 Docker, 단일 노드 MongoDB 7.0 replica set)에서 가상 채널 계약으로 실행한 저장소 실험 기록입니다. 이번 포트폴리오 작업에서 재실행한 결과는 아닙니다.",
-          "method": "장애 없는 k6 50 VU · 2분, Micrometer 히스토그램 버킷 상한 기준",
-          "baseline": "목표: 2초 미만 — 미달, 개선 진행 중",
-          "sourceLabel": "StayGate 실험 리포트 02 (비공개 저장소)"
+          "value": 85,
+          "unit": "% · 정상 50 VU 2초 안 전파(EC2 3회 중 최고)",
+          "measuredAt": "2026-12-04",
+          "environment": "AWS 단일 가용 영역 EC2 4대(data·core·시뮬레이터·부하 발생기, 각 2 vCPU), 사설 IP 통신. 이번 포트폴리오 작업에서 재실행한 결과는 아닙니다.",
+          "method": "장애 없는 k6 50 VU · 2분 3회, 로컬과 같은 판정 스크립트(원격 모드). 3회 71.3~84.6%, 재고를 넓게 분포시킨 조건은 10.3~11.6%",
+          "baseline": "목표: 2초 안 95% 이상 — 미달, 병목은 Mongo CPU(넓은 분포 조건 평균 96~98%)",
+          "sourceLabel": "StayGate 실험 리포트 03 9절 (비공개 저장소)"
+        },
+        {
+          "value": 73,
+          "unit": "초 · 도어락 전면 장애 해제 후 수렴",
+          "measuredAt": "2026-11-23",
+          "environment": "로컬 단일 PC(Windows · WSL2 Docker)에서 가상 계약으로 실행한 저장소 실험 기록입니다. 이번 포트폴리오 작업에서 재실행한 결과는 아닙니다.",
+          "method": "도어락 100% 장애 10분 → 해제 후 최종 정합성 100%가 처음 성립한 시각",
+          "baseline": "목표: 5분 이내",
+          "sourceLabel": "StayGate 실험 리포트 05 (비공개 저장소)"
+        },
+        {
+          "value": 500,
+          "unit": "건 · 가격 변경 중 예약 스냅샷 = 사용한 견적",
+          "measuredAt": "2026-11-28",
+          "environment": "로컬 단일 PC(macOS · Docker Desktop)에서 가상 계약으로 실행한 저장소 실험 기록입니다. 이번 포트폴리오 작업에서 재실행한 결과는 아닙니다.",
+          "method": "가격 배치 반복과 운영자 요금 변경 중 예약 500건 × 5회, 종료 후 독립 검사기 판정",
+          "baseline": "목표: 500건 모두 일치(검사기 위반 0)",
+          "sourceLabel": "StayGate 실험 리포트 06 (비공개 저장소)"
         }
       ],
       "tags": [
-        "개발 중 · Phase 3",
+        "진행 중 · Phase 0–5 완료",
         "Backend · Kotlin",
         "정합성 실험"
       ]
     },
     "receipt": {
-      "digest": "b15a0ca6388ea7b90a642034201a2af82a836c9e72ab8debc811a01ba5743f49",
+      "digest": "def7c4b057398757d91af7d197dc245f695b43109a35b2ae54a80d19d4be8108",
       "approvedPaths": [
         "id",
         "category",
@@ -168,9 +208,12 @@ export const projects: Content['projects'] = [
         "stack.3.usage",
         "stack.4.name",
         "stack.4.usage",
+        "stack.5.name",
+        "stack.5.usage",
         "problem.0",
         "problem.1",
         "problem.2",
+        "problem.3",
         "constraintsAndDecisions.0.constraint",
         "constraintsAndDecisions.0.decision",
         "constraintsAndDecisions.0.owner",
@@ -183,12 +226,23 @@ export const projects: Content['projects'] = [
         "constraintsAndDecisions.2.decision",
         "constraintsAndDecisions.2.owner",
         "constraintsAndDecisions.2.reason",
+        "constraintsAndDecisions.3.constraint",
+        "constraintsAndDecisions.3.decision",
+        "constraintsAndDecisions.3.owner",
+        "constraintsAndDecisions.3.reason",
+        "constraintsAndDecisions.4.constraint",
+        "constraintsAndDecisions.4.decision",
+        "constraintsAndDecisions.4.owner",
+        "constraintsAndDecisions.4.reason",
         "implementation.0",
         "implementation.1",
         "implementation.2",
         "implementation.3",
         "implementation.4",
         "implementation.5",
+        "implementation.6",
+        "implementation.7",
+        "implementation.8",
         "verification.status",
         "verification.method",
         "verification.conditions",
@@ -199,6 +253,7 @@ export const projects: Content['projects'] = [
         "retrospective.0",
         "retrospective.1",
         "retrospective.2",
+        "retrospective.3",
         "metrics.0.value",
         "metrics.0.unit",
         "metrics.0.measuredAt",
@@ -220,6 +275,20 @@ export const projects: Content['projects'] = [
         "metrics.2.method",
         "metrics.2.baseline",
         "metrics.2.sourceLabel",
+        "metrics.3.value",
+        "metrics.3.unit",
+        "metrics.3.measuredAt",
+        "metrics.3.environment",
+        "metrics.3.method",
+        "metrics.3.baseline",
+        "metrics.3.sourceLabel",
+        "metrics.4.value",
+        "metrics.4.unit",
+        "metrics.4.measuredAt",
+        "metrics.4.environment",
+        "metrics.4.method",
+        "metrics.4.baseline",
+        "metrics.4.sourceLabel",
         "tags.0",
         "tags.1",
         "tags.2"
@@ -253,9 +322,12 @@ export const projects: Content['projects'] = [
         "stack.3.usage",
         "stack.4.name",
         "stack.4.usage",
+        "stack.5.name",
+        "stack.5.usage",
         "problem.0",
         "problem.1",
         "problem.2",
+        "problem.3",
         "constraintsAndDecisions.0.constraint",
         "constraintsAndDecisions.0.decision",
         "constraintsAndDecisions.0.owner",
@@ -268,12 +340,23 @@ export const projects: Content['projects'] = [
         "constraintsAndDecisions.2.decision",
         "constraintsAndDecisions.2.owner",
         "constraintsAndDecisions.2.reason",
+        "constraintsAndDecisions.3.constraint",
+        "constraintsAndDecisions.3.decision",
+        "constraintsAndDecisions.3.owner",
+        "constraintsAndDecisions.3.reason",
+        "constraintsAndDecisions.4.constraint",
+        "constraintsAndDecisions.4.decision",
+        "constraintsAndDecisions.4.owner",
+        "constraintsAndDecisions.4.reason",
         "implementation.0",
         "implementation.1",
         "implementation.2",
         "implementation.3",
         "implementation.4",
         "implementation.5",
+        "implementation.6",
+        "implementation.7",
+        "implementation.8",
         "verification.status",
         "verification.method",
         "verification.conditions",
@@ -284,6 +367,7 @@ export const projects: Content['projects'] = [
         "retrospective.0",
         "retrospective.1",
         "retrospective.2",
+        "retrospective.3",
         "metrics.0.value",
         "metrics.0.unit",
         "metrics.0.measuredAt",
@@ -305,11 +389,25 @@ export const projects: Content['projects'] = [
         "metrics.2.method",
         "metrics.2.baseline",
         "metrics.2.sourceLabel",
+        "metrics.3.value",
+        "metrics.3.unit",
+        "metrics.3.measuredAt",
+        "metrics.3.environment",
+        "metrics.3.method",
+        "metrics.3.baseline",
+        "metrics.3.sourceLabel",
+        "metrics.4.value",
+        "metrics.4.unit",
+        "metrics.4.measuredAt",
+        "metrics.4.environment",
+        "metrics.4.method",
+        "metrics.4.baseline",
+        "metrics.4.sourceLabel",
         "tags.0",
         "tags.1",
         "tags.2"
       ],
-      "version": "user-requested-2026-11-18-staygate-v1+category-2026-12-07"
+      "version": "user-requested-2026-12-04-staygate-v2+category-2026-12-07"
     }
   },
   {
@@ -387,7 +485,7 @@ export const projects: Content['projects'] = [
           "constraint": "긴 대화의 문맥 크기와 기억 검색 실패",
           "decision": "최근 메시지·대화 요약·관련 장기 기억을 조합하고, 임베딩 실패는 대화 실패와 분리했습니다.",
           "owner": "AI 문맥·데이터 처리 개발",
-          "reason": "PostgreSQL과 pgvector에서 업무 데이터와 기억을 함께 관리합니다. 의미 중복·모순 기억과 요약 경계는 후속 개선 과제입니다."
+          "reason": "PostgreSQL과 pgvector에서 업무 데이터와 기억을 함께 관리합니다. 실제 임베딩의 중복 판정 임계값과 요약 품질은 실제 Provider 평가 전입니다."
         }
       ],
       "implementation": [
@@ -396,21 +494,25 @@ export const projects: Content['projects'] = [
         "대사 생성과 감정·관계·기억 분석을 분리합니다. AI 분석 결과는 스키마와 관계 변화량 clamp, 낙관적 잠금 등 서버 규칙을 거쳐 반영합니다.",
         "문장 단위 출력 검사에 실패하면 미전송 내용을 버리고 대체 응답을 제공합니다. 감사에는 원문 대신 판정 메타데이터를 남깁니다.",
         "계정 삭제 요청 즉시 인증을 차단하고, 30일 경과 후 스케줄러가 연관 데이터를 물리 삭제합니다. 대화 삭제 시 기억의 선택 삭제도 연결했습니다.",
-        "Codex 등 AI 개발 도구를 활용하며 요구사항·스키마·통합 테스트·정적 검사·Simulator 검증으로 생성된 코드를 확인했습니다."
+        "Codex 등 AI 개발 도구를 활용하며 요구사항·스키마·통합 테스트·정적 검사·Simulator 검증으로 생성된 코드를 확인했습니다.",
+        "같은 주제의 새 기억은 이전 기억을 대체 상태로 돌리고, 같은 유형에서 내용이 같거나 유사도 0.90 이상인 기억은 새로 넣지 않고 기존 기억에 합칩니다. 합쳐진 기억은 출처 대화를 모두 유지합니다.",
+        "응답 프롬프트와 요약이 같은 최근 대화 창(최신 30개·12,000자)을 써, 모든 메시지가 요약이나 최근 문맥 중 한 곳에 반드시 포함되게 했습니다. 요약 실패는 대화를 막지 않고 다음 턴에 재시도합니다.",
+        "인증·토큰 갱신·응답 생성·일반 API에 요청 제한을 두고, 모바일은 429와 Retry-After를 받아 재시도 폭주 없이 기다립니다.",
+        "MVP 캐릭터 6명 모두에 프로필과 감정 8종 이미지를 연결해, 응답 감정에 맞는 이미지를 채팅에 표시합니다."
       ],
       "verification": {
         "status": "performed",
-        "method": "JUnit·Spring 통합 테스트·Testcontainers·Jest 및 Fake Provider 기반 iOS Simulator 검증 기록",
-        "conditions": "2026-11-01 Notion 정리 기준의 기존 로컬 기록. 이번 포트폴리오 구현에서 Murmur 전체 테스트를 재실행한 결과는 아닙니다.",
-        "observations": "Backend 284개·Mobile 91개 테스트 통과 기록. 출력 위반 문구 미노출, 통과 문장 전송, 대체 응답, 소유권과 삭제 범위 등을 검증했습니다.",
-        "limitations": "실제 AI Provider 종합 평가, 운영 배포, 실서비스 부하 검증은 진행 전입니다. 로컬·Fake 검증은 실제 모델 품질과 운영 안정성을 보장하지 않습니다."
+        "method": "JUnit·Spring 통합 테스트·Testcontainers·Jest와 Fake Provider 기반 iOS Simulator(Maestro) 검증 기록",
+        "conditions": "2026-11-01 저장소 작업 기록 기준의 로컬 실행 결과입니다. 이번 포트폴리오 구현에서 Murmur 전체 테스트를 재실행한 결과는 아닙니다.",
+        "observations": "Backend 329개·Mobile 91개 테스트 통과 기록. 출력 위반 문구 미노출, 통과 문장 전송, 대체 응답, 소유권과 삭제 범위, 기억 대체·중복 병합, 요약 연속성을 검증했고 iOS Simulator 흐름 5개(기억·요약·캐릭터 이미지)가 통과했습니다.",
+        "limitations": "실제 AI Provider 종합 평가(안전 분류·임베딩·요약 품질), 운영 배포, 실서비스 부하 검증은 진행 전입니다. 요청 제한은 단일 서버 메모리 기준입니다. 로컬·Fake 검증은 실제 모델 품질과 운영 안정성을 보장하지 않습니다."
       },
       "outcome": "모바일부터 API·데이터·AI까지 대화 생성과 복구 흐름을 연결했습니다. 현재는 출시 전 필수 기능을 보완하는 단계이며, 운영 서비스나 스토어 출시 완료 상태는 아닙니다.",
-      "outcomeSummary": "생성·복구·기억·안전 검사를 하나의 대화 흐름으로 연결. 현재 출시 전 기능 보완 중.",
+      "outcomeSummary": "생성·복구·기억·안전 검사를 하나의 대화 흐름으로 연결. 기억 대체·중복 병합과 요약 경계를 보완했고, 현재 출시 전 기능 보완 중.",
       "retrospective": [
         "AI의 제안과 서버의 최종 상태 결정 책임을 분리하는 것이 데이터 정합성과 재현 가능한 테스트의 기반이 됐습니다.",
         "스트리밍에서는 문제가 있는 응답을 나중에 판정하는 것보다, 사용자에게 보내기 전의 경계를 설계하는 것이 중요했습니다.",
-        "다음 과제는 의미상 중복·모순 기억, 요약과 최근 문맥 경계, 실제 Provider 평가입니다. 요청 제한의 공유 저장소 전환과 운영 삭제 스케줄러 검증도 남아 있습니다."
+        "다음 과제는 대화 속 이벤트 판정, 실제 Provider 평가, 요청 제한의 공유 저장소 전환과 운영 환경의 삭제 스케줄러 검증입니다."
       ],
       "links": [
         {
@@ -425,7 +527,7 @@ export const projects: Content['projects'] = [
       ]
     },
     "receipt": {
-      "digest": "44d4cfe209ff0783e340c3952b00b57326249dc91c74899bfabd1272fe23b37e",
+      "digest": "3bc1d47cf44866e981a00948918e40e7a060508041f875fb5370bea1edd47e94",
       "approvedPaths": [
         "id",
         "category",
@@ -475,6 +577,10 @@ export const projects: Content['projects'] = [
         "implementation.3",
         "implementation.4",
         "implementation.5",
+        "implementation.6",
+        "implementation.7",
+        "implementation.8",
+        "implementation.9",
         "verification.status",
         "verification.method",
         "verification.conditions",
@@ -540,6 +646,10 @@ export const projects: Content['projects'] = [
         "implementation.3",
         "implementation.4",
         "implementation.5",
+        "implementation.6",
+        "implementation.7",
+        "implementation.8",
+        "implementation.9",
         "verification.status",
         "verification.method",
         "verification.conditions",
@@ -556,7 +666,7 @@ export const projects: Content['projects'] = [
         "tags.1",
         "tags.2"
       ],
-      "version": "user-requested-notion-2026-11-01-v1+category-2026-12-07"
+      "version": "user-requested-2026-12-04-murmur-v2+category-2026-12-07"
     }
   },
   {

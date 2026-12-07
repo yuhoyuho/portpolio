@@ -310,3 +310,39 @@ B01/B02는 지원 범위 밖의 완전 복원에 대한 차단이다. T0101~T010
 주요 모바일 후보 4곳과 로컬 사이트의 문서 폭은 조회 시 모두 390px이었다. 내부 가로 스크롤·잘림이 없다는 뜻은 아니다. 인터랙션의 런타임 구현 방식이나 Inngest의 전체 애니메이션 타임라인·반복 조건은 분석하지 않았다. 모든 링크 클릭·모바일 메뉴·모든 페이지의 반응형/접근성을 검증한 결과도 아니다.
 
 개인 브랜딩 적용 제안은 [DESIGN_SPEC §11](DESIGN_SPEC.md#11-2026-11-18-스타트업-백엔드-방향-제안-미구현)에 별도로 기록했다.
+
+## 11. 2026-11-28 — 화면별 UI 개선 레퍼런스
+
+2026-11-28 15:04–15:09 KST에 ego-browser(Ego Lite Chromium)로 기존 로컬 정적 export와 공개 레퍼런스를 직접 열었다. 로컬은 11월 21일에 생성된 `out/`을 `scripts/serve-export.py`로 열고 현재 소스의 카드 구성과 대조했다. 뷰포트는 데스크톱 1440×900, 모바일 에뮬레이션 390×844다. 라이트 선호와 reduced motion이 기본이며 모바일 Hero에서 다크 전환도 확인했다. 공개 사이트의 자체 테마는 해당 사이트 설정을 따른다.
+
+- 비교 캡처 [홈](reference-evidence/2026-11-28-ui-plan/home-desktop.jpg) · [프로필·연락·404](reference-evidence/2026-11-28-ui-plan/profile-desktop.jpg) · [프로젝트 상세](reference-evidence/2026-11-28-ui-plan/details-desktop.jpg) · [모바일](reference-evidence/2026-11-28-ui-plan/mobile.jpg).
+- [측정 기록](reference-evidence/2026-11-28-ui-plan/observations.json)에 관찰 시각(UTC), URL, 화면 크기, 응답 상태, 측정값을 남겼다. 구현 제안과 판정 기준은 [DESIGN_SPEC §13](DESIGN_SPEC.md#13-2026-11-28-화면별-ui-개선안)에 있다.
+
+### 현재 화면에서 확인한 사실
+
+| 화면 | 관찰 | 재현 |
+| --- | --- | --- |
+| 홈 / Hero | 데스크톱에서 제목·버튼은 왼쪽, 근거 3개는 오른쪽이다. 390×844에서 근거 목록이 버튼 아래로 이동한다. Projects 제목 y=864px, StayGate 카드 상단 y=927px이며 초기 화면 아래에 있다. | 로컬 `/` 상단에서 `#projects-title`과 `#project-staygate`의 문서 y 좌표 측정. |
+| Projects | 카드가 PC·모바일에서 세로로 이어진다. ‘자세히 보기’와 ‘StayGate 상세 보기’는 별도 동작이다. 모바일에서 상세 링크의 문서 y 좌표가 토글 닫힘 1563px에서 열림 3576px로 바뀌었다. | `/#projects`에서 StayGate의 summary에 Enter로 열고 Space로 닫음. |
+| Open Source / Experience | ECC 소개 옆에 병합 PR 네 개가 세로로 있고 각 행에 ‘Merged’와 종류 배지가 있다. 경력은 왼쪽 기간 한 건, 오른쪽 역할·긴 도입·업무 목록이다. | `/#open-source`, `/#experience`로 이동. |
+| About / Contact | About의 소개·업무 원칙과 Stack이 PC 두 열이다. Contact는 짧은 소개와 이메일·GitHub 링크 두 행으로 마무리한다. | `/#about`, `/#contact`로 이동. |
+| StayGate / Murmur 상세 | 상단에 제목·요약·역할·스택, 그 아래에 목차와 개요가 있다. 두 상세에서 핵심 흐름은 ‘핵심 구현’, 검증 결과는 ‘검증과 결과’에 위치한다. 모바일 StayGate에서 목차의 검증 링크를 누르면 제목이 화면 y=72px에 놓였다. | `/projects/staygate/`와 `/projects/murmur/` 상단에서 `#implementation`과 `#verification`으로 이동. |
+| 메뉴 / 테마 / 404 | 390px에서 메뉴를 열어 Projects를 누르면 `#projects`로 이동하며 메뉴가 닫힌다. 테마 버튼으로 다크 적용과 라이트 복귀를 확인했다. 잘못된 경로는 HTTP 404이고 본문 링크로 홈에 돌아간다. | 모바일 메뉴, 테마 버튼, `/missing-ui-reference/`에서 홈 링크를 각각 확인. |
+
+### 화면별 채택 후보
+
+| 화면 | 레퍼런스에서 직접 확인한 요소와 적용 방향 | 재현 경로 |
+| --- | --- | --- |
+| Header / Hero | Brittany는 이름·역할·짧은 소개 아래에 섹션 링크를 배치한다. 야차완은 큰 한글 이름과 왼쪽 정렬 소개를 먼저 보여 준다. 지금 포트폴리오에는 이름·역할과 작업 링크의 위계, 한글 제목의 리듬을 가져온다. | [Brittany Chiang 홈](https://brittanychiang.com/), [야차완 홈](https://heavyrain39.github.io/portfolio/) · [야차완 소개 영역 캡처](reference-evidence/2026-11-28-ui-plan/heavyrain-hero.jpg) |
+| Projects | Brittany는 썸네일·프로젝트 제목·요약·기술을 한 행에서 읽을 수 있게 둔다. 390px에서는 프로젝트 목록이 본문 한 열에 들어온다. 각 제목과 상세 이동을 앞에 두고, 썸네일 위치는 프로젝트의 실제 흐름을 보여 주는 데 쓴다. | [Brittany Chiang Projects](https://brittanychiang.com/#projects) |
+| Open Source | GitHub Changelog 목록은 날짜·변경 유형·제목을 행 단위로 훑게 한다. ECC PR 네 건은 GitHub 원문에서 모두 Merged로 표시됐다. 저장소 요약 아래 기여 유형으로 묶고 행에서 PR 원문으로 연결한다. | [GitHub Changelog](https://github.blog/changelog/), [#3926](https://github.com/affaan-m/ECC/pull/3926), [#3921](https://github.com/affaan-m/ECC/pull/3921), [#3920](https://github.com/affaan-m/ECC/pull/3920), [#3919](https://github.com/affaan-m/ECC/pull/3919) |
+| Experience | Brittany는 왼쪽 기간, 오른쪽 역할·설명·관련 링크를 한 단위로 보여 준다. 기존 기간 열과 함께 인증, 배치·데이터, 배포·관측의 작업 묶음을 읽히게 한다. | [Brittany Chiang Experience](https://brittanychiang.com/#experience) |
+| About / Stack | Mitchell의 소개는 짧은 문단 안에서 실제 작업명과 링크를 연결한다. 소개의 주장을 Murmur 사례로 구체화하고, Stack은 기술군과 활용 근거가 이어지게 한다. | [Mitchell Hashimoto](https://mitchellh.com/) |
+| Contact / Footer | Robin의 소개 문장 바로 아래에 이메일 주소 링크가 보인다. 사용 가능한 연락 수단을 바로 노출하고 이메일에 가장 높은 링크 위계를 준다. | [Robin Rendle About](https://robinrendle.com/about/) |
+| StayGate 상세 | Stripe 글은 짧은 제목으로 실패 상황과 멱등성 선택 근거를 구획한다. Inngest는 제품 설명 옆에 실행 단계가 표시된 코드 패널을 둔다. StayGate의 실패 조건·설계 판단을 짧은 소제목과 HOLD·Outbox 도식으로 연결한다. | [Stripe Engineering](https://stripe.com/blog/idempotency)의 실패 상황 단락, [Inngest 홈](https://www.inngest.com/) 상단 |
+| Murmur 상세 | Vercel의 SSE 글은 본문 주요 결과를 앞에서 요약하고, 재연결에 별도 앵커 제목을 둔다. 같은 정보 위계를 적용해 Murmur의 정상 처리와 재구독 분기를 읽히게 한다. | [Vercel SSE 글](https://vercel.com/i/websocket-vs-server-sent-events), [재연결 단락](https://vercel.com/i/websocket-vs-server-sent-events#reconnection-is-built-into-sse-but-absent-from-websocket) |
+| 404 | MDN의 없는 경로는 HTTP 404를 반환하고, 본문이 복구 링크를 바로 보여 준다. 포트폴리오에서는 홈과 프로젝트 목록을 복귀 경로로 제공한다. | [MDN 404 재현 경로](https://developer.mozilla.org/en-US/portfolio-reference-not-found) |
+
+Brittany Projects에서 첫 제목을 hover했을 때 계산된 색상이 `rgb(226, 232, 240)`에서 `rgb(94, 234, 212)`로 바뀌고, 포커스를 주었을 때 `:focus-visible`이 참이었다. 적용 시 링크의 hover·키보드 표시를 각각 검증한다. 모바일과 상세의 적용안은 설계 가설이며 이번 작업에서 변경 후 화면이나 사용성은 측정하지 않았다.
+
+이번 직접 관찰에는 요청된 ego-browser를 사용했다. REA·Playwright MCP 도구 등록은 확인했고 대상 연결과 런타임 내부 분석은 수행 범위 밖으로 두었다. 원본 사이트 게임은 조사 대상에서 제외했다. 배포 사이트, 실기기, Safari·Firefox는 이번 관찰 대상에 포함하지 않았다.

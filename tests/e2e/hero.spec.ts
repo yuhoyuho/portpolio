@@ -30,7 +30,8 @@ test('one left-aligned first screen leads straight into About', async ({ page },
   await expect(proofs).toHaveCount(content.projects.length + content.contributions.length);
   for (const [i, { value }] of content.projects.entries()) {
     await expect(proofs.nth(i)).toHaveAttribute('href', `/#project-${value.slug}`);
-    await expect(proofs.nth(i)).toHaveAccessibleName(new RegExp(`^${value.publicTitle} .+ — ${value.publicTitle} 프로젝트로 이동$`));
+    await expect(proofs.nth(i)).toHaveAccessibleName(`${value.publicTitle} — ${value.publicTitle} 프로젝트로 이동`);
+    await expect(proofs.nth(i)).toHaveAccessibleDescription(value.summary.split('. ', 1)[0] + '.');
     expect((await proofs.nth(i).boundingBox())!.height).toBeGreaterThanOrEqual(44);
   }
   await proofs.first().click();
@@ -44,7 +45,7 @@ test('one left-aligned first screen leads straight into About', async ({ page },
 test('the last menu target stays current at the bottom of the page, where it cannot scroll to the top', async ({ page }) => {
   await page.goto('/');
   const mobile = page.viewportSize()!.width < 768;
-  if (mobile) await page.locator('summary').click();
+  if (mobile) await page.locator('.mobile-nav summary').click();
   const nav = mobile ? '.mobile-nav' : '.desktop-nav';
   await page.locator(`${nav} a[href="/#contact"]`).click();
   await expect(page).toHaveURL(/#contact$/);

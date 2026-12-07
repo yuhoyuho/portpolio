@@ -22,18 +22,18 @@ test('open source section: position, card content, PR order and link targets com
  await expect(repo).toHaveAccessibleName('Everything Claude Code GitHub 저장소 (새 탭)');
  await expect(card).toContainText('Open Source Contributor');
  await expect(card).toContainText('4 PRs merged into main');
- await expect(card).toContainText('기술 가이드 · 재현 SQL 2건');
- await expect(card).toContainText('실행 코드 · 회귀 테스트 2건');
+ const groups = card.locator('.pr-group');
+ await expect(groups).toHaveCount(2);
+ await expect(groups.first().getByRole('heading', { level: 4 })).toHaveText('실행 코드 · 회귀 테스트 2건');
+ await expect(groups.last().getByRole('heading', { level: 4 })).toHaveText('기술 가이드 · 재현 SQL 2건');
  const items = card.locator('.pr-item');
  await expect(items).toHaveCount(4);
  expect(await items.locator('.pr-number').allInnerTexts()).toEqual(['#3926', '#3921', '#3920', '#3919']);
  for (const [i, change] of ecc.changes.entries()) {
   const item = items.nth(i);
-  await expect(item.getByRole('heading', { level: 4 })).toHaveText(change.title);
   await expect(item.locator('.pr-summary')).toHaveText(change.summary);
-  await expect(item.locator('.pr-status')).toHaveText('Merged');
-  const link = item.getByRole('link');
-  await expect(link).toHaveAccessibleName(`GitHub에서 PR #${change.number} 보기 (새 탭)`);
+  const link = item.getByRole('heading', { level: 5 }).getByRole('link');
+  await expect(link).toHaveAccessibleName(`#${change.number} ${change.title} (새 탭)`);
   await expect(link).toHaveAttribute('href', change.href);
   await expect(link).toHaveAttribute('target', '_blank');
  }
@@ -50,7 +50,7 @@ test('hero evidence link and menu anchors move to the open source section with k
  await page.goto('/');
  const badge = page.locator('#hero a.hero-proof[href="/#open-source"]');
  await expect(badge).toHaveAttribute('href', '/#open-source');
- await expect(badge).toHaveAccessibleName('ECC Open Source Contributor · 4 PRs merged — Open Source 섹션으로 이동');
+ await expect(badge).toHaveAccessibleName('ECC PR 4건 — 병합된 PR이 있는 Open Source 섹션으로 이동');
  const box = (await badge.boundingBox())!;
  expect(box.height).toBeGreaterThanOrEqual(44);
  // The primary CTA stays the strongest control; the evidence row is a full-width list link.
@@ -65,16 +65,16 @@ test('hero evidence link and menu anchors move to the open source section with k
  expect(top).toBeLessThan(120);
  await page.goto('/');
  const mobile = page.viewportSize()!.width < 768;
- if (mobile) await page.locator('summary').click();
+ if (mobile) await page.locator('.mobile-nav summary').click();
  const nav = page.getByRole('navigation', { name: mobile ? '모바일 주 메뉴' : '주 메뉴', exact: true });
  await nav.getByRole('link', { name: 'Open Source', exact: true }).click();
  await expect(page).toHaveURL(/#open-source$/);
  await expect(page.locator(`${mobile ? '.mobile-nav' : '.desktop-nav'} a[href="/#open-source"]`)).toHaveAttribute('aria-current', 'location');
- if (mobile) await expect(page.locator('details')).not.toHaveAttribute('open', '');
+ if (mobile) await expect(page.locator('.mobile-nav')).not.toHaveAttribute('open', '');
  expect(errors).toEqual([]);
 });
 
-test('layout across widths: no horizontal overflow, header fits four anchors and the theme switch, card stacks on mobile', async ({ page }, info) => {
+test('layout across widths: header fits five anchors and the theme switch, PR groups stack on mobile', async ({ page }, info) => {
  test.skip(info.project.name !== 'desktop', '폭 순회는 desktop 프로젝트에서 한 번 실행');
  await page.emulateMedia({ reducedMotion: 'reduce' });
  const rows = [];
@@ -88,7 +88,7 @@ test('layout across widths: no horizontal overflow, header fits four anchors and
    const badges = Array.from(document.querySelectorAll('.hero-proof-list > li')).map(n => n.getBoundingClientRect());
    return {
     width: innerWidth, scroll: document.documentElement.scrollWidth,
-    columns: getComputedStyle(card).gridTemplateColumns.split(' ').length,
+    columns: getComputedStyle(card.querySelector('.oss-changes')!).gridTemplateColumns.split(' ').length,
     navVisible: !!navBox && navBox.width > 0, navFits: !navBox || navBox.width === 0 || (navBox.right <= header.right + 1 && navBox.height <= 48),
     clipped: Array.from(card.querySelectorAll('h3,h4,p,li,a,dd')).filter(n => n.scrollWidth > n.clientWidth + 1 && /hidden|clip/.test(getComputedStyle(n).overflowX)).length,
     badgeRows: new Set(badges.map(b => Math.round(b.top))).size,

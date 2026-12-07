@@ -1,36 +1,51 @@
 import type { ContributionKind, PublicContribution } from '@/lib/content/types';
 import { ActionLink } from '@/components/ui/ActionLink';
-import { Badge } from '@/components/ui/Badge';
 import { mergedChanges, mergedLabel } from '@/lib/content/public-selectors';
 
-/** Nature of each change, kept apart so guide/SQL work is never presented as runtime code. */
-export const kindLabel: Record<ContributionKind, string> = { guide: '기술 가이드 · 재현 SQL', code: '실행 코드 · 회귀 테스트' };
-const kindOrder: ContributionKind[] = ['guide', 'code'];
+const kindLabel: Record<ContributionKind, string> = { guide: '기술 가이드 · 재현 SQL', code: '실행 코드 · 회귀 테스트' };
+const kindOrder: ContributionKind[] = ['code', 'guide'];
 
-/** One repository: summary on one side, merged PRs on the other. The card itself is not a link; every link names its own target. */
 export function ContributionCard({ contribution: c }: { contribution: PublicContribution }) {
     const merged = mergedChanges(c);
-    const kinds = kindOrder.map(kind => ({ kind, count: merged.filter(change => change.kind === kind).length })).filter(k => k.count);
+    const groups = kindOrder.map(kind => ({ kind, changes: merged.filter(change => change.kind === kind) }))
+        .filter(group => group.changes.length > 0);
     const titleId = `oss-${c.id}-title`;
+
     return <article className="oss-card paper-card" aria-labelledby={titleId}>
-        <div className="oss-summary">
-            <p className="meta oss-path">{c.repository.fullName}</p>
-            <h3 id={titleId}><a className="oss-repo" href={c.repository.href} target="_blank" rel="noopener noreferrer">{c.repository.label}<span className="sr-only"> GitHub 저장소 (새 탭)</span><span className="action-external" aria-hidden="true">↗</span></a></h3>
-            <dl className="oss-facts">
-                <div><dt className="eyebrow eyebrow-muted">Role</dt><dd>{c.role}</dd></div>
-                <div><dt className="eyebrow eyebrow-muted">Outcome</dt><dd>{mergedLabel(c)} into <code>{c.targetBranch}</code></dd></div>
-            </dl>
+        <header className="oss-summary">
+            <p className="meta oss-path">{c.repository.fullName} · {c.role}</p>
+            <div className="oss-heading">
+                <h3 id={titleId}>
+                    <a className="oss-repo" href={c.repository.href} target="_blank" rel="noopener noreferrer">
+                        <span>{c.repository.label}</span><span className="sr-only"> GitHub 저장소 (새 탭)</span>
+                        <span className="action-external" aria-hidden="true">↗</span>
+                    </a>
+                </h3>
+                <span className="status-pill">
+                    <span className="status-dot" aria-hidden="true"/>
+                    <span>{mergedLabel(c)} into <code>{c.targetBranch}</code></span>
+                </span>
+            </div>
             <p className="oss-intro">{c.summary}</p>
-            <ul className="oss-kinds chip-list" aria-label="기여 성격">{kinds.map(k => <li key={k.kind}>{kindLabel[k.kind]} {k.count}건</li>)}</ul>
-        </div>
+        </header>
+
         <div className="oss-changes">
-            <p className="eyebrow eyebrow-muted">Merged pull requests · {String(merged.length).padStart(2, '0')}</p>
-            <ol className="pr-list">{merged.map(change => <li key={change.number} className="pr-item">
-                <div className="pr-meta"><span className="pr-number">#{change.number}</span><span className="pr-status"><span className="pr-status-dot" aria-hidden="true"/>Merged</span><Badge text={kindLabel[change.kind]}/></div>
-                <h4 className="pr-title">{change.title}</h4>
-                <p className="pr-summary">{change.summary}</p>
-                <ActionLink href={change.href} label={`GitHub에서 PR #${change.number} 보기`} newTab/>
-            </li>)}</ol>
+            {groups.map(({ kind, changes }) => <div className="pr-group" key={kind}>
+                <h4 className="pr-group-title">{kindLabel[kind]} <span>{changes.length}건</span></h4>
+                <ul className="pr-list" role="list">
+                    {changes.map(change => <li className="pr-item" key={change.number}>
+                        <h5 className="pr-title">
+                            <a className="pr-link" href={change.href} target="_blank" rel="noopener noreferrer">
+                                <span className="pr-number">#{change.number}</span>{' '}
+                                <span className="pr-name">{change.title}</span>
+                                <span className="sr-only"> (새 탭)</span>
+                                <span className="action-external" aria-hidden="true">↗</span>
+                            </a>
+                        </h5>
+                        <p className="pr-summary">{change.summary}</p>
+                    </li>)}
+                </ul>
+            </div>)}
         </div>
         <div className="oss-footer"><ActionLink {...c.allChangesLink} variant="secondary" newTab/></div>
     </article>;

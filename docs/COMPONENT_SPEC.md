@@ -84,7 +84,7 @@ skip-link는 `main`으로 이동하며 main은 필요 시 tabindex=-1. 네이티
 
 ## 2026-11-01 Murmur 구현 갱신
 
-> 2026-11-18 갱신: 아래 문단의 `.project-grid-single`·`.project-featured`·MurmurVisual은 삭제되었다. 현재 Projects는 카드 1열(문제·역할·설계 판단·검증 근거 + ProjectFlow)이며 상세는 DESIGN_SPEC §12를 따른다.
+> 2026-11-18 갱신: 아래 문단의 `.project-grid-single`·`.project-featured`·MurmurVisual은 삭제되었다. 현재 Projects는 카드 1열(요약·성과 한 줄 기본 노출, 문제·역할·설계 판단·검증 근거 + ProjectFlow는 “자세히 보기” details 안, 2026-11-21)이며 상세는 DESIGN_SPEC §12를 따른다.
 
 Projects는 1개일 때 `.project-grid-single`과 `.project-featured`를 사용한다. MurmurVisual은 앱 스크린샷이 아닌 구성 일러스트이며 홈/상세에서 재사용한다. ProjectDetail은 기존8개 블록 계약을 유지하고 Murmur 개요에 시스템 도식과 개발 상태를 추가한다. Header의 native details와 HomeEnhancement는 모든 경로에서 작동하고 pathname 변경 시 listener/observer를 재연결한다. 공개 DTO의 구조를 확장하지 않았다.
 
