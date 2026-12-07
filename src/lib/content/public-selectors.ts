@@ -8,7 +8,7 @@ export function selectPublicContent(content: Content) {
 }
 export function selectPublicProjectCards(content: Content): PublicProjectCard[] {
     return selectPublicContent(content).projects.map(p => ({
-        id: p.id, slug: p.slug, publicTitle: p.publicTitle, summary: p.summary, roleSummary: p.roleSummary, stack: p.stack, outcomeSummary: p.outcomeSummary, detailRef: p.id,
+        id: p.id, category: p.category, slug: p.slug, publicTitle: p.publicTitle, summary: p.summary, roleSummary: p.roleSummary, stack: p.stack, outcomeSummary: p.outcomeSummary, detailRef: p.id,
         period: p.overview.periodLabel,
         problems: p.constraintsAndDecisions.map(d => d.constraint),
         decisions: p.constraintsAndDecisions.map(d => d.decision),

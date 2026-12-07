@@ -10,6 +10,30 @@ export type FlowStep = { title: string; detail: string; content?: FlowQuote; cod
 export type ProjectFlow = { caption: string; steps: FlowStep[] };
 
 export const projectFlows: Record<string, ProjectFlow> = {
+    // Company code is private: every step quotes the public record only (no internal class/table names).
+    'we-trade': {
+        caption: '전표 ERP 전송 흐름 · Nexacro → Java → SQL Server → ERP · 회사 실무(코드 비공개)',
+        steps: [
+            { title: '선택', detail: 'Nexacro 화면에서 전송할 전표를 체크해 서버로 보냄', content: { path: 'roles.frontend.description', text: 'Nexacro 전송·결과 조회 화면' } },
+            { title: '그룹', detail: '회사 · 전표 구분 · L/C 단위로 묶고, 그룹 안은 전송 차수 순으로 정렬', content: { path: 'constraintsAndDecisions.1.decision', text: '회사·전표 구분·L/C 단위로 전표를 묶어' } },
+            {
+                title: '병렬 전송', detail: '전표 유형별 스레드 풀(코어·최대 10, 큐 100)에서 CompletableFuture로 그룹을 동시에 실행', content: { path: 'constraintsAndDecisions.0.decision', text: 'CompletableFuture로 병렬 전송' },
+                branches: [{ kind: 'recover', label: '큐 포화', detail: '요청 스레드가 직접 처리해 작업을 버리지 않음', content: { path: 'constraintsAndDecisions.0.reason', text: 'CallerRunsPolicy로 요청 스레드가 직접 처리' } }],
+            },
+            {
+                title: '잠금', detail: '저장 프로시저가 전표 단위 애플리케이션 잠금을 대기 없이 획득', content: { path: 'constraintsAndDecisions.2.decision', text: '전표 단위 애플리케이션 잠금을 대기 없이 획득' },
+                branches: [{ kind: 'fail', label: '동시 전송', detail: '같은 전표를 다른 사용자가 보내는 중이면 즉시 거절', content: { path: 'constraintsAndDecisions.2.decision', text: '동시 전송을 즉시 거절' } }],
+            },
+            {
+                title: 'ERP 호출', detail: 'LINE → SUBMIT 단계로 호출하고 단계별 연결 · 전송 · 수신 타임아웃 적용', content: { path: 'constraintsAndDecisions.3.decision', text: '연결·전송·수신 타임아웃을 단계별로 관리' },
+                branches: [
+                    { kind: 'fail', label: '응답 불명확', detail: 'UNKNOWN으로 기록해 잘못된 재전송을 막음', content: { path: 'constraintsAndDecisions.3.decision', text: '응답이 불명확한 호출은 UNKNOWN으로 기록' } },
+                    { kind: 'recover', label: '통신 실패 재시도', detail: '같은 회차는 관리번호를 유지해 ERP가 재시도로 인식', content: { path: 'constraintsAndDecisions.2.decision', text: '같은 회차의 통신 실패 재시도는 번호를 유지' } },
+                ],
+            },
+            { title: '집계 · 이력', detail: '모든 전송이 끝나면 성공 · 실패 건수를 화면에 반환하고, 요청 · 응답을 시도 ID별로 보존', content: { path: 'constraintsAndDecisions.3.decision', text: '시도 ID별로 보존' } },
+        ],
+    },
     staygate: {
         caption: 'main 브랜치 기준 설계 흐름 · 가상 채널 · 개발 중',
         steps: [

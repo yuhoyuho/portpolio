@@ -41,7 +41,7 @@ test('open source section: position, card content, PR order and link targets com
  await expect(all).toHaveAccessibleName('병합된 PR 전체 보기 (새 탭)');
  await expect(all).toHaveAttribute('href', ecc.allChangesLink.href);
  // Main page order is unchanged around the new section.
- expect(await page.locator('main > section').evaluateAll(ns => ns.map(n => n.id))).toEqual(['hero', 'projects', 'open-source', 'experience', 'about', 'contact']);
+ expect(await page.locator('main > section').evaluateAll(ns => ns.map(n => n.id))).toEqual(['hero', 'about', 'projects', 'open-source', 'experience', 'contact']);
  expect(errors).toEqual([]);
 });
 

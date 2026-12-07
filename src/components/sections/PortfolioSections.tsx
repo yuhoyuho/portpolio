@@ -34,8 +34,17 @@ export function Hero({ hero, projects = [], contribution }: { hero?: PublicProfi
         </div>}
     </div></Container></section>;
 }
+const projectGroups = [{ category: 'work', title: '실무 프로젝트' }, { category: 'personal', title: '개인·팀 프로젝트' }] as const;
 export function Projects({ projects }: { projects: PublicProjectCard[] }) {
-    return <Section id="projects" title="Projects">{projects.length ? <div className="project-grid">{projects.map(project => <ProjectCard key={project.id} project={project}/>)}</div> : <EmptyState sectionName="Projects" missingFields={['공개 프로젝트', '역할', '기술', '검증 결과']}/>}</Section>;
+    return <Section id="projects" title="Projects">{projects.length ? projectGroups.map(group => {
+        const items = projects.filter(p => p.category === group.category);
+        if (!items.length) return null;
+        const titleId = `projects-${group.category}-title`;
+        return <div key={group.category} className="project-group" role="group" aria-labelledby={titleId}>
+            <h3 id={titleId} className="eyebrow project-group-title">{group.title}</h3>
+            <div className="project-grid">{items.map(project => <ProjectCard key={project.id} project={project}/>)}</div>
+        </div>;
+    }) : <EmptyState sectionName="Projects" missingFields={['공개 프로젝트', '역할', '기술', '검증 결과']}/>}</Section>;
 }
 export function OpenSource({ contributions }: { contributions: PublicContribution[] }) {
     return <Section id={OPEN_SOURCE_ID} title="Open Source">{contributions.length ? <div className="oss-list">{contributions.map(c => <ContributionCard key={c.id} contribution={c}/>)}</div> : <EmptyState sectionName="Open Source" missingFields={['기여 저장소', '병합된 PR', '공개 승인']}/>}</Section>;
@@ -60,10 +69,19 @@ export function Experience({ experiences, projects }: { experiences: PublicExper
 /** About + a compact stack table (the former Tech Stack section). Usage notes already appear in Experience, so only names show here. */
 export function About({ about, skills = [], projects = [] }: { about?: PublicProfile['about']; skills?: PublicSkill[]; projects?: PublicProject[] }) {
     const categories = [...new Set(skills.map(s => s.category ?? '기술 및 활용'))];
+    const featured = (about?.featuredProjectIds ?? []).map(id => projects.find(p => p.id === id)).filter(p => p !== undefined);
+    // With featured projects set, About links only to them; other projects stay in the Projects section.
+    const linkable = (id: string) => !about?.featuredProjectIds || about.featuredProjectIds.includes(id);
     return <Section id="about" title="About">{about ? <div className="about-grid">
         <div className="about-text">
             <p className="about-title">{about.intro}</p>
             <p>{about.fullstackContext}</p>
+            <p>{about.backendFocus}</p>
+            {!!featured.length && <ul className="about-featured" aria-label="대표 프로젝트">{featured.map(p => <li key={p.id}>
+                <p className="meta">{p.category === 'work' ? '실무 프로젝트' : '개인 프로젝트'}</p>
+                <ActionLink href={`/projects/${p.slug}/`} label={p.publicTitle}/>
+                <p className="about-featured-summary">{p.outcomeSummary}</p>
+            </li>)}</ul>}
             {!!about.workingPrinciples?.length && <ul className="principles">{about.workingPrinciples.map((text, i) => <li key={i}>{text}</li>)}</ul>}
         </div>
         {!!skills.length && <div className="stack-block">
@@ -71,7 +89,7 @@ export function About({ about, skills = [], projects = [] }: { about?: PublicPro
             <dl className="stack-list">{categories.map(category => <div key={category}>
                 <dt>{category}</dt>
                 <dd>{skills.filter(s => (s.category ?? '기술 및 활용') === category).map(s => <p key={s.id}>{s.name}{s.evidenceRefs.map((ref, i) => {
-                    if (ref.type !== 'project') return null;
+                    if (ref.type !== 'project' || !linkable(ref.id)) return null;
                     const p = projects.find(p => p.id === ref.id);
                     return p ? <span key={i} className="stack-ref"> · <ActionLink href={`/projects/${p.slug}/`} label={p.publicTitle}/></span> : null;
                 })}</p>)}</dd>

@@ -6,9 +6,9 @@ const render = (mode: string) => execFileSync(process.execPath, ['--import', './
 test('six sections, native menus, anchors, empty state and no public fixture', async ({ page }) => {
  const errors: string[] = []; page.on('pageerror',e=>errors.push(e.message));
  await page.goto('/');
- expect(await page.locator('main > section').evaluateAll(nodes=>nodes.map(n=>n.id))).toEqual(['hero','projects','open-source','experience','about','contact']);
+ expect(await page.locator('main > section').evaluateAll(nodes=>nodes.map(n=>n.id))).toEqual(['hero','about','projects','open-source','experience','contact']);
  await expect(page.locator('h1')).toHaveCount(1); await expect(page.locator('main h2')).toHaveCount(5);
- await expect(page.locator('main')).not.toContainText('TEST_FIXTURE_ONLY'); await expect(page.locator('#projects a[href^="/projects/"]')).toHaveCount(2);
+ await expect(page.locator('main')).not.toContainText('TEST_FIXTURE_ONLY'); await expect(page.locator('#projects a[href^="/projects/"]')).toHaveCount(3);
  const mobile = page.viewportSize()!.width < 768;
  if(mobile) { await page.getByText('메뉴',{exact:true}).focus(); await page.keyboard.press('Enter'); await expect(page.locator('details')).toHaveAttribute('open',''); }
  const nav = page.getByRole('navigation',{name:mobile?'모바일 주 메뉴':'주 메뉴',exact:true});

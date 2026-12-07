@@ -150,6 +150,8 @@ html[data-theme-ready] .theme-toggle{display:inline-grid}
 
 /* ───────────────────────── Projects ───────────────────────── */
 .project-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.project-group+.project-group{margin-top:48px}
+.project-group-title{margin:0 0 12px}
 .project-card{min-width:0;padding:24px}
 .project-head{display:grid;gap:10px}
 .project-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
@@ -225,6 +227,9 @@ html[data-theme-ready] .theme-toggle{display:inline-grid}
 .about-text{max-width:var(--measure)}
 .about-title{font-size:1.25rem;font-weight:600;line-height:1.5}
 .about-text>p+p{margin-top:12px;color:var(--muted)}
+.about-featured{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
+.about-featured li{padding:14px 16px;border:1px solid var(--border);border-radius:8px}
+.about-featured-summary{margin-top:4px;color:var(--muted);font-size:.9375rem}
 .principles{list-style:none;margin:20px 0 0;padding:0;counter-reset:principle}
 .principles li{position:relative;padding:10px 0 10px 32px;border-top:1px solid var(--border);counter-increment:principle;font-size:.9375rem}
 .principles li::before{content:counter(principle,decimal-leading-zero);position:absolute;left:0;top:12px;font:500 .75rem/1.6 var(--font-meta);color:var(--subtle)}

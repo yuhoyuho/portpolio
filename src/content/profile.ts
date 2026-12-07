@@ -18,11 +18,15 @@ export const profile: Content['profile'] = {
     "about": {
       "intro": "순간의 기억을 기록하는 개발자, 이유호입니다.",
       "fullstackContext": "Java와 Spring을 중심으로 서버 애플리케이션을 개발하고 있으며, ERP·물류 업무 시스템 개발과 다양한 팀 프로젝트를 통해 실무 경험을 쌓았습니다.",
-      "backendFocus": "Murmur에서는 백엔드와 모바일을 연결하며 대화 생성·복구, 장기 기억, AI 출력의 안전한 전달을 구현하고 있습니다.",
+      "backendFocus": "실무에서는 쿠쿠(CUCKOO) 수입솔루션 시스템 구축 프로젝트 WE-TRADE에서 ERP 연계를 맡아 처리 시간이 긴 전표 전송을 병렬화하고 전송 이력을 설계했으며, StayGate에서는 여러 채널에 노출되는 재고의 정합성과 장애 복구를 실험으로 검증하고 있습니다.",
       "workingPrinciples": [
         "현상보다 데이터 흐름과 실행 과정을 따라 원인을 찾습니다.",
         "AI가 제안해도, 최종 상태는 서버의 규칙으로 결정합니다.",
         "협업에서는 서로의 맥락을 이해하고 판단의 이유를 공유합니다."
+      ],
+      "featuredProjectIds": [
+        "we-trade",
+        "staygate"
       ]
     },
     "contact": {
@@ -42,7 +46,7 @@ export const profile: Content['profile'] = {
     }
   },
   "receipt": {
-    "digest": "c5c1e5effac48217c54607c380ddf438623468a681117d5471c4b5f9bd29d95d",
+    "digest": "d6fd5a1a3155720b4fc500339cf714f904c9eb50799b8f366750911f8fa6cb2f",
     "approvedPaths": [
       "hero.displayName",
       "hero.role",
@@ -58,6 +62,8 @@ export const profile: Content['profile'] = {
       "about.workingPrinciples.0",
       "about.workingPrinciples.1",
       "about.workingPrinciples.2",
+      "about.featuredProjectIds.0",
+      "about.featuredProjectIds.1",
       "contact.intro",
       "contact.channels.0.type",
       "contact.channels.0.label",
@@ -81,6 +87,8 @@ export const profile: Content['profile'] = {
       "about.workingPrinciples.0",
       "about.workingPrinciples.1",
       "about.workingPrinciples.2",
+      "about.featuredProjectIds.0",
+      "about.featuredProjectIds.1",
       "contact.intro",
       "contact.channels.0.type",
       "contact.channels.0.label",
@@ -89,6 +97,6 @@ export const profile: Content['profile'] = {
       "contact.channels.1.label",
       "contact.channels.1.href"
     ],
-    "version": "user-delegated-2026-11-18-redesign-v1"
+    "version": "draft-2026-12-07-pending-user-review-v3"
   }
 };

@@ -19,9 +19,9 @@ test('Phase7 automated accessibility: landmarks, heading order, ARIA and keyboar
  await page.keyboard.press('Tab'); await expect(page.locator('.skip-link')).toBeFocused();
  await page.keyboard.press('Tab'); await expect(page.locator('.home-link')).toBeFocused();
  const sequence: string[] = [];
- // Mobile: name → theme switch → menu. Desktop: name → four links (the theme switch follows them).
+ // Mobile: name → theme switch → menu. Desktop: name → five links (the theme switch follows them).
  if(mobile){await page.keyboard.press('Tab');await expect(page.locator('.theme-toggle')).toBeFocused();await page.keyboard.press('Tab');await expect(page.locator('summary')).toBeFocused();await page.keyboard.press('Enter');}
- for (const label of ['Projects','Open Source','Experience','Contact']) {await page.keyboard.press('Tab');sequence.push(await page.locator(':focus').innerText());expect(sequence.at(-1)).toBe(label);}
+ for (const label of ['About','Projects','Open Source','Experience','Contact']) {await page.keyboard.press('Tab');sequence.push(await page.locator(':focus').innerText());expect(sequence.at(-1)).toBe(label);}
  await page.keyboard.press('Shift+Tab'); await expect(page.locator(`${mobile?'.mobile-nav':'.desktop-nav'} a[href="/#experience"]`)).toBeFocused();
  if(mobile){await page.keyboard.press('Escape');await expect(page.locator('summary')).toBeFocused();}
  await page.getByRole('link',{name:'프로젝트 보기'}).focus();await page.keyboard.press('Enter');await expect(page).toHaveURL(/#projects$/);

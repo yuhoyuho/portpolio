@@ -23,7 +23,8 @@ test('motion replays on each re-entry but never while in view, remains visible a
  await page.evaluate(()=>scrollBy(0,-40)); await page.waitForTimeout(400);
  expect(await countFor('about')).toBe(count);
  // Leaving it entirely and coming back replays it exactly once more.
- await page.locator('#hero').evaluate(n=>n.scrollIntoView({block:'start'})); await page.waitForTimeout(300);
+ // About sits right under the hero, so leave it by going to Contact (fully off screen) before coming back.
+ await page.locator('#contact').evaluate(n=>n.scrollIntoView({block:'start'})); await page.waitForTimeout(300);
  await page.locator('#about .section-heading').evaluate(n=>n.scrollIntoView({block:'start'}));
  await expect.poll(()=>countFor('about')).toBe(count*2);
  await page.waitForTimeout(400);
@@ -50,7 +51,7 @@ test('reduce, missing or throwing observer and no JavaScript preserve content', 
  if(mode==='missing')await context.addInitScript(()=>{Object.defineProperty(window,'IntersectionObserver',{value:undefined});});
  if(mode==='throws')await context.addInitScript(()=>{Object.defineProperty(window,'IntersectionObserver',{value:class{constructor(){throw Error('observer unavailable');}}});});
  const page=await context.newPage();await page.goto('/');
- for(const id of ['hero','projects','open-source','experience','about','contact']){const n=page.locator(`#${id}`);await n.scrollIntoViewIfNeeded();await expect(n).toBeVisible();expect(await n.evaluate(n=>getComputedStyle(n).opacity)).toBe('1');}
+ for(const id of ['hero','about','projects','open-source','experience','contact']){const n=page.locator(`#${id}`);await n.scrollIntoViewIfNeeded();await expect(n).toBeVisible();expect(await n.evaluate(n=>getComputedStyle(n).opacity)).toBe('1');}
  expect(await page.locator('main').evaluate(n=>n.getAnimations({subtree:true}).filter(a=>a.playState==='running').length)).toBe(0);
  if(mode==='no-js'){await page.locator('summary').evaluate(n=>(n.closest('details') as HTMLDetailsElement).open=true);}
  await context.close();
