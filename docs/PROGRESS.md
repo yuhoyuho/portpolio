@@ -409,3 +409,19 @@ ECC(`affaan-m/ECC`) 기여를 정적 콘텐츠로 추가했다. PR 4건(#3926·#
 - dev 서버 1440: 홈(라이트) StayGate 카드, StayGate 상세(다크) 캡처 확인. 드로잉은 진입 시 하위 애니메이션 15개가 실행되고 종료 후 클래스가 제거됨을 스크립트로 확인.
 
 미검증: 실기기, Safari·Firefox, 390 폭 스크린샷 비교(E2E 폭 검사로 가로 넘침만 확인).
+
+## 2026-12-09 — StayGate 내용 v2 (Phase 0–6 완료 반영, 트러블슈팅 추가)
+
+- 근거: 공개 저장소 `yuhoyuho/vacatio` main `6f58285`(README, 실험 리포트 01–06, ADR), 로컬 drafts, Notion 트러블슈팅 DB(TS-1–28), `gh pr list`(Phase 6 = PR #8·#9, #9 병합 2026-12-07 KST). 상세는 [content-intake/2026-12-09/STAYGATE.md](content-intake/2026-12-09/STAYGATE.md).
+- 원격 `feat/we-trade-about-top`의 2026-12-04 최신화(Phase 0–5, 진행 트랙·드로잉 모션·각진 UI) 위에 다시 적용했다. 화면 구조·모션은 원격 것을 그대로 쓰고, "StayGate에 ‘달성’이라는 말을 쓰지 않는다" 규칙도 유지했다.
+- 콘텐츠: StayGate 레코드를 Phase 0–6 완료 기준으로 다시 썼다. 해결할 문제 3, 설계 판단 4, 핵심 구현 7(“영역 — 설명”), 트러블슈팅 6, 측정값 5(초과 확정 0 · 선확정 판매 미탐지 0 · 도어락 73초 · 배치 재시작 요금 중복 0 · EC2 2초 안 전파 85% 미달). receipt `user-requested-2026-12-09-staygate-v2`. profile `about.backendFocus`를 완료형으로 바꾸고 digest만 다시 계산했다.
+- 스키마: `PublicProject.troubleshooting?`(title·symptom·cause·solution·result)와 allowlist·필수값 검사 추가.
+- UI(상세): 트러블슈팅 섹션(목차·주요 목차 링크는 사례가 있을 때만), 핵심 구현 영역 라벨, StayGate 아키텍처(Murmur와 같은 데이터 구조), 상단 검증 요약을 새 지표 4개 + 전파 지연 미달로 교체. 진행 트랙은 Phase 6 완료(12.07), Phase 7(선택)을 진행 중 단계로 표시. 애니메이션 규칙은 바꾸지 않았다.
+- 실행 흐름(flows.ts): StayGate 인용 경로를 새 레코드에 맞추고 "쓰기 충돌 재시도 소진 → 503" 분기를 추가했다.
+
+검증(로컬):
+- typecheck·lint PASS, unit 23/23, `validate:content` PASS, `npm run build` PASS(1회차 Next 보안 권고로 exit 1, 재실행 exit 0, 업그레이드하지 않음).
+- E2E: 정적 export(out/)를 로컬 Node 서버로 띄워 **68 PASS / 4 SKIP / 0 FAIL**(`scripts/serve-export.py`는 python3 대신 scratch 서버 사용).
+- 1440·390, 라이트·다크에서 상세 상단·개요·트러블슈팅 캡처 확인(증거는 저장소 밖 scratchpad).
+
+미검증: 실기기, Safari·Firefox, 배포본.

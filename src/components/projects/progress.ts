@@ -1,8 +1,9 @@
 /**
  * Progress tracks shown on each project card and detail header. Every stage cites where its status came from
  * (checked 2026-12-04, docs/content-intake/2026-12-04/PROJECTS.md):
- * - StayGate: private repository `docs/PLAN.md` phase titles; done dates are the PR merge dates (#1–#6, KST).
- *   Phase 6 is the open `phase/6-application-materials` branch; Phase 7 is optional in the plan.
+ * - StayGate: repository `docs/PLAN.md` phase titles; done dates are the PR merge dates (#1–#6, KST).
+ *   Phase 6 closed with PR #8 and #9 (#9 merged 2026-12-07 KST, checked 2026-12-09 with `gh pr list`).
+ *   Phase 7 is optional in the plan; it is the open stage because nothing else remains.
  * - Murmur: `.claude/plans/production-release.plan.md` milestones and `docs/agent-progress/CURRENT_GOAL.md`
  *   on local dev `fa43629` (M0, M1 done; M2 in progress with the event item left).
  * - WE-TRADE (checked 2026-12-07, docs/content-intake/2026-12-07/WE-TRADE.md): stage order follows the user's
@@ -15,8 +16,8 @@ export type ProjectProgress = { label: string; asOf: string; stages: ProgressSta
 
 export const projectProgress: Record<string, ProjectProgress> = {
     staygate: {
-        label: 'Phase 0–5 완료 · 지원 자료 연결 중',
-        asOf: '2026-12-04',
+        label: 'Phase 0–6 완료 · 개선(Phase 7)은 선택 과제',
+        asOf: '2026-12-09',
         stages: [
             { index: '0', label: '범위·뼈대', status: 'done', date: '11.05' },
             { index: '1', label: '예약·재고', status: 'done', date: '11.09' },
@@ -24,8 +25,8 @@ export const projectProgress: Record<string, ProjectProgress> = {
             { index: '3', label: '선확정·운영자', status: 'done', date: '11.20' },
             { index: '4', label: '도어락', status: 'done', date: '11.23' },
             { index: '5', label: '가격 배치', status: 'done', date: '11.28' },
-            { index: '6', label: '지원 자료', status: 'current' },
-            { index: '7', label: '개선(선택)', status: 'next' },
+            { index: '6', label: '지원 자료', status: 'done', date: '12.07' },
+            { index: '7', label: '개선(선택)', status: 'current' },
         ],
     },
     murmur: {

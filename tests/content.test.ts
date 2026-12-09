@@ -82,21 +82,27 @@ test('published portfolio validates and generates only the StayGate, Murmur and 
 
 test('StayGate keeps its guarantee scope, measured conditions and shortfall public, and names no company or real channel', () => {
     const staygate = content.projects.find(p => p.value.id === 'staygate')!.value;
-    // Private repository and a recruiting-specific Notion page: no outbound links (docs/content-intake/2026-11-18/STAYGATE.md).
+    // The repository name and Notion page point at the target company: no outbound links (docs/content-intake/2026-12-09/STAYGATE.md).
     assert.equal(staygate.links, undefined);
     assert.equal(staygate.verification.status, 'performed');
     if (staygate.verification.status === 'performed') assert.match(staygate.verification.conditions, /재실행한 결과는 아닙니다/);
     assert.match(staygate.verification.observations, /중앙 승인 모델 기준 초과 확정 0/);
     assert.match(staygate.verification.observations, /미달/);
     assert.match(staygate.verification.limitations, /가상 채널/);
-    assert.deepEqual(staygate.metrics?.map(m => [m.value, m.measuredAt]), [[0, '2026-11-12'], [4, '2026-11-12'], [85, '2026-12-04'], [73, '2026-11-23'], [500, '2026-11-28']]);
+    // Each figure keeps the report date it was measured on.
+    assert.deepEqual(staygate.metrics?.map(m => [m.value, m.measuredAt]), [[0, '2026-11-12'], [0, '2026-11-20'], [73, '2026-11-23'], [0, '2026-11-28'], [85, '2026-12-04']]);
     // The propagation target stays a public shortfall in both environments (ADR 0016): never reported as met.
-    assert.match(staygate.metrics![2].baseline, /미달/);
+    assert.match(staygate.metrics![4].baseline, /미달/);
     assert.match(staygate.verification.limitations, /미달/);
     assert.doesNotMatch(JSON.stringify(staygate), /달성/);
+    // Channel pre-confirmation is claimed as detection, never as prevention.
+    assert.match(staygate.verification.limitations, /초과 판매 자체를 막지 못하고/);
     // Every metric states that this portfolio did not rerun it.
     staygate.metrics!.forEach(m => assert.match(m.environment, /재실행한 결과는 아닙니다/));
-    assert.doesNotMatch(JSON.stringify(staygate), /바카티오|vacatio|네이버|야놀자|여기어때|에어비앤비|Booking\.com|Agoda|Expedia|Trip\.com/i);
+    // Every troubleshooting case runs from symptom to a verified result.
+    assert.equal(staygate.troubleshooting?.length, 6);
+    for (const t of staygate.troubleshooting!) for (const key of ['title', 'symptom', 'cause', 'solution', 'result'] as const) assert.ok(t[key].trim(), key);
+    assert.doesNotMatch(JSON.stringify(staygate), /바카티오|vacatio|네이버|야놀자|여기어때|에어비앤비|airbnb|booking|Agoda|Expedia|Trip\.com/i);
 });
 
 test('every flow step quoting a project cites text that exists verbatim in that approved record', async () => {

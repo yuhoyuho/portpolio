@@ -1,6 +1,6 @@
 import type { Content } from '../lib/content/types.ts';
-// StayGate: private vacatio repository main 9a92815 (PR #1–#7), checked 2026-12-04 (docs/content-intake/2026-12-04/PROJECTS.md).
-// Murmur: local dev fa43629 plus the 2026-11-01 Notion record, checked 2026-12-04 (same intake note).
+// StayGate sources: public repository yuhoyuho/vacatio (main 6f58285: README, experiment reports 01–06, ADR) and its Notion troubleshooting log TS-1–28, checked 2026-12-09 (docs/content-intake/2026-12-09/STAYGATE.md).
+// Murmur: local dev fa43629 plus the 2026-11-01 Notion record, checked 2026-12-04 (docs/content-intake/2026-12-04/PROJECTS.md).
 export const projects: Content['projects'] = [
   {
     "value": {
@@ -8,177 +8,211 @@ export const projects: Content['projects'] = [
       "category": "personal",
       "slug": "staygate",
       "publicTitle": "StayGate",
-      "summary": "여러 판매 채널에 동시에 노출되는 숙박 재고를 하나의 규칙으로 맞추는 정합성 엔진. 가상 채널 8개와 도어락 게이트웨이에 장애를 주입하며, 초과 확정을 막는 조건과 막지 못하는 외부 판매를 탐지·복구하는 방법을 실험으로 확인합니다.",
-      "roleSummary": "개인 프로젝트. Kotlin·Spring Boot 백엔드와 MongoDB 트랜잭션 설계, 채널·도어락 시뮬레이터, 독립 정합성 검사기, Spring Batch 가격 배치, k6 장애 주입 실험과 AWS EC2 분리 환경 재측정까지 직접 설계·구현했습니다.",
+      "summary": "여러 판매 채널에 같은 객실 재고를 팔 때 재고 · 예약 · 도어락 출입 권한이 어긋나지 않게 지키는 정합성 엔진. 가상 채널 8개와 도어락 게이트웨이에 장애를 주입하고, DB를 직접 읽는 독립 검사기로 어디까지 보장하고 어디부터 탐지하는지를 수치로 판정했습니다.",
+      "roleSummary": "1인 개인 프로젝트. Kotlin · Spring Boot 4 core, MongoDB 트랜잭션 설계, Spring Batch 가격 배치, 채널 · 도어락 시뮬레이터, 독립 정합성 검사기, k6 장애 주입 실험과 AWS EC2 재측정까지 직접 설계 · 구현했습니다.",
       "overview": {
-        "purpose": "재고가 여러 채널에 동시에 노출될 때, 초과 확정을 막을 수 있는 조건과 막을 수 없는 외부 실패를 탐지·복구하는 방법을 수치로 설명합니다.",
-        "audience": "숙박 예약 관리(PMS)·채널 매니저처럼 외부 시스템과 재고를 계속 맞춰야 하는 백엔드 도메인",
-        "periodLabel": "2026.11 — 진행 중 (Phase 0–5 완료)",
+        "purpose": "공유 재고의 초과 판매, 매일 바뀌는 가격과 실시간 예약, 예약 상태와 도어락 출입 권한이라는 숙박 운영 백엔드의 세 가지 정합성 과제를 하나의 시스템으로 재현하고, 보장 범위를 실험 수치로 설명합니다.",
+        "audience": "숙박 예약 관리(PMS) · 채널 매니저처럼 외부 시스템과 재고 · 예약 상태를 계속 맞춰야 하는 백엔드 도메인",
+        "periodLabel": "2026.11 — 2026.12 · Phase 0–6 완료",
         "teamSize": "1인"
       },
       "roles": {
         "frontend": {
           "status": "none",
-          "description": "프론트엔드 UI는 범위에서 제외했습니다. API와 운영 지표로 동작을 확인합니다."
+          "description": "프론트엔드 UI는 범위에서 제외했습니다. 공개 · 채널 · 운영자 API와 Grafana 지표로 동작을 확인합니다."
         },
         "backend": {
           "status": "direct",
-          "description": "Kotlin·Spring Boot(MVC) 기반 견적·HOLD·확정·취소 API, 멱등성 처리, Outbox 전달 워커와 대사, 채널 선확정 웹훅 수신·리뷰 큐·운영자 API, 객실 배정과 출입 권한 발급·회수를 구현했습니다."
+          "description": "견적 · HOLD · 확정 · 취소 API, 채널 선확정 웹훅 수신과 리뷰 큐, 객실 배정 · 출입 권한, 요금 버전 · 가격 배치, 운영자 API(전달 재처리 · 예약 타임라인 · 대사 실행)를 구현했습니다."
         },
         "database": {
           "status": "direct",
-          "description": "MongoDB replica set의 멀티 도큐먼트 트랜잭션으로 재고·예약·멱등 기록·원장·Outbox를 함께 관리하고, 요금은 추가만 하는 버전으로 남깁니다. Redis는 캐시와 레이트리밋에만 사용합니다."
+          "description": "MongoDB 7.0 replica set의 멀티 도큐먼트 트랜잭션으로 재고 · 예약 · 멱등 기록 · 원장 · Outbox를 함께 커밋하고, 고유 인덱스로 객실 이중 배정과 요금 버전 중복을 막았습니다. Redis는 캐시와 레이트리밋에만 사용합니다."
         },
         "integration": {
           "status": "direct",
-          "description": "가상 채널 계약과 채널·도어락 시뮬레이터(별도 프로세스), HMAC 서명, 런타임 장애 주입 API, 리소스 버전 기반 상태 전송을 구성했습니다."
+          "description": "HMAC 서명 가상 채널 계약(중앙 승인 · 채널 선확정)과 도어락 게이트웨이 계약, 별도 프로세스 시뮬레이터와 런타임 장애 주입, 리소스 버전 기반 상태 전송을 구성했습니다."
         }
       },
       "stack": [
         {
-          "name": "Kotlin 2.3 · JDK 21 · Spring Boot 4.1",
-          "usage": "동기 MVC 기반 예약·재고·운영자 API"
+          "name": "Kotlin · JDK 21 · Spring Boot 4",
+          "usage": "동기 MVC 기반 예약 · 재고 · 채널 · 도어락 · 운영자 API"
         },
         {
           "name": "MongoDB 7.0 · Redis",
-          "usage": "단일 트랜잭션 재고 차감과 멱등 응답 캐시·레이트리밋"
+          "usage": "트랜잭션 재고 원천(replica set)과 캐시 · 레이트리밋"
         },
         {
           "name": "Spring Batch 6",
-          "usage": "점유율 기반 일일 가격 배치와 재시작(Mongo JobRepository)"
+          "usage": "점유율 기반 가격 배치 (Mongo JobRepository, 청크 트랜잭션)"
         },
         {
           "name": "JUnit 5 · MockK · Testcontainers",
-          "usage": "실제 DB 동시성·장애 테스트와 독립 검사기 판정"
+          "usage": "실제 DB 동시성 · 장애 테스트 반복 실행과 독립 검사기 판정"
         },
         {
           "name": "k6 · Micrometer · Prometheus · Grafana",
-          "usage": "부하·장애 주입 실험과 전파 지연 계측"
+          "usage": "부하 · 장애 주입 실험과 전파 지연 계측"
         },
         {
-          "name": "Docker Compose · AWS EC2 · GitHub Actions",
-          "usage": "실험 환경 구성, 다중 인스턴스 재측정과 CI"
+          "name": "Docker Compose · GitHub Actions · AWS EC2",
+          "usage": "실험 환경 구성, CI, 다중 인스턴스 재측정"
         }
       ],
       "problem": [
-        "하나의 객실 재고가 여러 채널에 동시에 노출되면, 동시 요청이나 동기화 실패가 겹칠 때 같은 재고가 초과 확정될 수 있습니다.",
-        "외부 전송은 지연·타임아웃·재시도로 순서가 뒤바뀝니다. 늦게 도착한 오래된 명령이 최신 상태를 덮어쓰지 않아야 했습니다.",
-        "“오버부킹 0”은 채널이 언제 확정하느냐에 따라 보장 범위가 달라집니다. 조건 없이 말하면 주장이 성립하지 않습니다.",
-        "예약 상태와 도어락 출입 권한이 어긋나면, 취소된 예약의 권한이 늦게 도착한 발급 명령으로 되살아나거나 손님이 문 앞에서 막힐 수 있습니다."
+        "하나의 객실 재고를 8개 채널에 팔면 동시 요청과 동기화 지연이 겹칠 때 초과 판매가 생깁니다. 그런데 채널이 먼저 팔고 나중에 알려 주는 경우에는 초과 판매를 원천적으로 막을 수 없어, “오버부킹 0”을 조건 없이 말할 수 없었습니다.",
+        "외부 전송은 실패 · 타임아웃 · 재시도로 순서가 뒤바뀝니다. 늦게 도착한 오래된 명령이 최신 재고를 덮거나, 취소된 예약의 도어락 권한을 되살리면 안 됐습니다.",
+        "가격은 매일 바뀌고 예약은 실시간으로 들어옵니다. 배치가 도중에 죽거나 운영자가 동시에 요금을 바꿔도 예약 가격과 요금 이력이 어긋나지 않아야 했습니다."
       ],
       "constraintsAndDecisions": [
         {
-          "constraint": "여러 숙박일의 재고 차감과 예약·멱등 기록·이벤트가 함께 남아야 하는 조건",
-          "decision": "재고 차감·예약 상태 전이·멱등 기록·원장·Outbox를 하나의 MongoDB 멀티 도큐먼트 트랜잭션으로 묶고, 날짜별 차감은 조건부 갱신으로 처리했습니다.",
-          "owner": "백엔드 설계",
-          "reason": "이중 쓰기 없이 “전부 되거나 전부 안 된다”로 정합성을 설명할 수 있습니다. Redis를 비워도 결과가 같아야 하며, 같은 날짜에 요청이 몰릴 때 쓰기 충돌 재시도가 늘어나는 비용을 감수합니다."
-        },
-        {
-          "constraint": "지연·중복·순서 역전이 섞이는 외부 채널 전송",
-          "decision": "Transactional Outbox와 폴링 워커로 전달하고, 이벤트 내용 대신 보내기 직전의 최신 상태를 리소스 버전과 함께 보냅니다. 명령 ID는 대상·리소스·버전으로 만들고 수신 측은 오래된 버전을 거절합니다.",
-          "owner": "백엔드·연동 설계",
-          "reason": "오래된 재시도가 최신 값을 되돌리지 못합니다. 대신 폴링 주기만큼 전파 지연이 생깁니다."
-        },
-        {
-          "constraint": "채널이 승인 후 확정하는지, 스스로 확정한 뒤 알려 주는지에 따라 달라지는 보장 범위",
-          "decision": "중앙 승인 모델(A)과 채널 선확정 모델(B)을 나눴습니다. “초과 확정 0”은 모델 A에서만 주장하고, 모델 B는 재고를 확보하지 못한 외부 판매를 PENDING_REVIEW로 빠짐없이 탐지해 운영자가 수용·거절하게 했습니다.",
+          "constraint": "채널이 승인을 받고 확정하는지, 스스로 확정한 뒤 알려 주는지에 따라 달라지는 보장 범위",
+          "decision": "중앙 승인 모델(A)과 채널 선확정 모델(B)을 나눴습니다. A는 여러 날짜 원자적 HOLD로 초과 확정 0을 보장하고, B는 외부 상태를 먼저 기록한 뒤 재고 확보에 실패한 판매를 PENDING_REVIEW로 보류해 운영자가 수용 · 거절하게 했습니다.",
           "owner": "도메인 설계",
-          "reason": "보장할 수 있는 것과 없는 것을 구분해 설명할 수 있습니다. 모델 B는 초과 판매 자체를 막지 못하고, 순서 역전 방지는 채널이 외부 예약마다 단조 증가 버전을 준다는 전제 위에 있습니다."
+          "reason": "막을 수 없는 것을 막는다고 주장하지 않고, 대신 빠짐없는 탐지를 보장합니다. 외부 확정을 일단 CONFIRMED로 저장하고 나중에 보정하는 방식은 재고 없이 확정 수량이 늘어 불변식을 깨므로 택하지 않았습니다."
         },
         {
-          "constraint": "취소·체크아웃 뒤에도 늦게 도착한 발급 명령이 출입 권한을 되살릴 수 있는 도어락 연동",
-          "decision": "권한마다 단조 증가 버전을 두고, 회수 뒤에는 도어락이 회수 묘비를 남겨 낮은 버전의 발급을 거절합니다. 객실은 체크인 당일 체크인 순으로 배정하고, 권한 유효기간은 체크인일 15:00부터 체크아웃일 11:00까지로 제한했습니다.",
-          "owner": "백엔드·연동 설계",
-          "reason": "되살아난 권한과 이중 배정을 구조로 막습니다. 대신 장애 중에는 회수가 확인될 때까지 출입할 수 있는 창이 생겨, 2분 미확인 경보와 15분 운영자 큐로 관리합니다."
-        },
-        {
-          "constraint": "가격 배치가 도는 중에 예약이 들어오거나, 배치가 중간에 죽고 다시 시작되는 조건",
-          "decision": "HOLD는 견적에서만 가격을 가져오고, 요금은 추가만 하는 버전으로 남깁니다. 배치는 청크 쓰기와 읽은 위치를 한 트랜잭션에 묶고 실행 키에 고유 인덱스를 두었습니다.",
+          "constraint": "여러 숙박일의 재고 차감과 예약 · 멱등 기록 · 이벤트가 함께 남아야 하는 조건",
+          "decision": "재고 차감 · 예약 상태 전이 · 멱등 기록 · 원장 · Outbox를 하나의 MongoDB 멀티 도큐먼트 트랜잭션으로 묶고, 날짜별 차감은 held + confirmed + 1 ≤ total 조건부 갱신으로 처리했습니다.",
           "owner": "백엔드 설계",
-          "reason": "가격이 바뀌어도 예약 금액은 사용한 견적과 같고, 재시작해도 날짜마다 요금 버전이 하나만 생깁니다. 시작 시 중단된 실행 정리는 단일 인스턴스를 전제로 합니다."
+          "reason": "이중 쓰기 없이 “전부 되거나 전부 안 된다”로 정합성을 설명할 수 있습니다. 쓰기 충돌 재시도를 다 쓰면 매진(409)이 아니라 503 RETRY_LATER로 구분해, 재고가 남았는데 매진으로 답하는 판매 손실을 막았습니다."
+        },
+        {
+          "constraint": "지연 · 중복 · 순서 역전이 섞이는 채널 · 도어락 전송",
+          "decision": "Transactional Outbox → 대상별 전달 작업 → 채널별 워커로 나누고, 이벤트가 아니라 보내기 직전의 최신 상태를 리소스 버전과 함께 보내며 수신 측은 같거나 낮은 버전을 거절합니다. 도어락 권한은 권한별 단조 버전과 회수 묘비를 두고, 회수된 권한을 다시 활성화하는 경로를 없앴습니다.",
+          "owner": "백엔드 · 연동 설계",
+          "reason": "오래된 재시도가 최신 값을 되돌리지 못하고, 한 채널의 장애가 다른 채널을 막지 않습니다. 재시도로 빨리 반영하고, 재시도가 소진된 작업은 주기적 대사(채널 30초 · 도어락 1분)가 다시 열어 수렴시킵니다."
+        },
+        {
+          "constraint": "배치가 가격을 바꾸는 동안에도 예약이 들어오고, 배치가 도중에 죽을 수 있는 조건",
+          "decision": "HOLD는 견적에서만 가격을 가져와 스냅샷을 고정하고, 요금은 수정하지 않고 버전으로만 추가합니다. 점유율 가격 배치는 Spring Batch 청크 쓰기와 읽은 위치를 한 트랜잭션에 넣고, 실행 키(runDate#trigger) 고유 인덱스로 중복 실행을 막았습니다.",
+          "owner": "백엔드 설계",
+          "reason": "강제 종료 후 재시작해도 커밋된 위치부터 이어 가 요금 버전이 중복되지 않습니다. Batch 청크 재시도는 Mongo 트랜잭션 경계와 맞지 않아 쓰지 않고, 같은 파라미터로 실행을 재시작합니다."
         }
       ],
       "implementation": [
-        "여러 숙박일의 HOLD를 원자적으로 차감하고, 마지막 날만 매진이면 앞의 날짜 차감도 되돌립니다. 확정과 만료가 동시에 일어나도 재고 반환은 한 번만 일어나도록 상태 전이를 조건부로 처리했습니다.",
-        "같은 멱등키의 동시 요청은 트랜잭션 재시도 후 커밋된 멱등 기록을 짧게 대기 조회해 같은 결과를 돌려줍니다. 같은 키에 다른 내용이면 거절합니다.",
-        "가격은 견적(Quote)으로 발급하고, 유효한 견적으로만 HOLD해 예약의 가격 스냅샷을 고정합니다.",
-        "디스패처가 트랜잭션 밖에서 채널별 전달 작업으로 나누고, 리소스마다 작업 하나를 최신 버전으로 합칩니다. 채널별 실행기를 분리해 한 채널의 장애가 다른 채널 전파를 막지 않게 했습니다.",
-        "30초 주기 대사가 core 재고와 채널 노출 재고를 비교해 수렴시키고, 재시도를 다 쓴 작업도 다시 엽니다.",
-        "core에 의존하지 않는 독립 검사기가 같은 DB를 읽어 재고·원장·채널 수렴, 객실 배정·권한, 가격 스냅샷 불변식을 판정하고, 동시성 테스트와 실험의 최종 판정에 사용합니다.",
-        "채널 선확정 웹훅은 받은 이벤트 기록과 외부 예약 버전으로 중복·순서 역전을 걸러 내, 취소 v2가 생성 v1보다 먼저 와도 예약을 만들지 않습니다. 운영자 API로 리뷰 큐 처리, 전달 재처리, 예약 타임라인 조회를 제공합니다.",
-        "체크인 당일 배정 워커가 객실을 배정하고 출입 권한을 Outbox로 도어락에 전달합니다. 1분 주기 도어락 대사와 30초 주기 회수 확인 감시가 장애 뒤 상태를 맞춥니다.",
-        "매일 00:10 Spring Batch가 점유율 구간에 따라 다음 요금 버전을 추가하고, 운영자 API로도 같은 배치를 실행할 수 있습니다."
+        "재고 · 예약 — 여러 숙박일 HOLD를 숙박일 순으로 조건부 차감하고, 한 날짜라도 매진이면 트랜잭션 전체를 abort해 앞 날짜의 차감 · 원장 · Outbox를 남기지 않습니다. 확정과 만료가 겹쳐도 재고 반환은 한 번만 일어나도록 상태 전이를 조건부로 처리했습니다.",
+        "멱등성 — Idempotency-Key를 Redis가 아닌 Mongo 영속 기록으로 남기고 그 삽입을 트랜잭션 첫 단계에 둡니다. 같은 키 동시 요청은 먼저 커밋된 기록을 짧게 대기 조회해 처음 응답을 그대로 돌려주고, 같은 키에 다른 내용이면 거절합니다.",
+        "채널 전달 — 디스패처가 Outbox를 대상별 전달 작업으로 나누고 리소스마다 최신 버전 하나로 합칩니다. 채널별 워커가 대상 · 리소스 · 버전으로 만든 명령 ID로 상태를 보내고, 30초 대사가 채널 노출 재고와 비교해 어긋난 작업을 다시 엽니다.",
+        "채널 선확정 수신 — 웹훅을 이벤트 ID로 한 번만 처리하고, 외부 예약 버전 비교로 순서 역전(취소 v2 → 생성 v1)을 STALE로 거절합니다. 재고를 확보하지 못한 판매는 원장 없이 PENDING_REVIEW로 두고, 운영자 API로 수용 · 거절과 예약 타임라인 조회를 제공합니다.",
+        "객실 배정 · 출입 권한 — 체크인 당일 체크인 순 그리디 배정과 RoomNight 고유 인덱스로 이중 배정을 막고, 권한(예약 × 객실)마다 발급 v1 · 회수 v2를 같은 Outbox 경로로 도어락에 전달합니다. 회수 확인이 2분을 넘으면 경보, 15분을 넘으면 운영자 큐로 보냅니다.",
+        "가격 배치 — 매일 00:10 기준가 × 점유율 구간 배수로 목표 가격을 계산해 BATCH 요금 버전을 추가하고, 다음 견적부터 적용합니다. 운영자 요금 변경은 MANUAL 버전으로 추가됩니다.",
+        "독립 검사기 — 앱 코드를 쓰지 않고 Mongo와 도어락 상태를 직접 읽어 초과 확정 · 카운터 · 원장 재생 · 채널 수렴 · 배정 · 권한 · 가격 스냅샷 불변식을 판정합니다. 종료 코드를 0 위반 없음 · 1 위반 · 2 판정 불가로 나눠 모든 테스트와 실험의 최종 판정에 씁니다."
+      ],
+      "troubleshooting": [
+        {
+          "title": "동시 객실 배정이 고유 인덱스 충돌 대신 503으로 끝남",
+          "symptom": "같은 날 체크인하는 예약 20건을 동시에 배정하는 테스트가 20회 반복 중 20회 실패했습니다. 모두 “번호가 가장 작은 빈 객실”을 골라 쓰기 충돌 재시도 소진(503)으로 끝났습니다.",
+          "cause": "RoomNight 고유 인덱스 충돌이 DuplicateKey로 와서 다음 객실을 고를 것이라 가정했지만, 상대 트랜잭션이 커밋 전이면 Mongo는 DuplicateKey가 아니라 WriteConflict(TransientTransactionError)를 냅니다. 트랜잭션 재시도(3회)마다 모두 같은 다음 객실을 다시 골라 재시도가 소진됐습니다.",
+          "solution": "배정 서비스가 RETRY_LATER를 받으면 새 트랜잭션에서 빈 객실을 다시 읽어 고르도록 했습니다(상한 10라운드). 매 라운드 적어도 한 쪽은 커밋하므로 반드시 끝납니다. 테스트도 실제 구조(인스턴스당 배정 워커 1개)에 맞춰 워커 4개 동시 처리로 바꿨습니다.",
+          "result": "20회 반복 전부 통과, 이중 배정 0. 실패하던 때에도 워커 경로는 다음 회차에 다시 시도해 정합성은 깨지지 않았고 배정만 밀렸다는 점을 함께 확인했습니다."
+        },
+        {
+          "title": "Spring Batch 청크 재시도가 Mongo 쓰기 충돌에서 항상 소진됨",
+          "symptom": "가격 배치 중 운영자 요금 변경(50ms마다 MANUAL 버전 추가)과 예약 500건을 섞자 배치가 FAILED로 끝났습니다. 로그는 “Retry policy … exhausted ← WriteConflict(112)”였습니다.",
+          "cause": "청크 재시도가 새 트랜잭션으로 돈다면 3회 연속 충돌은 드물어야 하는데 매번 소진됐습니다. 재시도가 이미 abort된 같은 Mongo 트랜잭션 안에서 쓰기만 다시 시도하고 있었고, Mongo 트랜잭션은 쓰기 오류 하나로 전체가 abort되므로 항상 실패합니다. 재시도 경계와 트랜잭션 경계가 어긋난 것이 원인이었습니다.",
+          "solution": "청크 재시도를 제거하고, 일시적 오류로 FAILED가 되면 실행기가 같은 파라미터로 실행을 최대 3회 재시작해 커밋된 위치부터 새 트랜잭션으로 이어 가게 했습니다. 일시적 오류를 결정적으로 주입하는 재현 테스트를 추가하고 설계 기록(ADR)을 개정했습니다.",
+          "result": "재시작 테스트 4/4, 배치 중 예약 테스트 5회 반복 통과. 실험에서도 배치 도중 kill -9 후 재시작해 날짜마다 BATCH 요금 버전이 1개(중복 0)였습니다."
+        },
+        {
+          "title": "채널 자체 판매 뒤 채널 재고가 영영 수렴하지 않음",
+          "symptom": "채널 선확정 실험에서 판매 탐지는 통과했지만, 검사기가 채널 수렴 위반 2건을 냈습니다. 채널 노출 재고 2 ≠ core 재고 3 상태가 120초 넘게 이어졌습니다.",
+          "cause": "시뮬레이터가 자체 판매 때 노출 수량만 줄이고 반영 버전은 그대로 둬 “같은 버전, 다른 값”이 됐습니다. 대사는 같은 버전의 값 차이를 자동 보정하지 않고, 확보 실패 · 취소처럼 core 재고가 바뀌지 않는 경로에서는 새 버전도 오지 않습니다. 기존 E2E는 확보 성공(버전 상승) 경로만 봐서 놓쳤습니다.",
+          "solution": "판매 시 그 날짜의 반영 버전을 -1(모름)로 바꿔 대사가 뒤처짐으로 판단하고 다시 열게 했습니다. 코드 리뷰에서 같은 버전은 같은 명령 ID로 재전송돼 저장된 응답이 그대로 재생될 수 있다는 점을 찾아, 마지막 적용 명령의 응답도 함께 잊도록 고쳤습니다.",
+          "result": "채널 선확정 실험(50 VU · 3분)에서 장애 해제 후 26초에 수렴하고 검사기 위반 0. 회귀 테스트가 다른 명령 ID를 써서 재생 경로를 놓쳤던 점도 테스트에 반영했습니다."
+        },
+        {
+          "title": "전파 지연 목표 미달 — 첫 원인 가설이 틀렸다",
+          "symptom": "장애 없는 50 VU에서 채널 전파 지연 p95가 약 10초로 목표(2초 미만)에 크게 못 미쳤습니다. 처음에는 디스패처가 재고 변경 1건마다 채널 8개에 쓰는 fan-out을 원인으로 봤습니다.",
+          "cause": "단계별로 계측하자 디스패처는 조회 640회 중 406회가 빈 결과일 만큼 놀고 있었습니다. 실제로는 @Scheduled 기본 스레드 1개에 워커 · 만료 · 대사가 줄 서 있었고, 워커가 작업마다 완료 기록(findAndModify 평균 76~114ms)을 남겼으며, 만료 이벤트의 발생 시각이 배치 시작 시각으로 찍혀 지연이 부풀려졌습니다.",
+          "solution": "스케줄러 풀 확장 · 일괄 잡기 · 대상별 bulk 병렬화, 완료 · 실패 기록 bulk 처리와 lease 검사, 발생 시각을 기록 시점으로 재정의했습니다. 남은 미달은 구성 요소를 EC2 4대로 분리해 다시 쟀습니다.",
+          "result": "10 VU는 p95 1.79초 이하로 통과했지만, 50 VU 목표는 EC2 분리 환경에서도 2초 안 전파 71~85%로 미달이었고 병목은 Mongo CPU였습니다. 기준을 낮추지 않고 미달로 기록했으며, 두 환경 모두 정합성 위반은 0이었습니다."
+        },
+        {
+          "title": "검사기가 “core가 모르는 활성 권한”을 거짓 양성으로 보고",
+          "symptom": "도어락 전면 장애 실험 첫 실행에서 안전성 표본 하나가 “core가 모르는 활성 권한 3건”으로 실패했습니다. 트래픽이 많을 때만 가끔 나타났습니다.",
+          "cause": "처음에는 core가 커밋 전에 권한을 보내는 버그를 의심했지만, 전달은 같은 트랜잭션의 Outbox → 워커이고 워커는 커밋된 권한만 읽습니다. 실제 원인은 검사기가 Mongo 스냅샷을 먼저 잡고 도어락 상태를 나중에 읽어, 그 사이 발급 · 전달된 권한이 스냅샷에 없던 것이었습니다.",
+          "solution": "“도어락에 있으면 core에도 있어야 한다”를 검사하려면 도어락을 먼저 읽어야 합니다. 스냅샷을 열기 전에 도어락 상태를 읽는 단계(Check.prepare)를 추가하고 회귀 테스트를 남겼습니다.",
+          "result": "재실행에서 안전성 표본 48개 모두 위반 0. 서로 다른 두 시스템을 비교하는 검사에서는 읽는 순서 자체가 판정 논리의 일부라는 기준을 세웠습니다."
+        },
+        {
+          "title": "같은 멱등 키 동시 요청 일부가 201 대신 200을 받음",
+          "symptom": "멱등 기록 만료 후 재시도 처리를 고친 뒤 같은 키 동시 50건 테스트를 30회 반복하자, 몇 회에 한 번 일부 요청이 201이 아닌 200을 받았습니다. 예약은 1건으로 중복은 없었지만 “재전송은 처음 응답 그대로” 계약을 어겼습니다.",
+          "cause": "Redis 캐시 가설은 캐시를 끄고도 재현돼 기각했습니다. 조회 순서가 멱등 기록 → 생성 키였는데, 멱등 기록을 볼 때는 상대 요청이 커밋 전이라 없고 생성 키를 볼 때는 커밋이 끝나 예약이 보였습니다. “예약은 있는데 멱등 기록이 없다”를 기록 만료로만 해석한 것이 원인이었습니다.",
+          "solution": "생성 키로 예약을 찾으면 멱등 기록을 다시 조회해, 기록이 있으면 처음 응답(201)을 우선 돌려주도록 했습니다.",
+          "result": "같은 키 50건 동시 요청은 반복 실행에서 예약 1건과 처음 응답을 유지했고, 검사기 위반 0이었습니다. 두 조회 사이에 다른 요청이 커밋할 수 있다는 전제를 이후 조회 순서 설계의 기준으로 삼았습니다."
+        }
       ],
       "verification": {
         "status": "performed",
-        "method": "Testcontainers 기반 동시성·장애 테스트(GitHub Actions 통과), 독립 정합성 검사기, k6 부하와 채널·도어락 시뮬레이터 장애 주입 실험, 배치 도중 강제 종료 실험, AWS EC2 분리 환경 재측정",
-        "conditions": "2026-11-12부터 2026-12-04까지의 저장소 실험 리포트 01–06 기준입니다. 로컬 단일 PC(Docker, 단일 노드 MongoDB 7.0 replica set)와 AWS EC2 4대(각 2 vCPU) 분리 환경에서 가상 채널·도어락 계약으로 실행했습니다. 이번 포트폴리오 작업에서 재실행한 결과는 아닙니다.",
-        "observations": "장애 주입 실험(50 VU · 10분)에서 중앙 승인 모델 기준 초과 확정 0, 장애 해제 후 4초 안에 채널 재고 수렴, 중복 적용 0이었고 EC2 분리 환경에서도 정합성이 유지됐습니다. 채널 선확정 모델에서는 외부 판매 531건을 모두 기록했고, 재고를 확보하지 못한 303건이 모두 운영자 검토로 넘어갔습니다. 도어락 전면 장애 10분을 해제한 뒤 73초에 수렴했고 되살아난 권한·이중 배정은 0, 가격 변경 중 예약 500건의 금액은 모두 사용한 견적과 같았습니다. 정상 50 VU 전파 지연 목표(2초 안 95%)는 로컬과 EC2 모두 미달입니다.",
-        "limitations": "실제 OTA·도어락이 아닌 가상 채널·도어락 계약입니다. 전파 지연 목표는 EC2 2 vCPU 분리 환경에서 2초 안 전파 71~85%로 미달이며, 병목은 Mongo CPU였습니다. 채널 선확정 모델은 초과 판매 자체를 막지 못하고, 필드명·호출 제한이 다른 채널 어댑터 유형은 아직 구현 전입니다."
+        "method": "Testcontainers 기반 동시성 · 장애 테스트 반복 실행(GitHub Actions 통과), k6 부하와 시뮬레이터 장애 주입 실험 6종, 앱을 거치지 않는 독립 정합성 검사기 판정",
+        "conditions": "2026-11-09 ~ 2026-12-04 로컬 단일 PC(Windows · WSL2 Docker, 단일 노드 MongoDB 7.0 replica set)와 AWS EC2 4대 분리 환경에서 가상 계약으로 실행한 저장소 실험 리포트 기록입니다. 이번 포트폴리오 작업에서 재실행한 결과는 아닙니다.",
+        "observations": "중앙 승인 모델 기준 초과 확정 0(재고 10에 1,000건 동시 20회, 장애 주입 50 VU · 10분). 채널 선확정 모델은 외부 판매 531건을 모두 기록하고 재고 확보 실패 303건을 전부 PENDING_REVIEW로 탐지했습니다(미탐지 0). 되살아난 권한 · 이중 배정 0, 도어락 전면 장애 해제 후 73초 수렴, 가격 변경 중 예약 500건 스냅샷 100% 일치. 정상 50 VU 전파 p95 < 2초 목표는 미달입니다.",
+        "limitations": "실제 OTA · 도어락이 아닌 가상 채널 계약과 시뮬레이터입니다. 채널 선확정 모델은 초과 판매 자체를 막지 못하고 탐지 · 보류까지 보장합니다. 도어락의 늦은 명령 거절은 도어락이 권한별 버전과 회수 묘비를 유지한다는 가상 계약 위에 있고, 장애 중에는 회수가 확인될 때까지 출입 가능한 창이 생깁니다(경보 · 운영자 큐 · 유효기간으로 관리). 단일 노드 replica set이라 primary 교체 중 동작은 범위 밖이고, 정상 50 VU 전파 지연 목표는 로컬과 EC2 분리 환경 모두 미달입니다."
       },
-      "outcome": "중앙 승인 모델에서 초과 확정을 막는 경로, 채널 선확정 모델의 탐지·보류, 도어락 권한과 가격 배치의 안전성을 테스트와 실험으로 확인했습니다. 전파 지연 목표는 두 환경에서 미달로 확정 기록하고 기준을 낮추지 않았으며, 개선안(채널 일괄 전송, 리소스 단위 전달 상태)은 다음 단계 후보로 비교해 두었습니다.",
-      "outcomeSummary": "중앙 승인 모델 초과 확정 0 · 도어락 장애 해제 후 73초 수렴 · 가격 스냅샷 500/500 일치. 전파 지연은 EC2 재측정에서도 미달, 병목은 Mongo CPU.",
+      "outcome": "중앙 승인 모델의 초과 확정 0, 채널 선확정 판매의 빠짐없는 탐지, 출입 권한 안전성, 배치 재시작 안전성을 독립 검사기로 확인했습니다. 성능 목표(정상 50 VU 전파 p95 < 2초)는 EC2 분리 환경에서도 2초 안 전파 71~85%로 미달이었고, 병목을 Mongo CPU로 확인한 뒤 기준을 낮추지 않고 미달로 기록했습니다.",
+      "outcomeSummary": "중앙 승인 모델 초과 확정 0 · 선확정 판매 미탐지 0 · 되살아난 권한 0. 전파 지연 목표는 미달(병목 Mongo CPU)로 기록.",
       "retrospective": [
-        "“오버부킹 0”을 조건 없이 쓰지 않도록 보장 범위를 먼저 정의한 것이 설계와 테스트의 기준이 됐습니다.",
-        "성능 미달을 로컬 CPU 경합 탓으로 넘기지 않고 EC2 4대로 나눠 다시 쟀습니다. 경합이 사라지자 2 vCPU Mongo가 먼저 포화된다는 병목 위치가 드러났습니다.",
-        "재측정 중 검사기가 메모리 부족을 “위반”으로 끝내는 결함을 찾아 “판정 불가”로 구분하게 고쳤습니다. 판정 도구도 검증 대상이었습니다.",
-        "다음 과제는 전파 지연 개선안(채널 일괄 전송, 리소스 단위 전달 상태)의 전후 비교와, 필드명·호출 제한이 다른 채널 어댑터 유형입니다."
+        "“오버부킹 0”을 조건 없이 쓰지 않도록 보장 범위부터 정의한 것이 설계 · 테스트 · 문서의 기준이 됐습니다. 안전성은 “모든 순간 0”으로, 진행성은 “측정값”으로 나눠 말하는 습관이 생겼습니다.",
+        "검증 도구도 검증 대상이었습니다. 검사기 CLI가 한 검사를 빠뜨린 채 돌았고, 읽기 순서 때문에 거짓 양성을 냈고, 메모리 부족을 “위반”으로 보고했습니다. 모두 원인을 찾아 고치고 실험 리포트에 정정으로 남겼습니다.",
+        "성능 미달의 원인을 추측으로 정하지 않고 단계별로 계측했습니다. 첫 가설이 틀렸고, 실제 원인을 고친 뒤 남은 미달은 다중 인스턴스 재측정으로 확정했습니다. 다음 개선 후보는 Mongo 증설, 채널 일괄 전송, Change Streams 전환입니다."
       ],
       "metrics": [
         {
           "value": 0,
-          "unit": "건 · 초과 확정",
+          "unit": "건 · 초과 확정 (중앙 승인 모델)",
           "measuredAt": "2026-11-12",
-          "environment": "2026-11-12 로컬 단일 PC(Windows · WSL2 Docker, 단일 노드 MongoDB 7.0 replica set)에서 가상 채널 계약으로 실행한 저장소 실험 기록입니다. 이번 포트폴리오 작업에서 재실행한 결과는 아닙니다.",
+          "environment": "로컬 단일 PC(Windows · WSL2 Docker, 단일 노드 MongoDB 7.0 replica set)에서 가상 계약으로 실행한 저장소 실험 리포트 기록입니다. 이번 포트폴리오 작업에서 재실행한 결과는 아닙니다.",
           "method": "k6 50 VU · 10분, 수신 실패 20% · 타임아웃 10% · 응답 유실 5% · 순서 역전 10% · 중복 전송 15% 주입, 종료 후 독립 검사기 판정",
-          "baseline": "목표: 중앙 승인 모델에서 초과 확정 0",
-          "sourceLabel": "StayGate 실험 리포트 02 (비공개 저장소)"
+          "baseline": "목표: 중앙 승인 모델에서 초과 확정 0 · 장애 해제 후 4초 안에 채널 재고 수렴, 중복 적용 0",
+          "sourceLabel": "StayGate 실험 리포트 02"
         },
         {
-          "value": 4,
-          "unit": "초 · 장애 해제 후 수렴",
-          "measuredAt": "2026-11-12",
-          "environment": "2026-11-12 로컬 단일 PC(Windows · WSL2 Docker, 단일 노드 MongoDB 7.0 replica set)에서 가상 채널 계약으로 실행한 저장소 실험 기록입니다. 이번 포트폴리오 작업에서 재실행한 결과는 아닙니다.",
-          "method": "같은 장애 주입 실행에서 “남은 HOLD 0건 + 검사기 위반 0”이 처음 성립한 시각(10초 간격 확인)",
-          "baseline": "목표: 2분 이내",
-          "sourceLabel": "StayGate 실험 리포트 02 (비공개 저장소)"
-        },
-        {
-          "value": 85,
-          "unit": "% · 정상 50 VU 2초 안 전파(EC2 3회 중 최고)",
-          "measuredAt": "2026-12-04",
-          "environment": "AWS 단일 가용 영역 EC2 4대(data·core·시뮬레이터·부하 발생기, 각 2 vCPU), 사설 IP 통신. 이번 포트폴리오 작업에서 재실행한 결과는 아닙니다.",
-          "method": "장애 없는 k6 50 VU · 2분 3회, 로컬과 같은 판정 스크립트(원격 모드). 3회 71.3~84.6%, 재고를 넓게 분포시킨 조건은 10.3~11.6%",
-          "baseline": "목표: 2초 안 95% 이상 — 미달, 병목은 Mongo CPU(넓은 분포 조건 평균 96~98%)",
-          "sourceLabel": "StayGate 실험 리포트 03 9절 (비공개 저장소)"
+          "value": 0,
+          "unit": "건 · 채널 선확정 판매 미탐지 (외부 판매 531건 중)",
+          "measuredAt": "2026-11-20",
+          "environment": "로컬 단일 PC(Windows · WSL2 Docker, 단일 노드 MongoDB 7.0 replica set)에서 가상 계약으로 실행한 저장소 실험 리포트 기록입니다. 이번 포트폴리오 작업에서 재실행한 결과는 아닙니다.",
+          "method": "k6 50 VU · 3분, 웹훅 지연으로 초과 판매를 실제로 재현하고 중복 · 순서 역전 · 응답 유실 주입",
+          "baseline": "목표: 확보하지 못한 외부 판매를 빠짐없이 탐지 · 확보 실패 303건 전부 PENDING_REVIEW, 중앙 재고 초과 0",
+          "sourceLabel": "StayGate 실험 리포트 04"
         },
         {
           "value": 73,
           "unit": "초 · 도어락 전면 장애 해제 후 수렴",
           "measuredAt": "2026-11-23",
-          "environment": "로컬 단일 PC(Windows · WSL2 Docker)에서 가상 계약으로 실행한 저장소 실험 기록입니다. 이번 포트폴리오 작업에서 재실행한 결과는 아닙니다.",
-          "method": "도어락 100% 장애 10분 → 해제 후 최종 정합성 100%가 처음 성립한 시각",
-          "baseline": "목표: 5분 이내",
-          "sourceLabel": "StayGate 실험 리포트 05 (비공개 저장소)"
+          "environment": "로컬 단일 PC(Windows · WSL2 Docker, 단일 노드 MongoDB 7.0 replica set)에서 가상 계약으로 실행한 저장소 실험 리포트 기록입니다. 이번 포트폴리오 작업에서 재실행한 결과는 아닙니다.",
+          "method": "예약 1,000건 생명주기 중 도어락 100% 장애 10분 → 해제, 10초마다 독립 검사기 판정",
+          "baseline": "목표: 5분 이내 · 안전성 표본 48개 위반 0, 되살아난 권한 0",
+          "sourceLabel": "StayGate 실험 리포트 05"
         },
         {
-          "value": 500,
-          "unit": "건 · 가격 변경 중 예약 스냅샷 = 사용한 견적",
+          "value": 0,
+          "unit": "건 · 배치 강제 종료 후 요금 버전 중복",
           "measuredAt": "2026-11-28",
-          "environment": "로컬 단일 PC(macOS · Docker Desktop)에서 가상 계약으로 실행한 저장소 실험 기록입니다. 이번 포트폴리오 작업에서 재실행한 결과는 아닙니다.",
-          "method": "가격 배치 반복과 운영자 요금 변경 중 예약 500건 × 5회, 종료 후 독립 검사기 판정",
-          "baseline": "목표: 500건 모두 일치(검사기 위반 0)",
-          "sourceLabel": "StayGate 실험 리포트 06 (비공개 저장소)"
+          "environment": "로컬 단일 PC(Windows · WSL2 Docker, 단일 노드 MongoDB 7.0 replica set)에서 가상 계약으로 실행한 저장소 실험 리포트 기록입니다. 이번 포트폴리오 작업에서 재실행한 결과는 아닙니다.",
+          "method": "360항목 가격 배치 도중 kill -9 → 재시작, 4회 반복 후 독립 검사기 판정",
+          "baseline": "목표: 날짜마다 BATCH 요금 버전 1개 · 가격 변경 중 예약 500건 스냅샷 = 사용한 견적 500/500",
+          "sourceLabel": "StayGate 실험 리포트 06"
+        },
+        {
+          "value": 85,
+          "unit": "% · 정상 50 VU 2초 안 전파 비율 (최대)",
+          "measuredAt": "2026-12-04",
+          "environment": "AWS EC2 4대(Mongo · core · 채널 시뮬레이터 · k6를 각각 분리, 각 2 vCPU)에서 가상 계약으로 실행한 저장소 실험 리포트 기록입니다. 이번 포트폴리오 작업에서 재실행한 결과는 아닙니다.",
+          "method": "장애 없는 k6 50 VU, 기본 · 넓은 날짜 분포 프로파일 반복 측정 (기본 71~85%, 넓은 분포 10~12%)",
+          "baseline": "목표: 95% 이상(p95 < 2초) — 미달. 병목은 Mongo CPU, 정합성 위반 0 유지",
+          "sourceLabel": "StayGate 실험 리포트 03 · ADR 0016"
         }
       ],
       "tags": [
-        "진행 중 · Phase 0–5 완료",
+        "Phase 0–6 완료",
         "Backend · Kotlin",
         "정합성 실험"
       ]
     },
     "receipt": {
-      "digest": "def7c4b057398757d91af7d197dc245f695b43109a35b2ae54a80d19d4be8108",
+      "digest": "8ccfca0cc8eddbf6a12a986da165f527247c0fc293dae4fbbe0be4092b6c161c",
       "approvedPaths": [
         "id",
         "category",
@@ -213,7 +247,6 @@ export const projects: Content['projects'] = [
         "problem.0",
         "problem.1",
         "problem.2",
-        "problem.3",
         "constraintsAndDecisions.0.constraint",
         "constraintsAndDecisions.0.decision",
         "constraintsAndDecisions.0.owner",
@@ -230,10 +263,6 @@ export const projects: Content['projects'] = [
         "constraintsAndDecisions.3.decision",
         "constraintsAndDecisions.3.owner",
         "constraintsAndDecisions.3.reason",
-        "constraintsAndDecisions.4.constraint",
-        "constraintsAndDecisions.4.decision",
-        "constraintsAndDecisions.4.owner",
-        "constraintsAndDecisions.4.reason",
         "implementation.0",
         "implementation.1",
         "implementation.2",
@@ -241,8 +270,36 @@ export const projects: Content['projects'] = [
         "implementation.4",
         "implementation.5",
         "implementation.6",
-        "implementation.7",
-        "implementation.8",
+        "troubleshooting.0.title",
+        "troubleshooting.0.symptom",
+        "troubleshooting.0.cause",
+        "troubleshooting.0.solution",
+        "troubleshooting.0.result",
+        "troubleshooting.1.title",
+        "troubleshooting.1.symptom",
+        "troubleshooting.1.cause",
+        "troubleshooting.1.solution",
+        "troubleshooting.1.result",
+        "troubleshooting.2.title",
+        "troubleshooting.2.symptom",
+        "troubleshooting.2.cause",
+        "troubleshooting.2.solution",
+        "troubleshooting.2.result",
+        "troubleshooting.3.title",
+        "troubleshooting.3.symptom",
+        "troubleshooting.3.cause",
+        "troubleshooting.3.solution",
+        "troubleshooting.3.result",
+        "troubleshooting.4.title",
+        "troubleshooting.4.symptom",
+        "troubleshooting.4.cause",
+        "troubleshooting.4.solution",
+        "troubleshooting.4.result",
+        "troubleshooting.5.title",
+        "troubleshooting.5.symptom",
+        "troubleshooting.5.cause",
+        "troubleshooting.5.solution",
+        "troubleshooting.5.result",
         "verification.status",
         "verification.method",
         "verification.conditions",
@@ -253,7 +310,6 @@ export const projects: Content['projects'] = [
         "retrospective.0",
         "retrospective.1",
         "retrospective.2",
-        "retrospective.3",
         "metrics.0.value",
         "metrics.0.unit",
         "metrics.0.measuredAt",
@@ -327,7 +383,6 @@ export const projects: Content['projects'] = [
         "problem.0",
         "problem.1",
         "problem.2",
-        "problem.3",
         "constraintsAndDecisions.0.constraint",
         "constraintsAndDecisions.0.decision",
         "constraintsAndDecisions.0.owner",
@@ -344,10 +399,6 @@ export const projects: Content['projects'] = [
         "constraintsAndDecisions.3.decision",
         "constraintsAndDecisions.3.owner",
         "constraintsAndDecisions.3.reason",
-        "constraintsAndDecisions.4.constraint",
-        "constraintsAndDecisions.4.decision",
-        "constraintsAndDecisions.4.owner",
-        "constraintsAndDecisions.4.reason",
         "implementation.0",
         "implementation.1",
         "implementation.2",
@@ -355,8 +406,36 @@ export const projects: Content['projects'] = [
         "implementation.4",
         "implementation.5",
         "implementation.6",
-        "implementation.7",
-        "implementation.8",
+        "troubleshooting.0.title",
+        "troubleshooting.0.symptom",
+        "troubleshooting.0.cause",
+        "troubleshooting.0.solution",
+        "troubleshooting.0.result",
+        "troubleshooting.1.title",
+        "troubleshooting.1.symptom",
+        "troubleshooting.1.cause",
+        "troubleshooting.1.solution",
+        "troubleshooting.1.result",
+        "troubleshooting.2.title",
+        "troubleshooting.2.symptom",
+        "troubleshooting.2.cause",
+        "troubleshooting.2.solution",
+        "troubleshooting.2.result",
+        "troubleshooting.3.title",
+        "troubleshooting.3.symptom",
+        "troubleshooting.3.cause",
+        "troubleshooting.3.solution",
+        "troubleshooting.3.result",
+        "troubleshooting.4.title",
+        "troubleshooting.4.symptom",
+        "troubleshooting.4.cause",
+        "troubleshooting.4.solution",
+        "troubleshooting.4.result",
+        "troubleshooting.5.title",
+        "troubleshooting.5.symptom",
+        "troubleshooting.5.cause",
+        "troubleshooting.5.solution",
+        "troubleshooting.5.result",
         "verification.status",
         "verification.method",
         "verification.conditions",
@@ -367,7 +446,6 @@ export const projects: Content['projects'] = [
         "retrospective.0",
         "retrospective.1",
         "retrospective.2",
-        "retrospective.3",
         "metrics.0.value",
         "metrics.0.unit",
         "metrics.0.measuredAt",
@@ -407,7 +485,7 @@ export const projects: Content['projects'] = [
         "tags.1",
         "tags.2"
       ],
-      "version": "user-requested-2026-12-04-staygate-v2+category-2026-12-07"
+      "version": "user-requested-2026-12-09-staygate-v2"
     }
   },
   {

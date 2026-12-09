@@ -18,7 +18,7 @@ export const profile: Content['profile'] = {
     "about": {
       "intro": "순간의 기억을 기록하는 개발자, 이유호입니다.",
       "fullstackContext": "Java와 Spring을 중심으로 서버 애플리케이션을 개발하고 있으며, ERP·물류 업무 시스템 개발과 다양한 팀 프로젝트를 통해 실무 경험을 쌓았습니다.",
-      "backendFocus": "실무에서는 쿠쿠(CUCKOO) 수입솔루션 시스템 구축 프로젝트 WE-TRADE에서 ERP 연계를 맡아 처리 시간이 긴 전표 전송을 병렬화하고 전송 이력을 설계했으며, StayGate에서는 여러 채널에 노출되는 재고의 정합성과 장애 복구를 실험으로 검증하고 있습니다.",
+      "backendFocus": "실무에서는 쿠쿠(CUCKOO) 수입솔루션 시스템 구축 프로젝트 WE-TRADE에서 ERP 연계를 맡아 처리 시간이 긴 전표 전송을 병렬화하고 전송 이력을 설계했으며, StayGate에서는 여러 채널에 노출되는 재고의 정합성과 장애 복구를 장애 주입 실험과 독립 검사기로 검증했습니다.",
       "workingPrinciples": [
         "현상보다 데이터 흐름과 실행 과정을 따라 원인을 찾습니다.",
         "AI가 제안해도, 최종 상태는 서버의 규칙으로 결정합니다.",
@@ -46,7 +46,7 @@ export const profile: Content['profile'] = {
     }
   },
   "receipt": {
-    "digest": "d6fd5a1a3155720b4fc500339cf714f904c9eb50799b8f366750911f8fa6cb2f",
+    "digest": "bd029327f9bf88f2d334e1a7bd94a320660370ca371cab7654ead43a06cfb513",
     "approvedPaths": [
       "hero.displayName",
       "hero.role",
