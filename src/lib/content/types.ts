@@ -60,6 +60,14 @@ export type PublicProject = {
         reason: string;
     }[];
     implementation: string[];
+    /** Problems hit while building, each traced from symptom to verified result. */
+    troubleshooting?: {
+        title: string;
+        symptom: string;
+        cause: string;
+        solution: string;
+        result: string;
+    }[];
     verification: ({
         status: 'performed';
         method: string;

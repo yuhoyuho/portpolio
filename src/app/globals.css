@@ -341,6 +341,14 @@ html[data-theme-ready] .theme-toggle{display:inline-grid}
 .architecture h3{font-size:1rem}
 .architecture p{font-size:.8125rem;color:var(--muted)}
 .architecture-arrow{font:.875rem var(--font-meta);text-align:center;color:var(--subtle)}
+.impl-area{display:block;margin-bottom:2px;font:600 .8125rem/1.6 var(--font-meta);letter-spacing:.01em;color:var(--accent)}
+.trouble-list{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.trouble{padding:4px 16px;border:1px solid var(--border);border-radius:var(--radius-card);background:var(--surface)}
+.trouble-label{padding-top:12px;font:500 .75rem/1.6 var(--font-meta);letter-spacing:.04em;color:var(--subtle)}
+.trouble h3{padding-bottom:12px;border-bottom:1px solid var(--border);font-size:1.0625rem}
+.trouble .fact-list>div:last-child{border-bottom:0}
+.trouble-result dt{color:var(--accent)}
+.trouble-result dd{font-weight:600}
 figure{margin:24px 0}
 figcaption{color:var(--muted);font-size:.875rem}
 

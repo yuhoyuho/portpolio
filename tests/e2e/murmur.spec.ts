@@ -53,14 +53,18 @@ test('StayGate detail: measured results keep their conditions and shortfall, and
   const results = page.locator('.case-results');
   await expect(results).toBeInViewport({ ratio: 1 });
   await expect(results).toContainText('가상 채널·도어락 계약');
-  await expect(results.locator('dd')).toHaveText(['0건', '4초 이내', '73초', '500/ 500건']);
+  await expect(results.locator('dd')).toHaveText(['0건', '0건', '73초', '0건']);
   await expect(results.locator('.case-limit')).toContainText('정상 50 VU 2초 안 전파 최고 85% (EC2)');
   await expect(results.locator('.case-limit')).toContainText('미달');
-  await expect(page.locator('.detail-header .progress-step[aria-current="step"]')).toContainText('지원 자료');
+  await expect(page.locator('.detail-header .progress-step[aria-current="step"]')).toContainText('개선');
   const sectionIds = await page.locator('.detail-body > section').evaluateAll(sections => sections.map(section => section.id));
-  expect(sectionIds).toEqual(['problem', 'decisions', 'implementation', 'verification', 'retrospective', 'overview', 'roles', 'stack']);
-  await expect(page.locator('.decision')).toHaveCount(5);
+  expect(sectionIds).toEqual(['problem', 'decisions', 'implementation', 'troubleshooting', 'verification', 'retrospective', 'overview', 'roles', 'stack']);
+  await expect(page.locator('.decision')).toHaveCount(4);
   await expect(page.locator('.metric')).toHaveCount(5);
+  await expect(page.locator('#troubleshooting .trouble')).toHaveCount(6);
+  // Wide screens show the side contents list and narrow ones the quick links: exactly one troubleshooting link is visible.
+  await expect(page.locator('nav a[href="#troubleshooting"]')).toHaveCount(2);
+  await expect(page.locator('nav a[href="#troubleshooting"]:visible')).toHaveCount(1);
   const verification = page.locator('#verification');
   await expect(verification).toContainText('중앙 승인 모델 기준 초과 확정 0');
   await expect(verification).toContainText('가상 채널');

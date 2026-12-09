@@ -35,29 +35,30 @@ export const projectFlows: Record<string, ProjectFlow> = {
         ],
     },
     staygate: {
-        caption: 'main 브랜치 기준 설계 흐름 · 가상 채널 · 개발 중',
+        caption: '중앙 승인 모델(A) 채널 재고 흐름 · main 브랜치 기준 · 가상 채널',
         steps: [
-            { title: '견적', preview: '견적 확인', detail: '유효한 견적(Quote)으로만 HOLD해 가격 스냅샷을 고정', content: { path: 'implementation.2', text: '유효한 견적으로만 HOLD' }, code: 'ADR 0007, HoldQuoteValidationTest' },
+            { title: '견적', preview: '견적 확인', detail: '유효한 견적(Quote)으로만 HOLD해 가격 스냅샷을 고정', content: { path: 'constraintsAndDecisions.3.decision', text: 'HOLD는 견적에서만 가격을 가져와 스냅샷을 고정' }, code: 'ADR 0007, HoldQuoteValidationTest' },
             {
-                title: 'HOLD 트랜잭션', preview: 'HOLD 트랜잭션', detail: '날짜별 조건부 차감 · 예약 · 멱등 기록 · 원장 · Outbox를 한 트랜잭션으로', content: { path: 'constraintsAndDecisions.0.decision', text: '하나의 MongoDB 멀티 도큐먼트 트랜잭션' }, code: 'ADR 0001, HoldAtomicityTest',
+                title: 'HOLD 트랜잭션', preview: 'HOLD 트랜잭션', detail: '날짜별 조건부 차감 · 예약 · 멱등 기록 · 원장 · Outbox를 한 트랜잭션으로', content: { path: 'constraintsAndDecisions.1.decision', text: '하나의 MongoDB 멀티 도큐먼트 트랜잭션' }, code: 'ADR 0001, HoldAtomicityTest',
                 branches: [
-                    { kind: 'fail', label: '하루라도 매진', detail: '앞 날짜 차감까지 모두 되돌림', content: { path: 'implementation.0', text: '앞의 날짜 차감도 되돌립니다' } },
-                    { kind: 'recover', label: '같은 멱등키 재요청', detail: '커밋된 기록을 찾아 같은 결과 반환', content: { path: 'implementation.1', text: '같은 결과를 돌려줍니다' }, code: 'HoldIdempotencyConcurrencyTest' },
+                    { kind: 'fail', label: '하루라도 매진', detail: '트랜잭션 전체를 abort해 앞 날짜 차감까지 남기지 않음', content: { path: 'implementation.0', text: '트랜잭션 전체를 abort' } },
+                    { kind: 'fail', label: '쓰기 충돌 재시도 소진', detail: '매진(409)이 아니라 503 RETRY_LATER로 구분', content: { path: 'constraintsAndDecisions.1.reason', text: '503 RETRY_LATER로 구분' } },
+                    { kind: 'recover', label: '같은 멱등키 재요청', detail: '커밋된 기록을 찾아 처음 응답을 그대로 반환', content: { path: 'implementation.1', text: '처음 응답을 그대로 돌려주고' }, code: 'HoldIdempotencyConcurrencyTest' },
                 ],
             },
-            { title: '분배', detail: '트랜잭션 밖 디스패처가 채널별 작업으로 나누고 리소스당 최신 버전 1건으로 합침', content: { path: 'implementation.3', text: '리소스마다 작업 하나를 최신 버전으로 합칩니다' }, code: 'ADR 0008, OutboxDispatcherTest' },
+            { title: '분배', detail: '트랜잭션 밖 디스패처가 대상별 작업으로 나누고 리소스당 최신 버전 1건으로 합침', content: { path: 'implementation.2', text: '리소스마다 최신 버전 하나로 합칩니다' }, code: 'ADR 0008, OutboxDispatcherTest' },
             {
-                title: '전송', preview: 'Outbox 전파', detail: '보내기 직전 최신 상태를 리소스 버전과 함께 전송', content: { path: 'constraintsAndDecisions.1.decision', text: '보내기 직전의 최신 상태를 리소스 버전과 함께' }, code: 'ADR 0003, DeliveryVersionTest',
+                title: '전송', preview: 'Outbox 전파', detail: '보내기 직전 최신 상태를 리소스 버전과 함께 전송', content: { path: 'constraintsAndDecisions.2.decision', text: '보내기 직전의 최신 상태를 리소스 버전과 함께' }, code: 'ADR 0003, DeliveryVersionTest',
                 branches: [
-                    { kind: 'recover', label: '오래된 버전 도착', detail: '수신 측이 거절해 최신 값 유지', content: { path: 'constraintsAndDecisions.1.decision', text: '수신 측은 오래된 버전을 거절' } },
-                    { kind: 'fail', label: '한 채널 장애', detail: '채널별 실행기 분리로 다른 채널 전파는 계속', content: { path: 'implementation.3', text: '한 채널의 장애가 다른 채널 전파를 막지 않게' }, code: 'ChannelIsolationTest' },
+                    { kind: 'recover', label: '오래된 버전 도착', detail: '수신 측이 거절해 최신 값 유지', content: { path: 'constraintsAndDecisions.2.decision', text: '수신 측은 같거나 낮은 버전을 거절' } },
+                    { kind: 'fail', label: '한 채널 장애', detail: '채널별 워커 분리로 다른 채널 전파는 계속', content: { path: 'constraintsAndDecisions.2.reason', text: '한 채널의 장애가 다른 채널을 막지 않습니다' }, code: 'ChannelIsolationTest' },
                 ],
             },
             {
-                title: '대사', preview: '채널 재고 수렴', detail: '30초 주기로 core 재고와 채널 노출 재고를 비교해 수렴', content: { path: 'implementation.4', text: '30초 주기 대사' }, code: 'ChannelReconcilerTest',
-                branches: [{ kind: 'recover', label: '재시도 소진', detail: '대사가 작업을 다시 엶', content: { path: 'implementation.4', text: '재시도를 다 쓴 작업도 다시 엽니다' } }],
+                title: '대사', preview: '채널 재고 수렴', detail: '30초 주기로 core 재고와 채널 노출 재고를 비교해 수렴', content: { path: 'implementation.2', text: '30초 대사' }, code: 'ChannelReconcilerTest',
+                branches: [{ kind: 'recover', label: '재시도 소진', detail: '대사가 작업을 다시 엶', content: { path: 'constraintsAndDecisions.2.reason', text: '재시도가 소진된 작업은 주기적 대사' } }],
             },
-            { title: '판정', detail: '독립 검사기가 같은 DB를 읽어 재고 · 원장 · 수렴 불변식을 판정', content: { path: 'implementation.5', text: '독립 검사기' }, code: 'checker 모듈, IndependentChecker' },
+            { title: '판정', detail: '독립 검사기가 같은 DB를 읽어 재고 · 원장 · 수렴 불변식을 판정', content: { path: 'implementation.6', text: '독립 검사기' }, code: 'checker 모듈, IndependentChecker' },
         ],
     },
     murmur: {

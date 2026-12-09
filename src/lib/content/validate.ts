@@ -108,6 +108,9 @@ export function validateContent(content: Content, release = true): string[] {
         for (const decision of p.constraintsAndDecisions)
             for (const key of ['constraint', 'decision', 'owner', 'reason'] as const)
                 required(decision[key], `decision.${key}`);
+        for (const t of p.troubleshooting ?? [])
+            for (const key of ['title', 'symptom', 'cause', 'solution', 'result'] as const)
+                required(t[key], `troubleshooting.${key}`);
         required(p.verification.limitations, 'verification.limitations');
         if (p.verification.status === 'performed')
             for (const key of ['method', 'conditions', 'observations'] as const)

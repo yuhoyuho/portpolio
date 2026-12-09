@@ -8,24 +8,61 @@ import type { PublicProject } from '@/lib/content/types';
 import { ProjectFlow, ProjectFlowPreview } from './ProjectFlow';
 import { ProjectProgress } from './ProjectProgress';
 
-const blocks = [
-    ['problem', '해결할 문제'],
-    ['decisions', '제약과 판단'],
-    ['implementation', '핵심 구현'],
-    ['verification', '검증과 결과'],
-    ['retrospective', '회고'],
-    ['overview', '개요'],
-    ['roles', '담당 범위'],
-    ['stack', '기술 스택'],
-] as const;
-const quickLinks = [
-    ['problem', '문제'],
-    ['decisions', '설계'],
-    ['implementation', '흐름'],
-    ['verification', '검증'],
-] as const;
+type Anchor = readonly [id: string, label: string];
+/** The troubleshooting block (and its links) exists only for projects that publish cases. */
+function anchors(p: PublicProject) {
+    const trouble = !!p.troubleshooting?.length;
+    const blocks: Anchor[] = [
+        ['problem', '해결할 문제'],
+        ['decisions', '제약과 판단'],
+        ['implementation', '핵심 구현'],
+        ...(trouble ? [['troubleshooting', '트러블슈팅'] as const] : []),
+        ['verification', '검증과 결과'],
+        ['retrospective', '회고'],
+        ['overview', '개요'],
+        ['roles', '담당 범위'],
+        ['stack', '기술 스택'],
+    ];
+    const quickLinks: Anchor[] = [
+        ['problem', '문제'],
+        ['decisions', '설계'],
+        ['implementation', '흐름'],
+        ...(trouble ? [['troubleshooting', '트러블슈팅'] as const] : []),
+        ['verification', '검증'],
+    ];
+    return { blocks, quickLinks };
+}
 const roleNames = { frontend: 'Frontend', backend: 'Backend', database: 'Database', integration: 'Integration' };
 const roleStatus = { direct: '직접 담당', shared: '공동 담당', none: '미담당' };
+
+/** Static system sketches shown in the overview. Each one restates the public record; projects without one render nothing. */
+type Layer = { title: string; body: string } | { arrow: string };
+const architectures: Record<string, { status?: string; layers: Layer[] }> = {
+    murmur: {
+        layers: [
+            { title: 'Expo Mobile App', body: '탐색 · 채팅 · 인증 갱신 · 재연결' }, { arrow: '↓ REST / SSE ↑' },
+            { title: 'Spring Boot API', body: '인증·소유권 → Generation → 문맥 구성 → 출력 검사 → 응답·상태 저장' }, { arrow: '↕' },
+            { title: 'PostgreSQL + pgvector / AIProvider', body: '대화 · 장기 기억 · 요약 / 대사 생성 · 후처리 분석' },
+        ],
+    },
+    staygate: {
+        status: '실제 OTA · 도어락이 아닌 가상 계약과 시뮬레이터',
+        layers: [
+            { title: '채널 시뮬레이터 · 가상 채널 8개', body: '중앙 승인(HOLD · 확정) / 선확정 웹훅 · 실패 · 타임아웃 · 순서 역전 주입' }, { arrow: '↓ HMAC 서명 요청 / 최신 상태 전송 ↑' },
+            { title: 'core · Spring Boot', body: '견적 · HOLD → Mongo 트랜잭션(재고 · 예약 · 원장 · Outbox) → 대상별 전달 워커 · 대사 · 객실 배정 · 가격 배치' }, { arrow: '↕' },
+            { title: 'MongoDB 7.0 / 도어락 시뮬레이터', body: '재고 원천 · Outbox · Batch JobRepository / 권한 버전 · 회수 묘비 · 장애 주입' }, { arrow: '↑ 앱을 거치지 않고 직접 읽기' },
+            { title: '독립 검사기', body: '불변식 판정 · 종료 코드 0 위반 없음 / 1 위반 / 2 판정 불가' },
+        ],
+    },
+};
+
+/** "영역 — 설명" items lead with their area; anything else renders as a plain paragraph. */
+function Implementation({ values }: { values: string[] }) {
+    return <div className="flow">{values.map((text, i) => {
+        const [, area, rest] = text.match(/^([^—]{2,20}) — ([\s\S]+)$/) ?? [];
+        return <p key={i}>{area ? <><strong className="impl-area">{area}</strong>{rest}</> : text}</p>;
+    })}</div>;
+}
 
 function Block({ id, title, children }: { id: string; title: string; children: ReactNode }) {
     return <section id={id} tabIndex={-1} aria-labelledby={`${id}-title`} className="detail-block flow">
@@ -41,24 +78,24 @@ function Paragraphs({ values }: { values: string[] }) {
 function VerificationSummary({ project }: { project: PublicProject }) {
     const { verification } = project;
     const stayGateMetrics = project.slug === 'staygate' ? project.metrics : undefined;
-    const metric = (unit: string) => stayGateMetrics?.find(m => m.unit === unit);
+    const metric = (prefix: string) => stayGateMetrics?.find(m => m.unit.startsWith(prefix));
     const overbooking = metric('건 · 초과 확정');
-    const recovery = metric('초 · 장애 해제 후 수렴');
+    const undetected = metric('건 · 채널 선확정 판매 미탐지');
     const doorlock = metric('초 · 도어락 전면 장애 해제 후 수렴');
-    const pricing = metric('건 · 가격 변경 중 예약 스냅샷 = 사용한 견적');
+    const batch = metric('건 · 배치 강제 종료 후 요금 버전 중복');
     const latency = stayGateMetrics?.find(m => m.unit.includes('2초 안 전파'));
 
     return <div className="case-results">
         <h2>검증 요약</h2>
         {verification.status === 'performed'
-            ? overbooking && recovery && doorlock && pricing && latency
+            ? overbooking && undetected && doorlock && batch && latency
                 ? <>
                     <p className="case-context">가상 채널·도어락 계약 · 장애 주입 실험 · 독립 검사기 판정</p>
                     <dl className="case-metrics">
                         <div><dt>초과 확정(중앙 승인)</dt><dd>{overbooking.value}<span>건</span></dd></div>
-                        <div><dt>채널 장애 해제 후 수렴</dt><dd>{recovery.value}<span>초 이내</span></dd></div>
+                        <div><dt>선확정 판매 미탐지</dt><dd>{undetected.value}<span>건</span></dd></div>
                         <div><dt>도어락 전면 장애 후 수렴</dt><dd>{doorlock.value}<span>초</span></dd></div>
-                        <div><dt>가격 변경 중 스냅샷 일치</dt><dd>{pricing.value}<span>/ {pricing.value}건</span></dd></div>
+                        <div><dt>배치 재시작 후 요금 중복</dt><dd>{batch.value}<span>건</span></dd></div>
                     </dl>
                     <p className="case-limit">
                         <strong>정상 50 VU 2초 안 전파 최고 {latency.value}% (EC2)</strong>{' '}
@@ -81,6 +118,8 @@ export function ProjectDetail({ project: p }: { project: PublicProject }) {
     const [status] = p.tags ?? [];
     const summary = firstSentence(p.summary);
     const context = p.summary.slice(summary.length).trimStart();
+    const { blocks, quickLinks } = anchors(p);
+    const architecture = architectures[p.slug];
 
     return <>
         <header className="section-frame detail-header">
@@ -136,12 +175,24 @@ export function ProjectDetail({ project: p }: { project: PublicProject }) {
                         </Block>
                         <Block id="implementation" title="핵심 구현">
                             <ProjectFlow slug={p.slug}/>
-                            <Paragraphs values={p.implementation}/>
+                            <Implementation values={p.implementation}/>
                             {p.media?.map(media => <figure key={media.src}>
                                 <Image src={media.src} alt={media.alt} width={media.width} height={media.height} loading="lazy"/>
                                 {media.caption && <figcaption>{media.caption}</figcaption>}
                             </figure>)}
                         </Block>
+                        {!!p.troubleshooting?.length && <Block id="troubleshooting" title="트러블슈팅">
+                            <ol className="trouble-list" role="list">{p.troubleshooting.map((t, i) => <li key={i} className="trouble">
+                                <p className="trouble-label">TROUBLE {String(i + 1).padStart(2, '0')}</p>
+                                <h3>{t.title}</h3>
+                                <dl className="fact-list">
+                                    <div><dt>증상</dt><dd>{t.symptom}</dd></div>
+                                    <div><dt>원인</dt><dd>{t.cause}</dd></div>
+                                    <div><dt>해결</dt><dd>{t.solution}</dd></div>
+                                    <div className="trouble-result"><dt>결과</dt><dd>{t.result}</dd></div>
+                                </dl>
+                            </li>)}</ol>
+                        </Block>}
                         <Block id="verification" title="검증과 결과">
                             {p.verification.status === 'performed' ? <dl className="fact-list">
                                 <div><dt>방법</dt><dd>{p.verification.method}</dd></div>
@@ -169,13 +220,12 @@ export function ProjectDetail({ project: p }: { project: PublicProject }) {
                                 <div><dt>기간</dt><dd>{p.overview.periodLabel}</dd></div>
                                 {p.overview.teamSize && <div><dt>팀 규모</dt><dd>{p.overview.teamSize}</dd></div>}
                             </dl>
-                            {p.slug === 'murmur' && <div className="architecture" aria-label="시스템 아키텍처">
-                                <div><h3>Expo Mobile App</h3><p>탐색 · 채팅 · 인증 갱신 · 재연결</p></div>
-                                <span className="architecture-arrow" aria-hidden="true">↓ REST / SSE ↑</span>
-                                <div><h3>Spring Boot API</h3><p>인증·소유권 → Generation → 문맥 구성 → 출력 검사 → 응답·상태 저장</p></div>
-                                <span className="architecture-arrow" aria-hidden="true">↕</span>
-                                <div><h3>PostgreSQL + pgvector / AIProvider</h3><p>대화 · 장기 기억 · 요약 / 대사 생성 · 후처리 분석</p></div>
+                            {architecture && <div className="architecture" aria-label="시스템 아키텍처">
+                                {architecture.layers.map((layer, i) => 'arrow' in layer
+                                    ? <span key={i} className="architecture-arrow" aria-hidden="true">{layer.arrow}</span>
+                                    : <div key={i}><h3>{layer.title}</h3><p>{layer.body}</p></div>)}
                             </div>}
+                            {architecture?.status && <p className="meta">{architecture.status}</p>}
                         </Block>
                         <Block id="roles" title="담당 범위">
                             <dl className="fact-list">{(Object.keys(roleNames) as (keyof typeof roleNames)[]).map(key => <div key={key}>
