@@ -5,19 +5,19 @@ async function checkDisclosure(page: Page, open: (toggle: ReturnType<Page['locat
   await page.goto('/#projects');
   const cards = page.locator('.project-card');
   await expect(cards).toHaveCount(3);
-  await expect(cards.first().getByRole('link', { name: 'WE-TRADE 상세 보기', exact: true })).toBeInViewport({ ratio: 1 });
+  await expect(cards.first().getByRole('link', { name: /^View Details\s*:\s*WE-TRADE$/ })).toBeInViewport({ ratio: 1 });
   for (const card of await cards.all()) {
     const title = (await card.locator('h3').innerText()).trim();
     const facts = card.locator('.project-facts');
     const toggle = card.locator('summary.project-more-toggle');
-    const link = card.getByRole('link', { name: `${title} 상세 보기`, exact: true });
+    const link = card.getByRole('link', { name: new RegExp(`^View Details\\s*:\\s*${title}$`) });
     const linkOffset = () => link.evaluate(node => node.getBoundingClientRect().top - node.closest('article')!.getBoundingClientRect().top);
     await expect(card.locator('.project-summary')).toBeVisible();
     await expect(card.locator('.project-outcome')).toBeVisible();
     await expect(card.locator('.flow-preview')).toBeVisible();
     await expect(facts).toBeHidden();
     await expect(card.locator('.exec-flow')).toBeHidden();
-    await expect(toggle).toHaveAccessibleName(new RegExp(`^설계·검증 펼치기\\s*:\\s*${title}$`));
+    await expect(toggle).toHaveAccessibleName(new RegExp(`^More\\s*:\\s*${title}$`));
     const box = await toggle.boundingBox();
     expect(box!.height).toBeGreaterThanOrEqual(44);
     const offsetBefore = await linkOffset();
@@ -25,7 +25,7 @@ async function checkDisclosure(page: Page, open: (toggle: ReturnType<Page['locat
     await open(toggle);
     await expect(facts).toBeVisible();
     await expect(card.locator('details.project-more')).toHaveAttribute('open', '');
-    await expect(toggle).toHaveAccessibleName(new RegExp(`^설계·검증 접기\\s*:\\s*${title}$`));
+    await expect(toggle).toHaveAccessibleName(new RegExp(`^Less\\s*:\\s*${title}$`));
     expect(await linkOffset()).toBeCloseTo(offsetBefore, 1);
   }
 }

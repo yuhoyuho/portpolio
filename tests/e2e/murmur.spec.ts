@@ -6,7 +6,7 @@ test('Murmur publication: featured project, actual detail, reload, return and un
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/');
   await expect(page.locator('.project-card')).toHaveCount(3);
-  await page.getByRole('link', { name: 'Murmur 상세 보기', exact: true }).click();
+  await page.getByRole('link', { name: /^View Details\s*:\s*Murmur$/ }).click();
   await expect(page).toHaveURL(/\/projects\/murmur\/$/);
   await expect(page.getByRole('heading', { name: 'Murmur', exact: true })).toBeVisible();
   const results = page.locator('.case-results');
@@ -19,7 +19,7 @@ test('Murmur publication: featured project, actual detail, reload, return and un
   await expect(page.locator('.decision')).toHaveCount(3);
   await expect(page.locator('#verification')).toContainText('실제 AI Provider 종합 평가');
   await expect(page.locator('#implementation')).toContainText('AI 개발 도구');
-  await page.getByRole('link', { name: '프로젝트 목록으로', exact: true }).click();
+  await page.getByRole('link', { name: 'All Projects', exact: true }).click();
   await expect(page).toHaveURL(/\/#projects$/);
   expect((await page.goto('/projects/not-approved/'))?.status()).toBe(404);
   expect(errors).toEqual([]);
@@ -47,7 +47,7 @@ test('StayGate detail: measured results keep their conditions and shortfall, and
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/');
-  await page.getByRole('link', { name: 'StayGate 상세 보기', exact: true }).click();
+  await page.getByRole('link', { name: /^View Details\s*:\s*StayGate$/ }).click();
   await expect(page).toHaveURL(/\/projects\/staygate\/$/);
   await expect(page.getByRole('heading', { level: 1, name: 'StayGate', exact: true })).toBeVisible();
   const results = page.locator('.case-results');

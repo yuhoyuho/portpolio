@@ -277,6 +277,28 @@ html[data-theme-ready] .theme-toggle{display:inline-grid}
 .contact-email{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;width:100%;row-gap:3px;padding:10px 14px}
 .contact-address{grid-column:1;font:500 .8125rem/1.6 var(--font-meta)}
 .contact-arrow{grid-column:2;grid-row:1 / span 2;font-family:var(--font-meta)}
+/* GitHub contribution calendar. Levels mix the accent into the surface so both themes follow the palette. */
+.gh-calendar{--gh-cell:11px;--gh-gap:3px;margin:20px 0 0;padding:16px;border:1px solid var(--border);border-radius:var(--radius-card);background:var(--surface)}
+.gh-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 18px}
+.gh-total{color:var(--muted)}
+.gh-total strong{font:600 1.375rem/1.2 var(--font-meta);color:var(--text)}
+/* row-reverse starts the scroll at the newest week on narrow screens. */
+.gh-scroll{display:flex;flex-direction:row-reverse;overflow-x:auto;padding-bottom:4px}
+.gh-graph{flex:none;margin-inline:auto}
+.gh-months{display:grid;column-gap:var(--gh-gap);margin-bottom:4px;font:500 .6875rem/1 var(--font-meta);color:var(--subtle);white-space:nowrap}
+.gh-months span{overflow:visible;width:var(--gh-cell)}
+.gh-grid,.gh-week{display:flex;gap:var(--gh-gap)}
+.gh-week{flex-direction:column}
+.gh-day{display:block;width:var(--gh-cell);height:var(--gh-cell);background:var(--surface-2);outline:1px solid color-mix(in srgb,var(--border) 60%,transparent);outline-offset:-1px}
+.gh-day.gh-empty{visibility:hidden}
+.gh-day[data-level="1"]{background:color-mix(in srgb,var(--accent) 30%,var(--surface))}
+.gh-day[data-level="2"]{background:color-mix(in srgb,var(--accent) 55%,var(--surface))}
+.gh-day[data-level="3"]{background:color-mix(in srgb,var(--accent) 78%,var(--surface))}
+.gh-day[data-level="4"]{background:var(--accent)}
+.gh-legend{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;margin-top:12px}
+.gh-scale{display:inline-flex;align-items:center;gap:var(--gh-gap)}
+.gh-scale .gh-day:first-child{margin-left:4px}
+.gh-scale .gh-day:last-child{margin-right:4px}
 
 /* ───────────────────────── Footer ───────────────────────── */
 .site-footer{background:var(--bg);color:var(--text);border-top:1px solid var(--border)}
@@ -383,6 +405,7 @@ figcaption{color:var(--muted);font-size:.875rem}
   .fact-list dd{margin:0}
 }
 @media(min-width:64rem){
+  .gh-calendar{--gh-cell:14px;--gh-gap:4px;padding:20px 24px}
   :root{--gutter:48px;--section-space:84px}
   .hero{padding-block:72px 50px}
   .hero-content:has(.hero-evidence){grid-template-columns:minmax(0,1fr) minmax(0,20rem);gap:48px}

@@ -10,7 +10,7 @@ test('Phase7 automated accessibility: landmarks, heading order, ARIA and keyboar
  await page.goto('/');
  await expect(page.getByRole('banner')).toHaveCount(1); await expect(page.getByRole('contentinfo')).toHaveCount(1);
  await expect(page.getByRole('main')).toHaveCount(1);
- await expect(page.locator('main h1')).toHaveCount(1);await expect(page.locator('main h2')).toHaveCount(5);
+ await expect(page.locator('main h1')).toHaveCount(1);await expect(page.locator('main h2')).toHaveCount(6);
  const levels=await page.locator('main h1,main h2,main h3').evaluateAll(ns=>ns.map(n=>Number(n.tagName.slice(1))));
  levels.forEach((level,i)=>{if(i)expect(level).toBeLessThanOrEqual(levels[i-1]+1);});
  const invalid = await page.locator('[aria-labelledby]').evaluateAll(ns => ns.filter(n => n.getAttribute('aria-labelledby')!.split(/\s+/).some(id => !document.getElementById(id))).map(n => n.outerHTML)); expect(invalid).toEqual([]);
@@ -24,7 +24,7 @@ test('Phase7 automated accessibility: landmarks, heading order, ARIA and keyboar
  for (const label of ['About','Projects','Open Source','Experience','Contact']) {await page.keyboard.press('Tab');sequence.push(await page.locator(':focus').innerText());expect(sequence.at(-1)).toBe(label);}
  await page.keyboard.press('Shift+Tab'); await expect(page.locator(`${mobile?'.mobile-nav':'.desktop-nav'} a[href="/#experience"]`)).toBeFocused();
  if(mobile){await page.keyboard.press('Escape');await expect(page.locator('.mobile-nav summary')).toBeFocused();}
- await page.getByRole('link',{name:'프로젝트 보기'}).focus();await page.keyboard.press('Enter');await expect(page).toHaveURL(/#projects$/);
+ await page.getByRole('link',{name:'View Projects'}).focus();await page.keyboard.press('Enter');await expect(page).toHaveURL(/#projects$/);
  await expect(page.locator(`${mobile?'.mobile-nav':'.desktop-nav'} a[href="/#projects"]`)).toHaveAttribute('aria-current','location');
  save(`semantics-${info.project.name}`, {sequence, invalid});
 });
@@ -59,7 +59,7 @@ test('Phase7 320 through 1920 empty layout, clipping and native anchors',async({
  await page.setViewportSize({width,height:900});await page.goto('/');
  const row=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,clipped:Array.from(document.querySelectorAll('main h1,main h2,.empty-state,main a')).filter(n=>(n.scrollWidth>n.clientWidth+1&&/hidden|clip/.test(getComputedStyle(n).overflowX))||(n.scrollHeight>n.clientHeight+1&&/hidden|clip/.test(getComputedStyle(n).overflowY))).map(n=>n.outerHTML)}));rows.push(row);expect(row.scroll).toBeLessThanOrEqual(width+1);expect(row.clipped).toEqual([]);
  await expect(page.locator('.empty-state')).toHaveCount(process.env.LOCAL_CONTENT_PREVIEW === '1' ? emptySectionCount : 0);await expect(page.locator('main')).not.toContainText(/TEST_FIXTURE_ONLY|TODO:|fixture@example/);await expect(page.locator('#projects a[href^="/projects/"]')).toHaveCount(content.projects.length);
- await page.getByRole('link',{name:'프로젝트 보기'}).click();const top=await page.locator('#projects').evaluate(n=>n.getBoundingClientRect().top);expect(top).toBeGreaterThanOrEqual(0);expect(top).toBeLessThan(800);await expect(page).toHaveURL(/#projects$/);await page.waitForTimeout(100);expect(await page.locator('#projects').evaluate(n=>n.getBoundingClientRect().top)).toBe(top);
+ await page.getByRole('link',{name:'View Projects'}).click();const top=await page.locator('#projects').evaluate(n=>n.getBoundingClientRect().top);expect(top).toBeGreaterThanOrEqual(0);expect(top).toBeLessThan(800);await expect(page).toHaveURL(/#projects$/);await page.waitForTimeout(100);expect(await page.locator('#projects').evaluate(n=>n.getBoundingClientRect().top)).toBe(top);
  if([320,390,768,1440,1920].includes(width)){await page.goto('/');await page.screenshot({path:`${evidence}/home-${info.project.name}-${width}.png`,fullPage:true});}
  }
  save(`responsive-${info.project.name}`,rows);
@@ -78,7 +78,7 @@ test('Phase7 observer observe exception and no-JS native menu keyboard navigatio
  for(const mode of ['observe-throws','no-js']){
  const context=await browser.newContext({viewport:{width:390,height:844},javaScriptEnabled:mode!=='no-js'});
  if(mode==='observe-throws')await context.addInitScript(()=>{Object.defineProperty(window,'IntersectionObserver',{value:class {observe(){throw Error('observe unavailable');}disconnect(){}unobserve(){}}});});
- const page=await context.newPage();await page.goto('/');await page.locator('.mobile-nav summary').focus();await page.keyboard.press('Enter');await expect(page.locator('.mobile-nav')).toHaveAttribute('open','');await page.keyboard.press('Tab');await expect(page.locator('.mobile-nav a').first()).toBeFocused();await page.locator('.mobile-nav a[href="/#contact"]').focus();await page.keyboard.press('Enter');await expect(page).toHaveURL(/#contact$/);await expect(page.locator('#contact')).toBeVisible();await expect(page.locator('main > section')).toHaveCount(6);await context.close();
+ const page=await context.newPage();await page.goto('/');await page.locator('.mobile-nav summary').focus();await page.keyboard.press('Enter');await expect(page.locator('.mobile-nav')).toHaveAttribute('open','');await page.keyboard.press('Tab');await expect(page.locator('.mobile-nav a').first()).toBeFocused();await page.locator('.mobile-nav a[href="/#contact"]').focus();await page.keyboard.press('Enter');await expect(page).toHaveURL(/#contact$/);await expect(page.locator('#contact')).toBeVisible();await expect(page.locator('main > section')).toHaveCount(7);await context.close();
  }
 });
 

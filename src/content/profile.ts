@@ -7,11 +7,11 @@ export const profile: Content['profile'] = {
       "headline": "기억을 잇고,\n신뢰를 만드는 개발자.",
       "intro": "Java와 Spring으로 데이터의 흐름을 설계하고, 모바일과 AI를 연결합니다. 기능이 동작하는 순간부터 실패하고 복구하는 과정까지 고민합니다.",
       "primaryCTA": {
-        "label": "프로젝트 보기",
+        "label": "View Projects",
         "href": "/#projects"
       },
       "secondaryCTA": {
-        "label": "연락하기",
+        "label": "Contact",
         "href": "/#contact"
       }
     },
@@ -46,7 +46,7 @@ export const profile: Content['profile'] = {
     }
   },
   "receipt": {
-    "digest": "bd029327f9bf88f2d334e1a7bd94a320660370ca371cab7654ead43a06cfb513",
+    "digest": "c2d62a1995927d3e37e16982d9a1bc22e51583078b2a7a92d52c11e5e12ec535",
     "approvedPaths": [
       "hero.displayName",
       "hero.role",

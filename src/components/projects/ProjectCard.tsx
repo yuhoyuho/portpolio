@@ -22,7 +22,7 @@ export function ProjectCard({ project }: { project: PublicProjectCard }) {
         <p className="project-summary">{summary}</p>
         {project.outcomeSummary && <p className="project-outcome">{project.outcomeSummary}</p>}
         <div className="project-actions">
-          <ActionLink href={`/projects/${project.slug}/`} label={`${project.publicTitle} 상세 보기`} variant="primary"/>
+          <ActionLink href={`/projects/${project.slug}/`} label="View Details" context={project.publicTitle} variant="primary"/>
           {project.links?.map(link => <ActionLink key={link.href} {...link} newTab/>)}
         </div>
       </header>
@@ -33,8 +33,8 @@ export function ProjectCard({ project }: { project: PublicProjectCard }) {
     <ProjectProgress slug={project.slug}/>
     <details className="project-more">
       <summary className="action action-secondary project-more-toggle">
-        <span className="project-more-open">설계·검증 펼치기</span>
-        <span className="project-more-close">설계·검증 접기</span>
+        <span className="project-more-open">More</span>
+        <span className="project-more-close">Less</span>
         <span className="sr-only">: {project.publicTitle}</span>
         <span className="project-more-icon" aria-hidden="true"/>
       </summary>

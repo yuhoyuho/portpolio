@@ -30,5 +30,5 @@ export default function RootLayout({ children }: Readonly<{
     }
     const profile = selectPublicContent(content).profile;
     // suppressHydrationWarning covers only <html>'s own attributes, which the theme script sets before React hydrates.
-    return <html lang="ko" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: themeScript }}/></head><body id="top"><HomeEnhancement/><a className="skip-link" href="#main">본문으로 건너뛰기</a><Header displayName={profile?.hero.displayName} navItems={navItems}/><main id="main" tabIndex={-1}>{children}</main><Footer displayName={profile?.hero.displayName} year={Number(new Intl.DateTimeFormat('en', { year: 'numeric', timeZone: 'Asia/Seoul' }).format(new Date()))}/></body></html>;
+    return <html lang="ko" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: themeScript }}/></head><body id="top"><HomeEnhancement/><a className="skip-link" href="#main">Skip to content</a><Header displayName={profile?.hero.displayName} navItems={navItems}/><main id="main" tabIndex={-1}>{children}</main><Footer displayName={profile?.hero.displayName} year={Number(new Intl.DateTimeFormat('en', { year: 'numeric', timeZone: 'Asia/Seoul' }).format(new Date()))}/></body></html>;
 }

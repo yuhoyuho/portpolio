@@ -15,6 +15,6 @@ export function Header({ displayName, navItems }: {
         <Link className="home-link" href="/" prefetch={false}>{displayName ?? 'Backend Developer'}</Link>
         {navItems.length > 0 && <nav className="desktop-nav" aria-label="주 메뉴">{links}</nav>}
         <ThemeToggle/>
-        {navItems.length > 0 && <details className="mobile-nav"><summary>메뉴</summary><nav aria-label="모바일 주 메뉴">{links}</nav></details>}
+        {navItems.length > 0 && <details className="mobile-nav"><summary>Menu</summary><nav aria-label="모바일 주 메뉴">{links}</nav></details>}
     </div></Container></header>;
 }

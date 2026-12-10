@@ -9,7 +9,7 @@ test('one left-aligned first screen leads straight into About', async ({ page },
   await page.goto('/');
   await expect(page.locator('.intro')).toHaveCount(0);
   await expect(page.locator('.site-header')).not.toHaveAttribute('data-over-cover', '');
-  expect(await page.locator('main > section').evaluateAll(ns => ns.map(n => n.id))).toEqual(['hero', 'about', 'projects', 'open-source', 'experience', 'contact']);
+  expect(await page.locator('main > section').evaluateAll(ns => ns.map(n => n.id))).toEqual(['hero', 'about', 'projects', 'open-source', 'experience', 'contact', 'github']);
   await expect(page.locator('h1')).toHaveCount(1);
   const layout = await page.evaluate(() => {
     const h1 = document.querySelector('#hero h1')!;
