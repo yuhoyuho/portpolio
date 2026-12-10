@@ -126,8 +126,8 @@ export function ProjectDetail({ project: p }: { project: PublicProject }) {
             <Container>
                 <nav aria-label="현재 위치">
                     <ol className="breadcrumbs">
-                        <li><Link href="/" prefetch={false}>홈</Link></li>
-                        <li><Link href="/#projects" prefetch={false}>프로젝트</Link></li>
+                        <li><Link href="/" prefetch={false}>Home</Link></li>
+                        <li><Link href="/#projects" prefetch={false}>Projects</Link></li>
                         <li aria-current="page">{p.publicTitle}</li>
                     </ol>
                 </nav>
@@ -239,7 +239,7 @@ export function ProjectDetail({ project: p }: { project: PublicProject }) {
                                 <dd>{s.usage}</dd>
                             </div>)}</dl>
                         </Block>
-                        <ActionLink href="/#projects" label="프로젝트 목록으로"/>
+                        <ActionLink href="/#projects" label="All Projects"/>
                     </div>
                 </div>
             </Container>

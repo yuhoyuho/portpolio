@@ -425,3 +425,26 @@ ECC(`affaan-m/ECC`) 기여를 정적 콘텐츠로 추가했다. PR 4건(#3926·#
 - 1440·390, 라이트·다크에서 상세 상단·개요·트러블슈팅 캡처 확인(증거는 저장소 밖 scratchpad).
 
 미검증: 실기기, Safari·Firefox, 배포본.
+
+## 2026-12-10 — 버튼·링크 문구 정리와 GitHub 기여 그래프 추가
+
+- 문구 교체:
+  - Hero: 프로젝트 보기·연락하기 → View Projects·Contact. profile.ts receipt digest를 다시 계산함.
+  - Footer 상단으로 → Top, 모바일 메뉴 → Menu, 건너뛰기 링크 → Skip to content.
+  - 카드 상세 링크 → View Details. 화면에 보이지 않는 프로젝트명(`ActionLink`의 새 `context` 속성)으로 카드끼리 구분함.
+  - 카드의 설계·검증 펼치기/접기 → More/Less.
+  - 상세 페이지: 홈/프로젝트 → Home/Projects, 프로젝트 목록으로 → All Projects.
+  - Contact 이메일 보내기 → Email.
+  - 404: 문구를 존댓말로 바꾸고 버튼은 View Projects·Home.
+- GitHub 섹션(`#github`):
+  - `<main>`의 마지막, Contact 다음에 있음.
+  - `next build` 때 공개 페이지 `github.com/users/<계정>/contributions`를 읽어 정적 HTML로 넣음. 계정은 Contact의 GitHub 링크에서 읽음.
+  - 가져오지 못하면 경고만 남기고 섹션을 숨김. 빌드는 실패시키지 않음.
+  - 배포한 시점의 데이터라 다음 배포 전까지는 갱신되지 않음.
+  - 모바일에서는 가로 스크롤이 최신 주부터 보임.
+- 검증:
+  - lint, typecheck 오류 0.
+  - unit 26/26 통과. 파서 테스트 3개 추가, 합성 마크업 사용.
+  - build 통과. 빌드 도중 Next 보안 권고 메시지로 멈춰 재실행했고, 업그레이드는 하지 않음.
+  - 정적 export 대상 e2e 68 passed / 4 skipped. 섹션 순서와 h2 개수 기대값에 github를 반영함.
+  - 1440·390 라이트·다크 스크린샷 확인. 문서 가로 넘침 없음.

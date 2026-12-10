@@ -7,7 +7,7 @@ export function Footer({ displayName, year }: {
         <Container>
             <div className="footer-inner">
                 {displayName ? <p className="meta">© {year} {displayName}</p> : <span className="meta">Backend Developer</span>}
-                <a className="nav-link" href="#top">상단으로<span aria-hidden="true">↑</span></a>
+                <a className="nav-link" href="#top">Top<span aria-hidden="true">↑</span></a>
             </div>
         </Container>
     </footer>;

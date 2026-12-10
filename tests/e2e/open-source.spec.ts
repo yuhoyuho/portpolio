@@ -41,7 +41,7 @@ test('open source section: position, card content, PR order and link targets com
  await expect(all).toHaveAccessibleName('병합된 PR 전체 보기 (새 탭)');
  await expect(all).toHaveAttribute('href', ecc.allChangesLink.href);
  // Main page order is unchanged around the new section.
- expect(await page.locator('main > section').evaluateAll(ns => ns.map(n => n.id))).toEqual(['hero', 'about', 'projects', 'open-source', 'experience', 'contact']);
+ expect(await page.locator('main > section').evaluateAll(ns => ns.map(n => n.id))).toEqual(['hero', 'about', 'projects', 'open-source', 'experience', 'contact', 'github']);
  expect(errors).toEqual([]);
 });
 
@@ -54,7 +54,7 @@ test('hero evidence link and menu anchors move to the open source section with k
  const box = (await badge.boundingBox())!;
  expect(box.height).toBeGreaterThanOrEqual(44);
  // The primary CTA stays the strongest control; the evidence row is a full-width list link.
- const cta = page.getByRole('link', { name: '프로젝트 보기' });
+ const cta = page.getByRole('link', { name: 'View Projects' });
  expect(await cta.evaluate(n => getComputedStyle(n).backgroundColor)).not.toBe(await badge.evaluate(n => getComputedStyle(n).backgroundColor));
  await badge.focus();
  expect(await badge.evaluate(n => getComputedStyle(n).outlineStyle)).not.toBe('none');

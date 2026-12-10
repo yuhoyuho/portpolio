@@ -48,8 +48,8 @@ export function Hero({ hero, projects = [], contribution }: { hero?: PublicProfi
                     <h1 id="hero-title">{hero?.headline ?? '기억을 잇고, 신뢰를 만드는 개발자.'}</h1>
                     {hero?.intro && <p className="lead hero-intro">{hero.intro}</p>}
                     <div className="actions">
-                        <ActionLink href="/#projects" label={hero?.primaryCTA.label ?? '프로젝트 보기'} variant="primary"/>
-                        <ActionLink href="/#contact" label={hero?.secondaryCTA.label ?? '연락하기'}/>
+                        <ActionLink href="/#projects" label={hero?.primaryCTA.label ?? 'View Projects'} variant="primary"/>
+                        <ActionLink href="/#contact" label={hero?.secondaryCTA.label ?? 'Contact'}/>
                         {hero?.resumeLink && <ActionLink {...hero.resumeLink}/>}
                     </div>
                 </div>
@@ -174,7 +174,7 @@ export function Contact({ contact }: { contact?: PublicProfile['contact'] }) {
         {contact.intro && <p className="lead contact-intro">{contact.intro}</p>}
         <ul className="contact-links" role="list">{channels.map(channel => <li key={channel.href}>
             {channel.type === 'email' ? <a className="action action-primary contact-email" href={channel.href}>
-                <span>이메일 보내기</span>
+                <span>Email</span>
                 <span className="contact-address">{channel.label}</span>
                 <span className="contact-arrow" aria-hidden="true">↗</span>
             </a> : <ActionLink href={channel.href} label={channel.label}/>}
