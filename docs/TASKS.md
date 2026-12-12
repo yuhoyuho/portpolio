@@ -249,3 +249,7 @@ UI 구현 및 테스트 검증 증거는 [Phase 5 보고서](phase5-evidence/REP
 
 - [ ] StayGate·Murmur 최신화 문구와 진행 단계 트랙을 화면에서 사용자 검토 (docs/content-intake/2026-12-04/PROJECTS.md)
 - [ ] `docs/visual-validation/2026-11-01-murmur/detail-*.png` 5장: 2026-12-04 디버그 E2E가 증거 경로 없이 실행돼 덮어씀. 유지 또는 `git checkout`으로 복원 결정 필요
+
+## 2026-12-12 — TripRush 후속
+
+- [ ] TripRush 제품 API와 검증 결과가 공개되면 구현 단계, 실측 수치와 GitHub 링크를 업데이트한다.

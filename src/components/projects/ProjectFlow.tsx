@@ -5,11 +5,12 @@ const branchLabel = { recover: '복구', fail: '실패 시' } as const;
 
 /** The preview and full flow use the same source steps. Both render as readable lists without client code. */
 export function ProjectFlowPreview({ slug }: { slug: string }) {
-    const steps = projectFlows[slug]?.steps.filter(step => step.preview);
+    const flow = projectFlows[slug];
+    const steps = flow?.steps.filter(step => step.preview);
     if (!steps?.length) return null;
 
     return <figure className="flow-preview">
-        <figcaption>핵심 흐름</figcaption>
+        <figcaption>{flow?.previewCaption ?? '핵심 흐름'}</figcaption>
         <ol className="flow-preview-steps" role="list">
             {steps.map((step, i) => <li key={step.title} className="flow-preview-step" style={{ '--i': i } as CSSProperties}>
                 <span>{step.preview}</span>

@@ -7,7 +7,7 @@
 export type FlowQuote = { path: string; text: string };
 export type FlowBranch = { kind: 'recover' | 'fail'; label: string; detail: string; preview?: string; content?: FlowQuote; code?: string };
 export type FlowStep = { title: string; detail: string; preview?: string; content?: FlowQuote; code?: string; branches?: FlowBranch[] };
-export type ProjectFlow = { caption: string; steps: FlowStep[] };
+export type ProjectFlow = { caption: string; previewCaption?: string; steps: FlowStep[] };
 
 export const projectFlows: Record<string, ProjectFlow> = {
     // Company code is private: every step quotes the public record only (no internal class/table names).
@@ -59,6 +59,18 @@ export const projectFlows: Record<string, ProjectFlow> = {
                 branches: [{ kind: 'recover', label: '재시도 소진', detail: '대사가 작업을 다시 엶', content: { path: 'constraintsAndDecisions.2.reason', text: '재시도가 소진된 작업은 주기적 대사' } }],
             },
             { title: '판정', detail: '독립 검사기가 같은 DB를 읽어 재고 · 원장 · 수렴 불변식을 판정', content: { path: 'implementation.6', text: '독립 검사기' }, code: 'checker 모듈, IndependentChecker' },
+        ],
+    },
+    triprush: {
+        caption: '숙소 상세 조회와 가격·재고 재확인 설계',
+        previewCaption: '설계 흐름',
+        steps: [
+            { title: '숙소 정보 조회', preview: '숙소 정보 확인', detail: '숙소 기본 정보를 필수로 조회한 다음 객실과 리뷰를 조회하도록 설계', content: { path: 'constraintsAndDecisions.0.decision', text: '숙소 기본 정보를 필수로 읽고' } },
+            {
+                title: '객실·리뷰 조합', preview: '객실 요금·리뷰 조합', detail: '날짜·인원별 객실 요금과 판매 가능 여부, 리뷰 요약으로 상세 응답을 구성', content: { path: 'implementation.0', text: '객실 요금·판매 가능 여부와 리뷰 요약을 조합' },
+                branches: [{ kind: 'fail', label: '제휴사 장애', preview: '확인된 정보로 부분 응답', detail: '객실 상태를 UNKNOWN으로 표시하고 확인된 영역을 HTTP 200으로 반환', content: { path: 'implementation.0', text: 'HTTP 200 부분 응답' } }],
+            },
+            { title: '객실 선택 후 재확인', preview: '가격·재고 재확인', detail: '캐시를 우회해 로컬 판매 상태를 확인하고, 판매 가능할 때 최신 제휴사 응답과 표시 총액을 비교', content: { path: 'constraintsAndDecisions.1.decision', text: 'DB의 현재 판매 상태를 읽고' } },
         ],
     },
     murmur: {

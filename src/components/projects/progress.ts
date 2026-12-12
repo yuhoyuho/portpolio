@@ -3,7 +3,8 @@
  * (checked 2026-12-04, docs/content-intake/2026-12-04/PROJECTS.md):
  * - StayGate: repository `docs/PLAN.md` phase titles; done dates are the PR merge dates (#1–#6, KST).
  *   Phase 6 closed with PR #8 and #9 (#9 merged 2026-12-07 KST, checked 2026-12-09 with `gh pr list`).
- *   Phase 7 is optional in the plan; it is the open stage because nothing else remains.
+ *   Phase 7 is optional and had not started at the 2026-12-09 public README update.
+ * - TripRush: local PROJECT_PLAN.md §11 and docs/HARNESS.md, checked 2026-12-12.
  * - Murmur: `.claude/plans/production-release.plan.md` milestones and `docs/agent-progress/CURRENT_GOAL.md`
  *   on local dev `fa43629` (M0, M1 done; M2 in progress with the event item left).
  * - WE-TRADE (checked 2026-12-07, docs/content-intake/2026-12-07/WE-TRADE.md): stage order follows the user's
@@ -26,7 +27,20 @@ export const projectProgress: Record<string, ProjectProgress> = {
             { index: '4', label: '도어락', status: 'done', date: '11.23' },
             { index: '5', label: '가격 배치', status: 'done', date: '11.28' },
             { index: '6', label: '지원 자료', status: 'done', date: '12.07' },
-            { index: '7', label: '개선(선택)', status: 'current' },
+            { index: '7', label: '개선(선택)', status: 'next' },
+        ],
+    },
+    triprush: {
+        label: 'Phase 0 · API 설계와 개발 검증',
+        asOf: '2026-12-12',
+        stages: [
+            { index: '0', label: '상세 설계', status: 'current' },
+            { index: '1', label: 'API·기준선', status: 'next' },
+            { index: '2', label: '장애 격리', status: 'next' },
+            { index: '3', label: '캐싱', status: 'next' },
+            { index: '4', label: '병렬 조회', status: 'next' },
+            { index: '5', label: '관측·성능', status: 'next' },
+            { index: '6', label: '제출 자료', status: 'next' },
         ],
     },
     murmur: {

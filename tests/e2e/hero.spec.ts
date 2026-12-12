@@ -32,7 +32,8 @@ test('one left-aligned first screen leads straight into About', async ({ page },
     await expect(proofs.nth(i)).toHaveAttribute('href', `/#project-${value.slug}`);
     await expect(proofs.nth(i)).toHaveAccessibleName(`${value.publicTitle} — ${value.publicTitle} 프로젝트로 이동`);
     await expect(proofs.nth(i)).toHaveAccessibleDescription(value.summary.split('. ', 1)[0] + '.');
-    expect((await proofs.nth(i).boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    // Transform rounding can report 43.99997px for a CSS 44px target.
+    expect((await proofs.nth(i).boundingBox())!.height).toBeGreaterThanOrEqual(44 - 0.001);
   }
   await proofs.first().click();
   await expect(page).toHaveURL(new RegExp(`#project-${content.projects[0].value.slug}$`));

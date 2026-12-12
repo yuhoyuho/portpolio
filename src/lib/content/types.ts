@@ -59,6 +59,7 @@ export type PublicProject = {
         owner: string;
         reason: string;
     }[];
+    implementationStatus?: 'planned';
     implementation: string[];
     /** Problems hit while building, each traced from symptom to verified result. */
     troubleshooting?: {

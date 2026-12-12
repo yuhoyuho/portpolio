@@ -57,7 +57,7 @@ test('review and withheld editorial states never become public routes', () => {
         assert.ok(validateContent(c, false).length);
         assert.throws(() => selectStaticProjectParams(c));
     }
-    assert.deepEqual(selectStaticProjectParams(content), [{ slug: 'staygate' }, { slug: 'murmur' }, { slug: 'we-trade' }]);
+    assert.deepEqual(selectStaticProjectParams(content), [{ slug: 'staygate' }, { slug: 'triprush' }, { slug: 'murmur' }, { slug: 'we-trade' }]);
 });
 
 test('invalid public slugs cannot generate params', () => {
@@ -70,13 +70,13 @@ test('invalid public slugs cannot generate params', () => {
 });
 
 
-test('published portfolio validates and generates only the StayGate, Murmur and WE-TRADE routes', () => {
+test('published portfolio validates and generates the four project routes in record order', () => {
     assert.deepEqual(validateContent(content, false), []);
     assert.equal(content.experiences.length, 1);
     assert.equal(content.skills.length, 7);
-    assert.deepEqual(selectStaticProjectParams(content), [{ slug: 'staygate' }, { slug: 'murmur' }, { slug: 'we-trade' }]);
+    assert.deepEqual(selectStaticProjectParams(content), [{ slug: 'staygate' }, { slug: 'triprush' }, { slug: 'murmur' }, { slug: 'we-trade' }]);
     assert.deepEqual(validateContent(content), []);
-    assert.equal(content.projects.length, 3);
+    assert.equal(content.projects.length, 4);
     assert.doesNotMatch(JSON.stringify(content), /47초|3\.2초|93%|10만|TEST_FIXTURE_ONLY/);
 });
 
@@ -90,7 +90,7 @@ test('StayGate keeps its guarantee scope, measured conditions and shortfall publ
     assert.match(staygate.verification.observations, /미달/);
     assert.match(staygate.verification.limitations, /가상 채널/);
     // Each figure keeps the report date it was measured on.
-    assert.deepEqual(staygate.metrics?.map(m => [m.value, m.measuredAt]), [[0, '2026-11-12'], [0, '2026-11-20'], [73, '2026-11-23'], [0, '2026-11-28'], [85, '2026-12-04']]);
+    assert.deepEqual(staygate.metrics?.map(m => [m.value, m.measuredAt]), [[0, '2026-11-12'], [0, '2026-11-20'], [73, '2026-11-23'], [0, '2026-11-28'], [84.6, '2026-12-04']]);
     // The propagation target stays a public shortfall in both environments (ADR 0016): never reported as met.
     assert.match(staygate.metrics![4].baseline, /미달/);
     assert.match(staygate.verification.limitations, /미달/);
@@ -103,6 +103,14 @@ test('StayGate keeps its guarantee scope, measured conditions and shortfall publ
     assert.equal(staygate.troubleshooting?.length, 6);
     for (const t of staygate.troubleshooting!) for (const key of ['title', 'symptom', 'cause', 'solution', 'result'] as const) assert.ok(t[key].trim(), key);
     assert.doesNotMatch(JSON.stringify(staygate), /바카티오|vacatio|네이버|야놀자|여기어때|에어비앤비|airbnb|booking|Agoda|Expedia|Trip\.com/i);
+});
+
+test('TripRush exposes design progress without product measurements or an empty repository link', () => {
+    const triprush = content.projects.find(p => p.value.id === 'triprush')!.value;
+    assert.equal(triprush.implementationStatus, 'planned');
+    assert.equal(triprush.verification.status, 'notPerformed');
+    assert.equal(triprush.metrics, undefined);
+    assert.equal(triprush.links, undefined);
 });
 
 test('every flow step quoting a project cites text that exists verbatim in that approved record', async () => {
@@ -122,7 +130,7 @@ test('every flow step quoting a project cites text that exists verbatim in that 
     }
 });
 
-test('every published project has a progress track ordered done → current → next with one current stage', async () => {
+test('every published project has a progress track ordered done → current → next with at most one current stage', async () => {
     const { projectProgress } = await import('../src/components/projects/progress.ts');
     const order = { done: 0, current: 1, next: 2 } as const;
     for (const { value: p } of content.projects) {
@@ -130,7 +138,7 @@ test('every published project has a progress track ordered done → current → 
         assert.ok(track, `${p.slug} has no progress track`);
         const ranks = track.stages.map(s => order[s.status]);
         assert.deepEqual(ranks, [...ranks].sort((a, b) => a - b), `${p.slug} stages out of order`);
-        assert.equal(track.stages.filter(s => s.status === 'current').length, 1);
+        assert.equal(track.stages.filter(s => s.status === 'current').length, p.slug === 'staygate' ? 0 : 1);
         track.stages.filter(s => s.status !== 'done').forEach(s => assert.equal(s.date, undefined, `${p.slug} ${s.index} dated before it is done`));
     }
 });

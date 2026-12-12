@@ -5,7 +5,7 @@ test('Murmur publication: featured project, actual detail, reload, return and un
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/');
-  await expect(page.locator('.project-card')).toHaveCount(3);
+  await expect(page.locator('.project-card')).toHaveCount(4);
   await page.getByRole('link', { name: /^View Details\s*:\s*Murmur$/ }).click();
   await expect(page).toHaveURL(/\/projects\/murmur\/$/);
   await expect(page.getByRole('heading', { name: 'Murmur', exact: true })).toBeVisible();
@@ -54,9 +54,10 @@ test('StayGate detail: measured results keep their conditions and shortfall, and
   await expect(results).toBeInViewport({ ratio: 1 });
   await expect(results).toContainText('가상 채널·도어락 계약');
   await expect(results.locator('dd')).toHaveText(['0건', '0건', '73초', '0건']);
-  await expect(results.locator('.case-limit')).toContainText('정상 50 VU 2초 안 전파 최고 85% (EC2)');
+  await expect(results.locator('.case-limit')).toContainText('정상 50 VU 2초 안 전파 최고 84.6% (EC2)');
   await expect(results.locator('.case-limit')).toContainText('미달');
-  await expect(page.locator('.detail-header .progress-step[aria-current="step"]')).toContainText('개선');
+  await expect(page.locator('.detail-header .progress-step[aria-current="step"]')).toHaveCount(0);
+  await expect(page.locator('.detail-header .progress-step.is-next')).toContainText('개선');
   const sectionIds = await page.locator('.detail-body > section').evaluateAll(sections => sections.map(section => section.id));
   expect(sectionIds).toEqual(['problem', 'decisions', 'implementation', 'troubleshooting', 'verification', 'retrospective', 'overview', 'roles', 'stack']);
   await expect(page.locator('.decision')).toHaveCount(4);
@@ -70,7 +71,7 @@ test('StayGate detail: measured results keep their conditions and shortfall, and
   await expect(verification).toContainText('가상 채널');
   await expect(verification).toContainText('미달');
   await expect(verification).toContainText('재실행한 결과는 아닙니다');
-  // Private repository: the detail page links nowhere outside the site.
+  // The detail keeps the existing disclosure scope.
   expect(await page.locator('main a[href^="http"]').count()).toBe(0);
   if (info.project.name === 'desktop') {
     await page.emulateMedia({ reducedMotion: 'reduce' });

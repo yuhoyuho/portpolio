@@ -10,12 +10,12 @@ import { ProjectProgress } from './ProjectProgress';
 
 type Anchor = readonly [id: string, label: string];
 /** The troubleshooting block (and its links) exists only for projects that publish cases. */
-function anchors(p: PublicProject) {
+function anchors(p: PublicProject, implementationTitle: string) {
     const trouble = !!p.troubleshooting?.length;
     const blocks: Anchor[] = [
         ['problem', '해결할 문제'],
         ['decisions', '제약과 판단'],
-        ['implementation', '핵심 구현'],
+        ['implementation', implementationTitle],
         ...(trouble ? [['troubleshooting', '트러블슈팅'] as const] : []),
         ['verification', '검증과 결과'],
         ['retrospective', '회고'],
@@ -86,7 +86,7 @@ function VerificationSummary({ project }: { project: PublicProject }) {
     const latency = stayGateMetrics?.find(m => m.unit.includes('2초 안 전파'));
 
     return <div className="case-results">
-        <h2>검증 요약</h2>
+        <h2>{project.implementationStatus === 'planned' ? '현재 진행 상태' : '검증 요약'}</h2>
         {verification.status === 'performed'
             ? overbooking && undetected && doorlock && batch && latency
                 ? <>
@@ -118,7 +118,8 @@ export function ProjectDetail({ project: p }: { project: PublicProject }) {
     const [status] = p.tags ?? [];
     const summary = firstSentence(p.summary);
     const context = p.summary.slice(summary.length).trimStart();
-    const { blocks, quickLinks } = anchors(p);
+    const implementationTitle = p.implementationStatus === 'planned' ? '상세 설계' : '핵심 구현';
+    const { blocks, quickLinks } = anchors(p, implementationTitle);
     const architecture = architectures[p.slug];
 
     return <>
@@ -173,7 +174,7 @@ export function ProjectDetail({ project: p }: { project: PublicProject }) {
                                 </dl>
                             </article>)}
                         </Block>
-                        <Block id="implementation" title="핵심 구현">
+                        <Block id="implementation" title={implementationTitle}>
                             <ProjectFlow slug={p.slug}/>
                             <Implementation values={p.implementation}/>
                             {p.media?.map(media => <figure key={media.src}>

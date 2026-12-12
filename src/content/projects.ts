@@ -1,5 +1,7 @@
 import type { Content } from '../lib/content/types.ts';
 // StayGate sources: public repository yuhoyuho/vacatio (main 6f58285: README, experiment reports 01–06, ADR) and its Notion troubleshooting log TS-1–28, checked 2026-12-09 (docs/content-intake/2026-12-09/STAYGATE.md).
+// StayGate submission update: main d6d5ea5 and experiment report 03 §9, checked 2026-12-12.
+// TripRush: local PROJECT_PLAN.md and docs/HARNESS.md, Phase 0 as of 2026-12-12.
 // Murmur: local dev fa43629 plus the 2026-11-01 Notion record, checked 2026-12-04 (docs/content-intake/2026-12-04/PROJECTS.md).
 export const projects: Content['projects'] = [
   {
@@ -8,10 +10,10 @@ export const projects: Content['projects'] = [
       "category": "personal",
       "slug": "staygate",
       "publicTitle": "StayGate",
-      "summary": "여러 판매 채널에 같은 객실 재고를 팔 때 재고 · 예약 · 도어락 출입 권한이 어긋나지 않게 지키는 정합성 엔진. 가상 채널 8개와 도어락 게이트웨이에 장애를 주입하고, DB를 직접 읽는 독립 검사기로 어디까지 보장하고 어디부터 탐지하는지를 수치로 판정했습니다.",
-      "roleSummary": "1인 개인 프로젝트. Kotlin · Spring Boot 4 core, MongoDB 트랜잭션 설계, Spring Batch 가격 배치, 채널 · 도어락 시뮬레이터, 독립 정합성 검사기, k6 장애 주입 실험과 AWS EC2 재측정까지 직접 설계 · 구현했습니다.",
+      "summary": "가상 판매 채널 8개의 숙소 재고를 동기화하고, 예약 확정과 장애 복구를 검증한 Kotlin 백엔드입니다. 채널이 중앙 승인을 기다리는 경우와 직접 판매한 뒤 웹훅을 보내는 경우를 나눠 재고를 처리합니다.",
+      "roleSummary": "1인 프로젝트로 Kotlin·Spring Boot REST API, MongoDB 재고 트랜잭션, Redis 캐시·요청 제한, 채널별 비동기 전파와 운영자 API를 구현했습니다. k6와 Grafana로 장애·부하를 관측하고 AWS에서 전파 지연을 재측정했습니다.",
       "overview": {
-        "purpose": "공유 재고의 초과 판매, 매일 바뀌는 가격과 실시간 예약, 예약 상태와 도어락 출입 권한이라는 숙박 운영 백엔드의 세 가지 정합성 과제를 하나의 시스템으로 재현하고, 보장 범위를 실험 수치로 설명합니다.",
+        "purpose": "여러 채널이 같은 객실을 판매할 때 예약·가격·재고를 일관되게 유지하고, 외부 채널 장애를 격리한 뒤 데이터를 복구하는 흐름을 검증했습니다.",
         "audience": "숙박 예약 관리(PMS) · 채널 매니저처럼 외부 시스템과 재고 · 예약 상태를 계속 맞춰야 하는 백엔드 도메인",
         "periodLabel": "2026.11 — 2026.12 · Phase 0–6 완료",
         "teamSize": "1인"
@@ -127,7 +129,7 @@ export const projects: Content['projects'] = [
           "symptom": "장애 없는 50 VU에서 채널 전파 지연 p95가 약 10초로 목표(2초 미만)에 크게 못 미쳤습니다. 처음에는 디스패처가 재고 변경 1건마다 채널 8개에 쓰는 fan-out을 원인으로 봤습니다.",
           "cause": "단계별로 계측하자 디스패처는 조회 640회 중 406회가 빈 결과일 만큼 놀고 있었습니다. 실제로는 @Scheduled 기본 스레드 1개에 워커 · 만료 · 대사가 줄 서 있었고, 워커가 작업마다 완료 기록(findAndModify 평균 76~114ms)을 남겼으며, 만료 이벤트의 발생 시각이 배치 시작 시각으로 찍혀 지연이 부풀려졌습니다.",
           "solution": "스케줄러 풀 확장 · 일괄 잡기 · 대상별 bulk 병렬화, 완료 · 실패 기록 bulk 처리와 lease 검사, 발생 시각을 기록 시점으로 재정의했습니다. 남은 미달은 구성 요소를 EC2 4대로 분리해 다시 쟀습니다.",
-          "result": "10 VU는 p95 1.79초 이하로 통과했지만, 50 VU 목표는 EC2 분리 환경에서도 2초 안 전파 71~85%로 미달이었고 병목은 Mongo CPU였습니다. 기준을 낮추지 않고 미달로 기록했으며, 두 환경 모두 정합성 위반은 0이었습니다."
+          "result": "10 VU는 p95 1.79초 이하로 통과했지만, 50 VU 목표는 EC2 분리 환경에서도 2초 안 전파 71.3~84.6%로 미달이었고 병목은 Mongo CPU였습니다. 기준을 낮추지 않고 미달로 기록했으며, 두 환경 모두 정합성 위반은 0이었습니다."
         },
         {
           "title": "검사기가 “core가 모르는 활성 권한”을 거짓 양성으로 보고",
@@ -146,13 +148,13 @@ export const projects: Content['projects'] = [
       ],
       "verification": {
         "status": "performed",
-        "method": "Testcontainers 기반 동시성 · 장애 테스트 반복 실행(GitHub Actions 통과), k6 부하와 시뮬레이터 장애 주입 실험 6종, 앱을 거치지 않는 독립 정합성 검사기 판정",
+        "method": "Testcontainers 동시성 테스트, k6 부하·장애 주입, MongoDB를 직접 읽는 독립 검사기, Micrometer·Prometheus·Grafana 지표 관측, AWS EC2 분리 환경 비교",
         "conditions": "2026-11-09 ~ 2026-12-04 로컬 단일 PC(Windows · WSL2 Docker, 단일 노드 MongoDB 7.0 replica set)와 AWS EC2 4대 분리 환경에서 가상 계약으로 실행한 저장소 실험 리포트 기록입니다. 이번 포트폴리오 작업에서 재실행한 결과는 아닙니다.",
-        "observations": "중앙 승인 모델 기준 초과 확정 0(재고 10에 1,000건 동시 20회, 장애 주입 50 VU · 10분). 채널 선확정 모델은 외부 판매 531건을 모두 기록하고 재고 확보 실패 303건을 전부 PENDING_REVIEW로 탐지했습니다(미탐지 0). 되살아난 권한 · 이중 배정 0, 도어락 전면 장애 해제 후 73초 수렴, 가격 변경 중 예약 500건 스냅샷 100% 일치. 정상 50 VU 전파 p95 < 2초 목표는 미달입니다.",
-        "limitations": "실제 OTA · 도어락이 아닌 가상 채널 계약과 시뮬레이터입니다. 채널 선확정 모델은 초과 판매 자체를 막지 못하고 탐지 · 보류까지 보장합니다. 도어락의 늦은 명령 거절은 도어락이 권한별 버전과 회수 묘비를 유지한다는 가상 계약 위에 있고, 장애 중에는 회수가 확인될 때까지 출입 가능한 창이 생깁니다(경보 · 운영자 큐 · 유효기간으로 관리). 단일 노드 replica set이라 primary 교체 중 동작은 범위 밖이고, 정상 50 VU 전파 지연 목표는 로컬과 EC2 분리 환경 모두 미달입니다."
+        "observations": "중앙 승인 모델 기준 초과 확정 0건을 확인했습니다. 재고 10에 동시 요청 1,000건을 보낸 실험 20회와 50 VU·10분 장애 주입 실험에서의 결과입니다. 채널 선확정 모델은 외부 판매 531건을 기록했고 재고 확보에 실패한 303건을 운영자 검토로 보냈습니다. 도어락 전면 장애 10분을 해제한 뒤 73초에 수렴했고, 가격 변경 중 예약 500건씩 5회 모두 사용한 견적과 일치했습니다. 정상 50 VU의 2초 내 전파율 목표 95%는 로컬과 EC2에서 모두 미달했습니다.",
+        "limitations": "실제 OTA · 도어락이 아닌 가상 채널 계약과 시뮬레이터입니다. 채널 선확정 모델은 초과 판매 자체를 막지 못하고 탐지 · 보류까지 보장합니다. 도어락의 늦은 명령 거절은 도어락이 권한별 버전과 회수 묘비를 유지한다는 가상 계약 위에 있고, 장애 중에는 회수가 확인될 때까지 출입 가능한 창이 생깁니다(경보 · 운영자 큐 · 유효기간으로 관리). 단일 노드 replica set이라 primary 교체 중 동작은 범위 밖이고, 정상 50 VU 전파 지연 목표는 로컬과 EC2 분리 환경 모두 미달입니다. 정상 50 VU에서 2초 안 전파율은 로컬 89.2~93.1%, EC2 기본 재고 분포 71.3~84.6%였습니다. EC2에서 재고를 넓게 분산했을 때는 10.3~11.6%로 떨어졌고 MongoDB 호스트 CPU는 평균 96~98%였습니다."
       },
-      "outcome": "중앙 승인 모델의 초과 확정 0, 채널 선확정 판매의 빠짐없는 탐지, 출입 권한 안전성, 배치 재시작 안전성을 독립 검사기로 확인했습니다. 성능 목표(정상 50 VU 전파 p95 < 2초)는 EC2 분리 환경에서도 2초 안 전파 71~85%로 미달이었고, 병목을 Mongo CPU로 확인한 뒤 기준을 낮추지 않고 미달로 기록했습니다.",
-      "outcomeSummary": "중앙 승인 모델 초과 확정 0 · 선확정 판매 미탐지 0 · 되살아난 권한 0. 전파 지연 목표는 미달(병목 Mongo CPU)로 기록.",
+      "outcome": "중앙 승인 모델의 초과 확정 0, 채널 선확정 판매의 빠짐없는 탐지, 출입 권한 안전성, 배치 재시작 안전성을 독립 검사기로 확인했습니다. 성능 목표(정상 50 VU 전파 p95 < 2초)는 EC2 분리 환경에서도 2초 안 전파 71.3~84.6%로 미달이었고, 병목을 Mongo CPU로 확인한 뒤 기준을 낮추지 않고 미달로 기록했습니다.",
+      "outcomeSummary": "장애 주입 50 VU·10분에서 중앙 승인 초과 확정 0건. 정상 50 VU의 2초 내 전파율은 EC2 71.3~84.6%로 목표 95% 미달.",
       "retrospective": [
         "“오버부킹 0”을 조건 없이 쓰지 않도록 보장 범위부터 정의한 것이 설계 · 테스트 · 문서의 기준이 됐습니다. 안전성은 “모든 순간 0”으로, 진행성은 “측정값”으로 나눠 말하는 습관이 생겼습니다.",
         "검증 도구도 검증 대상이었습니다. 검사기 CLI가 한 검사를 빠뜨린 채 돌았고, 읽기 순서 때문에 거짓 양성을 냈고, 메모리 부족을 “위반”으로 보고했습니다. 모두 원인을 찾아 고치고 실험 리포트에 정정으로 남겼습니다.",
@@ -165,7 +167,7 @@ export const projects: Content['projects'] = [
           "measuredAt": "2026-11-12",
           "environment": "로컬 단일 PC(Windows · WSL2 Docker, 단일 노드 MongoDB 7.0 replica set)에서 가상 계약으로 실행한 저장소 실험 리포트 기록입니다. 이번 포트폴리오 작업에서 재실행한 결과는 아닙니다.",
           "method": "k6 50 VU · 10분, 수신 실패 20% · 타임아웃 10% · 응답 유실 5% · 순서 역전 10% · 중복 전송 15% 주입, 종료 후 독립 검사기 판정",
-          "baseline": "목표: 중앙 승인 모델에서 초과 확정 0 · 장애 해제 후 4초 안에 채널 재고 수렴, 중복 적용 0",
+          "baseline": "목표: 중앙 승인 모델에서 초과 확정 0 · 장애 해제 후 채널 재고 수렴 관측값 4초, 중복 적용 0",
           "sourceLabel": "StayGate 실험 리포트 02"
         },
         {
@@ -196,12 +198,12 @@ export const projects: Content['projects'] = [
           "sourceLabel": "StayGate 실험 리포트 06"
         },
         {
-          "value": 85,
+          "value": 84.6,
           "unit": "% · 정상 50 VU 2초 안 전파 비율 (최대)",
           "measuredAt": "2026-12-04",
           "environment": "AWS EC2 4대(Mongo · core · 채널 시뮬레이터 · k6를 각각 분리, 각 2 vCPU)에서 가상 계약으로 실행한 저장소 실험 리포트 기록입니다. 이번 포트폴리오 작업에서 재실행한 결과는 아닙니다.",
-          "method": "장애 없는 k6 50 VU, 기본 · 넓은 날짜 분포 프로파일 반복 측정 (기본 71~85%, 넓은 분포 10~12%)",
-          "baseline": "목표: 95% 이상(p95 < 2초) — 미달. 병목은 Mongo CPU, 정합성 위반 0 유지",
+          "method": "장애 없는 k6 50 VU · 2분씩 3회. 기본 재고 분포 71.3~84.6%, 재고를 넓게 분산한 조건 10.3~11.6%.",
+          "baseline": "목표 95% 대비 미달. 재고를 넓게 분산한 조건에서 MongoDB 호스트 CPU 평균 96~98%.",
           "sourceLabel": "StayGate 실험 리포트 03 · ADR 0016"
         }
       ],
@@ -212,7 +214,7 @@ export const projects: Content['projects'] = [
       ]
     },
     "receipt": {
-      "digest": "8ccfca0cc8eddbf6a12a986da165f527247c0fc293dae4fbbe0be4092b6c161c",
+      "digest": "d9d1633d1d672fea3a18a282d5ed8d146c8c5d14a158210f4771f4db37150a59",
       "approvedPaths": [
         "id",
         "category",
@@ -485,7 +487,257 @@ export const projects: Content['projects'] = [
         "tags.1",
         "tags.2"
       ],
-      "version": "user-requested-2026-12-09-staygate-v2"
+      "version": "user-requested-2026-12-12-staygate-v3"
+    }
+  },
+  {
+    "value": {
+      "id": "triprush",
+      "category": "personal",
+      "slug": "triprush",
+      "publicTitle": "TripRush",
+      "summary": "숙소 상세에 객실 요금·판매 가능 여부·리뷰를 합치고, 선택 객실의 최신 가격을 재확인하는 Java 백엔드를 설계 중입니다. 제휴사 조회가 실패해도 확인된 정보로 상세 페이지를 구성할 수 있도록 응답 계약을 정의했습니다.",
+      "roleSummary": "1인 프로젝트로 상세·가격 재확인 REST API 계약, MySQL 데이터 모델, 제휴사 장애 대응, 단계별 부하 테스트 계획을 작성했습니다. Claude Code 변경 검증과 Codex 코드 리뷰를 개발 절차에 연결했습니다.",
+      "overview": {
+        "purpose": "외부 제휴사 데이터를 사용하는 숙소 상세에서 조회 지연과 장애의 영향을 줄이고, 구매 결정 전 현재 가격·판매 가능 여부를 확인하는 API를 설계합니다.",
+        "audience": "숙박 상품 상세를 탐색하고 객실·요금제를 선택하는 고객과 상세 화면을 개발하는 클라이언트 팀",
+        "periodLabel": "2026.12 — 진행 중",
+        "teamSize": "1인"
+      },
+      "roles": {
+        "frontend": {
+          "status": "none",
+          "description": "백엔드 API와 클라이언트 응답 계약을 다룹니다."
+        },
+        "backend": {
+          "status": "direct",
+          "description": "상세·가격 재확인 API의 응답 상태, 모듈 간 의존성, 예산과 장애 처리 규칙을 설계했습니다."
+        },
+        "database": {
+          "status": "direct",
+          "description": "숙소·객실·요금제 매핑과 리뷰 요약의 MySQL 모델, 제약·인덱스, 모듈별 조회 책임을 설계했습니다."
+        },
+        "integration": {
+          "status": "direct",
+          "description": "WireMock으로 재현할 모의 제휴사 요청·응답 계약과 지연·오류·복구 시나리오를 정의했습니다."
+        }
+      },
+      "stack": [
+        {
+          "name": "Java 21 · Spring Boot",
+          "usage": "상세 조회와 가격 재확인 REST API 구현 후보"
+        },
+        {
+          "name": "MySQL · Spring Data JPA · Flyway",
+          "usage": "숙소, 제휴사 매핑, 리뷰 요약 모델과 스키마 변경 관리 후보"
+        },
+        {
+          "name": "Caffeine · Resilience4j · RestClient",
+          "usage": "기본 정보 캐시, 호출 시간 제한, 서킷 브레이커, 제휴사 동시 호출 상한 적용 후보"
+        },
+        {
+          "name": "Spring Modulith · ArchUnit · WireMock · Testcontainers",
+          "usage": "모듈 의존성, 제휴사 HTTP 계약, 실제 MySQL 회귀 테스트 후보"
+        },
+        {
+          "name": "k6 · Micrometer · Prometheus · Grafana",
+          "usage": "고정 유입률 부하, 상세 응답 상태, 외부 호출·DB 풀 관측 후보"
+        },
+        {
+          "name": "Claude Code · Codex · Python",
+          "usage": "현재 사용 중인 개발 변경 검증과 코드 리뷰 도구"
+        }
+      ],
+      "problem": [
+        "숙소 상세에서 필수인 숙소 정보와, 지연되거나 실패할 수 있는 객실 요금·리뷰를 조합해야 합니다.",
+        "제휴사 타임아웃을 정상 품절로 응답하면 사용자가 판매 가능한 객실을 놓칩니다. 오래된 가격을 보여주면 구매 직전 금액이 바뀔 수 있습니다.",
+        "조회가 몰릴 때 같은 숙소의 캐시가 한꺼번에 만료되거나 느린 외부 호출이 커넥션을 점유하면 다른 요청까지 지연될 수 있습니다."
+      ],
+      "constraintsAndDecisions": [
+        {
+          "constraint": "제휴사 장애가 숙소 상세 전체를 실패시키는 문제",
+          "decision": "숙소 기본 정보를 필수로 읽고 객실과 리뷰를 선택 영역으로 조합합니다. 제휴사 장애는 UNKNOWN, 정상 품절은 SOLD_OUT으로 표시하고 UNKNOWN에는 가격을 내보내지 않습니다.",
+          "owner": "API 계약 설계",
+          "reason": "확인된 숙소 정보는 화면에 제공하면서 확인할 수 없는 가격에 의존하는 다음 단계는 제한할 수 있습니다."
+        },
+        {
+          "constraint": "상세 조회 이후 숙소 판매 상태나 객실 총액이 바뀌는 경우",
+          "decision": "가격 재확인에서 상세 캐시를 우회해 DB의 현재 판매 상태를 읽고, 판매 가능할 때만 제휴사에 최신 요금·재고를 요청합니다. 숙박 기간·인원·통화·세금 포함 기준이 같은 총액만 비교합니다.",
+          "owner": "도메인·데이터 설계",
+          "reason": "판매 중지 숙소의 외부 호출을 피하고, 금액 변동·정상 품절·확인 실패를 구분해 고객이 다음 행동을 결정할 수 있습니다."
+        },
+        {
+          "constraint": "외부 응답 지연과 응답 마감 이후 남은 작업의 자원 점유",
+          "decision": "요청 전체 시간 예산 안에서 HTTP I/O 타임아웃, 제휴사 동시 호출 상한(Bulkhead), 서킷 브레이커를 조합하는 정책을 설계했습니다.",
+          "owner": "장애 대응 설계",
+          "reason": "응답 시한과 실제 I/O 종료를 각각 측정합니다. 늦은 결과를 버린 뒤에도 진행 중인 호출과 연결 반환을 별도로 검증해야 합니다."
+        },
+        {
+          "constraint": "인기 숙소 정보의 동시 캐시 만료와 병렬 조회 비용",
+          "decision": "숙소 기본 정보만 Caffeine으로 캐싱하고, 같은 키의 로딩을 한 번으로 합칩니다. 순차 기준선에 장애 격리·캐싱·병렬 조회를 단계별로 적용해 비교할 계획입니다.",
+          "owner": "성능 실험 설계",
+          "reason": "실제 SQL 조회 수와 p95·p99, 풀 점유율을 함께 측정하면 응답 시간 변화와 자원 비용을 설명할 수 있습니다."
+        }
+      ],
+      "implementationStatus": "planned",
+      "implementation": [
+        "GET /stays/{stayId}/detail에서 숙소 정보를 확인한 뒤 객실 요금·판매 가능 여부와 리뷰 요약을 조합하도록 계약을 정의했습니다. 선택 영역만 실패하면 HTTP 200 부분 응답을 반환하도록 설계했습니다.",
+        "POST /stays/{stayId}/price-check에서 현재 판매 상태 확인 후 제휴사 응답을 검증해 확인 완료·가격 변경·품절·확인 실패를 반환하도록 설계했습니다. 결과는 조회 시점의 정보로, 실제 예약·객실 확보·결제는 범위 밖입니다.",
+        "detail이 catalog·review·offer의 공개 API만 호출하도록 단일 Spring Boot 배포 내 모듈 경계를 설계했습니다. 모듈이 자기 테이블을 소유하고 외부 HTTP 호출은 DB 읽기 트랜잭션이 끝난 뒤 수행하도록 정했습니다.",
+        "Claude Code Hook으로 변경 경로에 따라 테스트 통과 여부를 확인하는 개발 도구를 구성했고, Codex 리뷰를 변경 검증 절차에 연결했습니다. 테스트 결과와 코드 리뷰 기록을 구현 판단의 근거로 남깁니다."
+      ],
+      "verification": {
+        "status": "notPerformed",
+        "statement": "개발 검증 도구의 단위·통합·합성 테스트 54건을 통과했습니다. 제품 API 구현·통합 테스트·부하 측정은 예정입니다.",
+        "limitations": "2026.12.12 기준 Phase 0입니다. Java·Spring Boot·MySQL 후보 조합과 제휴사 장애 처리의 동작은 실행 검증이 필요합니다."
+      },
+      "outcome": "상세와 재확인 API 계약, 모듈 경계, 캐시·실패 응답 정책을 작성했습니다. 구현 후 MySQL·WireMock으로 부분 응답과 가격 상태를 검증하고, 동일 유입률에서 순차 기준선과 비교해 p95·p99, DB 조회 수, 외부 호출 거부·타임아웃·복구를 측정할 계획입니다.",
+      "outcomeSummary": "설계 진행 중. 상세·가격 재확인 API 계약과 장애 정책을 작성했고 제품 구현·성능 측정은 예정입니다.",
+      "retrospective": [
+        "품절과 조회 실패를 다른 상태로 두니 고객에게 구매를 막아야 하는 시점과 확인된 정보만 보여줄 시점을 계약에 적을 수 있었습니다.",
+        "병렬 조회로 응답이 빨라져도 실제 I/O가 남아 있으면 부하는 계속됩니다. 다음 단계에서 응답 지연과 진행 중 작업·연결 반환을 함께 관찰할 계획입니다."
+      ],
+      "tags": [
+        "설계 진행 중",
+        "숙소 상품 상세",
+        "제휴사 장애 대응"
+      ]
+    },
+    "receipt": {
+      "digest": "4c7f11b0c53e8db9ebba44ff885e27b10e89aae9991244a8aeaae46b6009dd47",
+      "approvedPaths": [
+        "id",
+        "category",
+        "slug",
+        "publicTitle",
+        "summary",
+        "roleSummary",
+        "overview.purpose",
+        "overview.audience",
+        "overview.periodLabel",
+        "overview.teamSize",
+        "roles.frontend.status",
+        "roles.frontend.description",
+        "roles.backend.status",
+        "roles.backend.description",
+        "roles.database.status",
+        "roles.database.description",
+        "roles.integration.status",
+        "roles.integration.description",
+        "stack.0.name",
+        "stack.0.usage",
+        "stack.1.name",
+        "stack.1.usage",
+        "stack.2.name",
+        "stack.2.usage",
+        "stack.3.name",
+        "stack.3.usage",
+        "stack.4.name",
+        "stack.4.usage",
+        "stack.5.name",
+        "stack.5.usage",
+        "problem.0",
+        "problem.1",
+        "problem.2",
+        "constraintsAndDecisions.0.constraint",
+        "constraintsAndDecisions.0.decision",
+        "constraintsAndDecisions.0.owner",
+        "constraintsAndDecisions.0.reason",
+        "constraintsAndDecisions.1.constraint",
+        "constraintsAndDecisions.1.decision",
+        "constraintsAndDecisions.1.owner",
+        "constraintsAndDecisions.1.reason",
+        "constraintsAndDecisions.2.constraint",
+        "constraintsAndDecisions.2.decision",
+        "constraintsAndDecisions.2.owner",
+        "constraintsAndDecisions.2.reason",
+        "constraintsAndDecisions.3.constraint",
+        "constraintsAndDecisions.3.decision",
+        "constraintsAndDecisions.3.owner",
+        "constraintsAndDecisions.3.reason",
+        "implementationStatus",
+        "implementation.0",
+        "implementation.1",
+        "implementation.2",
+        "implementation.3",
+        "verification.status",
+        "verification.statement",
+        "verification.limitations",
+        "outcome",
+        "outcomeSummary",
+        "retrospective.0",
+        "retrospective.1",
+        "tags.0",
+        "tags.1",
+        "tags.2"
+      ],
+      "evidencePaths": [
+        "id",
+        "category",
+        "slug",
+        "publicTitle",
+        "summary",
+        "roleSummary",
+        "overview.purpose",
+        "overview.audience",
+        "overview.periodLabel",
+        "overview.teamSize",
+        "roles.frontend.status",
+        "roles.frontend.description",
+        "roles.backend.status",
+        "roles.backend.description",
+        "roles.database.status",
+        "roles.database.description",
+        "roles.integration.status",
+        "roles.integration.description",
+        "stack.0.name",
+        "stack.0.usage",
+        "stack.1.name",
+        "stack.1.usage",
+        "stack.2.name",
+        "stack.2.usage",
+        "stack.3.name",
+        "stack.3.usage",
+        "stack.4.name",
+        "stack.4.usage",
+        "stack.5.name",
+        "stack.5.usage",
+        "problem.0",
+        "problem.1",
+        "problem.2",
+        "constraintsAndDecisions.0.constraint",
+        "constraintsAndDecisions.0.decision",
+        "constraintsAndDecisions.0.owner",
+        "constraintsAndDecisions.0.reason",
+        "constraintsAndDecisions.1.constraint",
+        "constraintsAndDecisions.1.decision",
+        "constraintsAndDecisions.1.owner",
+        "constraintsAndDecisions.1.reason",
+        "constraintsAndDecisions.2.constraint",
+        "constraintsAndDecisions.2.decision",
+        "constraintsAndDecisions.2.owner",
+        "constraintsAndDecisions.2.reason",
+        "constraintsAndDecisions.3.constraint",
+        "constraintsAndDecisions.3.decision",
+        "constraintsAndDecisions.3.owner",
+        "constraintsAndDecisions.3.reason",
+        "implementationStatus",
+        "implementation.0",
+        "implementation.1",
+        "implementation.2",
+        "implementation.3",
+        "verification.status",
+        "verification.statement",
+        "verification.limitations",
+        "outcome",
+        "outcomeSummary",
+        "retrospective.0",
+        "retrospective.1",
+        "tags.0",
+        "tags.1",
+        "tags.2"
+      ],
+      "version": "user-requested-2026-12-12-triprush-v1"
     }
   },
   {

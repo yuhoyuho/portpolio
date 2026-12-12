@@ -448,3 +448,10 @@ ECC(`affaan-m/ECC`) 기여를 정적 콘텐츠로 추가했다. PR 4건(#3926·#
   - build 통과. 빌드 도중 Next 보안 권고 메시지로 멈춰 재실행했고, 업그레이드는 하지 않음.
   - 정적 export 대상 e2e 68 passed / 4 skipped. 섹션 순서와 h2 개수 기대값에 github를 반영함.
   - 1440·390 라이트·다크 스크린샷 확인. 문서 가로 넘침 없음.
+
+## 2026-12-12 — 채용 포트폴리오 StayGate 보완·TripRush 추가
+
+- 원격 포트폴리오 `main` `b0bf873`에서 구성한 About, WE-TRADE와 GitHub 기여 그래프 위에 변경을 반영했다.
+- StayGate는 원격의 트러블슈팅 6건에 중앙 승인 초과 확정의 조건, EC2 전파율 71.3~84.6%와 목표 미달, MongoDB 병목을 반영했다. 선택 과제 Phase 7은 예정으로 표시했다.
+- TripRush를 개인·팀 프로젝트 그룹과 `/projects/triprush/`에 추가했다. 숙소 상세·가격 재확인 계약과 제휴사 장애 정책, 개발 검증 도구 테스트 54건을 반영했다. 제품은 Phase 0이다.
+- 콘텐츠 게이트·lint·typecheck·정적 빌드 통과, 단위 27건 및 Chrome E2E 70건 통과(4건 건너뜀). 모바일과 데스크톱 화면을 확인했다. [화면 검증 보고서](visual-validation/2026-12-12-application/REPORT.md)

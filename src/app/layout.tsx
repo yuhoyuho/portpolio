@@ -6,7 +6,7 @@ import { selectPublicContent } from '@/lib/content/public-selectors';
 import { validateContent } from '@/lib/content/validate';
 import { HomeEnhancement } from '@/components/enhancements/HomeEnhancement';
 import './globals.css';
-export const metadata: Metadata = { title: '이유호 | Backend Developer', description: 'Java·Spring 백엔드 개발자 이유호의 포트폴리오. 재고 정합성 엔진 StayGate와 AI 채팅 앱 Murmur의 설계·검증 과정, 오픈소스 기여를 소개합니다.', robots: { index: false, follow: false }, icons: { icon: '/favicon.svg' }, openGraph: { title: '이유호 | Backend Developer', description: '기억을 잇고, 신뢰를 만드는 개발자. StayGate·Murmur의 설계와 검증 기록.', locale: 'ko_KR', type: 'website' } };
+export const metadata: Metadata = { title: '이유호 | Backend Developer', description: 'Java·Spring 백엔드 개발자 이유호의 포트폴리오. 숙박 재고 정합성 엔진 StayGate, 숙소 상세 API 설계 TripRush, AI 채팅 앱 Murmur, WE-TRADE 실무와 오픈소스 기여를 소개합니다.', robots: { index: false, follow: false }, icons: { icon: '/favicon.svg' }, openGraph: { title: '이유호 | Backend Developer', description: '기억을 잇고, 신뢰를 만드는 개발자. 숙박 예약·상품 상세 백엔드, 실무 프로젝트와 오픈소스 기여 기록.', locale: 'ko_KR', type: 'website' } };
 /**
  * Runs before first paint (Next guide: preventing-flash-before-hydration, "Themes"): applies a stored light/dark choice
  * and marks that the theme switch can work. Without JavaScript the OS preference applies and the switch stays hidden.
