@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import { Container } from '@/components/layout/Container';
 import { ActionLink } from '@/components/ui/ActionLink';
 import { firstSentence } from '@/lib/content/public-selectors';
@@ -230,13 +230,13 @@ export function ProjectDetail({ project: p }: { project: PublicProject }) {
                         </Block>
                         <Block id="roles" title="담당 범위">
                             <dl className="fact-list">{(Object.keys(roleNames) as (keyof typeof roleNames)[]).map(key => <div key={key}>
-                                <dt>{roleNames[key]} · {roleStatus[p.roles[key].status]}</dt>
+                                <dt><span className="tech-item">{roleNames[key]}{'\u00a0·'}</span> {roleStatus[p.roles[key].status]}</dt>
                                 <dd>{p.roles[key].description}</dd>
                             </div>)}</dl>
                         </Block>
                         <Block id="stack" title="기술 스택">
-                            <dl className="fact-list">{p.stack.map(s => <div key={s.name}>
-                                <dt>{s.name}{s.version && ` (${s.version})`}</dt>
+                            <dl className="fact-list fact-list-stack">{p.stack.map(s => <div key={s.name}>
+                                <dt>{s.name.split(' · ').map((tech, i, all) => <Fragment key={tech}><span className="tech-item">{tech}{i < all.length - 1 && '\u00a0·'}</span>{i < all.length - 1 && ' '}</Fragment>)}{s.version && ` (${s.version})`}</dt>
                                 <dd>{s.usage}</dd>
                             </div>)}</dl>
                         </Block>
