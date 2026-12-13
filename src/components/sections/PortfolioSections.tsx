@@ -45,7 +45,7 @@ export function Hero({ hero, projects = [], contribution }: { hero?: PublicProfi
                         <span className="hero-role">{hero?.role ?? 'Backend Developer'}</span>{' '}
                         <span className="hero-strength">Java · Spring</span>
                     </p>
-                    <h1 id="hero-title">{hero?.headline ?? '기억을 잇고, 신뢰를 만드는 개발자.'}</h1>
+                    <h1 id="hero-title">{hero?.headline ?? '외부 연동이 실패해도 데이터가 맞는 서버를 만듭니다.'}</h1>
                     {hero?.intro && <p className="lead hero-intro">{hero.intro}</p>}
                     <div className="actions">
                         <ActionLink href="/#projects" label={hero?.primaryCTA.label ?? 'View Projects'} variant="primary"/>
