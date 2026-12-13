@@ -4,8 +4,8 @@ export const profile: Content['profile'] = {
     "hero": {
       "displayName": "이유호",
       "role": "Backend Developer",
-      "headline": "기억을 잇고,\n신뢰를 만드는 개발자.",
-      "intro": "Java와 Spring으로 데이터의 흐름을 설계하고, 모바일과 AI를 연결합니다. 기능이 동작하는 순간부터 실패하고 복구하는 과정까지 고민합니다.",
+      "headline": "외부 연동이 실패해도\n데이터가 맞는 서버를 만듭니다.",
+      "intro": "Java·Kotlin과 Spring으로 백엔드를 개발합니다. ERP 전표 전송과 숙박 재고 동기화를 만들면서 타임아웃, 중복 요청, 순서 역전을 테스트와 장애 주입으로 확인했습니다.",
       "primaryCTA": {
         "label": "View Projects",
         "href": "/#projects"
@@ -16,13 +16,13 @@ export const profile: Content['profile'] = {
       }
     },
     "about": {
-      "intro": "순간의 기억을 기록하는 개발자, 이유호입니다.",
-      "fullstackContext": "Java와 Spring을 중심으로 서버 애플리케이션을 개발하고 있으며, ERP·물류 업무 시스템 개발과 다양한 팀 프로젝트를 통해 실무 경험을 쌓았습니다.",
-      "backendFocus": "실무에서는 쿠쿠(CUCKOO) 수입솔루션 시스템 구축 프로젝트 WE-TRADE에서 ERP 연계를 맡아 처리 시간이 긴 전표 전송을 병렬화하고 전송 이력을 설계했으며, StayGate에서는 여러 채널에 노출되는 재고의 정합성과 장애 복구를 장애 주입 실험과 독립 검사기로 검증했습니다.",
+      "intro": "Spring 백엔드 개발자 이유호입니다.",
+      "fullstackContext": "Java와 Spring으로 서버 애플리케이션을 개발합니다. ERP·물류 업무 시스템과 여러 팀 프로젝트에서 실무 경험을 쌓았습니다.",
+      "backendFocus": "실무 프로젝트 WE-TRADE(쿠쿠 수입솔루션 구축)에서는 ERP 연계를 맡아, 오래 걸리던 전표 전송을 병렬로 바꾸고 전송 이력을 설계했습니다. 개인 프로젝트 StayGate에서는 판매 채널 8곳에 노출되는 숙소 재고가 장애 뒤에도 맞는지 장애 주입 실험과 독립 검사기로 확인했습니다.",
       "workingPrinciples": [
-        "현상보다 데이터 흐름과 실행 과정을 따라 원인을 찾습니다.",
-        "AI가 제안해도, 최종 상태는 서버의 규칙으로 결정합니다.",
-        "협업에서는 서로의 맥락을 이해하고 판단의 이유를 공유합니다."
+        "원인은 짐작하지 않고 계측해서 찾습니다. StayGate 전파 지연도 처음엔 fan-out을 의심했지만, 실제로는 스케줄러 스레드 1개에 작업이 몰려 있었습니다.",
+        "AI 응답은 서버 검사를 통과한 문장만 사용자에게 보냅니다. AI 분석 결과도 스키마 검사와 잠금을 거쳐 저장합니다.",
+        "결정한 이유는 ADR이나 PR 설명으로 남겨, 다른 사람이 같은 판단을 다시 따라갈 수 있게 합니다."
       ],
       "featuredProjectIds": [
         "we-trade",
@@ -30,7 +30,7 @@ export const profile: Content['profile'] = {
       ]
     },
     "contact": {
-      "intro": "새로운 기술적 문제를 해결하고, 안정적인 서비스를 만드는 팀에서 함께 성장하고 싶습니다.",
+      "intro": "채용이나 협업 관련 연락은 메일로 부탁드립니다. 공개 프로젝트의 코드와 실험 리포트는 GitHub에 있습니다.",
       "channels": [
         {
           "type": "github",
@@ -46,7 +46,7 @@ export const profile: Content['profile'] = {
     }
   },
   "receipt": {
-    "digest": "c2d62a1995927d3e37e16982d9a1bc22e51583078b2a7a92d52c11e5e12ec535",
+    "digest": "8c0b97730cf2d704ad0d3b96dbeb05d9074becd2805b788d9d8de979262ca60c",
     "approvedPaths": [
       "hero.displayName",
       "hero.role",
@@ -97,6 +97,6 @@ export const profile: Content['profile'] = {
       "contact.channels.1.label",
       "contact.channels.1.href"
     ],
-    "version": "draft-2026-12-07-pending-user-review-v3"
+    "version": "user-requested-2026-12-13-tone-v1"
   }
 };
