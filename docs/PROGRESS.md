@@ -469,3 +469,13 @@ ECC(`affaan-m/ECC`) 기여를 정적 콘텐츠로 추가했다. PR 4건(#3926·#
 - 상세 페이지 기술 스택에서 `Testcontainer/s`처럼 이름 중간이 끊기고 `·`가 줄 앞에 오던 문제를 고쳤다. 기술명을 한 덩어리로 묶고 열 폭을 13rem으로 넓혔다. 담당 범위 라벨과 홈 Stack 분류 열(11.5rem)도 같이 정리했다.
 - 12px였던 한글 라벨(상세 항목명, 트러블슈팅 라벨, 흐름 캡션, 상태 표시)을 13px로 키웠다. 숫자 인덱스와 날짜는 12px로 두었다.
 - lint, typecheck, 단위 27건 통과. 정적 export 기준 E2E(`E2E_STATIC=1`) 70건 통과, 4건 건너뜀. dev 서버 모드에서는 미승인 URL이 500을 반환하는 등 결과가 실행할 때마다 달라서 정적 모드 결과를 기준으로 삼았다. ego-browser로 홈·상세의 390·1440px 화면을 직접 확인했다.
+
+## 2026-12-16 — ECC PR #4124 추가
+
+- `src/content/contributions.ts`에 병합된 PR #4124(Stop 훅의 타입 오류 전달 수정, 실행 코드)를 맨 앞에 추가하고 카드 요약을 5건 기준으로 고쳤다. receipt digest와 승인 경로를 다시 생성했다. 근거: [content-intake/2026-12-16/ECC.md](content-intake/2026-12-16/ECC.md).
+- 테스트 기대값을 5건으로 갱신했다(unit, `open-source.spec.ts`). `phase5.spec.ts`의 `Top` 링크 locator는 PR 제목의 "Stop"과 부분 일치해 exact 매칭으로 바꿨다.
+- 검증:
+  - validate:content, lint, typecheck 통과. unit 27/27 통과(main의 #4·#5 반영 후 재실행).
+  - build 통과. 첫 실행은 Next 보안 권고 메시지로 멈춰 재실행했고, 업그레이드는 하지 않음.
+  - dev 서버가 같은 권고로 기동되지 않아 정적 export를 로컬 Node 서버로 띄워 e2e 실행: 70 passed / 4 skipped.
+  - 1440 폭 Open Source 섹션 스크린샷 확인.
