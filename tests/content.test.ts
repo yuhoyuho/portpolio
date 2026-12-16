@@ -165,17 +165,17 @@ test('public contact uses the supplied address and optional intro still requires
     assert.match(validateContent(changed, false).join(), /missing field approval/);
 });
 
-test('published ECC contribution: four merged PRs in display order, links derived from the same records', async () => {
+test('published ECC contribution: five merged PRs in display order, links derived from the same records', async () => {
     const { mergedChanges, mergedLabel, selectPublicContent } = await import('../src/lib/content/public-selectors.ts');
     const [ecc] = selectPublicContent(content).contributions;
     assert.equal(content.contributions.length, 1);
     assert.equal(ecc.repository.href, 'https://github.com/affaan-m/ECC');
-    assert.deepEqual(ecc.changes.map(c => c.number), [3926, 3921, 3920, 3919]);
+    assert.deepEqual(ecc.changes.map(c => c.number), [4124, 3926, 3921, 3920, 3919]);
     ecc.changes.forEach(c => { assert.equal(c.status, 'merged'); assert.equal(c.href, `https://github.com/affaan-m/ECC/pull/${c.number}`); });
-    // Two guide/reproduction-SQL contributions and two runtime-code/test contributions.
-    assert.deepEqual(ecc.changes.map(c => c.kind), ['code', 'code', 'guide', 'guide']);
-    assert.equal(mergedChanges(ecc).length, 4);
-    assert.equal(mergedLabel(ecc), '4 PRs merged');
+    // Two guide/reproduction-SQL contributions and three runtime-code/test contributions.
+    assert.deepEqual(ecc.changes.map(c => c.kind), ['code', 'code', 'code', 'guide', 'guide']);
+    assert.equal(mergedChanges(ecc).length, 5);
+    assert.equal(mergedLabel(ecc), '5 PRs merged');
     assert.equal(ecc.allChangesLink.href, 'https://github.com/affaan-m/ECC/pulls?q=is%3Apr+is%3Amerged+author%3Ayuhoyuho');
     // No unverified outcome claims (incident reduction, performance rates, user counts, a full-suite pass).
     assert.doesNotMatch(JSON.stringify(ecc), /%(?!3A)|장애 감소|성능 개선|사용자 수|전체 테스트 통과/);

@@ -1,5 +1,5 @@
 import type { Content } from '../lib/content/types.ts';
-// Merged state, base branch and changed files of each PR were checked on GitHub on 2026-11-18 (docs/content-intake/2026-11-18/ECC.md).
+// Merged state, base branch and changed files of each PR were checked on GitHub (docs/content-intake/2026-11-18/ECC.md, docs/content-intake/2026-12-16/ECC.md).
 export const contributions: Content['contributions'] = [
   {
     "value": {
@@ -11,9 +11,17 @@ export const contributions: Content['contributions'] = [
         "fullName": "affaan-m/ECC"
       },
       "role": "Open Source Contributor",
-      "summary": "PostgreSQL 마이그레이션 가이드의 정확성과 데이터 정합성을 개선하고, 파괴적 SQL 감지와 프로세스 출력 처리를 보완했습니다. 재현 SQL과 회귀 테스트를 포함한 PR 4건이 모두 main에 병합되었습니다.",
+      "summary": "PostgreSQL 마이그레이션 가이드의 정확성과 데이터 정합성을 개선하고, 파괴적 SQL 감지·프로세스 출력 처리·Stop 훅의 타입 오류 전달을 보완했습니다. 재현 SQL과 회귀 테스트를 포함한 PR 5건이 모두 main에 병합되었습니다.",
       "targetBranch": "main",
       "changes": [
+        {
+          "number": 4124,
+          "title": "Stop 훅의 타입 오류 전달 수정",
+          "summary": "편집한 파일의 TypeScript 오류가 에이전트에 전달되지 않던 문제를 구조화된 block 결정으로 반환하도록 수정했습니다. 진단은 10건·4,000자로 제한하고, 선택형 /build-fix 복구 흐름과 훅 회귀 테스트를 추가했습니다.",
+          "kind": "code",
+          "status": "merged",
+          "href": "https://github.com/affaan-m/ECC/pull/4124"
+        },
         {
           "number": 3926,
           "title": "프로세스 출력 처리 안정화",
@@ -53,7 +61,7 @@ export const contributions: Content['contributions'] = [
       }
     },
     "receipt": {
-      "digest": "d33ecceb1d3171c75899c05fa409ca708dd054ce292d545df74625edad1e925c",
+      "digest": "6a8aae42fa9ceaabe692a31f702f31ab9fed2349ea2323405001a4c6cb842dda",
       "approvedPaths": [
         "id",
         "shortName",
@@ -87,6 +95,12 @@ export const contributions: Content['contributions'] = [
         "changes.3.kind",
         "changes.3.status",
         "changes.3.href",
+        "changes.4.number",
+        "changes.4.title",
+        "changes.4.summary",
+        "changes.4.kind",
+        "changes.4.status",
+        "changes.4.href",
         "allChangesLink.label",
         "allChangesLink.href"
       ],
@@ -123,10 +137,16 @@ export const contributions: Content['contributions'] = [
         "changes.3.kind",
         "changes.3.status",
         "changes.3.href",
+        "changes.4.number",
+        "changes.4.title",
+        "changes.4.summary",
+        "changes.4.kind",
+        "changes.4.status",
+        "changes.4.href",
         "allChangesLink.label",
         "allChangesLink.href"
       ],
-      "version": "user-requested-ecc-2026-11-18-v1"
+      "version": "user-requested-ecc-2026-12-16-v2"
     }
   }
 ];

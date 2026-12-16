@@ -14,7 +14,7 @@ test('six sections, native menus, anchors, empty state and no public fixture', a
  const nav = page.getByRole('navigation',{name:mobile?'모바일 주 메뉴':'주 메뉴',exact:true});
  await nav.getByRole('link',{name:'Projects',exact:true}).focus(); await page.keyboard.press('Enter'); await expect(page).toHaveURL(/#projects$/);
  expect(await page.locator('#projects').evaluate(n=>n.getBoundingClientRect().top)).toBeGreaterThanOrEqual(0);
- await page.getByRole('link',{name:'Top'}).click(); await expect(page).toHaveURL(/#top$/);
+ await page.getByRole('link',{name:'Top',exact:true}).click(); await expect(page).toHaveURL(/#top$/);
  expect(errors).toEqual([]);
 });
 test('representative widths, focus and computed contrast',async({page},info)=>{

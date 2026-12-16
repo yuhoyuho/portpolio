@@ -21,14 +21,14 @@ test('open source section: position, card content, PR order and link targets com
  await expect(repo).toHaveAttribute('rel', 'noopener noreferrer');
  await expect(repo).toHaveAccessibleName('Everything Claude Code GitHub 저장소 (새 탭)');
  await expect(card).toContainText('Open Source Contributor');
- await expect(card).toContainText('4 PRs merged into main');
+ await expect(card).toContainText('5 PRs merged into main');
  const groups = card.locator('.pr-group');
  await expect(groups).toHaveCount(2);
- await expect(groups.first().getByRole('heading', { level: 4 })).toHaveText('실행 코드 · 회귀 테스트 2건');
+ await expect(groups.first().getByRole('heading', { level: 4 })).toHaveText('실행 코드 · 회귀 테스트 3건');
  await expect(groups.last().getByRole('heading', { level: 4 })).toHaveText('기술 가이드 · 재현 SQL 2건');
  const items = card.locator('.pr-item');
- await expect(items).toHaveCount(4);
- expect(await items.locator('.pr-number').allInnerTexts()).toEqual(['#3926', '#3921', '#3920', '#3919']);
+ await expect(items).toHaveCount(5);
+ expect(await items.locator('.pr-number').allInnerTexts()).toEqual(['#4124', '#3926', '#3921', '#3920', '#3919']);
  for (const [i, change] of ecc.changes.entries()) {
   const item = items.nth(i);
   await expect(item.locator('.pr-summary')).toHaveText(change.summary);
@@ -50,7 +50,7 @@ test('hero evidence link and menu anchors move to the open source section with k
  await page.goto('/');
  const badge = page.locator('#hero a.hero-proof[href="/#open-source"]');
  await expect(badge).toHaveAttribute('href', '/#open-source');
- await expect(badge).toHaveAccessibleName('ECC PR 4건 — 병합된 PR이 있는 Open Source 섹션으로 이동');
+ await expect(badge).toHaveAccessibleName('ECC PR 5건 — 병합된 PR이 있는 Open Source 섹션으로 이동');
  const box = (await badge.boundingBox())!;
  expect(box.height).toBeGreaterThanOrEqual(44);
  // The primary CTA stays the strongest control; the evidence row is a full-width list link.
