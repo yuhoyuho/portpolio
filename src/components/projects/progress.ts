@@ -4,7 +4,8 @@
  * - StayGate: repository `docs/PLAN.md` phase titles; done dates are the PR merge dates (#1–#6, KST).
  *   Phase 6 closed with PR #8 and #9 (#9 merged 2026-12-07 KST, checked 2026-12-09 with `gh pr list`).
  *   Phase 7 is optional and had not started at the 2026-12-09 public README update.
- * - TripRush: local PROJECT_PLAN.md §11 and docs/HARNESS.md, checked 2026-12-12.
+ * - TripRush: public repository yuhoyuho/TripRush origin/main 3db5901 README phase table; done dates are the
+ *   phase commit dates (Phase 0 8516c84 … Phase 6 fae1b65), checked 2026-12-21.
  * - Murmur: `.claude/plans/production-release.plan.md` milestones and `docs/agent-progress/CURRENT_GOAL.md`
  *   on local dev `fa43629` (M0, M1 done; M2 in progress with the event item left).
  * - WE-TRADE (checked 2026-12-07, docs/content-intake/2026-12-07/WE-TRADE.md): stage order follows the user's
@@ -31,16 +32,16 @@ export const projectProgress: Record<string, ProjectProgress> = {
         ],
     },
     triprush: {
-        label: 'Phase 0 · API 설계와 개발 검증',
-        asOf: '2026-12-12',
+        label: 'Phase 0–6 완료 · 새 환경 재현까지',
+        asOf: '2026-12-19',
         stages: [
-            { index: '0', label: '상세 설계', status: 'current' },
-            { index: '1', label: 'API·기준선', status: 'next' },
-            { index: '2', label: '장애 격리', status: 'next' },
-            { index: '3', label: '캐싱', status: 'next' },
-            { index: '4', label: '병렬 조회', status: 'next' },
-            { index: '5', label: '관측·성능', status: 'next' },
-            { index: '6', label: '제출 자료', status: 'next' },
+            { index: '0', label: '상세 설계', status: 'done', date: '12.12' },
+            { index: '1', label: 'API·기준선', status: 'done', date: '12.13' },
+            { index: '2', label: '장애 격리', status: 'done', date: '12.13' },
+            { index: '3', label: '캐싱', status: 'done', date: '12.15' },
+            { index: '4', label: '병렬 조회', status: 'done', date: '12.15' },
+            { index: '5', label: '관측·성능', status: 'done', date: '12.18' },
+            { index: '6', label: '새 환경 재현', status: 'done', date: '12.19' },
         ],
     },
     murmur: {

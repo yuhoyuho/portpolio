@@ -1,7 +1,7 @@
 import type { Content } from '../lib/content/types.ts';
 // StayGate sources: public repository yuhoyuho/vacatio (main 6f58285: README, experiment reports 01–06, ADR) and its Notion troubleshooting log TS-1–28, checked 2026-12-09 (docs/content-intake/2026-12-09/STAYGATE.md).
 // StayGate submission update: main d6d5ea5 and experiment report 03 §9, checked 2026-12-12.
-// TripRush: local PROJECT_PLAN.md and docs/HARNESS.md, Phase 0 as of 2026-12-12.
+// TripRush: public repository yuhoyuho/TripRush (origin/main 3db5901: README, PERFORMANCE_REPORT, experiments phase1–6), checked 2026-12-21.
 // Murmur: local dev fa43629 plus the 2026-11-01 Notion record, checked 2026-12-04 (docs/content-intake/2026-12-04/PROJECTS.md).
 export const projects: Content['projects'] = [
   {
@@ -496,115 +496,191 @@ export const projects: Content['projects'] = [
       "category": "personal",
       "slug": "triprush",
       "publicTitle": "TripRush",
-      "summary": "숙소 상세에 객실 요금·판매 가능 여부·리뷰를 합치고, 선택 객실의 최신 가격을 재확인하는 Java 백엔드를 설계 중입니다. 제휴사 조회가 실패해도 확인된 정보로 상세 페이지를 구성할 수 있도록 응답 계약을 정의했습니다.",
-      "roleSummary": "1인 프로젝트로 상세·가격 재확인 REST API 계약, MySQL 데이터 모델, 제휴사 장애 대응, 단계별 부하 테스트 계획을 작성했습니다. Claude Code 변경 검증과 Codex 코드 리뷰를 개발 절차에 연결했습니다.",
+      "summary": "숙소 상세에 객실 요금·재고·리뷰를 한 응답으로 합치고, 구매 직전에 최신 가격을 다시 확인하는 Java 백엔드입니다. 제휴사가 느려지거나 실패해도 확인된 정보는 부분 응답으로 보내고, 확인하지 못한 가격은 가격처럼 보이지 않게 했습니다.",
+      "roleSummary": "1인 프로젝트로 API 계약, MySQL 모델, 제휴사 장애 대응, 캐시와 병렬 조회를 설계·구현했습니다. 같은 부하에서 반복한 실험으로 구성을 골랐고, 새 환경에서 같은 결론이 나오는지 재현했습니다.",
       "overview": {
-        "purpose": "외부 제휴사 데이터를 사용하는 숙소 상세에서 조회 지연과 장애의 영향을 줄이고, 구매 결정 전 현재 가격·판매 가능 여부를 확인하는 API를 설계합니다.",
+        "purpose": "외부 제휴사 데이터를 쓰는 숙소 상세에서 지연과 장애가 전체 응답으로 번지지 않게 하고, 고객이 구매 전에 현재 가격과 판매 가능 여부를 확인할 수 있게 합니다.",
         "audience": "숙박 상품 상세를 탐색하고 객실·요금제를 선택하는 고객과 상세 화면을 개발하는 클라이언트 팀",
-        "periodLabel": "2026.12 — 진행 중",
+        "periodLabel": "2026.12 · Phase 0–6 완료",
         "teamSize": "1인"
       },
       "roles": {
         "frontend": {
           "status": "none",
-          "description": "백엔드 API와 클라이언트 응답 계약을 다룹니다."
+          "description": "백엔드 API와 클라이언트 응답 계약만 다룹니다."
         },
         "backend": {
           "status": "direct",
-          "description": "상세·가격 재확인 API의 응답 상태, 모듈 간 의존성, 예산과 장애 처리 규칙을 설계했습니다."
+          "description": "상세·가격 재확인 API, 단계별 요청 시한, 부분 응답 규칙, 모듈 경계를 구현했습니다."
         },
         "database": {
           "status": "direct",
-          "description": "숙소·객실·요금제 매핑과 리뷰 요약의 MySQL 모델, 제약·인덱스, 모듈별 조회 책임을 설계했습니다."
+          "description": "숙소·객실·요금제 매핑과 리뷰 요약의 MySQL 스키마를 Flyway로 관리하고, 숙소 기본 정보에 Caffeine 캐시를 두었습니다."
         },
         "integration": {
           "status": "direct",
-          "description": "WireMock으로 재현할 모의 제휴사 요청·응답 계약과 지연·오류·복구 시나리오를 정의했습니다."
+          "description": "WireMock 모의 제휴사로 지연·503 장애를 재현하고, 제휴사 호출에 타임아웃·Circuit Breaker·Bulkhead를 적용했습니다."
         }
       },
       "stack": [
         {
-          "name": "Java 21 · Spring Boot",
-          "usage": "상세 조회와 가격 재확인 REST API 구현 후보"
+          "name": "Java 21 · Spring Boot 4.1",
+          "usage": "상세 조회와 가격 재확인 REST API(Spring MVC)"
         },
         {
-          "name": "MySQL · Spring Data JPA · Flyway",
-          "usage": "숙소, 제휴사 매핑, 리뷰 요약 모델과 스키마 변경 관리 후보"
+          "name": "MySQL 8.4 · JPA · Flyway",
+          "usage": "숙소, 제휴사 매핑, 리뷰 요약 저장과 스키마 변경 관리"
         },
         {
-          "name": "Caffeine · Resilience4j · RestClient",
-          "usage": "기본 정보 캐시, 호출 시간 제한, 서킷 브레이커, 제휴사 동시 호출 상한 적용 후보"
+          "name": "Resilience4j · Apache HttpClient 5",
+          "usage": "제휴사 호출 타임아웃, 연산별 Circuit Breaker, 공유 Bulkhead"
+        },
+        {
+          "name": "Caffeine",
+          "usage": "숙소 기본 정보 캐시(5분, 10,000건)와 같은 키 원자적 로딩"
         },
         {
           "name": "Spring Modulith · ArchUnit · WireMock · Testcontainers",
-          "usage": "모듈 의존성, 제휴사 HTTP 계약, 실제 MySQL 회귀 테스트 후보"
+          "usage": "모듈 의존 방향 검사, 모의 제휴사, 실제 MySQL 통합 테스트"
         },
         {
-          "name": "k6 · Micrometer · Prometheus · Grafana",
-          "usage": "고정 유입률 부하, 상세 응답 상태, 외부 호출·DB 풀 관측 후보"
+          "name": "k6 · Prometheus · Grafana · Docker Compose",
+          "usage": "고정 유입률 부하 실험, 서킷·Bulkhead·응답 결과 관측, 새 환경 재현"
         },
         {
-          "name": "Claude Code · Codex · Python",
-          "usage": "현재 사용 중인 개발 변경 검증과 코드 리뷰 도구"
+          "name": "Claude Code · Codex",
+          "usage": "변경 범위별 검증 하네스와 턴 단위 코드 리뷰"
         }
       ],
       "problem": [
-        "숙소 상세에서 필수인 숙소 정보와, 지연되거나 실패할 수 있는 객실 요금·리뷰를 조합해야 합니다.",
-        "제휴사 타임아웃을 정상 품절로 응답하면 사용자가 판매 가능한 객실을 놓칩니다. 오래된 가격을 보여주면 구매 직전 금액이 바뀔 수 있습니다.",
-        "조회가 몰릴 때 같은 숙소의 캐시가 한꺼번에 만료되거나 느린 외부 호출이 커넥션을 점유하면 다른 요청까지 지연될 수 있습니다."
+        "숙소 상세에서 필수인 숙소 정보와, 지연되거나 실패할 수 있는 객실 요금·리뷰를 한 응답으로 조합해야 합니다.",
+        "제휴사 타임아웃을 정상 품절로 응답하면 사용자가 판매 가능한 객실을 놓칩니다. 오래된 가격을 보여주면 구매 직전에 금액이 바뀔 수 있습니다.",
+        "느린 외부 호출이 스레드와 연결을 잡고 있거나 인기 숙소의 캐시가 한꺼번에 만료되면, 다른 요청까지 함께 느려질 수 있습니다."
       ],
       "constraintsAndDecisions": [
         {
           "constraint": "제휴사 장애가 숙소 상세 전체를 실패시키는 문제",
           "decision": "숙소 기본 정보를 필수로 읽고 객실과 리뷰를 선택 영역으로 조합합니다. 제휴사 장애는 UNKNOWN, 정상 품절은 SOLD_OUT으로 표시하고 UNKNOWN에는 가격을 내보내지 않습니다.",
-          "owner": "API 계약 설계",
-          "reason": "확인된 숙소 정보는 화면에 제공하면서 확인할 수 없는 가격에 의존하는 다음 단계는 제한할 수 있습니다."
+          "owner": "API 계약",
+          "reason": "확인된 숙소 정보는 화면에 보여 주면서, 확인할 수 없는 가격에 기대는 다음 단계는 막을 수 있습니다."
         },
         {
           "constraint": "상세 조회 이후 숙소 판매 상태나 객실 총액이 바뀌는 경우",
           "decision": "가격 재확인에서 상세 캐시를 우회해 DB의 현재 판매 상태를 읽고, 판매 가능할 때만 제휴사에 최신 요금·재고를 요청합니다. 숙박 기간·인원·통화·세금 포함 기준이 같은 총액만 비교합니다.",
-          "owner": "도메인·데이터 설계",
-          "reason": "판매 중지 숙소의 외부 호출을 피하고, 금액 변동·정상 품절·확인 실패를 구분해 고객이 다음 행동을 결정할 수 있습니다."
+          "owner": "도메인 규칙",
+          "reason": "판매 중지 숙소에는 외부 호출을 하지 않고, 금액 변동·정상 품절·확인 실패를 구분해 고객이 다음 행동을 정할 수 있습니다."
         },
         {
-          "constraint": "외부 응답 지연과 응답 마감 이후 남은 작업의 자원 점유",
-          "decision": "요청 전체 시간 예산 안에서 HTTP I/O 타임아웃, 제휴사 동시 호출 상한(Bulkhead), 서킷 브레이커를 조합하는 정책을 설계했습니다.",
-          "owner": "장애 대응 설계",
-          "reason": "응답 시한과 실제 I/O 종료를 각각 측정합니다. 늦은 결과를 버린 뒤에도 진행 중인 호출과 연결 반환을 별도로 검증해야 합니다."
+          "constraint": "제휴사 응답 지연이 스레드와 연결을 붙잡는 문제",
+          "decision": "가드 없는 구성에 HTTP 타임아웃, Circuit Breaker, 공유 Bulkhead(12)를 차례로 붙이며 같은 부하로 비교했습니다. 제휴사 2초 지연에서 상세 p95가 2,055ms → 438ms → 7.0ms로 줄어 세 가지를 모두 적용했습니다.",
+          "owner": "장애 대응",
+          "reason": "타임아웃만 두면 모든 요청이 응답 제한(약 430ms)까지 스레드와 연결을 잡습니다. 서킷이 열리면 대부분의 요청이 HTTP 없이 바로 UNKNOWN으로 끝나 장애 중 물리 호출이 75–91% 줄었습니다."
         },
         {
-          "constraint": "인기 숙소 정보의 동시 캐시 만료와 병렬 조회 비용",
-          "decision": "숙소 기본 정보만 Caffeine으로 캐싱하고, 같은 키의 로딩을 한 번으로 합칩니다. 순차 기준선에 장애 격리·캐싱·병렬 조회를 단계별로 적용해 비교할 계획입니다.",
-          "owner": "성능 실험 설계",
-          "reason": "실제 SQL 조회 수와 p95·p99, 풀 점유율을 함께 측정하면 응답 시간 변화와 자원 비용을 설명할 수 있습니다."
+          "constraint": "캐시와 병렬 조회가 실제로 이득인지 알 수 없는 상태",
+          "decision": "숙소 기본 정보만 Caffeine으로 캐싱하고 같은 키 로딩을 한 번으로 합쳤습니다. 리뷰·객실 병렬 조회는 정상 부하에서 이득이 없어 기본값을 순차로 두고 프로파일로만 남겼습니다.",
+          "owner": "성능 실험",
+          "reason": "인기 숙소 집중 부하에서 숙소 DB 로딩은 96.7% 줄었지만 지연은 그대로였습니다. 임계 경로가 제휴사이기 때문입니다. 병렬 조회는 정상 부하에서 차이가 0.4–1.2ms에 그치고 스레드 +28개·CPU +15%만 늘었으며, 리뷰가 100ms 늦을 때만 p99가 103ms 줄었습니다."
         }
       ],
-      "implementationStatus": "planned",
       "implementation": [
-        "GET /stays/{stayId}/detail에서 숙소 정보를 확인한 뒤 객실 요금·판매 가능 여부와 리뷰 요약을 조합하도록 계약을 정의했습니다. 선택 영역만 실패하면 HTTP 200 부분 응답을 반환하도록 설계했습니다.",
-        "POST /stays/{stayId}/price-check에서 현재 판매 상태 확인 후 제휴사 응답을 검증해 확인 완료·가격 변경·품절·확인 실패를 반환하도록 설계했습니다. 결과는 조회 시점의 정보로, 실제 예약·객실 확보·결제는 범위 밖입니다.",
-        "detail이 catalog·review·offer의 공개 API만 호출하도록 단일 Spring Boot 배포 내 모듈 경계를 설계했습니다. 모듈이 자기 테이블을 소유하고 외부 HTTP 호출은 DB 읽기 트랜잭션이 끝난 뒤 수행하도록 정했습니다.",
-        "Claude Code Hook으로 변경 경로에 따라 테스트 통과 여부를 확인하는 개발 도구를 구성했고, Codex 리뷰를 변경 검증 절차에 연결했습니다. 테스트 결과와 코드 리뷰 기록을 구현 판단의 근거로 남깁니다."
+        "상세 조회 — GET /stays/{stayId}/detail에서 숙소 정보를 확인한 뒤 객실 요금·판매 가능 여부와 리뷰 요약을 조합합니다. 제휴사나 리뷰 조회만 실패하면 offers.UNKNOWN·partial=true로 HTTP 200 부분 응답을 보내고, 필수인 숙소 조회가 실패하면 제휴사를 부르지 않고 503을 반환합니다.",
+        "가격 재확인 — POST /stays/{stayId}/price-check는 세금·필수 수수료를 포함한 총액과 통화로 비교해 CONFIRMED·PRICE_CHANGED·SOLD_OUT·503 PRICE_CHECK_UNAVAILABLE 중 하나를 반환합니다. 조회 시점의 상태이며 객실 확보·결제는 범위 밖입니다.",
+        "요청 시한 — 상세 1,000ms 안에서 숙소 200ms, 리뷰 150ms, 제휴사 550ms로 예산을 나눕니다. 진행 중인 제휴사 HTTP 호출도 남은 예산에 맞춰 끊고, 외부 호출은 DB 트랜잭션 밖에서 합니다.",
+        "모듈 경계 — 단일 Spring Boot 배포 안에서 detail이 catalog·review·offer의 공개 API만 호출하도록 의존 방향을 제한하고, Spring Modulith·ArchUnit 테스트로 검사합니다.",
+        "실험·재현 도구 — Phase마다 k6 원본 요약을 SHA-256으로 실험 기록에 연결하고, 증거 대조 게이트로 문서의 수치가 원본과 같은지 테스트합니다. 명령 하나로 새 클론에서 회귀 게이트, 대표 성능 시나리오, API·장애 검사 16건을 실행합니다.",
+        "개발 하네스 — Claude Code 하네스가 실제 변경 경로로 위험도를 판정해 맞는 검사를 통과해야 작업을 완료로 기록합니다. 변경이 있는 턴마다 Codex가 diff를 리뷰했고, 지적 20건과 처리 결과를 기록으로 남겼습니다."
+      ],
+      "troubleshooting": [
+        {
+          "title": "전체 요청 시한을 줄여도 p95가 그대로였음",
+          "symptom": "제휴사 2초 지연에서 전체 시한만 5초 → 1초로 줄였는데 상세 p95가 2,055ms → 2,074ms로 거의 같았습니다.",
+          "cause": "시한이 지나도 이미 시작한 HTTP 호출은 끊지 못했습니다. 응답은 버려도 호출은 설정된 응답 제한까지 스레드와 연결을 잡고 있었습니다.",
+          "solution": "제휴사 요청마다 연결 임대·응답 제한을 min(설정값, 남은 단계 예산)으로 줄이고, 남은 예산이 1ms 미만이면 보내지 않게 했습니다. 이렇게 잘린 호출은 서킷 실패 표본에서 따로 셉니다.",
+          "result": "통합 테스트에서 응답 제한 3초로 설정한 호출이 제휴사 단계 550ms에서 잘렸고, 연결·허용권·스레드가 응답 뒤 300ms 안에 반환됐습니다."
+        },
+        {
+          "title": "부하를 늘릴수록 p95가 오히려 내려감",
+          "symptom": "유입을 110 → 165 → 220 req/s로 올린 Stress 실험에서 앱 CPU는 8% 이하였는데 p95는 오히려 낮아졌습니다.",
+          "cause": "병목은 CPU나 DB가 아니라 제휴사 공유 Bulkhead(12)였습니다. 동시 호출 수는 유입 × 평균 제휴사 지연(약 70ms)이라 220 req/s에서 약 15.4로 상한을 넘었고, 막힌 요청은 제휴사를 기다리지 않고 바로 부분 응답으로 끝났습니다.",
+          "solution": "이 구성에서는 과부하 신호를 지연이 아니라 유효 요금 제공률과 bulkhead_full 거부 수로 보도록 판정 기준과 대시보드를 정리했습니다.",
+          "result": "220 req/s에서 유효 요금 제공률 76.8%로 포화를 확인했습니다. 3배 Spike(15초) 뒤에는 대기열 없이 99.6% 이상으로 돌아왔습니다."
+        },
+        {
+          "title": "새 환경에서 빌드가 시작조차 되지 않음",
+          "symptom": "저장소를 새로 클론해 빈 Gradle 캐시에서 재현을 돌리자 Dependency verification failed로 빌드가 멈췄습니다. 개발 환경에서는 한 번도 나지 않던 오류였습니다.",
+          "cause": "의존성 검증 메타데이터에 BOM의 .module과 부모 POM 36개의 체크섬이 빠져 있었습니다. 개발 환경에서는 이미 받아 둔 캐시 때문에 드러나지 않았습니다.",
+          "solution": "36개 파일을 Maven Central 원본과 대조한 뒤 체크섬을 추가했습니다. 재현 러너가 항상 새 클론과 빈 Gradle 홈에서 시작하도록 고정하고 설계 기록(ADR)에 남겼습니다.",
+          "result": "새 환경에서 회귀 게이트 9개(420건)가 모두 통과했고, 대표 성능 시나리오의 가설 판정이 Phase 5와 같았습니다."
+        }
       ],
       "verification": {
-        "status": "notPerformed",
-        "statement": "개발 검증 도구의 단위·통합·합성 테스트 54건을 통과했습니다. 제품 API 구현·통합 테스트·부하 측정은 예정입니다.",
-        "limitations": "2026.12.12 기준 Phase 0입니다. Java·Spring Boot·MySQL 후보 조합과 제휴사 장애 처리의 동작은 실행 검증이 필요합니다."
+        "status": "performed",
+        "method": "JUnit 5·Testcontainers(MySQL)·WireMock 통합 테스트, k6 고정 유입률 부하 실험(셀당 3회 반복), Prometheus·Grafana 관측, 새 클론·빈 캐시 재현",
+        "conditions": "2026-12-13 ~ 2026-12-19 Apple Silicon Mac 1대(Docker Desktop)에서 앱 2 CPU / 1 GiB, MySQL 1 CPU / 1 GiB, 모의 제휴사 지연 등급 50/100/200ms, 기준 유입 110 req/s로 실행한 저장소 실험 기록입니다. 이번 포트폴리오 작업에서 재실행한 결과는 아닙니다.",
+        "observations": "Phase 1–5에서 유효한 부하 실행 82회를 기록했습니다. 최종 구성은 110 req/s에서 상세 p95 약 201ms, HTTP 성공률 100%, 유효 요금 제공률 99.84% 이상이었고, 미리 정한 가설 6개를 모두 지지했습니다. 제휴사가 2초 늦어져도 상세 p95는 4.3–4.7ms였습니다(이때 가격 제공은 0%). 새 클론·빈 Gradle 캐시에서 회귀 게이트 9개(420건)와 API·장애 검사 16건이 통과했고, 대표 시나리오의 판정이 같았습니다.",
+        "limitations": "부하 생성기와 시스템이 같은 Mac 한 대에서 돌았고, 제휴사는 고정 지연·고정 가격의 WireMock 모의 구현입니다. 절대 지연 값은 환경에 따라 달라질 수 있어 재현 기준은 판정 일치로 잡았습니다. 예약·재고 쓰기·결제·인증은 범위 밖이며, DB 포화 조건의 캐시 효과와 Bulkhead 상한 조정 효과는 측정하지 않았습니다."
       },
-      "outcome": "상세와 재확인 API 계약, 모듈 경계, 캐시·실패 응답 정책을 작성했습니다. 구현 후 MySQL·WireMock으로 부분 응답과 가격 상태를 검증하고, 동일 유입률에서 순차 기준선과 비교해 p95·p99, DB 조회 수, 외부 호출 거부·타임아웃·복구를 측정할 계획입니다.",
-      "outcomeSummary": "설계 진행 중. 상세·가격 재확인 API 계약과 장애 정책을 작성했고 제품 구현·성능 측정은 예정입니다.",
+      "outcome": "Phase 0–6을 마쳤습니다. 제휴사가 실패하거나 느려져도 숙소 상세는 부분 응답으로 버티고, 확인하지 못한 가격은 UNKNOWN으로만 내보냅니다. 장애 대응·캐시·병렬 조회는 같은 부하에서 반복한 실험으로 채택 여부를 정했습니다. 새 환경 재현에서는 개발 캐시가 가리던 의존성 검증 누락 36건을 찾아 고쳤습니다.",
+      "outcomeSummary": "110 req/s에서 상세 p95 약 201ms·성공률 100%. 제휴사 2초 지연 시 상세 p95 2,055ms → 8.1ms.",
       "retrospective": [
-        "품절과 조회 실패를 다른 상태로 두니 고객에게 구매를 막아야 하는 시점과 확인된 정보만 보여줄 시점을 계약에 적을 수 있었습니다.",
-        "병렬 조회로 응답이 빨라져도 실제 I/O가 남아 있으면 부하는 계속됩니다. 다음 단계에서 응답 지연과 진행 중 작업·연결 반환을 함께 관찰할 계획입니다."
+        "캐시를 붙이면 빨라질 거라 예상했지만 줄어든 것은 DB 로딩뿐이었습니다. 임계 경로를 먼저 확인해야 개선 효과를 정확히 설명할 수 있다는 것을 측정으로 알게 됐습니다.",
+        "병렬 조회는 리뷰가 느린 조건에서만 이득이었고, 평소에는 스레드와 CPU만 더 썼습니다. 그래서 기본값은 순차로 두고 전환 조건을 ADR에 적었습니다.",
+        "부분 응답 구조에서는 과부하가 지연이 아니라 가격을 주지 못한 비율로 드러났습니다. 무엇을 지표로 볼지는 응답 계약에 따라 정해야 한다는 것을 배웠습니다.",
+        "다음 과제는 물리적으로 다른 머신에서의 재현과, 측정 도구에 대한 리뷰 지적 중 남은 6건입니다."
+      ],
+      "metrics": [
+        {
+          "value": 201.5,
+          "unit": "ms · 정상 부하 상세 p95 (110 req/s)",
+          "measuredAt": "2026-12-18",
+          "environment": "로컬 Apple Silicon Mac 1대(Docker Desktop, 앱 2 CPU / 1 GiB · MySQL 8.4 1 CPU / 1 GiB · WireMock 모의 제휴사)에서 실행한 저장소 실험 기록입니다. 이번 포트폴리오 작업에서 재실행한 결과는 아닙니다.",
+          "method": "k6 constant-arrival-rate 110 req/s, 워밍업 60초 + 측정 180초, 3회(201.5 / 201.2 / 201.6ms)",
+          "baseline": "가설 기준 ≤ 500ms · HTTP 성공률 100% · 유효 요금 제공률 3회 모두 99.84% 이상 · 드롭 0",
+          "sourceLabel": "TripRush Phase 5 실험 기록"
+        },
+        {
+          "value": 8.1,
+          "unit": "ms · 제휴사 2초 지연 시 상세 p95 (중앙값)",
+          "measuredAt": "2026-12-13",
+          "environment": "로컬 Apple Silicon Mac 1대(Docker Desktop, 앱 2 CPU / 1 GiB · MySQL 8.4 1 CPU / 1 GiB · WireMock 모의 제휴사)에서 실행한 저장소 실험 기록입니다. 이번 포트폴리오 작업에서 재실행한 결과는 아닙니다.",
+          "method": "측정 180초 동안 제휴사 응답을 2초 지연, 110 req/s, 비교군별 3회",
+          "baseline": "가드 없음 2,055ms · 타임아웃만 438ms · +Circuit Breaker 7.0ms · +Bulkhead 12 8.1ms",
+          "sourceLabel": "TripRush Phase 2 실험 기록"
+        },
+        {
+          "value": 96.7,
+          "unit": "% · 인기 숙소 집중 시 숙소 DB 로딩 감소",
+          "measuredAt": "2026-12-15",
+          "environment": "로컬 Apple Silicon Mac 1대(Docker Desktop, 앱 2 CPU / 1 GiB · MySQL 8.4 1 CPU / 1 GiB · WireMock 모의 제휴사)에서 실행한 저장소 실험 기록입니다. 이번 포트폴리오 작업에서 재실행한 결과는 아닙니다.",
+          "method": "요청 95%를 인기 숙소에 집중, 캐시 OFF ↔ ON 각 3회",
+          "baseline": "DB 로딩 19,809 → 661건 · p95 57.8 ↔ 57.3ms로 지연 변화 없음 · 동시 만료 30건에서 SELECT 30 → 1회",
+          "sourceLabel": "TripRush Phase 3 실험 기록"
+        },
+        {
+          "value": 420,
+          "unit": "건 · 새 환경 회귀 테스트 통과 (게이트 9개)",
+          "measuredAt": "2026-12-19",
+          "environment": "저장소 밖에 새로 클론한 커밋, 빈 Gradle 홈, 빈 Compose 프로젝트(같은 Mac 호스트)에서 실행한 저장소 재현 기록입니다. 이번 포트폴리오 작업에서 재실행한 결과는 아닙니다.",
+          "method": "재현 러너 1회: 회귀 게이트 9개, 대표 성능 시나리오 2개, API·장애 검사 16건",
+          "baseline": "실패·오류·Skip 0 · 장애 검사 16/16 통과 · 대표 시나리오 가설 판정 Phase 5와 동일",
+          "sourceLabel": "TripRush Phase 6 재현 기록"
+        }
+      ],
+      "links": [
+        {
+          "label": "GitHub · yuhoyuho/TripRush",
+          "href": "https://github.com/yuhoyuho/TripRush"
+        }
       ],
       "tags": [
-        "설계 진행 중",
-        "숙소 상품 상세",
-        "제휴사 장애 대응"
+        "Phase 0–6 완료",
+        "Backend · Java",
+        "장애·성능 실험"
       ]
     },
     "receipt": {
-      "digest": "4c7f11b0c53e8db9ebba44ff885e27b10e89aae9991244a8aeaae46b6009dd47",
+      "digest": "0ad4a39cf9e431d15b257f6948d3270ff7100745475449a9bd4598687b25edae",
       "approvedPaths": [
         "id",
         "category",
@@ -636,6 +712,8 @@ export const projects: Content['projects'] = [
         "stack.4.usage",
         "stack.5.name",
         "stack.5.usage",
+        "stack.6.name",
+        "stack.6.usage",
         "problem.0",
         "problem.1",
         "problem.2",
@@ -655,18 +733,68 @@ export const projects: Content['projects'] = [
         "constraintsAndDecisions.3.decision",
         "constraintsAndDecisions.3.owner",
         "constraintsAndDecisions.3.reason",
-        "implementationStatus",
         "implementation.0",
         "implementation.1",
         "implementation.2",
         "implementation.3",
+        "implementation.4",
+        "implementation.5",
+        "troubleshooting.0.title",
+        "troubleshooting.0.symptom",
+        "troubleshooting.0.cause",
+        "troubleshooting.0.solution",
+        "troubleshooting.0.result",
+        "troubleshooting.1.title",
+        "troubleshooting.1.symptom",
+        "troubleshooting.1.cause",
+        "troubleshooting.1.solution",
+        "troubleshooting.1.result",
+        "troubleshooting.2.title",
+        "troubleshooting.2.symptom",
+        "troubleshooting.2.cause",
+        "troubleshooting.2.solution",
+        "troubleshooting.2.result",
         "verification.status",
-        "verification.statement",
+        "verification.method",
+        "verification.conditions",
+        "verification.observations",
         "verification.limitations",
         "outcome",
         "outcomeSummary",
         "retrospective.0",
         "retrospective.1",
+        "retrospective.2",
+        "retrospective.3",
+        "metrics.0.value",
+        "metrics.0.unit",
+        "metrics.0.measuredAt",
+        "metrics.0.environment",
+        "metrics.0.method",
+        "metrics.0.baseline",
+        "metrics.0.sourceLabel",
+        "metrics.1.value",
+        "metrics.1.unit",
+        "metrics.1.measuredAt",
+        "metrics.1.environment",
+        "metrics.1.method",
+        "metrics.1.baseline",
+        "metrics.1.sourceLabel",
+        "metrics.2.value",
+        "metrics.2.unit",
+        "metrics.2.measuredAt",
+        "metrics.2.environment",
+        "metrics.2.method",
+        "metrics.2.baseline",
+        "metrics.2.sourceLabel",
+        "metrics.3.value",
+        "metrics.3.unit",
+        "metrics.3.measuredAt",
+        "metrics.3.environment",
+        "metrics.3.method",
+        "metrics.3.baseline",
+        "metrics.3.sourceLabel",
+        "links.0.label",
+        "links.0.href",
         "tags.0",
         "tags.1",
         "tags.2"
@@ -702,6 +830,8 @@ export const projects: Content['projects'] = [
         "stack.4.usage",
         "stack.5.name",
         "stack.5.usage",
+        "stack.6.name",
+        "stack.6.usage",
         "problem.0",
         "problem.1",
         "problem.2",
@@ -721,23 +851,73 @@ export const projects: Content['projects'] = [
         "constraintsAndDecisions.3.decision",
         "constraintsAndDecisions.3.owner",
         "constraintsAndDecisions.3.reason",
-        "implementationStatus",
         "implementation.0",
         "implementation.1",
         "implementation.2",
         "implementation.3",
+        "implementation.4",
+        "implementation.5",
+        "troubleshooting.0.title",
+        "troubleshooting.0.symptom",
+        "troubleshooting.0.cause",
+        "troubleshooting.0.solution",
+        "troubleshooting.0.result",
+        "troubleshooting.1.title",
+        "troubleshooting.1.symptom",
+        "troubleshooting.1.cause",
+        "troubleshooting.1.solution",
+        "troubleshooting.1.result",
+        "troubleshooting.2.title",
+        "troubleshooting.2.symptom",
+        "troubleshooting.2.cause",
+        "troubleshooting.2.solution",
+        "troubleshooting.2.result",
         "verification.status",
-        "verification.statement",
+        "verification.method",
+        "verification.conditions",
+        "verification.observations",
         "verification.limitations",
         "outcome",
         "outcomeSummary",
         "retrospective.0",
         "retrospective.1",
+        "retrospective.2",
+        "retrospective.3",
+        "metrics.0.value",
+        "metrics.0.unit",
+        "metrics.0.measuredAt",
+        "metrics.0.environment",
+        "metrics.0.method",
+        "metrics.0.baseline",
+        "metrics.0.sourceLabel",
+        "metrics.1.value",
+        "metrics.1.unit",
+        "metrics.1.measuredAt",
+        "metrics.1.environment",
+        "metrics.1.method",
+        "metrics.1.baseline",
+        "metrics.1.sourceLabel",
+        "metrics.2.value",
+        "metrics.2.unit",
+        "metrics.2.measuredAt",
+        "metrics.2.environment",
+        "metrics.2.method",
+        "metrics.2.baseline",
+        "metrics.2.sourceLabel",
+        "metrics.3.value",
+        "metrics.3.unit",
+        "metrics.3.measuredAt",
+        "metrics.3.environment",
+        "metrics.3.method",
+        "metrics.3.baseline",
+        "metrics.3.sourceLabel",
+        "links.0.label",
+        "links.0.href",
         "tags.0",
         "tags.1",
         "tags.2"
       ],
-      "version": "user-requested-2026-12-12-triprush-v1"
+      "version": "user-requested-2026-12-21-triprush-v2"
     }
   },
   {

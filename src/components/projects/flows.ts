@@ -62,13 +62,19 @@ export const projectFlows: Record<string, ProjectFlow> = {
         ],
     },
     triprush: {
-        caption: '숙소 상세 조회와 가격·재고 재확인 설계',
-        previewCaption: '설계 흐름',
+        caption: '숙소 상세 조회와 가격·재고 재확인 흐름 · main 기준 · 모의 제휴사',
+        previewCaption: '요청 흐름',
         steps: [
-            { title: '숙소 정보 조회', preview: '숙소 정보 확인', detail: '숙소 기본 정보를 필수로 조회한 다음 객실과 리뷰를 조회하도록 설계', content: { path: 'constraintsAndDecisions.0.decision', text: '숙소 기본 정보를 필수로 읽고' } },
+            {
+                title: '숙소 정보 조회', preview: '숙소 정보 확인', detail: '요청 시한 안에서 숙소 기본 정보를 필수로 먼저 조회(Caffeine 캐시)', content: { path: 'constraintsAndDecisions.0.decision', text: '숙소 기본 정보를 필수로 읽고' },
+                branches: [{ kind: 'fail', label: 'DB 장애', detail: '제휴사를 부르지 않고 503으로 응답', content: { path: 'implementation.0', text: '제휴사를 부르지 않고 503을 반환' } }],
+            },
             {
                 title: '객실·리뷰 조합', preview: '객실 요금·리뷰 조합', detail: '날짜·인원별 객실 요금과 판매 가능 여부, 리뷰 요약으로 상세 응답을 구성', content: { path: 'implementation.0', text: '객실 요금·판매 가능 여부와 리뷰 요약을 조합' },
-                branches: [{ kind: 'fail', label: '제휴사 장애', preview: '확인된 정보로 부분 응답', detail: '객실 상태를 UNKNOWN으로 표시하고 확인된 영역을 HTTP 200으로 반환', content: { path: 'implementation.0', text: 'HTTP 200 부분 응답' } }],
+                branches: [
+                    { kind: 'fail', label: '제휴사 장애', preview: '확인된 정보로 부분 응답', detail: '객실 상태를 UNKNOWN으로 표시하고 확인된 영역을 HTTP 200으로 반환', content: { path: 'implementation.0', text: 'HTTP 200 부분 응답' } },
+                    { kind: 'recover', label: '서킷 OPEN', detail: '장애 중인 제휴사에 HTTP를 보내지 않고 바로 UNKNOWN으로 응답', content: { path: 'constraintsAndDecisions.2.reason', text: 'HTTP 없이 바로 UNKNOWN으로 끝나' } },
+                ],
             },
             { title: '객실 선택 후 재확인', preview: '가격·재고 재확인', detail: '캐시를 우회해 로컬 판매 상태를 확인하고, 판매 가능할 때 최신 제휴사 응답과 표시 총액을 비교', content: { path: 'constraintsAndDecisions.1.decision', text: 'DB의 현재 판매 상태를 읽고' } },
         ],
