@@ -162,7 +162,7 @@ Experience의 period는 시작·종료 또는 재직중 구분과 날짜 정밀�
 | roles | 필수 | frontend/backend/database/integration 네 키 모두 존재. 각 status=direct/shared/none/unknown 및 담당 설명. 수행 범위 설명 없이는 direct/shared 승인 불가 |
 | stack | 필수 | 실제 기술명과 사용 목적, 선택 버전은 사실 확인 시만 |
 | problem | 필수 | 현상·영향·당시 근거. 수치 불필요 |
-| constraintsAndDecisions | 필수 | 실제 제약·결정 주체·선택 이유. 선택권이 없었다면 기존 시스템 제약 명시. 미검토 대안은 추가하지 않음 |
+| constraintsAndDecisions | 필수 | 실제 제약·결정 주체·선택 이유. 선택권이 없었다면 기존 시스템 제약 명시. 선택 필드 alternatives(“대안 — 제외 이유” 목록)·tradeoff(감수한 비용)·revisit(재검토 조건)는 근거 기록에 있는 내용만 넣고, 미검토 대안은 추가하지 않음 |
 | implementation | 필수 | 개인 수행 과정·팀 기여 구분, 관련 API/DB/연동 설명만 포함 |
 | verification | 필수 | status=performed/notPerformed/unknown, 수행 시 방법·조건·관찰 결과·한계, 미실시 시 실제 미실시 사실 |
 | outcome | 필수 | 확인 가능한 결과와 한계 또는 아직 검증되지 않았다는 실제 상태 |

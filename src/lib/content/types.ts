@@ -58,6 +58,12 @@ export type PublicProject = {
         decision: string;
         owner: string;
         reason: string;
+        /** Alternatives the source record actually weighed, each "대안 — 제외 이유". */
+        alternatives?: string[];
+        /** Cost accepted by this decision. */
+        tradeoff?: string;
+        /** Condition under which the decision is to be re-evaluated. */
+        revisit?: string;
     }[];
     implementationStatus?: 'planned';
     implementation: string[];

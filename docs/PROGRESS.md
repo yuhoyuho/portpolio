@@ -492,3 +492,10 @@ ECC(`affaan-m/ECC`) 기여를 정적 콘텐츠로 추가했다. PR 4건(#3926·#
 - 요청에 따라 Murmur 프로젝트 레코드와 진행 단계·흐름도·구성도, Murmur만 근거로 둔 기술 항목 2개(AI Systems, Mobile)를 공개 콘텐츠에서 제거했다. README와 사이트 description에서도 뺐고, 공개 경로는 staygate·triprush·we-trade 3개다.
 - 상세 본문 문단의 `max-width:65ch`를 제거했다. 한글에서 65ch가 약 490px이라 본문 영역(46rem)보다 좁게 줄바꿈되던 문제다. 1160px·390px 렌더링에서 문단이 본문 폭을 채우는 것을 확인했다.
 - 검증: `validate:content`, 단위 테스트 27/27, `typecheck`·`lint`·`build` 통과. 정적 export 기준 E2E 69 passed / 3 skipped(임시 서버가 404.html 본문을 보내지 않아 실패한 phase5 404 검사 2건은 404 페이지를 보내도록 고친 뒤 재실행해 통과). dev 서버에서는 생성되지 않은 slug가 500을 반환해 404 검사는 정적 export로만 확인했다.
+
+## 2026-12-21 — TripRush 설계 판단 상세화 (v3)
+
+- 근거: 공개 저장소 `yuhoyuho/TripRush` origin/main `3db5901`의 PROJECT_PLAN 2·3·7·8·13절, `docs/ARCHITECTURE.md`, `CACHE_POLICY.md`, `RESILIENCE_POLICY.md`, `DOMAIN_RULES.md`, ADR-0002·0004·0006.
+- 설계 판단을 4개에서 8개로 늘렸다. Modular Monolith 선택, offer에만 헥사고날 적용, Redis 대신 Caffeine, 부분 응답, 가격 재확인, 장애 대응 조합 순서, HTTP 클라이언트 구성, 병렬 조회 기본 순차를 다룬다. 결정 항목에 선택 필드 `alternatives`(검토한 대안)·`tradeoff`(감수한 비용)·`revisit`(재검토 조건)를 추가했고, 대안은 저장소 기록에 있는 것만 넣었다. 원격 캐시로 바꿔도 지연이 줄지 않는다는 추정은 본문에 미측정이라고 밝혔다.
+- 구현 항목에 모듈 경계 검사(위반 픽스처)와 캐시 계측을 추가했다. 상세 아키텍처 스케치에 모듈별 내부 구조(계층형·헥사고날)를 표시했다. `flows.ts`의 TripRush 인용 경로를 바뀐 결정 순서에 맞췄다. receipt는 새 값으로 다시 생성했다(`user-requested-2026-12-21-triprush-v3`).
+- 검증: `validate:content`, `typecheck`, `lint`, 단위 27/27, `build` 통과. E2E `project-detail`·`project-disclosure`·`project-scenarios` 16/16 통과(dev 서버). dev 서버에서 1440·390 폭의 TripRush 상세를 렌더링해 결정 8개, 대안 17개, 가로 넘침 없음을 확인하고 캐시 결정과 아키텍처 스케치 스크린샷을 눈으로 확인했다. 전체 E2E와 정적 export 기준 E2E는 이번에 실행하지 않았다(로컬 Python이 Store 스텁이라 `serve-export.py`를 실행할 수 없음).
