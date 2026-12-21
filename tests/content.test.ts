@@ -57,7 +57,7 @@ test('review and withheld editorial states never become public routes', () => {
         assert.ok(validateContent(c, false).length);
         assert.throws(() => selectStaticProjectParams(c));
     }
-    assert.deepEqual(selectStaticProjectParams(content), [{ slug: 'staygate' }, { slug: 'triprush' }, { slug: 'murmur' }, { slug: 'we-trade' }]);
+    assert.deepEqual(selectStaticProjectParams(content), [{ slug: 'staygate' }, { slug: 'triprush' }, { slug: 'we-trade' }]);
 });
 
 test('invalid public slugs cannot generate params', () => {
@@ -70,13 +70,13 @@ test('invalid public slugs cannot generate params', () => {
 });
 
 
-test('published portfolio validates and generates the four project routes in record order', () => {
+test('published portfolio validates and generates the three project routes in record order', () => {
     assert.deepEqual(validateContent(content, false), []);
     assert.equal(content.experiences.length, 1);
-    assert.equal(content.skills.length, 7);
-    assert.deepEqual(selectStaticProjectParams(content), [{ slug: 'staygate' }, { slug: 'triprush' }, { slug: 'murmur' }, { slug: 'we-trade' }]);
+    assert.equal(content.skills.length, 5);
+    assert.deepEqual(selectStaticProjectParams(content), [{ slug: 'staygate' }, { slug: 'triprush' }, { slug: 'we-trade' }]);
     assert.deepEqual(validateContent(content), []);
-    assert.equal(content.projects.length, 4);
+    assert.equal(content.projects.length, 3);
     assert.doesNotMatch(JSON.stringify(content), /47초|3\.2초|93%|10만|TEST_FIXTURE_ONLY/);
 });
 

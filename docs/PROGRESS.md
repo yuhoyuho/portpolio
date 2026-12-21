@@ -486,3 +486,9 @@ ECC(`affaan-m/ECC`) 기여를 정적 콘텐츠로 추가했다. PR 4건(#3926·#
 - 진행 단계를 Phase 0–6 완료(커밋 날짜 기준)로 바꾸고, 흐름도에 DB 장애·서킷 OPEN 분기를 더했다. 상세 페이지 구성도, README 프로젝트 줄, 사이트 description도 함께 갱신했다.
 - 검증: `validate:content` 통과, 단위 테스트 27/27, `typecheck`·`lint`·`build` 통과, TripRush E2E 포함 project-disclosure 8/8 통과. 정적 빌드 상세 페이지를 1440·390px로 렌더링해 확인했다.
 - 전체 E2E 중 phase6/phase7 테스트 6건이 실패했다. Next.js 16.4.3 dev 서버가 페이지에 넣는 보안 경고 오버레이(`aria-labelledby` 대상 없음, 추가 리소스) 때문이며, 이번 변경과는 관련이 없다.
+
+## 2026-12-21 — Murmur 비공개 전환과 상세 본문 폭 수정
+
+- 요청에 따라 Murmur 프로젝트 레코드와 진행 단계·흐름도·구성도, Murmur만 근거로 둔 기술 항목 2개(AI Systems, Mobile)를 공개 콘텐츠에서 제거했다. README와 사이트 description에서도 뺐고, 공개 경로는 staygate·triprush·we-trade 3개다.
+- 상세 본문 문단의 `max-width:65ch`를 제거했다. 한글에서 65ch가 약 490px이라 본문 영역(46rem)보다 좁게 줄바꿈되던 문제다. 1160px·390px 렌더링에서 문단이 본문 폭을 채우는 것을 확인했다.
+- 검증: `validate:content`, 단위 테스트 27/27, `typecheck`·`lint`·`build` 통과. 정적 export 기준 E2E 69 passed / 3 skipped(임시 서버가 404.html 본문을 보내지 않아 실패한 phase5 404 검사 2건은 404 페이지를 보내도록 고친 뒤 재실행해 통과). dev 서버에서는 생성되지 않은 slug가 500을 반환해 404 검사는 정적 export로만 확인했다.

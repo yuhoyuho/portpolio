@@ -6,8 +6,6 @@
  *   Phase 7 is optional and had not started at the 2026-12-09 public README update.
  * - TripRush: public repository yuhoyuho/TripRush origin/main 3db5901 README phase table; done dates are the
  *   phase commit dates (Phase 0 8516c84 … Phase 6 fae1b65), checked 2026-12-21.
- * - Murmur: `.claude/plans/production-release.plan.md` milestones and `docs/agent-progress/CURRENT_GOAL.md`
- *   on local dev `fa43629` (M0, M1 done; M2 in progress with the event item left).
  * - WE-TRADE (checked 2026-12-07, docs/content-intake/2026-12-07/WE-TRADE.md): stage order follows the user's
  *   portfolio document and the local work files; no dates because only file modification times exist. The
  *   current stage (send history) is the latest work file; confirm with the user before treating it as final.
@@ -42,21 +40,6 @@ export const projectProgress: Record<string, ProjectProgress> = {
             { index: '4', label: '병렬 조회', status: 'done', date: '12.15' },
             { index: '5', label: '관측·성능', status: 'done', date: '12.18' },
             { index: '6', label: '새 환경 재현', status: 'done', date: '12.19' },
-        ],
-    },
-    murmur: {
-        label: '기능 Phase 1–17 완료 · 출시 계획 M2 진행 중',
-        asOf: '2026-11-01',
-        stages: [
-            { index: 'P', label: '기능 1–17', status: 'done', date: '10.31' },
-            { index: 'M0', label: '기준선', status: 'done' },
-            { index: 'M1', label: '출시 차단', status: 'done', date: '11.01' },
-            { index: 'M2', label: '결함 보완', status: 'current' },
-            { index: 'M3', label: 'UX', status: 'next' },
-            { index: 'M4', label: '성능', status: 'next' },
-            { index: 'M5', label: 'AI 평가', status: 'next' },
-            { index: 'M6', label: '운영 준비', status: 'next' },
-            { index: 'M7', label: '출시 게이트', status: 'next' },
         ],
     },
     'we-trade': {

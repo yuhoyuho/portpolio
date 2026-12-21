@@ -18,7 +18,7 @@ test('TripRush opens from the home card and shows its completed phases and measu
 async function checkDisclosure(page: Page, open: (toggle: ReturnType<Page['locator']>) => Promise<void>) {
   await page.goto('/#projects');
   const cards = page.locator('.project-card');
-  await expect(cards).toHaveCount(4);
+  await expect(cards).toHaveCount(3);
   await expect(cards.first().getByRole('link', { name: /^View Details\s*:\s*WE-TRADE$/ })).toBeInViewport({ ratio: 1 });
   for (const card of await cards.all()) {
     const title = (await card.locator('h3').innerText()).trim();
