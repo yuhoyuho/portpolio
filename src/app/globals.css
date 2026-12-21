@@ -352,7 +352,6 @@ html[data-theme-ready] .theme-toggle{display:inline-grid}
 .detail-body{min-width:0;max-width:46rem;font-size:.9375rem;line-height:1.9}
 .detail-block{padding-bottom:32px;margin-bottom:32px;border-bottom:1px solid var(--border)}
 .detail-block h2{font-size:clamp(1.375rem,1.25rem + .5vw,1.625rem)}
-.detail-block p{max-width:65ch}
 .detail-block .exec-flow{margin-bottom:8px}
 .fact-list{margin:0}
 .fact-list>div{padding-block:16px;border-bottom:1px solid var(--border)}

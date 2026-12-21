@@ -38,13 +38,6 @@ const roleStatus = { direct: '직접 담당', shared: '공동 담당', none: '�
 /** Static system sketches shown in the overview. Each one restates the public record; projects without one render nothing. */
 type Layer = { title: string; body: string } | { arrow: string };
 const architectures: Record<string, { status?: string; layers: Layer[] }> = {
-    murmur: {
-        layers: [
-            { title: 'Expo Mobile App', body: '탐색 · 채팅 · 인증 갱신 · 재연결' }, { arrow: '↓ REST / SSE ↑' },
-            { title: 'Spring Boot API', body: '인증·소유권 → Generation → 문맥 구성 → 출력 검사 → 응답·상태 저장' }, { arrow: '↕' },
-            { title: 'PostgreSQL + pgvector / AIProvider', body: '대화 · 장기 기억 · 요약 / 대사 생성 · 후처리 분석' },
-        ],
-    },
     staygate: {
         status: '실제 OTA · 도어락이 아닌 가상 계약과 시뮬레이터',
         layers: [
@@ -111,7 +104,7 @@ function VerificationSummary({ project }: { project: PublicProject }) {
                     </p>
                 </>
                 : <>
-                    <p className="case-context">{project.slug === 'murmur' ? '기존 로컬·Fake Provider 검증 기록' : firstSentence(verification.conditions)}</p>
+                    <p className="case-context">{firstSentence(verification.conditions)}</p>
                     <p className="case-observation">{firstSentence(verification.observations)}</p>
                     <p className="case-limit">{firstSentence(verification.limitations)}</p>
                 </>

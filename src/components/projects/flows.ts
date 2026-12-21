@@ -79,27 +79,4 @@ export const projectFlows: Record<string, ProjectFlow> = {
             { title: '객실 선택 후 재확인', preview: '가격·재고 재확인', detail: '캐시를 우회해 로컬 판매 상태를 확인하고, 판매 가능할 때 최신 제휴사 응답과 표시 총액을 비교', content: { path: 'constraintsAndDecisions.1.decision', text: 'DB의 현재 판매 상태를 읽고' } },
         ],
     },
-    murmur: {
-        caption: 'dev 브랜치 코드와 공개 기록 기준 설계 흐름 · 출시 전',
-        steps: [
-            { title: '전송', preview: '요청 저장', detail: '대화 행 잠금 · 소유권 확인, 같은 멱등성 키는 기존 결과 반환, 진행 중 생성은 거절, Generation을 QUEUED로 저장', content: { path: 'implementation.1', text: '멱등성을 검사' }, code: 'PrimaryChatPersistence.prepare' },
-            {
-                title: '구독', preview: 'SSE 실행 선점', detail: 'SSE 구독 시 QUEUED → GENERATING 조건부 갱신으로 실행을 한 번만 선점', content: { path: 'constraintsAndDecisions.0.decision', text: '전송과 SSE 구독을 분리' }, code: 'GenerationStreamService.subscribe, PrimaryChatPersistence.markGenerating',
-                branches: [{ kind: 'recover', label: '재구독', preview: '저장된 완료 응답 전송', detail: '완료된 생성은 저장된 응답을 다시 보내고 새 AI 호출을 하지 않음', content: { path: 'constraintsAndDecisions.0.reason', text: '재접속을 새로운 AI 호출로 취급하지 않도록' }, code: 'GenerationStreamService.subscribe (COMPLETED)' }],
-            },
-            { title: '입력 검사', detail: '입력이 위반이면 생성 없이 안전 응답으로 대체', code: 'GenerationStreamService.execute → SafetyGateway.checkInput' },
-            {
-                title: '문맥', detail: '최근 메시지 · 관계 상태 · 관련 기억 · 대화 요약으로 프롬프트 구성', content: { path: 'constraintsAndDecisions.2.decision', text: '최근 메시지·대화 요약·관련 장기 기억' }, code: 'GenerationStreamService.execute (PromptContext)',
-                branches: [{ kind: 'recover', label: '기억 검색 실패', detail: '빈 목록으로 대화를 계속하고 누락 임베딩은 다음 턴에 재시도', content: { path: 'constraintsAndDecisions.2.decision', text: '임베딩 실패는 대화 실패와 분리' }, code: 'MemoryService.relevant, retryMissingEmbeddings' }],
-            },
-            {
-                title: '출력', preview: '안전 검사 후 스트리밍', detail: '문장 경계 · 창 단위로 모아 검사를 통과한 부분만 SSE로 전송', content: { path: 'constraintsAndDecisions.1.decision', text: 'SafetyGateway를 통과한 구간만' }, code: 'SafeStreamBuffer.accept/flush',
-                branches: [{ kind: 'fail', label: '차단', detail: '이후 내용은 보내지 않고 안전한 대체 응답을 저장', content: { path: 'implementation.3', text: '미전송 내용을 버리고 대체 응답' }, code: 'GenerationStreamService.execute (buffer.blocked)' }],
-            },
-            {
-                title: '반영', detail: '관계 변화량 clamp, version 비교 갱신(낙관적 잠금)', content: { path: 'implementation.2', text: '낙관적 잠금' }, code: 'TurnAnalysisService.analyze, RelationshipStateUpdater.apply',
-                branches: [{ kind: 'fail', label: 'Provider 오류', detail: 'FAILED로 기록, 실패한 최신 생성만 원본당 1회 재시도', code: 'PrimaryChatPersistence.fail/retry, V6__generation_retry.sql' }],
-            },
-        ],
-    },
 };
