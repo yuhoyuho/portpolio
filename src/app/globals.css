@@ -368,6 +368,7 @@ html[data-theme-ready] .theme-toggle{display:inline-grid}
 .architecture p{font-size:.8125rem;color:var(--muted)}
 .architecture-arrow{font:.875rem var(--font-meta);text-align:center;color:var(--subtle)}
 .impl-area{display:block;margin-bottom:2px;font:600 .8125rem/1.6 var(--font-meta);letter-spacing:.01em;color:var(--accent)}
+.decision-alternatives{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .trouble-list{list-style:none;margin:0;padding:0;display:grid;gap:16px}
 .trouble{padding:4px 16px;border:1px solid var(--border);border-radius:var(--radius-card);background:var(--surface)}
 .trouble-label{padding-top:12px;font:500 .8125rem/1.6 var(--font-meta);letter-spacing:.04em;color:var(--subtle)}

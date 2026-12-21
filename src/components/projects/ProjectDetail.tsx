@@ -50,8 +50,9 @@ const architectures: Record<string, { status?: string; layers: Layer[] }> = {
     triprush: {
         status: '제휴사는 WireMock 모의 구현',
         layers: [
-            { title: 'detail · Spring Boot', body: '요청 시한(1,000ms) → 숙소 필수 조회 → 객실 · 리뷰 조합 → 부분 응답 / 재확인 전 판매 상태 확인' }, { arrow: '↓ 모듈 공개 API만 호출' },
-            { title: 'catalog / review / offer', body: '숙소 · Caffeine 캐시 / 리뷰 요약 / 제휴사 호출 · Bulkhead → Circuit Breaker · 총액 비교' }, { arrow: '↓ 외부 호출은 DB 트랜잭션 밖에서' },
+            { title: 'detail · 단일 Spring Boot 배포(Modular Monolith)', body: '요청 시한(1,000ms) → 숙소 필수 조회 → 객실 · 리뷰 조합 → 부분 응답 / 재확인 전 판매 상태 확인' }, { arrow: '↓ 모듈 공개 API만 호출 · Spring Modulith · ArchUnit으로 검사' },
+            { title: 'catalog · review — 계층형', body: '숙소 조회 · Caffeine 캐시(5분 · 10,000건) / 리뷰 요약 한 건 조회 · 서비스 → JPA Repository' },
+            { title: 'offer — 헥사고날', body: 'OfferQuery · PriceCheck 포트 → OfferService → PriceComparison(순수 Java) / adapter.out: HttpClient 5 · Bulkhead → Circuit Breaker' }, { arrow: '↓ 외부 호출은 DB 트랜잭션 밖에서' },
             { title: 'MySQL 8.4 / 모의 제휴사', body: '숙소 · 제휴사 매핑 · 리뷰 요약(Flyway) / 50 · 100 · 200ms 지연 등급 · 503 · 2초 지연 주입' },
         ],
     },
@@ -171,6 +172,12 @@ export function ProjectDetail({ project: p }: { project: PublicProject }) {
                                 <dl className="fact-list">
                                     <div><dt>판단</dt><dd>{d.decision}</dd></div>
                                     <div><dt>선택 근거</dt><dd>{d.reason}</dd></div>
+                                    {!!d.alternatives?.length && <div><dt>검토한 대안</dt><dd><ul className="decision-alternatives">{d.alternatives.map((text, j) => {
+                                        const [, option, why] = text.match(/^([^—]{2,40}) — ([\s\S]+)$/) ?? [];
+                                        return <li key={j}>{option ? <><strong className="impl-area">{option}</strong>{why}</> : text}</li>;
+                                    })}</ul></dd></div>}
+                                    {d.tradeoff && <div><dt>감수한 비용</dt><dd>{d.tradeoff}</dd></div>}
+                                    {d.revisit && <div><dt>재검토 조건</dt><dd>{d.revisit}</dd></div>}
                                     <div><dt>결정 주체</dt><dd>{d.owner}</dd></div>
                                 </dl>
                             </article>)}

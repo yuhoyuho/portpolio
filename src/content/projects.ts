@@ -1,7 +1,7 @@
 import type { Content } from '../lib/content/types.ts';
 // StayGate sources: public repository yuhoyuho/vacatio (main 6f58285: README, experiment reports 01–06, ADR) and its Notion troubleshooting log TS-1–28, checked 2026-12-09 (docs/content-intake/2026-12-09/STAYGATE.md).
 // StayGate submission update: main d6d5ea5 and experiment report 03 §9, checked 2026-12-12.
-// TripRush: public repository yuhoyuho/TripRush (origin/main 3db5901: README, PERFORMANCE_REPORT, experiments phase1–6), checked 2026-12-21.
+// TripRush: public repository yuhoyuho/TripRush (origin/main 3db5901: README, PERFORMANCE_REPORT, experiments phase1–6; v3 decisions from PROJECT_PLAN §2–3/§7/§8/§13, ARCHITECTURE, CACHE_POLICY, RESILIENCE_POLICY, ADR-0002/0004/0006), checked 2026-12-21.
 export const projects: Content['projects'] = [
   {
     "value": {
@@ -496,7 +496,7 @@ export const projects: Content['projects'] = [
       "slug": "triprush",
       "publicTitle": "TripRush",
       "summary": "숙소 상세에 객실 요금·재고·리뷰를 한 응답으로 합치고, 구매 직전에 최신 가격을 다시 확인하는 Java 백엔드입니다. 제휴사가 느려지거나 실패해도 확인된 정보는 부분 응답으로 보내고, 확인하지 못한 가격은 가격처럼 보이지 않게 했습니다.",
-      "roleSummary": "1인 프로젝트로 API 계약, MySQL 모델, 제휴사 장애 대응, 캐시와 병렬 조회를 설계·구현했습니다. 같은 부하에서 반복한 실험으로 구성을 골랐고, 새 환경에서 같은 결론이 나오는지 재현했습니다.",
+      "roleSummary": "1인 프로젝트로 모듈 구조(Modular Monolith, 제휴사 모듈만 헥사고날), API 계약, MySQL 모델, 제휴사 장애 대응, 캐시와 병렬 조회를 설계·구현했습니다. 같은 부하에서 반복한 실험으로 구성을 골랐고, 새 환경에서 같은 결론이 나오는지 재현했습니다.",
       "overview": {
         "purpose": "외부 제휴사 데이터를 쓰는 숙소 상세에서 지연과 장애가 전체 응답으로 번지지 않게 하고, 고객이 구매 전에 현재 가격과 판매 가능 여부를 확인할 수 있게 합니다.",
         "audience": "숙박 상품 상세를 탐색하고 객실·요금제를 선택하는 고객과 상세 화면을 개발하는 클라이언트 팀",
@@ -536,11 +536,11 @@ export const projects: Content['projects'] = [
         },
         {
           "name": "Caffeine",
-          "usage": "숙소 기본 정보 캐시(5분, 10,000건)와 같은 키 원자적 로딩"
+          "usage": "숙소 기본 정보 로컬 캐시(5분, 10,000건)와 같은 키 원자적 로딩. 단일 인스턴스라 Redis 대신 선택"
         },
         {
           "name": "Spring Modulith · ArchUnit · WireMock · Testcontainers",
-          "usage": "모듈 의존 방향 검사, 모의 제휴사, 실제 MySQL 통합 테스트"
+          "usage": "모듈 의존 방향·공개 경계 검사(Modulith), offer 헥사고날 규칙 검사(ArchUnit), 모의 제휴사, 실제 MySQL 통합 테스트"
         },
         {
           "name": "k6 · Prometheus · Grafana · Docker Compose",
@@ -558,6 +558,43 @@ export const projects: Content['projects'] = [
       ],
       "constraintsAndDecisions": [
         {
+          "constraint": "혼자 개발하면서 같은 조건으로 반복 측정해야 하는 시스템을 어떤 배포 단위로 나눌지",
+          "decision": "단일 Spring Boot 배포의 Modular Monolith로 만들고, detail·catalog·review·offer 네 모듈 사이 의존은 detail → 나머지 세 모듈 방향만 허용했습니다. 세 모듈은 서로 참조하지 않고, 각자 자기 테이블만 읽고 씁니다.",
+          "reason": "숙소 상세는 한 요청 안에서 숙소·리뷰·요금 결과가 모두 필요한 동기 흐름입니다. 서비스로 나누면 모듈 사이 호출이 전부 네트워크를 타게 되는데, 독립 배포나 독립 확장이 필요한 모듈은 없었습니다. 단일 배포라 Docker Compose 하나로 앱·MySQL·모의 제휴사·Prometheus·Grafana를 띄워 실험 조건을 고정할 수 있었습니다. 대신 모놀리스 안에서 모듈이 서로 얽히지 않도록 Spring Modulith verify()를 일반 CI 필수 테스트로 돌려 경계를 코드로 강제했습니다.",
+          "alternatives": [
+            "MSA — 독립 배포·스케일링·장애 격리가 실제로 요구되는 모듈이 없어 분리 비용을 정당화할 근거가 없었습니다. 제휴사 장애 격리는 서비스 분리가 아니라 호출 경로의 타임아웃·Circuit Breaker·Bulkhead로 해결했습니다.",
+            "Kafka · Transactional Outbox — 조회 결과가 요청 안에서 필요하고, 영속 이벤트 소비자나 데이터 수정과 메시지 발행을 함께 보장할 흐름이 없었습니다. 모듈 간 통신은 공개 API 동기 호출로 두고, 도메인 이벤트는 실제 비동기 소비자가 생길 때 검토하기로 했습니다.",
+            "경계 규칙 없는 단일 패키지 — 빠르게 만들 수는 있지만 offer가 catalog를 직접 읽는 식의 지름길을 막을 수단이 없습니다."
+          ],
+          "tradeoff": "모듈 하나만 따로 배포하거나 확장할 수 없습니다. 경계 검사도 설정을 정확히 해야 동작했습니다. Phase 0 위반 픽스처로 확인해 보니 @ApplicationModule에서 allowedDependencies를 생략하면 제한이 아예 풀렸습니다. 그래서 catalog·review·offer에는 빈 목록 {}을 명시했습니다.",
+          "revisit": "특정 모듈의 독립 배포·스케일링·장애 격리가 실제 운영 요구가 되고, 분리 비용을 정당화할 지표가 생기면 서비스 분리를 검토합니다. 모듈 의존 방향·공개 타입·소유 테이블이 바뀌면 ADR과 구조 테스트를 같은 변경에서 갱신합니다.",
+          "owner": "아키텍처"
+        },
+        {
+          "constraint": "모듈마다 변경 이유와 복잡도가 다른데, 같은 내부 구조를 모든 모듈에 강제할지",
+          "decision": "제휴사 연동과 가격 비교를 맡는 offer에만 Ports & Adapters(헥사고날)를 적용했습니다. 공개 Inbound Port(OfferQuery·PriceCheck) → application(OfferService, Outbound Port SupplierOfferPort) → 순수 Java domain(PriceComparison) 구조이고, Apache HttpClient·Resilience4j는 adapter.out에만 둡니다. catalog·review는 조회 서비스와 JPA Repository만 둔 계층형으로 남겼습니다.",
+          "reason": "offer는 제휴사 응답 계약과 가격 비교 규칙이 서로 다른 이유로 바뀝니다. 포트로 나누니 금액 형식·통화·총액 비교 규칙을 HTTP나 Spring 없이 단위 테스트(MoneyTest·PriceComparisonTest)로 검증할 수 있었고, 제휴사 DTO는 어댑터 안에서 내부 값 타입으로 바뀌어 모듈 밖으로 나가지 않습니다. catalog는 PK 조회와 캐시, review는 요약 한 건 조회가 전부라 포트를 두면 변환 코드만 늘어납니다. 두 모듈의 영속성은 실제 MySQL 통합 테스트로 검증했습니다.",
+          "alternatives": [
+            "모든 모듈에 헥사고날 — catalog·review에는 바꿔 끼울 외부 기술이나 독립적으로 바뀌는 규칙이 없어 Port와 변환 코드 비용만 생깁니다.",
+            "모든 모듈을 계층형 — 제휴사 DTO와 HTTP 처리가 가격 규칙과 같은 계층에 섞여, 외부 기술 없이 가격 규칙만 검증하기 어려워집니다."
+          ],
+          "tradeoff": "offer에는 Port와 DTO 변환 코드가 늘었습니다. 구조 규칙은 ArchUnit으로 검사합니다. domain은 Spring·Jakarta·application·adapter를, application은 adapter를 참조할 수 없습니다. 공개 타입의 매개변수·반환 타입·제네릭에는 internal·JPA·Spring Data·Jackson·HttpClient 타입이 나오면 안 됩니다. DTO를 노출한 위반 픽스처가 실제로 검출되는 것도 확인했습니다.",
+          "owner": "아키텍처"
+        },
+        {
+          "constraint": "인기 숙소에 요청이 몰리거나 캐시가 한꺼번에 만료될 때 같은 숙소를 DB에서 반복해 읽는 문제",
+          "decision": "Redis 대신 JVM 로컬 캐시인 Caffeine을 썼습니다. 대상은 catalog의 숙소 기본 정보(키 stayId, expireAfterWrite 5분, 최대 10,000건)로 한정하고, Cache.get(key, loader)로 같은 키의 DB 로딩과 삽입을 원자적으로 묶었습니다. 객실 요금·재고·리뷰와 가격 재확인 결과는 캐싱하지 않습니다.",
+          "reason": "앱이 단일 인스턴스라 여러 서버가 캐시를 공유하거나 무효화를 맞출 일이 없습니다. Caffeine은 같은 프로세스 안에 있어 조회에 네트워크 왕복이 없고, 같은 키 동시 로딩을 JVM 안에서 한 번으로 합쳐 줍니다. Redis로 같은 효과를 내려면 캐시 서버 운영에 더해 분산 락 같은 장치가 필요합니다. 실제로 만료 직후 30건이 동시에 들어오면 Cache.get은 DB SELECT 1회, getIfPresent → DB → put 방식은 30회였습니다(20회 반복 동일). 인기 숙소 집중 부하에서는 숙소 DB 로딩이 96.7% 줄었지만 p95는 그대로였습니다. 임계 경로가 제휴사 호출이기 때문입니다.",
+          "alternatives": [
+            "Redis — 다중 인스턴스에서 공유 캐시와 무효화 동기화가 필요해질 때 비교 실험에 넣기로 했습니다. 지금은 네트워크 홉과 별도 서버 운영 비용만 늘어납니다.",
+            "getIfPresent → DB → put — 구현은 단순하지만 만료 직후 동시 요청이 모두 DB로 갑니다. 같은 조건에서 SELECT 30회, p95 회차 중앙값 127.6ms로 원자적 로딩(1회, 110.4ms)보다 나빴습니다.",
+            "요금·재고까지 캐싱 — 오래된 가격을 보여 주면 구매 직전에 금액이 바뀔 수 있어 제외했습니다."
+          ],
+          "tradeoff": "인스턴스를 늘리면 서버마다 캐시가 따로 생기고, 무효화를 맞출 수단이 없습니다. MVP는 읽기 전용이라 만료 전까지 최대 5분 동안 낡은 상세 정보를 보여 줄 수 있습니다. 그래서 가격 재확인은 항상 캐시를 우회해 DB를 읽습니다. 로더가 연속 실패하면 대기하던 요청이 한 명씩 다시 로딩해, 30건이 모두 실패하기까지 약 3.1초가 걸렸습니다. AsyncCache로 진행 중 로딩을 공유하는 대응은 후보로만 남겼습니다.",
+          "revisit": "인스턴스가 여럿이 되거나 운영자 수정 기능으로 무효화 동기화가 필요해지면 Redis를 비교 실험에 넣어 네트워크 비용과 최신성을 측정합니다. 이번 측정에서 캐시 효과는 지연이 아니라 DB 부하 감소로 나타났으므로, 원격 캐시로 바꿔도 상세 지연은 줄지 않을 것으로 봅니다. 이 추정은 측정하지 않았습니다.",
+          "owner": "캐시 설계"
+        },
+        {
           "constraint": "제휴사 장애가 숙소 상세 전체를 실패시키는 문제",
           "decision": "숙소 기본 정보를 필수로 읽고 객실과 리뷰를 선택 영역으로 조합합니다. 제휴사 장애는 UNKNOWN, 정상 품절은 SOLD_OUT으로 표시하고 UNKNOWN에는 가격을 내보내지 않습니다.",
           "owner": "API 계약",
@@ -571,22 +608,47 @@ export const projects: Content['projects'] = [
         },
         {
           "constraint": "제휴사 응답 지연이 스레드와 연결을 붙잡는 문제",
-          "decision": "가드 없는 구성에 HTTP 타임아웃, Circuit Breaker, 공유 Bulkhead(12)를 차례로 붙이며 같은 부하로 비교했습니다. 제휴사 2초 지연에서 상세 p95가 2,055ms → 438ms → 7.0ms로 줄어 세 가지를 모두 적용했습니다.",
+          "decision": "가드 없는 구성에 HTTP 타임아웃, Circuit Breaker, 공유 Bulkhead(12)를 차례로 붙이며 같은 부하로 비교했습니다. 제휴사 2초 지연에서 상세 p95가 2,055ms → 438ms → 7.0ms로 줄어 세 가지를 모두 적용했고, 순서는 Bulkhead → Circuit Breaker → HTTP로 조합했습니다. Retry는 쓰지 않습니다.",
           "owner": "장애 대응",
-          "reason": "타임아웃만 두면 모든 요청이 응답 제한(약 430ms)까지 스레드와 연결을 잡습니다. 서킷이 열리면 대부분의 요청이 HTTP 없이 바로 UNKNOWN으로 끝나 장애 중 물리 호출이 75–91% 줄었습니다."
+          "reason": "타임아웃만 두면 모든 요청이 응답 제한(약 430ms)까지 스레드와 연결을 잡습니다. 서킷이 열리면 대부분의 요청이 HTTP 없이 바로 UNKNOWN으로 끝나 장애 중 물리 호출이 75–91% 줄었습니다.",
+          "alternatives": [
+            "Circuit Breaker → Bulkhead 순서 — Bulkhead 거부를 무시 예외로 정리하는 경로가 HALF_OPEN 시험 허용 수를 바꿀 수 있습니다. 바깥에 Bulkhead를 두니 HALF_OPEN에서 Bulkhead 거부 5건이 시험 허용권을 쓰지 않았습니다.",
+            "Resilience4j 애노테이션·스타터 — 적용 순서와 프록시 경계를 테스트로 드러내기 어렵고 Spring Boot 4 스타터에 BOM 문제가 있어, Core를 코드로 직접 조합했습니다.",
+            "ThreadPoolBulkhead — 큐 대기와 취소 관리가 더 필요한데, 동기 MVC에서는 필요성이 확인되지 않아 대기 0인 Semaphore Bulkhead를 썼습니다."
+          ],
+          "tradeoff": "Bulkhead 12가 제휴사 동시 호출의 상한이 됩니다. 220 req/s에서는 막힌 요청이 바로 부분 응답으로 끝나 유효 요금 제공률이 76.8%까지 떨어졌습니다. 상한을 바꿨을 때의 효과는 측정하지 않았습니다."
         },
         {
-          "constraint": "캐시와 병렬 조회가 실제로 이득인지 알 수 없는 상태",
-          "decision": "숙소 기본 정보만 Caffeine으로 캐싱하고 같은 키 로딩을 한 번으로 합쳤습니다. 리뷰·객실 병렬 조회는 정상 부하에서 이득이 없어 기본값을 순차로 두고 프로파일로만 남겼습니다.",
-          "owner": "성능 실험",
-          "reason": "인기 숙소 집중 부하에서 숙소 DB 로딩은 96.7% 줄었지만 지연은 그대로였습니다. 임계 경로가 제휴사이기 때문입니다. 병렬 조회는 정상 부하에서 차이가 0.4–1.2ms에 그치고 스레드 +28개·CPU +15%만 늘었으며, 리뷰가 100ms 늦을 때만 p99가 103ms 줄었습니다."
+          "constraint": "느린 제휴사 응답이 커넥션과 스레드를 오래 잡거나, HTTP 클라이언트가 몰래 재시도해 장애를 키우는 문제",
+          "decision": "Apache HttpClient 5 Classic을 직접 쓰고 풀 임대 25ms·연결 50ms·응답 425ms를 따로 제한했습니다. 자동 재시도·리다이렉트·압축은 끄고, 응답 본문은 256 KiB에서 끊습니다.",
+          "reason": "기본 RestClient는 503을 받으면 한 번 더 보내서, 논리 호출 3회가 실제로는 6회 도달했습니다. 본문 상한을 넘거나 상태 코드만으로 실패가 정해지면 닫기 전에 요청을 cancel()해야 하는데, RestClient는 응답을 닫을 때 남은 본문을 끝까지 읽습니다. 요청별 제한은 RequestConfig.copy(기본값)로 만들어야 했습니다. 처음부터 새로 만든 설정은 기본 25ms 임대 제한을 지워 버렸습니다.",
+          "alternatives": [
+            "JDK HttpClient — 풀 임대 제한과 풀 지표가 없어 대기·연결·응답 시간 책임을 나눌 수 없었습니다.",
+            "압축 허용 — 대역폭은 줄지만 서버가 본문을 모아 보내, 읽기 비활동 제한으로 본문 지연을 드러낼 수 없습니다.",
+            "요청마다 클라이언트 생성 — 공유 풀 상한과 커넥션 재사용이 깨집니다."
+          ],
+          "tradeoff": "RestClient의 편의 기능 대신 응답 처리 코드를 직접 씁니다. DNS·TLS·프록시 구간의 제한은 로컬 HTTP로 검증하지 못했습니다.",
+          "owner": "외부 연동"
+        },
+        {
+          "constraint": "리뷰와 객실 요금 조회를 병렬로 돌리면 실제로 빨라지는지 알 수 없는 상태",
+          "decision": "영역별 고정 크기 Executor(리뷰 스레드 16·큐 32, 제휴사 12·12)로 병렬 조회를 구현해 순차와 비교했습니다. 기본값은 순차로 두고, 병렬은 프로파일(cg5)로만 남겼습니다.",
+          "reason": "정상 부하에서는 p50·p90·p99 차이가 0.4–1.2ms로 변동 폭 안이었고, 스레드 +28개·CPU 약 +15%만 늘었습니다. 리뷰가 100ms 늦은 조건에서만 p50 −53ms, p99 −103ms로 세 번 모두 변동 폭을 넘었습니다.",
+          "alternatives": [
+            "CompletableFuture.supplyAsync().orTimeout() — 동작은 같지만 큐에 남은 작업 제거와 꺼낸 뒤 시한 재확인을 따로 만들어야 하고, 타이머 스레드가 하나 더 생깁니다.",
+            "공용 Executor 하나 — 느린 제휴사가 리뷰 실행 자원까지 독점할 수 있습니다.",
+            "Virtual Thread — 병렬 기본 전환을 하지 않았으므로 실험하지 않았습니다."
+          ],
+          "revisit": "리뷰 경로 p50이 수십 ms 이상이 되거나 원격 호출로 바뀌면 병렬 전환을 다시 평가하고, 리뷰 단계 예산과 Executor 크기도 함께 정합니다.",
+          "owner": "성능 실험"
         }
       ],
       "implementation": [
         "상세 조회 — GET /stays/{stayId}/detail에서 숙소 정보를 확인한 뒤 객실 요금·판매 가능 여부와 리뷰 요약을 조합합니다. 제휴사나 리뷰 조회만 실패하면 offers.UNKNOWN·partial=true로 HTTP 200 부분 응답을 보내고, 필수인 숙소 조회가 실패하면 제휴사를 부르지 않고 503을 반환합니다.",
         "가격 재확인 — POST /stays/{stayId}/price-check는 세금·필수 수수료를 포함한 총액과 통화로 비교해 CONFIRMED·PRICE_CHANGED·SOLD_OUT·503 PRICE_CHECK_UNAVAILABLE 중 하나를 반환합니다. 조회 시점의 상태이며 객실 확보·결제는 범위 밖입니다.",
         "요청 시한 — 상세 1,000ms 안에서 숙소 200ms, 리뷰 150ms, 제휴사 550ms로 예산을 나눕니다. 진행 중인 제휴사 HTTP 호출도 남은 예산에 맞춰 끊고, 외부 호출은 DB 트랜잭션 밖에서 합니다.",
-        "모듈 경계 — 단일 Spring Boot 배포 안에서 detail이 catalog·review·offer의 공개 API만 호출하도록 의존 방향을 제한하고, Spring Modulith·ArchUnit 테스트로 검사합니다.",
+        "모듈 경계 — 단일 Spring Boot 배포 안에서 detail만 catalog·review·offer의 공개 API를 호출합니다. 다른 모듈의 internal·Repository·Entity·제휴사 DTO는 참조할 수 없고, detail은 트랜잭션을 열지 않습니다. offer → catalog 참조, 모듈 간 순환, 다른 모듈 internal 참조를 위반 픽스처로 만들어 Spring Modulith가 각각 잡아내는지 확인했고, offer의 헥사고날 규칙은 ArchUnit으로 검사합니다.",
+        "숙소 캐시 — Caffeine 통계는 Actuator에 자동으로 노출되지 않아 hit·miss·eviction을 직접 바인딩했습니다. 통계의 miss 수와 실제 DB 로딩 수는 다르므로 로더 실행 수와 진행 중 로딩 수를 따로 세고, 실제 SQL 수는 MySQL Com_select 증분으로 확인했습니다. 같은 키 로딩 대기도 숙소 조회 예산 200ms에 포함됩니다.",
         "실험·재현 도구 — Phase마다 k6 원본 요약을 SHA-256으로 실험 기록에 연결하고, 증거 대조 게이트로 문서의 수치가 원본과 같은지 테스트합니다. 명령 하나로 새 클론에서 회귀 게이트, 대표 성능 시나리오, API·장애 검사 16건을 실행합니다.",
         "개발 하네스 — Claude Code 하네스가 실제 변경 경로로 위험도를 판정해 맞는 검사를 통과해야 작업을 완료로 기록합니다. 변경이 있는 턴마다 Codex가 diff를 리뷰했고, 지적 20건과 처리 결과를 기록으로 남겼습니다."
       ],
@@ -679,7 +741,7 @@ export const projects: Content['projects'] = [
       ]
     },
     "receipt": {
-      "digest": "0ad4a39cf9e431d15b257f6948d3270ff7100745475449a9bd4598687b25edae",
+      "digest": "828dff85aab87657d44dd5ba5253925cac789de696e9d8e93e6e1d360e8e731e",
       "approvedPaths": [
         "id",
         "category",
@@ -718,26 +780,68 @@ export const projects: Content['projects'] = [
         "problem.2",
         "constraintsAndDecisions.0.constraint",
         "constraintsAndDecisions.0.decision",
-        "constraintsAndDecisions.0.owner",
         "constraintsAndDecisions.0.reason",
+        "constraintsAndDecisions.0.alternatives.0",
+        "constraintsAndDecisions.0.alternatives.1",
+        "constraintsAndDecisions.0.alternatives.2",
+        "constraintsAndDecisions.0.tradeoff",
+        "constraintsAndDecisions.0.revisit",
+        "constraintsAndDecisions.0.owner",
         "constraintsAndDecisions.1.constraint",
         "constraintsAndDecisions.1.decision",
-        "constraintsAndDecisions.1.owner",
         "constraintsAndDecisions.1.reason",
+        "constraintsAndDecisions.1.alternatives.0",
+        "constraintsAndDecisions.1.alternatives.1",
+        "constraintsAndDecisions.1.tradeoff",
+        "constraintsAndDecisions.1.owner",
         "constraintsAndDecisions.2.constraint",
         "constraintsAndDecisions.2.decision",
-        "constraintsAndDecisions.2.owner",
         "constraintsAndDecisions.2.reason",
+        "constraintsAndDecisions.2.alternatives.0",
+        "constraintsAndDecisions.2.alternatives.1",
+        "constraintsAndDecisions.2.alternatives.2",
+        "constraintsAndDecisions.2.tradeoff",
+        "constraintsAndDecisions.2.revisit",
+        "constraintsAndDecisions.2.owner",
         "constraintsAndDecisions.3.constraint",
         "constraintsAndDecisions.3.decision",
         "constraintsAndDecisions.3.owner",
         "constraintsAndDecisions.3.reason",
+        "constraintsAndDecisions.4.constraint",
+        "constraintsAndDecisions.4.decision",
+        "constraintsAndDecisions.4.owner",
+        "constraintsAndDecisions.4.reason",
+        "constraintsAndDecisions.5.constraint",
+        "constraintsAndDecisions.5.decision",
+        "constraintsAndDecisions.5.owner",
+        "constraintsAndDecisions.5.reason",
+        "constraintsAndDecisions.5.alternatives.0",
+        "constraintsAndDecisions.5.alternatives.1",
+        "constraintsAndDecisions.5.alternatives.2",
+        "constraintsAndDecisions.5.tradeoff",
+        "constraintsAndDecisions.6.constraint",
+        "constraintsAndDecisions.6.decision",
+        "constraintsAndDecisions.6.reason",
+        "constraintsAndDecisions.6.alternatives.0",
+        "constraintsAndDecisions.6.alternatives.1",
+        "constraintsAndDecisions.6.alternatives.2",
+        "constraintsAndDecisions.6.tradeoff",
+        "constraintsAndDecisions.6.owner",
+        "constraintsAndDecisions.7.constraint",
+        "constraintsAndDecisions.7.decision",
+        "constraintsAndDecisions.7.reason",
+        "constraintsAndDecisions.7.alternatives.0",
+        "constraintsAndDecisions.7.alternatives.1",
+        "constraintsAndDecisions.7.alternatives.2",
+        "constraintsAndDecisions.7.revisit",
+        "constraintsAndDecisions.7.owner",
         "implementation.0",
         "implementation.1",
         "implementation.2",
         "implementation.3",
         "implementation.4",
         "implementation.5",
+        "implementation.6",
         "troubleshooting.0.title",
         "troubleshooting.0.symptom",
         "troubleshooting.0.cause",
@@ -836,26 +940,68 @@ export const projects: Content['projects'] = [
         "problem.2",
         "constraintsAndDecisions.0.constraint",
         "constraintsAndDecisions.0.decision",
-        "constraintsAndDecisions.0.owner",
         "constraintsAndDecisions.0.reason",
+        "constraintsAndDecisions.0.alternatives.0",
+        "constraintsAndDecisions.0.alternatives.1",
+        "constraintsAndDecisions.0.alternatives.2",
+        "constraintsAndDecisions.0.tradeoff",
+        "constraintsAndDecisions.0.revisit",
+        "constraintsAndDecisions.0.owner",
         "constraintsAndDecisions.1.constraint",
         "constraintsAndDecisions.1.decision",
-        "constraintsAndDecisions.1.owner",
         "constraintsAndDecisions.1.reason",
+        "constraintsAndDecisions.1.alternatives.0",
+        "constraintsAndDecisions.1.alternatives.1",
+        "constraintsAndDecisions.1.tradeoff",
+        "constraintsAndDecisions.1.owner",
         "constraintsAndDecisions.2.constraint",
         "constraintsAndDecisions.2.decision",
-        "constraintsAndDecisions.2.owner",
         "constraintsAndDecisions.2.reason",
+        "constraintsAndDecisions.2.alternatives.0",
+        "constraintsAndDecisions.2.alternatives.1",
+        "constraintsAndDecisions.2.alternatives.2",
+        "constraintsAndDecisions.2.tradeoff",
+        "constraintsAndDecisions.2.revisit",
+        "constraintsAndDecisions.2.owner",
         "constraintsAndDecisions.3.constraint",
         "constraintsAndDecisions.3.decision",
         "constraintsAndDecisions.3.owner",
         "constraintsAndDecisions.3.reason",
+        "constraintsAndDecisions.4.constraint",
+        "constraintsAndDecisions.4.decision",
+        "constraintsAndDecisions.4.owner",
+        "constraintsAndDecisions.4.reason",
+        "constraintsAndDecisions.5.constraint",
+        "constraintsAndDecisions.5.decision",
+        "constraintsAndDecisions.5.owner",
+        "constraintsAndDecisions.5.reason",
+        "constraintsAndDecisions.5.alternatives.0",
+        "constraintsAndDecisions.5.alternatives.1",
+        "constraintsAndDecisions.5.alternatives.2",
+        "constraintsAndDecisions.5.tradeoff",
+        "constraintsAndDecisions.6.constraint",
+        "constraintsAndDecisions.6.decision",
+        "constraintsAndDecisions.6.reason",
+        "constraintsAndDecisions.6.alternatives.0",
+        "constraintsAndDecisions.6.alternatives.1",
+        "constraintsAndDecisions.6.alternatives.2",
+        "constraintsAndDecisions.6.tradeoff",
+        "constraintsAndDecisions.6.owner",
+        "constraintsAndDecisions.7.constraint",
+        "constraintsAndDecisions.7.decision",
+        "constraintsAndDecisions.7.reason",
+        "constraintsAndDecisions.7.alternatives.0",
+        "constraintsAndDecisions.7.alternatives.1",
+        "constraintsAndDecisions.7.alternatives.2",
+        "constraintsAndDecisions.7.revisit",
+        "constraintsAndDecisions.7.owner",
         "implementation.0",
         "implementation.1",
         "implementation.2",
         "implementation.3",
         "implementation.4",
         "implementation.5",
+        "implementation.6",
         "troubleshooting.0.title",
         "troubleshooting.0.symptom",
         "troubleshooting.0.cause",
@@ -916,7 +1062,7 @@ export const projects: Content['projects'] = [
         "tags.1",
         "tags.2"
       ],
-      "version": "user-requested-2026-12-21-triprush-v2"
+      "version": "user-requested-2026-12-21-triprush-v3"
     }
   },
   {
