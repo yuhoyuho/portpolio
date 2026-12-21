@@ -479,3 +479,10 @@ ECC(`affaan-m/ECC`) 기여를 정적 콘텐츠로 추가했다. PR 4건(#3926·#
   - build 통과. 첫 실행은 Next 보안 권고 메시지로 멈춰 재실행했고, 업그레이드는 하지 않음.
   - dev 서버가 같은 권고로 기동되지 않아 정적 export를 로컬 Node 서버로 띄워 e2e 실행: 70 passed / 4 skipped.
   - 1440 폭 Open Source 섹션 스크린샷 확인.
+
+## 2026-12-21 — TripRush 콘텐츠 최신화 (Phase 0 → Phase 0–6 완료)
+
+- 공개 저장소 yuhoyuho/TripRush origin/main `3db5901`의 README, 성능 비교 보고서, Phase 1–6 실험 기록을 확인하고, Phase 0 설계 기준이던 TripRush 레코드를 다시 썼다. 구현 결과, 장애 대응·캐시·병렬 조회의 측정 근거, 트러블슈팅 3건, 지표 4개, 검증 조건·한계, GitHub 링크를 반영했다. receipt는 새 digest로 다시 계산했다.
+- 진행 단계를 Phase 0–6 완료(커밋 날짜 기준)로 바꾸고, 흐름도에 DB 장애·서킷 OPEN 분기를 더했다. 상세 페이지 구성도, README 프로젝트 줄, 사이트 description도 함께 갱신했다.
+- 검증: `validate:content` 통과, 단위 테스트 27/27, `typecheck`·`lint`·`build` 통과, TripRush E2E 포함 project-disclosure 8/8 통과. 정적 빌드 상세 페이지를 1440·390px로 렌더링해 확인했다.
+- 전체 E2E 중 phase6/phase7 테스트 6건이 실패했다. Next.js 16.4.3 dev 서버가 페이지에 넣는 보안 경고 오버레이(`aria-labelledby` 대상 없음, 추가 리소스) 때문이며, 이번 변경과는 관련이 없다.

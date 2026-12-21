@@ -9,7 +9,7 @@ Java·Spring 기반 백엔드 개발자 이유호의 개인 포트폴리오입�
 | 섹션 | 내용 |
 | --- | --- |
 | Hero | 한 줄 소개와 주요 작업 바로가기 |
-| Projects | **WE-TRADE** — 수입솔루션의 ERP 전표 연계 실무 프로젝트<br>**StayGate** — 여러 판매 채널의 숙박 재고를 맞추는 정합성 엔진 (Kotlin · Spring Boot · MongoDB)<br>**TripRush** — 숙소 상세·가격 재확인 API 설계 (Phase 0, Java · Spring Boot · MySQL 후보)<br>**Murmur** — 기억과 관계가 이어지는 AI 캐릭터 채팅 앱 (Java · Spring Boot · React Native) |
+| Projects | **WE-TRADE** — 수입솔루션의 ERP 전표 연계 실무 프로젝트<br>**StayGate** — 여러 판매 채널의 숙박 재고를 맞추는 정합성 엔진 (Kotlin · Spring Boot · MongoDB)<br>**TripRush** — 제휴사 장애에도 버티는 숙소 상세·가격 재확인 API (Phase 0–6 완료, Java · Spring Boot · MySQL)<br>**Murmur** — 기억과 관계가 이어지는 AI 캐릭터 채팅 앱 (Java · Spring Boot · React Native) |
 | Open Source | 병합된 외부 저장소 기여 |
 | Experience · About · Contact | 경력, 기술 스택과 활용처, 연락처 |
 | GitHub | 빌드 시점의 공개 기여 그래프 |

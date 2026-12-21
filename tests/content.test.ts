@@ -105,12 +105,18 @@ test('StayGate keeps its guarantee scope, measured conditions and shortfall publ
     assert.doesNotMatch(JSON.stringify(staygate), /바카티오|vacatio|네이버|야놀자|여기어때|에어비앤비|airbnb|booking|Agoda|Expedia|Trip\.com/i);
 });
 
-test('TripRush exposes design progress without product measurements or an empty repository link', () => {
+test('TripRush reports its Phase 1–6 measurements with conditions, limits and the public repository', () => {
     const triprush = content.projects.find(p => p.value.id === 'triprush')!.value;
-    assert.equal(triprush.implementationStatus, 'planned');
-    assert.equal(triprush.verification.status, 'notPerformed');
-    assert.equal(triprush.metrics, undefined);
-    assert.equal(triprush.links, undefined);
+    assert.equal(triprush.implementationStatus, undefined);
+    assert.equal(triprush.verification.status, 'performed');
+    assert.equal(triprush.metrics?.length, 4);
+    // Every metric states that this portfolio did not rerun it.
+    triprush.metrics!.forEach(m => assert.match(m.environment, /재실행한 결과는 아닙니다/));
+    // The supplier is a mock and the scope stops before booking; the record must say so.
+    assert.match(triprush.verification.limitations, /모의 구현/);
+    assert.match(triprush.verification.limitations, /범위 밖/);
+    assert.deepEqual(triprush.links, [{ label: 'GitHub · yuhoyuho/TripRush', href: 'https://github.com/yuhoyuho/TripRush' }]);
+    for (const t of triprush.troubleshooting!) for (const key of ['title', 'symptom', 'cause', 'solution', 'result'] as const) assert.ok(t[key].trim(), key);
 });
 
 test('every flow step quoting a project cites text that exists verbatim in that approved record', async () => {
@@ -138,7 +144,8 @@ test('every published project has a progress track ordered done → current → 
         assert.ok(track, `${p.slug} has no progress track`);
         const ranks = track.stages.map(s => order[s.status]);
         assert.deepEqual(ranks, [...ranks].sort((a, b) => a - b), `${p.slug} stages out of order`);
-        assert.equal(track.stages.filter(s => s.status === 'current').length, p.slug === 'staygate' ? 0 : 1);
+        // StayGate and TripRush finished every planned phase, so they have no current stage.
+        assert.equal(track.stages.filter(s => s.status === 'current').length, ['staygate', 'triprush'].includes(p.slug) ? 0 : 1);
         track.stages.filter(s => s.status !== 'done').forEach(s => assert.equal(s.date, undefined, `${p.slug} ${s.index} dated before it is done`));
     }
 });

@@ -1,16 +1,16 @@
 import { test, expect, type Page } from '@playwright/test';
 
-test('TripRush opens from the home card and identifies its product design and pending verification', async ({ page }) => {
+test('TripRush opens from the home card and shows its completed phases and measured results', async ({ page }) => {
   await page.goto('/#projects');
   const card = page.locator('#project-triprush');
-  await expect(card).toContainText('설계 진행 중');
-  await expect(card.locator('.flow-preview')).toContainText('설계 흐름');
+  await expect(card).toContainText('Phase 0–6 완료');
+  await expect(card.locator('.flow-preview')).toContainText('요청 흐름');
   await card.getByRole('link', { name: /^View Details\s*:\s*TripRush$/ }).click();
   await expect(page).toHaveURL(/\/projects\/triprush\/$/);
   await expect(page.getByRole('heading', { name: 'TripRush', level: 1 })).toBeVisible();
-  await expect(page.locator('#implementation h2')).toHaveText('상세 설계');
-  await expect(page.locator('.case-results')).toContainText('제품 API 구현·통합 테스트·부하 측정은 예정');
-  await expect(page.locator('.metric')).toHaveCount(0);
+  await expect(page.locator('#implementation h2')).toHaveText('핵심 구현');
+  await expect(page.locator('.case-results')).toContainText('유효한 부하 실행 82회');
+  await expect(page.locator('.metric')).toHaveCount(4);
   expect((await page.reload())?.status()).toBe(200);
 });
 

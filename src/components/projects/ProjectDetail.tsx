@@ -54,6 +54,14 @@ const architectures: Record<string, { status?: string; layers: Layer[] }> = {
             { title: '독립 검사기', body: '불변식 판정 · 종료 코드 0 위반 없음 / 1 위반 / 2 판정 불가' },
         ],
     },
+    triprush: {
+        status: '제휴사는 WireMock 모의 구현',
+        layers: [
+            { title: 'detail · Spring Boot', body: '요청 시한(1,000ms) → 숙소 필수 조회 → 객실 · 리뷰 조합 → 부분 응답 / 재확인 전 판매 상태 확인' }, { arrow: '↓ 모듈 공개 API만 호출' },
+            { title: 'catalog / review / offer', body: '숙소 · Caffeine 캐시 / 리뷰 요약 / 제휴사 호출 · Bulkhead → Circuit Breaker · 총액 비교' }, { arrow: '↓ 외부 호출은 DB 트랜잭션 밖에서' },
+            { title: 'MySQL 8.4 / 모의 제휴사', body: '숙소 · 제휴사 매핑 · 리뷰 요약(Flyway) / 50 · 100 · 200ms 지연 등급 · 503 · 2초 지연 주입' },
+        ],
+    },
 };
 
 /** "영역 — 설명" items lead with their area; anything else renders as a plain paragraph. */
