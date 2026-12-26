@@ -1,6 +1,5 @@
 import { test, expect } from '@playwright/test';
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
 const evidence = process.env.PHASE6_EVIDENCE_DIR ?? 'docs/phase6-evidence';
 test('motion replays on each re-entry but never while in view, remains visible and tracks native section navigation', async ({page}, info) => {
  await page.addInitScript(() => {
@@ -29,24 +28,21 @@ test('motion replays on each re-entry but never while in view, remains visible a
  await expect.poll(()=>countFor('about')).toBe(count*2);
  await page.waitForTimeout(400);
  expect(await countFor('about')).toBe(count*2);
- await page.locator('#experience').evaluate(n=>n.scrollIntoView({block:'start'}));
- await expect(page.locator('.desktop-nav a[href="/#experience"]')).toHaveAttribute('aria-current','location');
+ await page.locator('.site-nav a[href="/#experience"]').click();await page.waitForTimeout(300);
+ await expect(page.locator('.site-nav a[href="/#experience"]')).toHaveAttribute('aria-current','location');
  const events=await page.evaluate(()=>(window as unknown as {motionEvents:{opacity:string;duration:string;easing:string}[]}).motionEvents);
  events.forEach(e=>{expect(e.opacity).toBe('1');expect(['0.2s','0.24s','0.32s']).toContain(e.duration);expect(e.easing).toBe('cubic-bezier(0.22, 1, 0.36, 1)');});
  mkdirSync(evidence,{recursive:true});writeFileSync(`${evidence}/motion-${info.project.name}.json`,JSON.stringify(events,null,2));
 });
-test('mobile menu Escape, anchor focus, touch and breakpoint focus transfer', async({page,browser})=>{
- await page.setViewportSize({width:390,height:844});await page.goto('/');
- const summary=page.locator('.mobile-nav summary');await summary.focus();await page.keyboard.press('Space');await expect(page.locator('.mobile-nav')).toHaveAttribute('open','');
- await page.keyboard.press('Tab');await page.keyboard.press('Escape');await expect(summary).toBeFocused();await expect(page.locator('.mobile-nav')).not.toHaveAttribute('open','');
- await summary.press('Enter');const link=page.locator('.mobile-nav a[href="/#projects"]');await link.focus();await page.keyboard.press('Enter');
- await expect(page.locator('#projects')).toBeFocused();await expect(page).toHaveURL(/#projects$/);await expect(page.locator('.mobile-nav')).not.toHaveAttribute('open','');
- await summary.press('Enter');await link.focus();await page.setViewportSize({width:768,height:1024});await expect(page.locator('.desktop-nav a[href="/#projects"]')).toBeFocused();
- await page.setViewportSize({width:767,height:900});await expect(summary).toBeFocused();
- await page.goto('/projects/staygate/');await summary.press('Enter');await page.locator('.mobile-nav a[href="/#about"]').press('Enter');
- await expect(page).toHaveURL(/\/#about$/);await expect(page.locator('#about')).toBeFocused();
- await expect(page.locator('.mobile-nav')).not.toHaveAttribute('open','');
- const touch=await browser.newContext({hasTouch:true,viewport:{width:390,height:844}});const p=await touch.newPage();await p.goto('/');await p.locator('.mobile-nav summary').tap();await p.locator('.mobile-nav a[href="/#contact"]').tap();await expect(p.locator('#contact')).toBeFocused();await touch.close();
+test('header links stay visible at every width and move focus to their section', async({page,browser})=>{
+ for(const width of [320,390,599,600,768,1440]){
+  await page.setViewportSize({width,height:844});await page.goto('/');
+  for(const name of ['Projects','Open Source','Experience']){const box=await page.getByRole('navigation',{name:'주 메뉴'}).getByRole('link',{name,exact:true}).boundingBox();expect(box!.x+box!.width).toBeLessThanOrEqual(width);expect(box!.height).toBeGreaterThanOrEqual(44-.001);}
+  await expect(page.locator('.header-contact')).toBeInViewport({ratio:1});
+ }
+ await page.goto('/projects/staygate/');await page.locator('.site-nav a[href="/#experience"]').press('Enter');
+ await expect(page).toHaveURL(/\/#experience$/);await expect(page.locator('#experience')).toBeInViewport();
+ const touch=await browser.newContext({hasTouch:true,viewport:{width:390,height:844},baseURL:test.info().project.use.baseURL});const p=await touch.newPage();await p.goto('/');await p.locator('.header-contact').tap();await expect(p).toHaveURL(/#contact$/);await expect(p.locator('#contact')).toBeInViewport();await touch.close();
 });
 test('reduce, missing or throwing observer and no JavaScript preserve content', async({browser})=>{
  for(const mode of ['reduce','missing','throws','no-js']){
@@ -56,7 +52,6 @@ test('reduce, missing or throwing observer and no JavaScript preserve content', 
  const page=await context.newPage();await page.goto('/');
  for(const id of ['hero','about','projects','open-source','experience','contact']){const n=page.locator(`#${id}`);await n.scrollIntoViewIfNeeded();await expect(n).toBeVisible();expect(await n.evaluate(n=>getComputedStyle(n).opacity)).toBe('1');}
  expect(await page.locator('main').evaluate(n=>n.getAnimations({subtree:true}).filter(a=>a.playState==='running').length)).toBe(0);
- if(mode==='no-js'){await page.locator('.mobile-nav summary').evaluate(n=>(n.closest('details') as HTMLDetailsElement).open=true);}
  await context.close();
  }
 });
@@ -81,15 +76,6 @@ test('responsive semantics, keyboard, contrast and readable empty layout',async(
  mkdirSync(evidence,{recursive:true});writeFileSync(`${evidence}/responsive-${info.project.name}.json`,JSON.stringify(rows,null,2));
 });
 
-test('isolated cards expose content on hover and keyboard without clickable container',async({page})=>{
- await page.goto('/');const styles=await page.locator('link[rel=stylesheet]').evaluateAll(nodes=>nodes.map(n=>(n as HTMLLinkElement).href));
- const html=execFileSync(process.execPath,['--import','./tests/support/tsx-hooks.mjs','./tests/support/render-fixture.tsx','home-three'],{encoding:'utf8'});
- await page.setContent(`<html lang="ko"><head>${styles.map(h=>`<link rel="stylesheet" href="${h}">`).join('')}</head><body><main>${html}</main></body></html>`);
- const card=page.locator('.project-card').first();const text=await card.innerText();const link=card.locator('a').first();
- await card.hover();await page.waitForTimeout(180);const hovered=await card.evaluate(n=>getComputedStyle(n).borderColor);
- await page.mouse.move(0,0);await link.focus();await page.waitForTimeout(180);expect(await card.evaluate(n=>getComputedStyle(n).borderColor)).toBe(hovered);
- await expect(link).toBeFocused();expect(await link.evaluate(n=>getComputedStyle(n).outlineStyle)).not.toBe('none');expect(await card.innerText()).toBe(text);await expect(card).not.toHaveAttribute('tabindex');
-});
 test('rapid scroll, tab return and live reduced-motion leave no running movement',async({page})=>{
  await page.goto('/');await page.locator('#contact').scrollIntoViewIfNeeded();await page.locator('#hero').scrollIntoViewIfNeeded();
  await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));

@@ -3,15 +3,13 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 const evidence = process.env.PHASE5_EVIDENCE_DIR ?? 'docs/phase5-evidence';
 const render = (mode: string) => execFileSync(process.execPath, ['--import', './tests/support/tsx-hooks.mjs', './tests/support/render-fixture.tsx', mode], { encoding:'utf8' });
-test('six sections, native menus, anchors, empty state and no public fixture', async ({ page }) => {
+test('seven sections, native navigation, anchors, empty state and no public fixture', async ({ page }) => {
  const errors: string[] = []; page.on('pageerror',e=>errors.push(e.message));
  await page.goto('/');
- expect(await page.locator('main > section').evaluateAll(nodes=>nodes.map(n=>n.id))).toEqual(['hero','about','projects','open-source','experience','contact','github']);
+ expect(await page.locator('main section[id]').evaluateAll(nodes=>nodes.map(n=>n.id))).toEqual(['hero','projects','open-source','experience','about','github','contact']);
  await expect(page.locator('h1')).toHaveCount(1); await expect(page.locator('main h2')).toHaveCount(6);
  await expect(page.locator('main')).not.toContainText('TEST_FIXTURE_ONLY'); await expect(page.locator('#projects a[href^="/projects/"]')).toHaveCount(3);
- const mobile = page.viewportSize()!.width < 768;
- if(mobile) { await page.getByText('Menu',{exact:true}).focus(); await page.keyboard.press('Enter'); await expect(page.locator('.mobile-nav')).toHaveAttribute('open',''); }
- const nav = page.getByRole('navigation',{name:mobile?'모바일 주 메뉴':'주 메뉴',exact:true});
+ const nav = page.getByRole('navigation',{name:'주 메뉴',exact:true});
  await nav.getByRole('link',{name:'Projects',exact:true}).focus(); await page.keyboard.press('Enter'); await expect(page).toHaveURL(/#projects$/);
  expect(await page.locator('#projects').evaluate(n=>n.getBoundingClientRect().top)).toBeGreaterThanOrEqual(0);
  await page.getByRole('link',{name:'Top',exact:true}).click(); await expect(page).toHaveURL(/#top$/);
@@ -60,7 +58,7 @@ test('unapproved project URL must return 404 rather than a server error', async 
  await page.getByRole('main').getByRole('link',{name:'View Projects'}).click();
  await expect(page).toHaveURL(/\/#projects$/);
 });
-test('no JavaScript and reduced motion keep navigation and sections usable',async({browser})=>{const context=await browser.newContext({javaScriptEnabled:false,reducedMotion:'reduce',baseURL:test.info().project.use.baseURL});const page=await context.newPage();await page.goto('/');await expect(page.locator('main > section')).toHaveCount(7);await expect(page.locator('#hero h1')).toBeVisible();await context.close();});
+test('no JavaScript and reduced motion keep navigation and sections usable',async({browser})=>{const context=await browser.newContext({javaScriptEnabled:false,reducedMotion:'reduce',baseURL:test.info().project.use.baseURL});const page=await context.newPage();await page.goto('/');await expect(page.locator('main section[id]')).toHaveCount(7);await expect(page.locator('#hero h1')).toBeVisible();await context.close();});
 test('tablet populated layout and home runtime requests',async({page},info)=>{
  test.skip(info.project.name !== 'desktop', '대표 폭 검사는 desktop 프로젝트에서 한 번 실행');
  const errors:string[]=[];const failures:string[]=[];

@@ -12,12 +12,8 @@ import { usePathname } from 'next/navigation';
 export function HomeEnhancement() {
     const pathname = usePathname();
     useEffect(() => {
-        const sections = Array.from(document.querySelectorAll<HTMLElement>('main > section[id]'));
+        const sections = Array.from(document.querySelectorAll<HTMLElement>('main > section[id], .section-pair > section[id]'));
         const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav-link'));
-        const menu = document.querySelector<HTMLDetailsElement>('.mobile-nav');
-        const summary = menu?.querySelector('summary');
-        const header = document.querySelector<HTMLElement>('.site-header');
-        const desktop = window.matchMedia('(min-width: 48rem)');
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
         // Flow previews and progress tracks "draw" in (lines, dots, bars only) the same way headings rise.
         const drawSelector = '.flow-preview, .progress-track';
@@ -29,7 +25,6 @@ export function HomeEnhancement() {
         const motionClasses = ['motion-enter', 'motion-reveal', 'motion-draw'];
         let reveal: IntersectionObserver | undefined;
         let navigation: IntersectionObserver | undefined;
-        let lastFocus: Element | null = document.activeElement;
         const mark = (id: string) => links.forEach(link => {
             if (link.hash === `#${id}`) link.setAttribute('aria-current', 'location');
             else link.removeAttribute('aria-current');
@@ -58,8 +53,9 @@ export function HomeEnhancement() {
             if (event.target instanceof HTMLElement && running.has(event.target) && !event.target.matches(drawSelector)) finish(event.target);
         };
         const focus = (event: FocusEvent) => {
-            lastFocus = event.target instanceof Element ? event.target : null;
-            [...running].forEach(node => { if (node.contains(lastFocus)) finish(node); });
+            const target = event.target;
+            if (!(target instanceof Node)) return;
+            [...running].forEach(node => { if (node.contains(target)) finish(node); });
         };
         const hash = () => {
             const id = location.hash.slice(1);
@@ -72,27 +68,7 @@ export function HomeEnhancement() {
             if (!link || link.origin !== location.origin || link.pathname !== location.pathname || !link.hash) return;
             const target = document.getElementById(link.hash.slice(1));
             if (!target) return;
-            if (menu?.contains(link)) {
-                menu.open = false;
-                // Keep the native anchor scroll, but move focus out of the closed menu.
-                target.focus({ preventScroll: true });
-            }
             if (sections.includes(target)) mark(target.id);
-        };
-        const escape = (event: KeyboardEvent) => {
-            if (event.key === 'Escape' && menu?.open && menu.contains(event.target as Node)) {
-                menu.open = false;
-                summary?.focus();
-            }
-        };
-        const breakpoint = () => {
-            if (desktop.matches) {
-                if (lastFocus && menu?.contains(lastFocus)) {
-                    const matching = links.find(link => link.closest('.desktop-nav') && link.hash === (lastFocus as HTMLAnchorElement).hash);
-                    (matching ?? document.querySelector<HTMLElement>('.home-link'))?.focus();
-                }
-                if (menu) menu.open = false;
-            } else if (lastFocus?.closest('.desktop-nav')) summary?.focus();
         };
         const visibility = () => {
             stop();
@@ -103,18 +79,13 @@ export function HomeEnhancement() {
             });
         };
         const reduced = () => { if (reduce.matches) stop(); };
-        const scrolled = () => header?.toggleAttribute('data-scrolled', window.scrollY > 8);
         hash();
-        scrolled();
-        window.addEventListener('scroll', scrolled, { passive: true });
         document.addEventListener('animationend', ended);
         document.addEventListener('animationcancel', ended);
         document.addEventListener('focusin', focus);
         document.addEventListener('click', click);
-        document.addEventListener('keydown', escape);
         document.addEventListener('visibilitychange', visibility);
         window.addEventListener('hashchange', hash);
-        desktop.addEventListener('change', breakpoint);
         reduce.addEventListener('change', reduced);
         try {
             if (typeof IntersectionObserver === 'function') {
@@ -138,7 +109,11 @@ export function HomeEnhancement() {
                     // At the bottom of the page the last section can never reach the top; it is the current one there.
                     const atEnd = innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
                     const current = atEnd ? visible.at(-1) : visible.find(node => node.getBoundingClientRect().bottom > innerHeight * .25) ?? visible[0];
-                    if (current) mark(current.id);
+                    if (!current) return;
+                    // Open Source and Experience share a row on wide screens: the one the reader asked for wins.
+                    const top = current.getBoundingClientRect().top;
+                    const asked = visible.find(node => `#${node.id}` === location.hash && Math.abs(node.getBoundingClientRect().top - top) < 1);
+                    mark((asked ?? current).id);
                 }, { threshold: [0, .15, .5, 1] });
                 sections.forEach(node => navigation?.observe(node));
             }
@@ -148,16 +123,12 @@ export function HomeEnhancement() {
         return () => {
             reveal?.disconnect(); navigation?.disconnect(); stop();
             links.forEach(link => link.removeAttribute('aria-current'));
-            window.removeEventListener('scroll', scrolled);
-            header?.removeAttribute('data-scrolled');
             document.removeEventListener('animationend', ended);
             document.removeEventListener('animationcancel', ended);
             document.removeEventListener('focusin', focus);
             document.removeEventListener('click', click);
-            document.removeEventListener('keydown', escape);
             document.removeEventListener('visibilitychange', visibility);
             window.removeEventListener('hashchange', hash);
-            desktop.removeEventListener('change', breakpoint);
             reduce.removeEventListener('change', reduced);
         };
     }, [pathname]);

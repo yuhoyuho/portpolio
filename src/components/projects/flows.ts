@@ -42,7 +42,7 @@ export const projectFlows: Record<string, ProjectFlow> = {
                 title: 'HOLD 트랜잭션', preview: 'HOLD 트랜잭션', detail: '날짜별 조건부 차감 · 예약 · 멱등 기록 · 원장 · Outbox를 한 트랜잭션으로', content: { path: 'constraintsAndDecisions.1.decision', text: '하나의 MongoDB 멀티 도큐먼트 트랜잭션' }, code: 'ADR 0001, HoldAtomicityTest',
                 branches: [
                     { kind: 'fail', label: '하루라도 매진', detail: '트랜잭션 전체를 abort해 앞 날짜 차감까지 남기지 않음', content: { path: 'implementation.0', text: '트랜잭션 전체를 abort' } },
-                    { kind: 'fail', label: '쓰기 충돌 재시도 소진', detail: '매진(409)이 아니라 503 RETRY_LATER로 구분', content: { path: 'constraintsAndDecisions.1.reason', text: '503 RETRY_LATER로 구분' } },
+                    { kind: 'fail', label: '쓰기 충돌 재시도 소진', detail: '매진(409)이 아니라 503 RETRY_LATER로 구분', content: { path: 'constraintsAndDecisions.1.reason', text: '503 RETRY_LATER를 돌려줘' } },
                     { kind: 'recover', label: '같은 멱등키 재요청', detail: '커밋된 기록을 찾아 처음 응답을 그대로 반환', content: { path: 'implementation.1', text: '처음 응답을 그대로 돌려주고' }, code: 'HoldIdempotencyConcurrencyTest' },
                 ],
             },

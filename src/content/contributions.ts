@@ -11,13 +11,13 @@ export const contributions: Content['contributions'] = [
         "fullName": "affaan-m/ECC"
       },
       "role": "Open Source Contributor",
-      "summary": "PostgreSQL 마이그레이션 가이드의 정확성과 데이터 정합성을 개선하고, 파괴적 SQL 감지·프로세스 출력 처리·Stop 훅의 타입 오류 전달을 보완했습니다. 재현 SQL과 회귀 테스트를 포함한 PR 5건이 모두 main에 병합되었습니다.",
+      "summary": "PostgreSQL 마이그레이션 가이드의 정확성과 데이터 정합성을 개선하고, 파괴적 SQL 감지·프로세스 출력 처리·Stop 훅의 타입 오류 전달을 수정했습니다. 재현 SQL과 회귀 테스트를 포함한 PR 5건이 모두 main에 병합되었습니다.",
       "targetBranch": "main",
       "changes": [
         {
           "number": 4124,
           "title": "Stop 훅의 타입 오류 전달 수정",
-          "summary": "편집한 파일의 TypeScript 오류가 에이전트에 전달되지 않던 문제를 구조화된 block 결정으로 반환하도록 수정했습니다. 진단은 10건·4,000자로 제한하고, 선택형 /build-fix 복구 흐름과 훅 회귀 테스트를 추가했습니다.",
+          "summary": "편집한 파일의 TypeScript 오류가 에이전트에 전달되지 않던 문제를 수정해, 오류를 구조화된 block 결정으로 반환하게 했습니다. 진단은 10건·4,000자로 제한하고, 선택형 /build-fix 복구 흐름과 훅 회귀 테스트를 추가했습니다.",
           "kind": "code",
           "status": "merged",
           "href": "https://github.com/affaan-m/ECC/pull/4124"
@@ -33,7 +33,7 @@ export const contributions: Content['contributions'] = [
         {
           "number": 3921,
           "title": "파괴적 SQL 감지 보완",
-          "summary": "DROP DATABASE, DROP SCHEMA, ALTER TABLE … DROP COLUMN을 파괴적 명령으로 감지하도록 보완하고 회귀 테스트를 추가했습니다.",
+          "summary": "DROP DATABASE, DROP SCHEMA, ALTER TABLE … DROP COLUMN을 파괴적 명령으로 감지하도록 수정하고 회귀 테스트를 추가했습니다.",
           "kind": "code",
           "status": "merged",
           "href": "https://github.com/affaan-m/ECC/pull/3921"
@@ -41,7 +41,7 @@ export const contributions: Content['contributions'] = [
         {
           "number": 3920,
           "title": "컬럼 변경 과정의 데이터 정합성 개선",
-          "summary": "동시 쓰기를 보존하도록 이중 쓰기, 백필, 읽기 전환과 롤백 절차를 보완하고 재현 SQL을 추가했습니다.",
+          "summary": "동시 쓰기를 보존하도록 이중 쓰기, 백필, 읽기 전환과 롤백 절차를 고치고 재현 SQL을 추가했습니다.",
           "kind": "guide",
           "status": "merged",
           "href": "https://github.com/affaan-m/ECC/pull/3920"
@@ -61,7 +61,7 @@ export const contributions: Content['contributions'] = [
       }
     },
     "receipt": {
-      "digest": "6a8aae42fa9ceaabe692a31f702f31ab9fed2349ea2323405001a4c6cb842dda",
+      "digest": "08e98197b2fb1d34104664b331450fcb171db1113d51a6a846649c5a68239a88",
       "approvedPaths": [
         "id",
         "shortName",
@@ -146,7 +146,7 @@ export const contributions: Content['contributions'] = [
         "allChangesLink.label",
         "allChangesLink.href"
       ],
-      "version": "user-requested-ecc-2026-12-16-v2"
+      "version": "user-requested-ecc-2026-12-16-v2+dark-humanize-2026-12-26"
     }
   }
 ];
