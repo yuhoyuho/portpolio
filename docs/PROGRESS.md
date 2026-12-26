@@ -499,3 +499,11 @@ ECC(`affaan-m/ECC`) 기여를 정적 콘텐츠로 추가했다. PR 4건(#3926·#
 - 설계 판단을 4개에서 8개로 늘렸다. Modular Monolith 선택, offer에만 헥사고날 적용, Redis 대신 Caffeine, 부분 응답, 가격 재확인, 장애 대응 조합 순서, HTTP 클라이언트 구성, 병렬 조회 기본 순차를 다룬다. 결정 항목에 선택 필드 `alternatives`(검토한 대안)·`tradeoff`(감수한 비용)·`revisit`(재검토 조건)를 추가했고, 대안은 저장소 기록에 있는 것만 넣었다. 원격 캐시로 바꿔도 지연이 줄지 않는다는 추정은 본문에 미측정이라고 밝혔다.
 - 구현 항목에 모듈 경계 검사(위반 픽스처)와 캐시 계측을 추가했다. 상세 아키텍처 스케치에 모듈별 내부 구조(계층형·헥사고날)를 표시했다. `flows.ts`의 TripRush 인용 경로를 바뀐 결정 순서에 맞췄다. receipt는 새 값으로 다시 생성했다(`user-requested-2026-12-21-triprush-v3`).
 - 검증: `validate:content`, `typecheck`, `lint`, 단위 27/27, `build` 통과. E2E `project-detail`·`project-disclosure`·`project-scenarios` 16/16 통과(dev 서버). dev 서버에서 1440·390 폭의 TripRush 상세를 렌더링해 결정 8개, 대안 17개, 가로 넘침 없음을 확인하고 캐시 결정과 아키텍처 스케치 스크린샷을 눈으로 확인했다. 전체 E2E와 정적 export 기준 E2E는 이번에 실행하지 않았다(로컬 Python이 Store 스텁이라 `serve-export.py`를 실행할 수 없음).
+
+## 2026-12-26 — 다크 리디자인과 전체 문구 윤문
+
+- main `aaa8398`에서 `feat/dark-redesign` 브랜치를 만들고 사용자가 고른 다크 시안을 홈, 상세, 404에 적용했다. 결정은 [DESIGN_SPEC §14](DESIGN_SPEC.md)에 적었다. 라이트 테마와 테마 버튼, 모바일 메뉴 펼침, 홈 카드의 More/Less를 제거했다.
+- humanize-korean 2.5.4 heavy 경로로 화면 문구 372개를 검토하고 41개를 고쳤다. 게이트: 문자 변경률 0.5%, 수치·인용 이상 없음, 서법 소실 0. 시제나 뜻이 달라진 제안은 원문에 맞게 되돌렸다. 짧은 라벨은 직접 훑어보았다. receipt digest와 흐름도 인용을 맞췄다.
+- 홈 문구의 수치가 승인 기록과 같은지 검사하는 단위 테스트를 추가했다. 없어진 화면의 E2E(theme, project-disclosure)는 지우고 project-card와 색·굵기 검사를 추가했다.
+- 검증: `validate:content`, `lint`, `typecheck`, 단위 28/28, `build` 통과. 정적 export E2E 56 passed / 2 skipped(데스크톱 전용 검사의 모바일 실행). [화면 검증 보고서](visual-validation/2026-12-26-dark/REPORT.md).
+- `next build`는 Next.js 16.4.3 보안 취약점 안내로 첫 실행이 멈추고 재실행하면 통과한다. 업그레이드는 하지 않았다.

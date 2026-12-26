@@ -6,6 +6,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { ActionLink } from '@/components/ui/ActionLink';
 import { ProjectCard } from '@/components/projects/ProjectCard';
 import { ContributionCard } from '@/components/open-source/ContributionCard';
+import { injectedFaults } from '@/components/projects/features';
 import { firstSentence, mergedChanges } from '@/lib/content/public-selectors';
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
@@ -16,74 +17,86 @@ function Section({ id, title, children }: { id: string; title: string; children:
         </Container>
     </section>;
 }
-/** Shared by the section id and the hero evidence link so the two can never drift apart. */
-const OPEN_SOURCE_ID = 'open-source';
+/** Decorative: one server feeding eight channels, the sixth one cut off. Hidden below 900px. */
+function HeroScene() {
+    const channels = [30, 125, 220, 315, 410, 505, 600, 695];
+    return <svg className="hero-scene" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <defs>
+            <radialGradient id="hero-glow"><stop offset="0" stopColor="#fff" stopOpacity=".34"/><stop offset=".45" stopColor="#fff" stopOpacity=".09"/><stop offset="1" stopColor="#fff" stopOpacity="0"/></radialGradient>
+            <linearGradient id="hero-fade"><stop offset="0" stopColor="#0a0a0a"/><stop offset=".36" stopColor="#0a0a0a" stopOpacity=".85"/><stop offset=".6" stopColor="#0a0a0a" stopOpacity="0"/></linearGradient>
+        </defs>
+        <circle cx="772" cy="360" r="430" fill="url(#hero-glow)"/>
+        <g transform="translate(212 0)" fill="none" stroke="#fff" strokeWidth="1.5">
+            {channels.map((y, i) => <g key={y}>
+                <path d={`M560 360C760 360 820 ${y} 1010 ${y}H1440`} strokeOpacity={i === 5 ? .16 : .42} strokeDasharray={i === 5 ? '3 9' : undefined}/>
+                <circle cx="1010" cy={y} r="4" fill={i === 5 ? '#0a0a0a' : '#cfcfcf'} stroke="#8a8a8a" strokeWidth="1"/>
+            </g>)}
+            <rect x="500" y="300" width="120" height="120" rx="22" fill="#0a0a0a" strokeOpacity=".85"/>
+            <path d="M528 340h64M528 360h64M528 380h64" strokeOpacity=".8"/>
+        </g>
+        <rect width="1440" height="720" fill="url(#hero-fade)"/>
+    </svg>;
+}
 
-export function Hero({ hero, projects = [], contribution }: { hero?: PublicProfile['hero']; projects?: PublicProjectCard[]; contribution?: PublicContribution }) {
-    const proofs = [
-        ...projects.map(project => ({
-            key: `project-${project.id}`,
-            href: `/#project-${project.slug}`,
-            name: project.publicTitle,
-            meta: firstSentence(project.summary),
-            target: `${project.publicTitle} 프로젝트로 이동`,
-        })),
-        ...(contribution ? [{
-            key: `contribution-${contribution.id}`,
-            href: `/#${OPEN_SOURCE_ID}`,
-            name: `${contribution.shortName} PR ${mergedChanges(contribution).length}건`,
-            meta: contribution.role,
-            target: '병합된 PR이 있는 Open Source 섹션으로 이동',
-        }] : []),
+export function Hero({ hero, projects = [], contribution, githubUrl }: { hero?: PublicProfile['hero']; projects?: PublicProject[]; contribution?: PublicContribution; githubUrl?: string }) {
+    // Every figure is read from its approved record; a missing record drops the figure instead of showing a stale one.
+    const metric = (slug: string, unit: string) => projects.find(p => p.slug === slug)?.metrics?.find(m => m.unit.includes(unit));
+    const overbooking = metric('staygate', '초과 확정');
+    const latency = metric('triprush', '제휴사 2초 지연');
+    const stats = [
+        ...(overbooking ? [{ value: `${overbooking.value}건`, label: '장애 주입 중 초과 확정', scope: '(중앙 승인 모델)' }] : []),
+        ...(latency ? [{ value: `${latency.value}ms`, label: '제휴사 2초 지연 때', scope: '숙소 상세 p95' }] : []),
+        ...(contribution ? [{ value: `${mergedChanges(contribution).length}건`, label: '오픈소스에', scope: '병합된 PR' }] : []),
     ];
-    return <section id="hero" aria-labelledby="hero-title" className="section-frame hero">
+    return <section id="hero" aria-labelledby="hero-title" className="hero">
+        <HeroScene/>
         <Container>
             <div className="hero-content">
                 <div className="hero-copy">
-                    <p className="hero-name">
-                        {hero?.displayName ?? '이유호'}{' '}
-                        <span className="hero-role">{hero?.role ?? 'Backend Developer'}</span>{' '}
-                        <span className="hero-strength">Java · Spring</span>
-                    </p>
-                    <h1 id="hero-title">{(hero?.headline ?? '외부 연동이 실패해도\n데이터가 맞는 서버를 만듭니다.').split('\n').map((line, i) => <span key={i} className="hero-line">{line}</span>)}</h1>
-                    {hero?.intro && <p className="lead hero-intro">{hero.intro}</p>}
+                    <p className="hero-role">{hero?.role ?? 'Backend Developer'}</p>
+                    <h1 id="hero-title">{(hero?.headline ?? '외부 연동이 실패해도\n데이터가 맞는 서버').split('\n').map((line, i) => <span key={i} className="hero-line">{line}</span>)}</h1>
+                    {hero?.intro && <p className="hero-intro">{hero.intro}</p>}
                     <div className="actions">
                         <ActionLink href="/#projects" label={hero?.primaryCTA.label ?? 'View Projects'} variant="primary"/>
-                        <ActionLink href="/#contact" label={hero?.secondaryCTA.label ?? 'Contact'}/>
+                        {githubUrl && <ActionLink href={githubUrl} label="GitHub" variant="secondary"/>}
                         {hero?.resumeLink && <ActionLink {...hero.resumeLink}/>}
                     </div>
+                    {!!stats.length && <dl className="hero-stats">{stats.map(stat => <div key={stat.label}>
+                        <dt>{stat.label}<br/>{stat.scope}</dt><dd>{stat.value}</dd>
+                    </div>)}</dl>}
                 </div>
-                {!!proofs.length && <div className="hero-evidence">
-                    <p className="hero-evidence-label" id="hero-evidence-title">주요 작업</p>
-                    <ul className="hero-proof-list" role="list" aria-labelledby="hero-evidence-title">
-                        {proofs.map(proof => <li key={proof.key}>
-                            <a className="hero-proof" href={proof.href} aria-describedby={`proof-${proof.key}`}>
-                                <span className="proof-name">{proof.name}</span>{' '}
-                                <span className="proof-meta" id={`proof-${proof.key}`} aria-hidden="true">{proof.meta}</span>
-                                <span className="sr-only"> — {proof.target}</span>
-                                <span className="proof-arrow" aria-hidden="true">↗</span>
-                            </a>
-                        </li>)}
-                    </ul>
+                {overbooking && <div className="panel hero-panel">
+                    <div className="panel-head"><span>StayGate에 주입한 장애</span><span className="panel-note">50 VU, 10분</span></div>
+                    <dl className="faults">{injectedFaults.map(fault => <div key={fault.label}>
+                        <dt>{fault.label}</dt>
+                        <dd><span className="bar" aria-hidden="true"><span style={{ width: `${fault.percent / injectedFaults[0].percent * 100}%` }}/></span><span>{fault.percent}%</span></dd>
+                    </div>)}</dl>
+                    <p className="panel-foot"><span>초과 확정</span><span className="tag tag-solid">{overbooking.value}건</span></p>
                 </div>}
             </div>
         </Container>
     </section>;
 }
-const projectGroups = [{ category: 'work', title: '실무 프로젝트' }, { category: 'personal', title: '개인·팀 프로젝트' }] as const;
+
+const stripNames = ['Java', 'Kotlin', 'Spring', 'MySQL', 'MongoDB', 'Redis', 'Docker', 'AWS EC2', 'Grafana'];
+export function TechStrip() {
+    return <div className="tech-strip"><Container><ul role="list" aria-label="사용 기술">{stripNames.map(name => <li key={name}>{name}</li>)}</ul></Container></div>;
+}
+
+const featureOrder = ['staygate', 'triprush', 'we-trade'];
 export function Projects({ projects }: { projects: PublicProjectCard[] }) {
-    return <Section id="projects" title="Projects">{projects.length ? projectGroups.map(group => {
-        const items = projects.filter(p => p.category === group.category);
-        if (!items.length) return null;
-        const titleId = `projects-${group.category}-title`;
-        return <div key={group.category} className="project-group" role="group" aria-labelledby={titleId}>
-            <h3 id={titleId} className="eyebrow project-group-title">{group.title}</h3>
-            <div className="project-grid">{items.map(project => <ProjectCard key={project.id} project={project}/>)}</div>
-        </div>;
-    }) : <EmptyState sectionName="Projects" missingFields={['공개 프로젝트', '역할', '기술', '검증 결과']}/>}</Section>;
+    const rank = (slug: string) => { const i = featureOrder.indexOf(slug); return i < 0 ? featureOrder.length : i; };
+    const ordered = [...projects].sort((a, b) => rank(a.slug) - rank(b.slug));
+    return <section id="projects" tabIndex={-1} aria-labelledby="projects-title" className="projects">
+        <Container>
+            <h2 id="projects-title" className="sr-only">Projects</h2>
+            {ordered.length ? <div className="project-grid">{ordered.map(project => <ProjectCard key={project.id} project={project}/>)}</div>
+                : <EmptyState sectionName="Projects" missingFields={['공개 프로젝트', '역할', '기술', '검증 결과']}/>}
+        </Container>
+    </section>;
 }
 export function OpenSource({ contributions }: { contributions: PublicContribution[] }) {
-    return <Section id={OPEN_SOURCE_ID} title="Open Source">{contributions.length ? <div className="oss-list">{contributions.map(c => <ContributionCard key={c.id} contribution={c}/>)}</div> : <EmptyState sectionName="Open Source" missingFields={['기여 저장소', '병합된 PR', '공개 승인']}/>}</Section>;
+    return <Section id="open-source" title="Open Source">{contributions.length ? <div className="oss-list">{contributions.map(c => <ContributionCard key={c.id} contribution={c}/>)}</div> : <EmptyState sectionName="Open Source" missingFields={['기여 저장소', '병합된 PR', '공개 승인']}/>}</Section>;
 }
 function dateLabel(date: Period['start']) { return `${date.year}${date.month ? `.${String(date.month).padStart(2, '0')}` : ''}`; }
 export function periodLabel(period: Period) { return `${dateLabel(period.start)} — ${period.current ? '재직 중' : dateLabel(period.end)}`; }
@@ -112,11 +125,10 @@ export function Experience({ experiences, projects }: { experiences: PublicExper
             }
         }
 
-        return <li key={e.id} className="experience-row">
-            <p className="meta experience-period">{periodLabel(e.period)}{e.employmentType && <> · {e.employmentType}</>}</p>
-            <article className="experience-body">
-                <h3>{e.organizationLabel}</h3>
-                <p className="experience-position">{e.position}</p>
+        return <li key={e.id}>
+            <article>
+                <h3>{e.organizationLabel}, {e.position}</h3>
+                <p className="experience-period">{periodLabel(e.period)}{e.employmentType && <> · {e.employmentType}</>}</p>
                 {grouped.size > 0 && <dl className="experience-topics">
                     {[...grouped].map(([topic, descriptions]) => <div key={topic}>
                         <dt>{topic}</dt>
@@ -170,14 +182,15 @@ export function About({ about, skills = [], projects = [] }: { about?: PublicPro
 
 export function Contact({ contact }: { contact?: PublicProfile['contact'] }) {
     const channels = [...(contact?.channels ?? [])].sort((a, b) => Number(b.type === 'email') - Number(a.type === 'email'));
-    return <Section id="contact" title="Contact">{contact?.channels.length ? <div className="contact-content">
-        {contact.intro && <p className="lead contact-intro">{contact.intro}</p>}
-        <ul className="contact-links" role="list">{channels.map(channel => <li key={channel.href}>
-            {channel.type === 'email' ? <a className="action action-primary contact-email" href={channel.href}>
-                <span>Email</span>
-                <span className="contact-address">{channel.label}</span>
-                <span className="contact-arrow" aria-hidden="true">↗</span>
-            </a> : <ActionLink href={channel.href} label={channel.label}/>}
-        </li>)}</ul>
-    </div> : <EmptyState sectionName="Contact" missingFields={['공개 연락 수단', '외부 링크 승인']}/>}</Section>;
+    return <section id="contact" tabIndex={-1} aria-labelledby="contact-title" className="section-frame contact">
+        <Container>
+            <SectionHeading id="contact-title" title="함께 이야기해 보고 싶다면"/>
+            {contact?.channels.length ? <>
+                {contact.intro && <p className="contact-intro">{contact.intro}</p>}
+                <ul className="actions contact-links" role="list">{channels.map(channel => <li key={channel.href}>
+                    <ActionLink href={channel.href} label={channel.label} variant={channel.type === 'email' ? 'primary' : 'secondary'}/>
+                </li>)}</ul>
+            </> : <EmptyState sectionName="Contact" missingFields={['공개 연락 수단', '외부 링크 승인']}/>}
+        </Container>
+    </section>;
 }

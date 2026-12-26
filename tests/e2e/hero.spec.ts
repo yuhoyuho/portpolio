@@ -1,57 +1,42 @@
 import { test, expect } from '@playwright/test';
 import { content } from '../../src/content/index';
 
-// Single first screen (DESIGN_SPEC §12): no separate intro cover; About starts at or just below the fold.
-test('one left-aligned first screen leads straight into About', async ({ page }, info) => {
+// First screen (DESIGN_SPEC §14): headline and figures on the left, the injected-fault panel on the right.
+test('first screen shows the headline, record-backed figures and the fault panel, then leads to Projects', async ({ page }, info) => {
   const errors: string[] = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
   await page.goto('/');
-  await expect(page.locator('.intro')).toHaveCount(0);
-  await expect(page.locator('.site-header')).not.toHaveAttribute('data-over-cover', '');
-  expect(await page.locator('main > section').evaluateAll(ns => ns.map(n => n.id))).toEqual(['hero', 'about', 'projects', 'open-source', 'experience', 'contact', 'github']);
   await expect(page.locator('h1')).toHaveCount(1);
-  const layout = await page.evaluate(() => {
-    const h1 = document.querySelector('#hero h1')!;
-    const inner = document.querySelector('#hero .container')!;
-    const padding = parseFloat(getComputedStyle(inner).paddingLeft);
-    return {
-      h1Left: Math.round(h1.getBoundingClientRect().left), contentLeft: Math.round(inner.getBoundingClientRect().left + padding), align: getComputedStyle(h1).textAlign,
-      aboutTop: document.querySelector('#about')!.getBoundingClientRect().top, height: innerHeight,
-    };
-  });
-  expect(layout.align).toBe('start');
-  expect(Math.abs(layout.h1Left - layout.contentLeft)).toBeLessThanOrEqual(1);
-  // About (featured work) now follows the hero directly and starts at or just below the fold.
-  if (info.project.name === 'desktop') expect(layout.aboutTop).toBeLessThan(layout.height);
-  else expect(layout.aboutTop).toBeLessThan(layout.height * 1.15);
-  // One evidence link per published project plus the open source contribution, each a real anchor target.
-  const proofs = page.locator('#hero a.hero-proof');
-  await expect(proofs).toHaveCount(content.projects.length + content.contributions.length);
-  for (const [i, { value }] of content.projects.entries()) {
-    await expect(proofs.nth(i)).toHaveAttribute('href', `/#project-${value.slug}`);
-    await expect(proofs.nth(i)).toHaveAccessibleName(`${value.publicTitle} — ${value.publicTitle} 프로젝트로 이동`);
-    await expect(proofs.nth(i)).toHaveAccessibleDescription(value.summary.split('. ', 1)[0] + '.');
-    // Transform rounding can report 43.99997px for a CSS 44px target.
-    expect((await proofs.nth(i).boundingBox())!.height).toBeGreaterThanOrEqual(44 - 0.001);
-  }
-  await proofs.first().click();
-  await expect(page).toHaveURL(new RegExp(`#project-${content.projects[0].value.slug}$`));
-  const top = await page.locator(`#project-${content.projects[0].value.slug}`).evaluate(n => n.getBoundingClientRect().top);
-  expect(top).toBeGreaterThanOrEqual(0);
-  expect(top).toBeLessThan(120);
+  const metric = (slug: string, unit: string) => content.projects.find(p => p.value.slug === slug)!.value.metrics!.find(m => m.unit.includes(unit))!.value;
+  await expect(page.locator('.hero-stats dd')).toHaveText([`${metric('staygate', '초과 확정')}건`, `${metric('triprush', '제휴사 2초 지연')}ms`, `${content.contributions[0].value.changes.length}건`]);
+  // The fault rates repeat the approved run conditions.
+  const method = content.projects.find(p => p.value.slug === 'staygate')!.value.metrics![0].method;
+  for (const row of await page.locator('.faults > div').all()) expect(method).toContain(`${await row.locator('dt').innerText()} ${(await row.locator('dd').innerText()).trim()}`);
+  await expect(page.locator('.hero-scene')).toBeVisible({ visible: info.project.name === 'desktop' });
+  await page.getByRole('link', { name: 'View Projects' }).click();
+  await expect(page).toHaveURL(/#projects$/);
+  await expect(page.locator('#project-staygate h3')).toBeInViewport();
   expect(errors).toEqual([]);
 });
 
-test('the last menu target stays current at the bottom of the page, where it cannot scroll to the top', async ({ page }) => {
+test('greyscale only and no weight above 500 on home and detail pages', async ({ page }) => {
+  for (const path of ['/', '/projects/staygate/']) {
+    await page.goto(path);
+    const bad = await page.evaluate(() => Array.from(document.querySelectorAll('body *')).flatMap(n => {
+      const c = getComputedStyle(n);
+      const tinted = [c.color, c.backgroundColor, c.borderTopColor].filter(v => { const [r, g, b] = (v.match(/^rgba?\((.*)\)$/)?.[1] ?? '0,0,0').split(',').map(Number); return r !== g || g !== b; });
+      return Number(c.fontWeight) > 500 || tinted.length ? [`${n.tagName}.${n.getAttribute('class')} ${c.fontWeight} ${tinted}`] : [];
+    }));
+    expect(bad).toEqual([]);
+  }
+});
+
+test('the Contact section is reachable from the header at the bottom of the page', async ({ page }) => {
   await page.goto('/');
-  const mobile = page.viewportSize()!.width < 768;
-  if (mobile) await page.locator('.mobile-nav summary').click();
-  const nav = mobile ? '.mobile-nav' : '.desktop-nav';
-  await page.locator(`${nav} a[href="/#contact"]`).click();
+  await page.locator('.header-contact').click();
   await expect(page).toHaveURL(/#contact$/);
-  await page.waitForTimeout(300);
-  await expect(page.locator(`${nav} a[href="/#contact"]`)).toHaveAttribute('aria-current', 'location');
+  await expect(page.locator('#contact h2')).toBeInViewport();
 });
 
 test('the first screen is complete and static with reduced motion or without JavaScript', async ({ browser }) => {
@@ -60,7 +45,8 @@ test('the first screen is complete and static with reduced motion or without Jav
     const page = await context.newPage();
     await page.goto('/');
     await expect(page.locator('#hero h1')).toBeVisible();
-    await expect(page.locator('#hero a.hero-proof')).toHaveCount(content.projects.length + content.contributions.length);
+    await expect(page.locator('.hero-stats dd')).toHaveCount(3);
+    await expect(page.locator('.console-steps li')).toHaveCount(5);
     expect(await page.locator('main').evaluate(n => n.getAnimations({ subtree: true }).length)).toBe(0);
     await context.close();
   }

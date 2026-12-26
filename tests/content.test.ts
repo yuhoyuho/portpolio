@@ -136,6 +136,19 @@ test('every flow step quoting a project cites text that exists verbatim in that 
     }
 });
 
+test('home feature blocks quote figures that exist verbatim in the approved record', async () => {
+    const { injectedFaults, latencySteps, projectFeatures } = await import('../src/components/projects/features.ts');
+    const at = (value: unknown, path: string) => path.split('.').reduce<unknown>((v, key) => (v as Record<string, unknown> | undefined)?.[key], value);
+    for (const { value: p } of content.projects) {
+        const feature = projectFeatures[p.slug];
+        assert.ok(feature, `${p.slug} has no feature block`);
+        for (const quote of feature.quotes) assert.ok(String(at(p, quote.path)).includes(quote.text), `${p.slug}: "${quote.text}" not in ${quote.path}`);
+    }
+    const record = (slug: string) => content.projects.find(p => p.value.slug === slug)!.value;
+    for (const fault of injectedFaults) assert.ok(record('staygate').metrics![0].method.includes(`${fault.label} ${fault.percent}%`), fault.label);
+    for (const step of latencySteps) assert.ok(record('triprush').metrics![1].baseline.includes(step.text), step.label);
+});
+
 test('every published project has a progress track ordered done → current → next with at most one current stage', async () => {
     const { projectProgress } = await import('../src/components/projects/progress.ts');
     const order = { done: 0, current: 1, next: 2 } as const;

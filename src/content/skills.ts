@@ -5,7 +5,7 @@ export const skills: Content['skills'] = [
       "id": "skills-backend",
       "category": "Backend",
       "name": "Java · Spring · Spring Batch",
-      "usageContext": "Java와 Spring 기반 백엔드 기능 및 비즈니스 로직 개발",
+      "usageContext": "Java와 Spring으로 백엔드 기능과 비즈니스 로직 개발",
       "evidenceRefs": [
         {
           "type": "statement",
@@ -18,7 +18,7 @@ export const skills: Content['skills'] = [
       ]
     },
     "receipt": {
-      "digest": "106763e72280ae6a998fdfb3630a7ff01936548bf90c1e5b2ca75e259ed0464c",
+      "digest": "8b4d01680ad681cf5f31b6fa04a2ca874d47fda5061fca36f2641625f346c7d7",
       "approvedPaths": [
         "id",
         "category",
@@ -39,7 +39,7 @@ export const skills: Content['skills'] = [
         "evidenceRefs.1.type",
         "evidenceRefs.1.description"
       ],
-      "version": "user-approved-2026-10-25-experience-skills-v1"
+      "version": "user-approved-2026-10-25-experience-skills-v1+dark-humanize-2026-12-26"
     }
   },
   {
@@ -47,20 +47,20 @@ export const skills: Content['skills'] = [
       "id": "skills-database-cache",
       "category": "Database & Cache",
       "name": "MySQL · PostgreSQL · Redis · Flyway",
-      "usageContext": "관계형 데이터베이스를 활용한 서비스 데이터 관리",
+      "usageContext": "관계형 데이터베이스로 서비스 데이터 관리",
       "evidenceRefs": [
         {
           "type": "statement",
-          "description": "Redis 기반 Refresh Token 관리"
+          "description": "Redis로 Refresh Token 관리"
         },
         {
           "type": "statement",
-          "description": "Flyway를 활용한 DB 스키마 변경 및 마이그레이션 관리"
+          "description": "Flyway로 DB 스키마 변경 및 마이그레이션 관리"
         }
       ]
     },
     "receipt": {
-      "digest": "198dac70257c22baf8b86ae663a5c997be70aee7df4c55a676cfb84a2698d08d",
+      "digest": "53d0974e396c97bdd7c094da88f07d94fd2b0417c389dcab0285fec7149498b9",
       "approvedPaths": [
         "id",
         "category",
@@ -81,7 +81,7 @@ export const skills: Content['skills'] = [
         "evidenceRefs.1.type",
         "evidenceRefs.1.description"
       ],
-      "version": "user-approved-2026-10-25-experience-skills-v1"
+      "version": "user-approved-2026-10-25-experience-skills-v1+dark-humanize-2026-12-26"
     }
   },
   {
@@ -89,11 +89,11 @@ export const skills: Content['skills'] = [
       "id": "skills-devops-infrastructure",
       "category": "DevOps & Infrastructure",
       "name": "Docker · AWS EC2 · GitHub Actions",
-      "usageContext": "Docker를 활용한 애플리케이션 배포 환경 구성",
+      "usageContext": "Docker로 애플리케이션 배포 환경 구성",
       "evidenceRefs": [
         {
           "type": "statement",
-          "description": "AWS EC2 기반 서비스 배포"
+          "description": "AWS EC2에 서비스 배포"
         },
         {
           "type": "statement",
@@ -106,7 +106,7 @@ export const skills: Content['skills'] = [
       ]
     },
     "receipt": {
-      "digest": "dac0be227cd43e36de947c63b5cbacfaef2c8affb38ea33c8cc0e2c1f0ed5209",
+      "digest": "52c78c5ed84b0526f21c7ca6965e81ab4a1a3104c1ea84cd1efe5e902b6740e4",
       "approvedPaths": [
         "id",
         "category",
@@ -131,7 +131,7 @@ export const skills: Content['skills'] = [
         "evidenceRefs.2.type",
         "evidenceRefs.2.description"
       ],
-      "version": "user-approved-2026-10-25-experience-skills-v1"
+      "version": "user-approved-2026-10-25-experience-skills-v1+dark-humanize-2026-12-26"
     }
   },
   {
@@ -139,7 +139,7 @@ export const skills: Content['skills'] = [
       "id": "skills-monitoring-logging",
       "category": "Monitoring & Logging",
       "name": "Prometheus · Grafana · MDC",
-      "usageContext": "Prometheus와 Grafana를 활용한 Spring Batch 실행 지표 시각화",
+      "usageContext": "Prometheus와 Grafana로 Spring Batch 실행 지표 시각화",
       "evidenceRefs": [
         {
           "type": "statement",
@@ -152,7 +152,7 @@ export const skills: Content['skills'] = [
       ]
     },
     "receipt": {
-      "digest": "a70dbace6f45de81740bc92ec53bca32f2c3c92957d9c6c55dde63bf78c6dd6d",
+      "digest": "8358bbc41eedd17dbae884870d55466f5cd830df367a9d25a3d7406d01c34684",
       "approvedPaths": [
         "id",
         "category",
@@ -173,7 +173,7 @@ export const skills: Content['skills'] = [
         "evidenceRefs.1.type",
         "evidenceRefs.1.description"
       ],
-      "version": "user-approved-2026-10-25-experience-skills-v1"
+      "version": "user-approved-2026-10-25-experience-skills-v1+dark-humanize-2026-12-26"
     }
   },
   {

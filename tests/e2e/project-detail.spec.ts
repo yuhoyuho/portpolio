@@ -13,7 +13,7 @@ test('StayGate detail: measured results keep their conditions and shortfall, and
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/');
-  await page.getByRole('link', { name: /^View Details\s*:\s*StayGate$/ }).click();
+  await page.getByRole('link', { name: 'StayGate 자세히 보기' }).click();
   await expect(page).toHaveURL(/\/projects\/staygate\/$/);
   await expect(page.getByRole('heading', { level: 1, name: 'StayGate', exact: true })).toBeVisible();
   const results = page.locator('.case-results');
