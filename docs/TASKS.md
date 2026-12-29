@@ -212,7 +212,7 @@ UI 구현 및 테스트 검증 증거는 [Phase 5 보고서](phase5-evidence/REP
 
 ## 2026-11-18 Open Source 후속
 - [ ] (사용자 결정) #3920 공개 제목: 원문 주제가 컬럼 이름 변경(rename)이므로 "컬럼 이름 변경 과정의 데이터 정합성 개선"으로 바꿀지 결정. 바꾸면 `contributions.ts` receipt digest를 다시 생성해야 한다.
-- [ ] (사용자 결정) Next.js 16.4.3 보안 권고: `next dev`/`next build`가 알려진 취약점 경고를 출력했다(빌드 1회차 exit 1, 재실행 통과). 업그레이드 여부와 시점 결정. 이번 작업에서는 업그레이드하지 않았다.
+- [x] Next.js 16.4.3 보안 권고: 2026-12-29에 16.5.3으로 업그레이드했다. 검증 결과는 [PROGRESS](PROGRESS.md)에 적었다.
 - [ ] `tests/e2e/intro.spec.ts:35`, `phase5.spec.ts:59`의 `http://127.0.0.1:3000` 하드코딩을 baseURL 기준으로 바꿀지 검토(로컬 3000 점유 시 오탐).
 - [ ] 커밋·push 후 GitHub Actions 정적 E2E와 Vercel 배포 화면에서 Open Source 섹션·배지 확인.
 - [ ] Safari·Firefox에서 sticky 요약(`overflow:clip`)과 inline 제목 링크 밑줄, 실기기 터치 확인.
