@@ -13,7 +13,7 @@ export default function ProjectsPage() {
     const { projects, contributions } = selectPublicContent(content);
     const cards = [...inFeatureOrder(projects).map(projectCardData), ...contributions.slice(0, 1).map(contributionCardData)];
     return <Page>
-        <PageHeader eyebrow="Projects" title="주요 프로젝트" lead="실제 문제를 정의하고, 설계부터 검증까지 수행한 프로젝트들입니다."/>
+        <PageHeader eyebrow="Projects" title="주요 프로젝트" lead="문제를 정의하고 설계부터 검증까지 진행한 프로젝트입니다."/>
         <div className="page-body"><Container>
             <ProjectGrid cards={cards.map((card, i) => ({ slug: card.slug, filters: card.filters, node: <ProjectCard card={card} priority={i < 2}/> }))}/>
         </Container></div>

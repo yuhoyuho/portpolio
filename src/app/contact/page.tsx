@@ -7,7 +7,7 @@ import { ActionLink } from '@/components/ui/ActionLink';
 import { CopyButton } from '@/components/ui/CopyButton';
 import { Icon } from '@/components/ui/Icon';
 
-export const metadata = pageMetadata({ title: 'Contact | 이유호', description: '채용이나 협업 관련 연락은 메일로, 공개 프로젝트의 코드와 실험 리포트는 GitHub에서 확인할 수 있습니다.' });
+export const metadata = pageMetadata({ title: 'Contact | 이유호', description: '채용이나 협업 관련 연락은 메일로 받습니다. 공개 프로젝트의 코드와 실험 리포트는 GitHub에서 확인할 수 있습니다.' });
 
 export default function ContactPage() {
     const contact = selectPublicContent(content).profile?.contact;

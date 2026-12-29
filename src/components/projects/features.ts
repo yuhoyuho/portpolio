@@ -14,7 +14,7 @@ export const projectFeatures: Record<string, ProjectFeature> = {
     staygate: {
         title: ['채널 하나가 멈춰도', '재고는 다시 맞습니다'],
         lead: '장애 주입 10분 동안 초과 확정 0건.',
-        rest: '채널 재고는 장애 해제 4초 뒤 다시 맞았습니다. 정상 부하의 2초 안 전파율은 최고 84.6%로 목표 95%에 못 미쳤습니다.',
+        rest: '채널 재고는 장애 해제 4초 뒤 다시 맞았습니다. EC2에서 정상 부하로 잰 2초 안 전파율은 최고 84.6%로 목표 95%에 못 미쳤습니다.',
         points: ['MongoDB 트랜잭션', 'Transactional Outbox', '버전 비교와 주기적 대사', '독립 검사기 판정'],
         figures: [
             { value: '0', unit: '건', label: '초과 확정', condition: '장애 주입 50 VU · 10분', quote: { path: 'metrics.0.baseline', text: '중앙 승인 모델에서 초과 확정 0' } },
@@ -82,7 +82,7 @@ export const latencySteps: LatencyStep[] = [
     { label: '가드 없음', ms: 2055, text: '2,055ms', note: '비교 기준' },
     { label: 'HTTP 타임아웃', ms: 438, text: '438ms', note: '응답 제한(약 430ms)까지 대기', quote: { path: 'constraintsAndDecisions.5.reason', text: '모든 요청이 응답 제한(약 430ms)까지' } },
     { label: 'Circuit Breaker 추가', ms: 7, text: '7.0ms', note: '대부분 HTTP 없이 UNKNOWN으로 종료', quote: { path: 'constraintsAndDecisions.5.reason', text: '대부분의 요청이 HTTP 없이 바로 UNKNOWN으로 끝나' } },
-    { label: 'Bulkhead까지, 최종', ms: 8.1, text: '8.1ms', note: '제휴사 동시 호출 상한 12', quote: { path: 'constraintsAndDecisions.5.tradeoff', text: 'Bulkhead 12가 제휴사 동시 호출의 상한' } },
+    { label: 'Bulkhead 추가(최종)', ms: 8.1, text: '8.1ms', note: '제휴사 동시 호출 상한 12', quote: { path: 'constraintsAndDecisions.5.tradeoff', text: 'Bulkhead 12가 제휴사 동시 호출의 상한' } },
 ];
 /** Shown under the chart exactly as recorded (metrics.1.method). */
 export const latencyConditions = '측정 180초 동안 제휴사 응답을 2초 지연, 110 req/s, 비교군별 3회';

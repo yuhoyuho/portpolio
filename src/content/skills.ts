@@ -9,16 +9,16 @@ export const skills: Content['skills'] = [
       "evidenceRefs": [
         {
           "type": "statement",
-          "description": "Spring Batch를 이용한 대용량 데이터 일괄 처리와 외부 API 데이터 관리"
+          "description": "Spring Batch 기반 대용량 데이터 일괄 처리와 외부 API 데이터 관리"
         },
         {
           "type": "statement",
-          "description": "JWT 인증, 소셜 로그인 및 Refresh Token 관리 기능 구현"
+          "description": "JWT 인증, 소셜 로그인, Refresh Token 관리 기능 구현"
         }
       ]
     },
     "receipt": {
-      "digest": "8b4d01680ad681cf5f31b6fa04a2ca874d47fda5061fca36f2641625f346c7d7",
+      "digest": "0e016d4e6ee3648ba67be7d068163f694eedae6c61b64fbada603a13d7904d45",
       "approvedPaths": [
         "id",
         "category",
@@ -39,7 +39,7 @@ export const skills: Content['skills'] = [
         "evidenceRefs.1.type",
         "evidenceRefs.1.description"
       ],
-      "version": "user-approved-2026-10-25-experience-skills-v1+dark-humanize-2026-12-26"
+      "version": "user-approved-2026-10-25-experience-skills-v1+dark-humanize-2026-12-26+humanize-2026-12-29"
     }
   },
   {
@@ -55,12 +55,12 @@ export const skills: Content['skills'] = [
         },
         {
           "type": "statement",
-          "description": "Flyway로 DB 스키마 변경 및 마이그레이션 관리"
+          "description": "Flyway로 DB 스키마 변경과 마이그레이션 관리"
         }
       ]
     },
     "receipt": {
-      "digest": "53d0974e396c97bdd7c094da88f07d94fd2b0417c389dcab0285fec7149498b9",
+      "digest": "f382b33a6ca2f932d3b5318115063fc44ce3155519d3325033a410aa379f7af4",
       "approvedPaths": [
         "id",
         "category",
@@ -81,7 +81,7 @@ export const skills: Content['skills'] = [
         "evidenceRefs.1.type",
         "evidenceRefs.1.description"
       ],
-      "version": "user-approved-2026-10-25-experience-skills-v1+dark-humanize-2026-12-26"
+      "version": "user-approved-2026-10-25-experience-skills-v1+dark-humanize-2026-12-26+humanize-2026-12-29"
     }
   },
   {
@@ -101,12 +101,12 @@ export const skills: Content['skills'] = [
         },
         {
           "type": "statement",
-          "description": "Docker 이미지 캐시 및 배포 환경 문제 분석·해결"
+          "description": "Docker 이미지 캐시와 배포 환경 문제 분석·해결"
         }
       ]
     },
     "receipt": {
-      "digest": "52c78c5ed84b0526f21c7ca6965e81ab4a1a3104c1ea84cd1efe5e902b6740e4",
+      "digest": "265391883728223421ec55bc1156acff14ed87c2afc1eb8dc71c60b42f3e084c",
       "approvedPaths": [
         "id",
         "category",
@@ -131,7 +131,7 @@ export const skills: Content['skills'] = [
         "evidenceRefs.2.type",
         "evidenceRefs.2.description"
       ],
-      "version": "user-approved-2026-10-25-experience-skills-v1+dark-humanize-2026-12-26"
+      "version": "user-approved-2026-10-25-experience-skills-v1+dark-humanize-2026-12-26+humanize-2026-12-29"
     }
   },
   {
@@ -147,12 +147,12 @@ export const skills: Content['skills'] = [
         },
         {
           "type": "statement",
-          "description": "모니터링 수집 대상 설정 오류 분석 및 해결"
+          "description": "모니터링 수집 대상 설정 오류 분석·해결"
         }
       ]
     },
     "receipt": {
-      "digest": "8358bbc41eedd17dbae884870d55466f5cd830df367a9d25a3d7406d01c34684",
+      "digest": "f4d94baac6198dbc93feaa967411a218622c7f3cd7082284bcf49aee747b40a4",
       "approvedPaths": [
         "id",
         "category",
@@ -173,7 +173,7 @@ export const skills: Content['skills'] = [
         "evidenceRefs.1.type",
         "evidenceRefs.1.description"
       ],
-      "version": "user-approved-2026-10-25-experience-skills-v1+dark-humanize-2026-12-26"
+      "version": "user-approved-2026-10-25-experience-skills-v1+dark-humanize-2026-12-26+humanize-2026-12-29"
     }
   },
   {
@@ -185,12 +185,12 @@ export const skills: Content['skills'] = [
       "evidenceRefs": [
         {
           "type": "statement",
-          "description": "프론트엔드 및 기타 애플리케이션 개발 관련 기술 경험"
+          "description": "프론트엔드와 기타 애플리케이션 개발 기술 경험"
         }
       ]
     },
     "receipt": {
-      "digest": "3a7a0015ef2ced2ad67ea8a58fe33c42d704ea7257359c12175780d79dab00cf",
+      "digest": "462b536d628fa2a34cfb049e4534187dd577278af4ff466d299f93f5c340b310",
       "approvedPaths": [
         "id",
         "category",
@@ -207,7 +207,7 @@ export const skills: Content['skills'] = [
         "evidenceRefs.0.type",
         "evidenceRefs.0.description"
       ],
-      "version": "user-approved-2026-10-25-experience-skills-v1"
+      "version": "user-approved-2026-10-25-experience-skills-v1+humanize-2026-12-29"
     }
   }
 ];
