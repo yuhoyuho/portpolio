@@ -530,3 +530,11 @@ ECC(`affaan-m/ECC`) 기여를 정적 콘텐츠로 추가했다. PR 4건(#3926·#
 - 한 페이지 구조를 검사하던 E2E(`hero`, `phase5–7`, `project-card`)를 페이지별 검사로 바꿨다. CI 설정에서 쓰지 않는 `PHASE5/6/7_EVIDENCE_DIR` 세 줄을 지웠다.
 - 검증: `validate:content`, `lint`, `typecheck`, 단위 30/30, `build` 통과. E2E는 Chrome·GPU 없는 Chrome·Firefox 각 108 통과, WebKit 105 통과와 엔진 제약 3건. 히어로 60 FPS(1440·1920), 링크 310개 정상, Lighthouse 접근성 100. [화면 검증 보고서](visual-validation/2026-12-29-multipage/REPORT.md).
 - 모바일 LCP는 홈 1.1초에서 1.7초, StayGate 1.1초에서 2.0초로 늘었다.
+
+## 2026-12-29 — 화면 문구 2차 윤문
+
+- `feat/copy-polish` 브랜치에서 화면에 나오는 한글 문구 726개를 모두 검토하고 40개를 고쳤다. 18자 이상 415개는 humanize-korean 2.5.4 heavy 경로(진단, 윤문, 원문 대조)로, 짧은 라벨 311개는 직접 읽어서 봤다. 게이트: 문자 변경률 0.6%, 수치·인용 이상 없음, 서법 소실 0.
+- 주로 고친 것은 "및"으로 이은 명사 나열, 습관처럼 붙은 "실제로", "A하지 않고 B" 구호, "~하는 조건"으로 끝나는 제목이다. 한계와 목표 미달 고지는 그대로 두었다.
+- 기록과 어긋난 두 곳을 바로잡았다. StayGate 요약의 전파율 84.6%에 EC2 측정값이라는 조건을 넣었고, TripRush 장애 대응 판단에 빠져 있던 최종 p95 8.1ms를 넣었다. 새 수치는 없다.
+- 바뀐 기록의 receipt를 갱신했다. 추적하지 않는 `pdf/`의 PDF 포트폴리오 문구는 대상이 아니다.
+- 검증: `validate:content`, `lint`, `typecheck`, 단위 30/30, `build` 통과. 정적 export E2E 108 passed / 12 skipped. Windows에서 `serve-export.py`로 돌리면 동시 접속이 거절돼 44건이 실패했고, 같은 동작의 임시 Node 서버로 바꾸자 모두 통과했다.

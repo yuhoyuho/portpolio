@@ -74,7 +74,7 @@ export const projects: Content['projects'] = [
           "reason": "채널이 먼저 판 건은 중앙에서 막을 수 없으므로, B의 보장 범위는 빠짐없이 탐지하고 보류하는 데까지로 정했습니다. 외부 확정을 일단 CONFIRMED로 저장하고 나중에 보정하는 방식은 재고 없이 확정 수량이 늘어 불변식을 깨므로 택하지 않았습니다."
         },
         {
-          "constraint": "여러 숙박일의 재고 차감과 예약 · 멱등 기록 · 이벤트가 함께 남아야 하는 조건",
+          "constraint": "여러 숙박일의 재고 차감과 예약 · 멱등 기록 · 이벤트를 함께 남겨야 하는 상황",
           "decision": "재고 차감 · 예약 상태 전이 · 멱등 기록 · 원장 · Outbox를 하나의 MongoDB 멀티 도큐먼트 트랜잭션으로 묶고, 날짜별 차감은 held + confirmed + 1 ≤ total 조건부 갱신으로 처리했습니다.",
           "owner": "백엔드 설계",
           "reason": "이중 쓰기 없이 “전부 되거나 전부 안 된다”로 정합성을 설명할 수 있습니다. 쓰기 충돌 재시도를 다 쓰면 매진(409)과 구분되는 503 RETRY_LATER를 돌려줘, 재고가 남았는데 매진으로 답하는 판매 손실을 막았습니다."
@@ -86,7 +86,7 @@ export const projects: Content['projects'] = [
           "reason": "오래된 재시도가 최신 값을 되돌리지 못하고, 한 채널의 장애가 다른 채널을 막지 않습니다. 재시도로 빨리 반영하고, 재시도가 소진된 작업은 주기적 대사(채널 30초 · 도어락 1분)가 다시 열어 수렴시킵니다."
         },
         {
-          "constraint": "배치가 가격을 바꾸는 동안에도 예약이 들어오고, 배치가 도중에 죽을 수 있는 조건",
+          "constraint": "배치가 가격을 바꾸는 동안에도 예약이 들어오고, 배치가 도중에 죽을 수 있는 상황",
           "decision": "HOLD는 견적에서만 가격을 가져와 스냅샷을 고정하고, 요금은 수정하지 않고 버전으로만 추가합니다. 점유율 가격 배치는 Spring Batch 청크 쓰기와 읽은 위치를 한 트랜잭션에 넣고, 실행 키(runDate#trigger) 고유 인덱스로 중복 실행을 막았습니다.",
           "owner": "백엔드 설계",
           "reason": "강제 종료 후 재시작해도 커밋된 위치부터 이어 가 요금 버전이 중복되지 않습니다. Batch 청크 재시도는 Mongo 트랜잭션 경계와 맞지 않아 쓰지 않고, 같은 파라미터로 실행을 재시작합니다."
@@ -104,7 +104,7 @@ export const projects: Content['projects'] = [
       "troubleshooting": [
         {
           "title": "동시 객실 배정이 고유 인덱스 충돌 대신 503으로 끝남",
-          "symptom": "같은 날 체크인하는 예약 20건을 동시에 배정하는 테스트가 20회 반복 중 20회 실패했습니다. 모두 “번호가 가장 작은 빈 객실”을 골라 쓰기 충돌 재시도 소진(503)으로 끝났습니다.",
+          "symptom": "같은 날 체크인하는 예약 20건을 동시에 배정하는 테스트가 20회 반복 중 20회 실패했습니다. 모두 번호가 가장 작은 빈 객실을 고르는 바람에 쓰기 충돌 재시도 소진(503)으로 끝났습니다.",
           "cause": "RoomNight 고유 인덱스 충돌이 DuplicateKey로 와서 다음 객실을 고를 것이라 가정했지만, 상대 트랜잭션이 커밋 전이면 Mongo는 DuplicateKey가 아니라 WriteConflict(TransientTransactionError)를 냅니다. 트랜잭션 재시도(3회)마다 모두 같은 다음 객실을 다시 골라 재시도가 소진됐습니다.",
           "solution": "배정 서비스가 RETRY_LATER를 받으면 새 트랜잭션에서 빈 객실을 다시 읽어 고르게 했습니다(상한 10라운드). 매 라운드 적어도 한 쪽은 커밋하므로 반드시 끝납니다. 테스트도 실제 구조(인스턴스당 배정 워커 1개)에 맞춰 워커 4개 동시 처리로 바꿨습니다.",
           "result": "20회 반복 전부 통과, 이중 배정 0. 확인해 보니 실패하던 때에도 워커 경로는 다음 회차에 다시 시도해 정합성은 깨지지 않았고 배정만 밀렸습니다."
@@ -119,7 +119,7 @@ export const projects: Content['projects'] = [
         {
           "title": "채널 자체 판매 뒤 채널 재고가 영영 수렴하지 않음",
           "symptom": "채널 선확정 실험에서 판매 탐지는 통과했지만, 검사기가 채널 수렴 위반 2건을 냈습니다. 채널 노출 재고 2 ≠ core 재고 3 상태가 120초 넘게 이어졌습니다.",
-          "cause": "시뮬레이터가 자체 판매 때 노출 수량만 줄이고 반영 버전은 그대로 둬 “같은 버전, 다른 값”이 됐습니다. 대사는 같은 버전의 값 차이를 자동 보정하지 않고, 확보 실패 · 취소처럼 core 재고가 바뀌지 않는 경로에서는 새 버전도 오지 않습니다. 기존 E2E는 확보 성공(버전 상승) 경로만 봐서 놓쳤습니다.",
+          "cause": "시뮬레이터가 자체 판매 때 노출 수량만 줄이고 반영 버전은 그대로 둬서 버전은 같은데 값이 달랐습니다. 대사는 같은 버전의 값 차이를 자동 보정하지 않고, 확보 실패 · 취소처럼 core 재고가 바뀌지 않는 경로에서는 새 버전도 오지 않습니다. 기존 E2E는 확보 성공(버전 상승) 경로만 봐서 놓쳤습니다.",
           "solution": "판매 시 그 날짜의 반영 버전을 -1(모름)로 바꿔 대사가 뒤처짐으로 판단하고 다시 열게 했습니다. 코드 리뷰에서 같은 버전은 같은 명령 ID로 재전송돼 저장된 응답이 그대로 재생될 수 있는 문제를 찾아, 마지막 적용 명령의 응답도 함께 잊도록 고쳤습니다.",
           "result": "채널 선확정 실험(50 VU · 3분)에서 장애 해제 후 26초에 수렴하고 검사기 위반 0. 회귀 테스트가 다른 명령 ID를 써서 놓쳤던 재생 경로도 테스트에 반영했습니다."
         },
@@ -152,7 +152,7 @@ export const projects: Content['projects'] = [
         "observations": "중앙 승인 모델 기준 초과 확정 0건을 확인했습니다. 재고 10에 동시 요청 1,000건을 보낸 실험 20회와 50 VU·10분 장애 주입 실험에서 나온 결과입니다. 채널 선확정 모델은 외부 판매 531건을 기록했고 재고 확보에 실패한 303건을 운영자 검토로 보냈습니다. 도어락 전면 장애 10분을 해제한 뒤 73초에 수렴했고, 가격 변경 중 예약 500건씩 5회 모두 사용한 견적과 일치했습니다. 정상 50 VU의 2초 내 전파율 목표 95%는 로컬과 EC2에서 모두 미달했습니다.",
         "limitations": "실제 OTA · 도어락이 아닌 가상 채널 계약과 시뮬레이터입니다. 채널 선확정 모델은 초과 판매 자체를 막지 못하고 탐지 · 보류까지 보장합니다. 도어락의 늦은 명령 거절은 도어락이 권한별 버전과 회수 묘비를 유지한다는 가상 계약 위에 있고, 장애 중에는 회수가 확인될 때까지 출입 가능한 창이 생깁니다(경보 · 운영자 큐 · 유효기간으로 관리). 단일 노드 replica set이라 primary 교체 중 동작은 범위 밖이고, 정상 50 VU 전파 지연 목표는 로컬과 EC2 분리 환경 모두 미달입니다. 정상 50 VU에서 2초 안 전파율은 로컬 89.2~93.1%, EC2 기본 재고 분포 71.3~84.6%였습니다. EC2에서 재고를 넓게 분산했을 때는 10.3~11.6%로 떨어졌고 MongoDB 호스트 CPU는 평균 96~98%였습니다."
       },
-      "outcome": "중앙 승인 모델의 초과 확정 0, 채널 선확정 판매의 빠짐없는 탐지, 출입 권한 안전성, 배치 재시작 안전성을 독립 검사기로 확인했습니다. 성능 목표(정상 50 VU 전파 p95 < 2초)는 EC2 분리 환경에서도 2초 안 전파 71.3~84.6%로 미달이었고, 병목을 Mongo CPU로 확인한 뒤 기준을 낮추지 않고 미달로 기록했습니다.",
+      "outcome": "중앙 승인 모델의 초과 확정 0, 채널 선확정 판매의 빠짐없는 탐지, 출입 권한 안전성, 배치 재시작 안전성을 독립 검사기로 확인했습니다. 성능 목표(정상 50 VU 전파 p95 < 2초)는 EC2 분리 환경에서도 2초 안 전파 71.3~84.6%로 미달이었습니다. 병목은 Mongo CPU로 확인했고, 기준은 그대로 둔 채 미달로 기록했습니다.",
       "outcomeSummary": "장애 주입 50 VU·10분에서 중앙 승인 초과 확정 0건. 정상 50 VU의 2초 내 전파율은 EC2 71.3~84.6%로 목표 95% 미달.",
       "retrospective": [
         "“오버부킹 0”을 조건 없이 쓸 수 없어서 보장 범위부터 정했고, 그 정의를 설계 · 테스트 · 문서에 그대로 썼습니다. 지금은 안전성을 “항상 0”, 진행성을 “측정값”으로 나눠 적습니다.",
@@ -174,7 +174,7 @@ export const projects: Content['projects'] = [
           "unit": "건 · 채널 선확정 판매 미탐지 (외부 판매 531건 중)",
           "measuredAt": "2026-11-20",
           "environment": "로컬 단일 PC(Windows · WSL2 Docker, 단일 노드 MongoDB 7.0 replica set)에서 가상 계약으로 실행한 저장소 실험 리포트 기록입니다. 이번 포트폴리오 작업에서 재실행한 결과는 아닙니다.",
-          "method": "k6 50 VU · 3분, 웹훅 지연으로 초과 판매를 실제로 재현하고 중복 · 순서 역전 · 응답 유실 주입",
+          "method": "k6 50 VU · 3분, 웹훅 지연으로 초과 판매를 재현하고 중복 · 순서 역전 · 응답 유실 주입",
           "baseline": "목표: 확보하지 못한 외부 판매를 빠짐없이 탐지 · 확보 실패 303건 전부 PENDING_REVIEW, 중앙 재고 초과 0",
           "sourceLabel": "StayGate 실험 리포트 04"
         },
@@ -213,7 +213,7 @@ export const projects: Content['projects'] = [
       ]
     },
     "receipt": {
-      "digest": "9300229ece59ae47c259c4c273453cb3c5cf0052c125950cc03cec42e0b81b65",
+      "digest": "dbe13fb995322b2283fb238cf496184d82af4d8b84769f18f7f2664a2efe7229",
       "approvedPaths": [
         "id",
         "category",
@@ -486,7 +486,7 @@ export const projects: Content['projects'] = [
         "tags.1",
         "tags.2"
       ],
-      "version": "user-requested-2026-12-12-staygate-v3+tone-2026-12-13+dark-humanize-2026-12-26"
+      "version": "user-requested-2026-12-12-staygate-v3+tone-2026-12-13+dark-humanize-2026-12-26+humanize-2026-12-29"
     }
   },
   {
@@ -506,7 +506,7 @@ export const projects: Content['projects'] = [
       "roles": {
         "frontend": {
           "status": "none",
-          "description": "백엔드 API와 클라이언트 응답 계약만 다룹니다."
+          "description": "백엔드 API와 클라이언트 응답 형식만 다룹니다."
         },
         "backend": {
           "status": "direct",
@@ -562,23 +562,23 @@ export const projects: Content['projects'] = [
           "decision": "단일 Spring Boot 배포의 Modular Monolith로 만들고, detail·catalog·review·offer 네 모듈 사이 의존은 detail → 나머지 세 모듈 방향만 허용했습니다. 세 모듈은 서로 참조하지 않고, 각자 자기 테이블만 읽고 씁니다.",
           "reason": "숙소 상세는 한 요청 안에서 숙소·리뷰·요금 결과가 모두 필요한 동기 흐름입니다. 서비스로 나누면 모듈 사이 호출이 전부 네트워크를 타게 되는데, 독립 배포나 독립 확장이 필요한 모듈은 없었습니다. 단일 배포라 Docker Compose 하나로 앱·MySQL·모의 제휴사·Prometheus·Grafana를 띄워 실험 조건을 고정할 수 있었습니다. 대신 모놀리스 안에서 모듈이 서로 얽히지 않도록 Spring Modulith verify()를 일반 CI 필수 테스트로 돌려 경계를 코드로 강제했습니다.",
           "alternatives": [
-            "MSA — 독립 배포·스케일링·장애 격리가 실제로 요구되는 모듈이 없어 분리 비용을 정당화할 근거가 없었습니다. 제휴사 장애 격리는 서비스 분리 없이 호출 경로의 타임아웃·Circuit Breaker·Bulkhead로 해결했습니다.",
-            "Kafka · Transactional Outbox — 조회 결과가 요청 안에서 필요하고, 영속 이벤트 소비자나 데이터 수정과 메시지 발행을 함께 보장할 흐름이 없었습니다. 모듈 간 통신은 공개 API 동기 호출로 두고, 도메인 이벤트는 실제 비동기 소비자가 생길 때 검토하기로 했습니다.",
+            "MSA — 독립 배포·스케일링·장애 격리가 요구되는 모듈이 없어 분리 비용을 정당화할 근거가 없었습니다. 제휴사 장애 격리는 서비스 분리 없이 호출 경로의 타임아웃·Circuit Breaker·Bulkhead로 해결했습니다.",
+            "Kafka · Transactional Outbox — 조회 결과가 요청 안에서 필요하고, 영속 이벤트 소비자나 데이터 수정과 메시지 발행을 함께 보장할 흐름이 없었습니다. 모듈 간 통신은 공개 API 동기 호출로 두고, 도메인 이벤트는 비동기 소비자가 생길 때 검토하기로 했습니다.",
             "경계 규칙 없는 단일 패키지 — 빠르게 만들 수는 있지만 offer가 catalog를 직접 읽는 식의 지름길을 막을 수단이 없습니다."
           ],
           "tradeoff": "모듈 하나만 따로 배포하거나 확장할 수 없습니다. 경계 검사도 설정을 정확히 해야 동작했습니다. Phase 0 위반 픽스처로 확인해 보니 @ApplicationModule에서 allowedDependencies를 생략하면 제한이 아예 풀렸습니다. 그래서 catalog·review·offer에는 빈 목록 {}을 명시했습니다.",
-          "revisit": "특정 모듈의 독립 배포·스케일링·장애 격리가 실제 운영 요구가 되고, 분리 비용을 정당화할 지표가 생기면 서비스 분리를 검토합니다. 모듈 의존 방향·공개 타입·소유 테이블이 바뀌면 ADR과 구조 테스트를 같은 변경에서 갱신합니다.",
+          "revisit": "특정 모듈의 독립 배포·스케일링·장애 격리가 운영 요구가 되고, 분리 비용을 정당화할 지표가 생기면 서비스 분리를 검토합니다. 모듈 의존 방향·공개 타입·소유 테이블이 바뀌면 ADR과 구조 테스트를 같은 변경에서 갱신합니다.",
           "owner": "아키텍처"
         },
         {
           "constraint": "모듈마다 변경 이유와 복잡도가 다른데, 같은 내부 구조를 모든 모듈에 강제할지",
           "decision": "제휴사 연동과 가격 비교를 맡는 offer에만 Ports & Adapters(헥사고날)를 적용했습니다. 공개 Inbound Port(OfferQuery·PriceCheck) → application(OfferService, Outbound Port SupplierOfferPort) → 순수 Java domain(PriceComparison) 구조이고, Apache HttpClient·Resilience4j는 adapter.out에만 둡니다. catalog·review는 조회 서비스와 JPA Repository만 둔 계층형으로 남겼습니다.",
-          "reason": "offer는 제휴사 응답 계약과 가격 비교 규칙이 서로 다른 이유로 바뀝니다. 포트로 나누니 금액 형식·통화·총액 비교 규칙을 HTTP나 Spring 없이 단위 테스트(MoneyTest·PriceComparisonTest)로 검증할 수 있었고, 제휴사 DTO는 어댑터 안에서 내부 값 타입으로 바뀌어 모듈 밖으로 나가지 않습니다. catalog는 PK 조회와 캐시, review는 요약 한 건 조회가 전부라 포트를 두면 변환 코드만 늘어납니다. 두 모듈의 영속성은 실제 MySQL 통합 테스트로 검증했습니다.",
+          "reason": "offer는 제휴사 응답 형식과 가격 비교 규칙이 서로 다른 이유로 바뀝니다. 포트로 나누니 금액 형식·통화·총액 비교 규칙을 HTTP나 Spring 없이 단위 테스트(MoneyTest·PriceComparisonTest)로 검증할 수 있었고, 제휴사 DTO는 어댑터 안에서 내부 값 타입으로 바뀌어 모듈 밖으로 나가지 않습니다. catalog는 PK 조회와 캐시, review는 요약 한 건 조회가 전부라 포트를 두면 변환 코드만 늘어납니다. 두 모듈의 영속성은 실제 MySQL 통합 테스트로 검증했습니다.",
           "alternatives": [
             "모든 모듈에 헥사고날 — catalog·review에는 바꿔 끼울 외부 기술이나 독립적으로 바뀌는 규칙이 없어 Port와 변환 코드 비용만 생깁니다.",
             "모든 모듈을 계층형 — 제휴사 DTO와 HTTP 처리가 가격 규칙과 같은 계층에 섞여, 외부 기술 없이 가격 규칙만 검증하기 어려워집니다."
           ],
-          "tradeoff": "offer에는 Port와 DTO 변환 코드가 늘었습니다. 구조 규칙은 ArchUnit으로 검사합니다. domain은 Spring·Jakarta·application·adapter를, application은 adapter를 참조할 수 없습니다. 공개 타입의 매개변수·반환 타입·제네릭에는 internal·JPA·Spring Data·Jackson·HttpClient 타입이 나오면 안 됩니다. DTO를 노출한 위반 픽스처가 실제로 검출되는 것도 확인했습니다.",
+          "tradeoff": "offer에는 Port와 DTO 변환 코드가 늘었습니다. 구조 규칙은 ArchUnit으로 검사합니다. domain은 Spring·Jakarta·application·adapter를, application은 adapter를 참조할 수 없습니다. 공개 타입의 매개변수·반환 타입·제네릭에는 internal·JPA·Spring Data·Jackson·HttpClient 타입이 나오면 안 됩니다. DTO를 노출한 위반 픽스처가 검출되는 것도 확인했습니다.",
           "owner": "아키텍처"
         },
         {
@@ -598,17 +598,17 @@ export const projects: Content['projects'] = [
           "constraint": "제휴사 장애로 숙소 상세 전체가 실패하는 문제",
           "decision": "숙소 기본 정보를 필수로 읽고 객실과 리뷰를 선택 영역으로 조합합니다. 제휴사 장애는 UNKNOWN, 정상 품절은 SOLD_OUT으로 표시하고 UNKNOWN에는 가격을 내보내지 않습니다.",
           "owner": "API 계약",
-          "reason": "확인된 숙소 정보는 화면에 보여 주면서, 확인할 수 없는 가격에 기대는 다음 단계는 막을 수 있습니다."
+          "reason": "확인된 숙소 정보는 화면에 보여 주면서, 확인하지 못한 가격으로 다음 단계에 넘어가는 일은 막을 수 있습니다."
         },
         {
           "constraint": "상세 조회 이후 숙소 판매 상태나 객실 총액이 바뀌는 경우",
           "decision": "가격 재확인에서 상세 캐시를 우회해 DB의 현재 판매 상태를 읽고, 판매 가능할 때만 제휴사에 최신 요금·재고를 요청합니다. 숙박 기간·인원·통화·세금 포함 기준이 같은 총액만 비교합니다.",
           "owner": "도메인 규칙",
-          "reason": "판매 중지 숙소에는 외부 호출을 하지 않고, 금액 변동·정상 품절·확인 실패를 구분하므로 고객이 다음 행동을 정할 수 있습니다."
+          "reason": "판매 중지 숙소에는 외부 호출을 하지 않고, 고객이 다음 행동을 정할 수 있게 금액 변동·정상 품절·확인 실패를 구분합니다."
         },
         {
           "constraint": "제휴사 응답 지연이 스레드와 연결을 점유하는 문제",
-          "decision": "가드 없는 구성에 HTTP 타임아웃, Circuit Breaker, 공유 Bulkhead(12)를 차례로 붙이며 같은 부하로 비교했습니다. 제휴사 2초 지연에서 상세 p95가 2,055ms → 438ms → 7.0ms로 줄어 세 가지를 모두 적용했고, 순서는 Bulkhead → Circuit Breaker → HTTP로 조합했습니다. Retry는 쓰지 않습니다.",
+          "decision": "가드 없는 구성에 HTTP 타임아웃, Circuit Breaker, 공유 Bulkhead(12)를 차례로 붙이며 같은 부하로 비교했습니다. 제휴사 2초 지연에서 상세 p95는 2,055ms → 438ms → 7.0ms → 8.1ms였습니다. 세 가지를 모두 적용했고, 순서는 Bulkhead → Circuit Breaker → HTTP로 조합했습니다. Retry는 쓰지 않습니다.",
           "owner": "장애 대응",
           "reason": "타임아웃만 두면 모든 요청이 응답 제한(약 430ms)까지 스레드와 연결을 잡습니다. 서킷이 열리면 대부분의 요청이 HTTP 없이 바로 UNKNOWN으로 끝나 장애 중 물리 호출이 75–91% 줄었습니다.",
           "alternatives": [
@@ -631,7 +631,7 @@ export const projects: Content['projects'] = [
           "owner": "외부 연동"
         },
         {
-          "constraint": "리뷰와 객실 요금 조회를 병렬로 돌리면 실제로 빨라지는지 알 수 없는 상태",
+          "constraint": "리뷰와 객실 요금 조회를 병렬로 돌리면 빨라지는지",
           "decision": "영역별 고정 크기 Executor(리뷰 스레드 16·큐 32, 제휴사 12·12)로 병렬 조회를 구현해 순차와 비교했습니다. 기본값은 순차로 두고, 병렬은 프로파일(cg5)로만 남겼습니다.",
           "reason": "정상 부하에서는 p50·p90·p99 차이가 0.4–1.2ms로 변동 폭 안이었고, 스레드 +28개·CPU 약 +15%만 늘었습니다. 리뷰가 100ms 늦은 조건에서만 p50 −53ms, p99 −103ms로 세 번 모두 변동 폭을 넘었습니다.",
           "alternatives": [
@@ -687,7 +687,7 @@ export const projects: Content['projects'] = [
       "retrospective": [
         "캐시를 붙이면 빨라질 거라 예상했지만 줄어든 것은 DB 로딩뿐이었습니다. 임계 경로를 먼저 확인해야 개선 효과를 정확히 설명할 수 있다는 것도 측정하면서 알았습니다.",
         "병렬 조회는 리뷰가 느린 조건에서만 이득이었고, 평소에는 스레드와 CPU만 더 썼습니다. 그래서 기본값은 순차로 두고 전환 조건을 ADR에 적었습니다.",
-        "부분 응답 구조에서는 과부하가 지연에는 나타나지 않고 가격을 주지 못한 비율로 드러났습니다. 무엇을 지표로 볼지는 응답 계약에 따라 정해야 한다고 배웠습니다.",
+        "부분 응답 구조에서는 과부하가 지연에는 나타나지 않고 가격을 주지 못한 비율로 드러났습니다. 무엇을 지표로 볼지는 응답 규칙에 따라 정해야 한다고 배웠습니다.",
         "다음 과제는 물리적으로 다른 머신에서의 재현과, 측정 도구에 대한 리뷰 지적 중 남은 6건입니다."
       ],
       "metrics": [
@@ -741,7 +741,7 @@ export const projects: Content['projects'] = [
       ]
     },
     "receipt": {
-      "digest": "731aac3b2d2a386a077369792a4a7b8d434e939a264d3beed31f14d4f5b04243",
+      "digest": "2f50caf034041a5470b2f164a5760d50d600f434d8e7f35db2c214a94d0f2ea1",
       "approvedPaths": [
         "id",
         "category",
@@ -1062,7 +1062,7 @@ export const projects: Content['projects'] = [
         "tags.1",
         "tags.2"
       ],
-      "version": "user-requested-2026-12-21-triprush-v3+dark-humanize-2026-12-26"
+      "version": "user-requested-2026-12-21-triprush-v3+dark-humanize-2026-12-26+humanize-2026-12-29"
     }
   },
   {
@@ -1122,25 +1122,25 @@ export const projects: Content['projects'] = [
       ],
       "constraintsAndDecisions": [
         {
-          "constraint": "건당 ERP 호출이 길어 선택한 전표를 순차 전송하면 대기 시간이 건수에 비례하는 조건",
+          "constraint": "건당 ERP 호출이 길어 선택한 전표를 순차 전송하면 대기 시간이 건수에 비례하는 문제",
           "decision": "전표 유형별로 ThreadPoolTaskExecutor(코어·최대 스레드 10, 큐 100)를 두고 선택한 전표를 CompletableFuture로 병렬 전송한 뒤, 모두 끝나면 성공·실패 건수를 집계해 화면에 돌려줬습니다.",
           "owner": "Java 서비스 · Spring 설정",
           "reason": "한 유형에 전송이 몰려도 다른 전표 전송을 막지 않도록 유형마다 스레드 풀을 분리했습니다. 큐가 가득 차면 CallerRunsPolicy로 요청 스레드가 직접 처리해 작업이 버려지지 않고, 서버 종료 시에는 진행 중인 전송이 끝날 때까지 기다리도록 설정했습니다."
         },
         {
-          "constraint": "같은 L/C에 속한 은행비용 전표는 차수 순서대로 반영돼야 하는 조건",
+          "constraint": "같은 L/C 안에서 차수 순서대로 반영해야 하는 은행비용 전표",
           "decision": "회사·전표 구분·L/C 단위로 전표를 묶어, 그룹끼리는 병렬로 보내고 그룹 안에서는 전송 차수 순서대로 순차 전송했습니다.",
           "owner": "Java 서비스",
-          "reason": "병렬화로 전체 처리 시간을 줄이면서도 같은 문서 안의 전표 순서는 보장하기 위해서입니다."
+          "reason": "병렬화로 전체 처리 시간을 줄이면서도 같은 문서 안의 전표 순서는 보장해야 했습니다."
         },
         {
           "constraint": "병렬 전송과 재전송이 겹칠 때 같은 전표가 중복 반영될 위험",
           "decision": "저장 프로시저에서 전표 단위 애플리케이션 잠금을 대기 없이 획득해 동시 전송을 즉시 거절했습니다. 반려·취소된 송장을 다시 보낼 때는 관리번호에 재전송 차수를 붙이고, 같은 회차의 통신 실패 재시도는 번호를 유지했습니다.",
           "owner": "DB · 연계 설계",
-          "reason": "병렬 전송을 도입해도 한 전표는 한 번만 반영되고, ERP 쪽에서 재전송과 재시도를 구분할 수 있게 하기 위해서입니다."
+          "reason": "병렬 전송을 도입해도 한 전표는 한 번만 반영되고, ERP 쪽에서 재전송과 재시도를 구분할 수 있어야 했습니다."
         },
         {
-          "constraint": "ERP 응답 지연·장애 시 처리 단계를 알 수 없는 조건",
+          "constraint": "ERP 응답 지연·장애 때 처리 단계를 알 수 없는 문제",
           "decision": "API 설정에서 연결·전송·수신 타임아웃을 단계별로 관리하고, 전표 전송 경로 8개에 공통 이력을 남겨 LINE·SUBMIT 요청·응답과 오류를 시도 ID별로 보존했습니다. 응답이 불명확한 호출은 UNKNOWN으로 기록합니다.",
           "owner": "DB · 연계 설계",
           "reason": "실패한 호출과 결과를 모르는 호출을 구분해야 잘못된 재전송을 막고, 어느 단계까지 처리됐는지 조회할 수 있기 때문입니다."
@@ -1174,7 +1174,7 @@ export const projects: Content['projects'] = [
       ]
     },
     "receipt": {
-      "digest": "5ac24b7ef6914066b6617690c0d47a604c7e709ed7df812e8ca92f4e4fe7e3fe",
+      "digest": "2228f0966bb140f92b9c4484a000afb64ee17d7f2632264544925736eecdaf89",
       "approvedPaths": [
         "id",
         "category",
@@ -1305,7 +1305,7 @@ export const projects: Content['projects'] = [
         "tags.1",
         "tags.2"
       ],
-      "version": "draft-2026-12-07-pending-user-review-v3+tone-2026-12-13+dark-humanize-2026-12-26"
+      "version": "draft-2026-12-07-pending-user-review-v3+tone-2026-12-13+dark-humanize-2026-12-26+humanize-2026-12-29"
     }
   }
 ];

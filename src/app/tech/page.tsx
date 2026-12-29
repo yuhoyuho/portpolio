@@ -17,7 +17,7 @@ const icons: Record<string, IconName> = { Backend: 'server', 'Database & Cache':
 export default function TechPage() {
     const { skills, projects } = selectPublicContent(content);
     return <Page>
-        <PageHeader eyebrow="Tech" title="기술 스택" lead="이름만 나열하지 않고, 어디에 어떻게 썼는지 함께 적었습니다."/>
+        <PageHeader eyebrow="Tech" title="기술 스택" lead="기술마다 어디에 어떻게 썼는지 적었습니다."/>
         <div><Container>
             <ul className="skills" role="list">{skills.map(skill => <li key={skill.id} data-reveal="">
                 <span className="icon-tile"><Icon name={icons[skill.category ?? ''] ?? 'code'}/></span>
@@ -30,7 +30,7 @@ export default function TechPage() {
             </li>)}</ul>
         </Container></div>
         <section className="section" aria-labelledby="usage-title"><Container>
-            <SectionHeading id="usage-title" title="프로젝트에서 쓴 방식"/>
+            <SectionHeading id="usage-title" title="프로젝트별 사용처"/>
             <div className="usage">{inFeatureOrder(projects).map(p => <article key={p.id} data-reveal="" style={{ '--tint': catalog[p.slug]?.tint ?? 'var(--violet-bright)' } as CSSProperties}>
                 <header><h3>{p.publicTitle}</h3><ActionLink href={`/projects/${p.slug}/#stack`} label="사례 보기" context={p.publicTitle}/></header>
                 <dl>{p.stack.map(s => <div key={s.name}><dt>{s.name}{s.version && ` (${s.version})`}</dt><dd>{s.usage}</dd></div>)}</dl>
