@@ -513,3 +513,20 @@ ECC(`affaan-m/ECC`) 기여를 정적 콘텐츠로 추가했다. PR 4건(#3926·#
 - `next`와 `eslint-config-next`를 16.4.3에서 16.5.3으로 올리고 `npm audit fix`로 하위 의존성(`cross-spawn`, `minimatch`, `semver`, `typescript-eslint` 등)을 갱신했다. `npm audit`는 0건이다. 앱 코드와 `next.config.ts`는 바꾸지 않았다.
 - 검증: `lint`, `typecheck`, 단위 28/28, `build` 통과. 보안 안내로 첫 빌드가 멈추던 문제가 사라졌다. 정적 export E2E 56 passed / 2 skipped(로컬 python3 부재로 `serve-export.py`와 같은 동작의 임시 Node 서버 사용). `next dev`에서 홈과 상세 3개가 200을 반환했고, 1440px 홈 캡처를 눈으로 확인했다.
 - 16.5.3의 `next dev`는 `AGENTS.md`에 업그레이드 안내 지침 블록(`nextjs-agent-upgrade`)을 추가한다. 이번 커밋에는 넣지 않았다.
+
+## 2026-12-29 — UI/UX 고도화
+
+- `feat/ui-polish` 브랜치에서 홈, 상세 3개, 공통 컴포넌트의 화면과 모션을 고쳤다. 결정은 [DESIGN_SPEC §15](DESIGN_SPEC.md)에 적었다. 새 의존성은 없고 `src/content`의 승인 기록, 경로, 메타데이터는 바꾸지 않았다.
+- StayGate 장애 선택, TripRush 지연 그래프 확대, WE-TRADE 전송 순서 재생을 넣고 실험 측정값과 동작 설명용 그림을 구분해 표시했다. 화면에 새로 인용한 수치도 승인 기록과 같은지 단위 테스트로 검사한다.
+- 검증: `lint`, `typecheck`, 단위 28/28, `build` 통과. 정적 export E2E 66 passed / 2 skipped. 다섯 폭에서 실제 조작과 콘솔·네트워크 확인, Lighthouse 전후 비교. [화면 검증 보고서](visual-validation/2026-12-29-ui-polish/REPORT.md).
+- 추가 검증: Firefox와 WebKit에서 E2E와 다섯 폭 조작, Chrome 200%·400% 확대, 접근성 트리, 터치 반응 속도를 확인했다. WebKit E2E 7건은 Tab으로 링크에 이동하지 않는 엔진 동작 때문에 실패하며 변경 전도 같다. 글자만 200%로 키울 때의 줄 나뉨과 라벨 잘림을 고쳤다.
+- 모바일 LCP는 홈 148ms, StayGate 65ms 느려졌고 TBT는 줄었다.
+
+## 2026-12-29 — 여러 페이지 구조와 히어로 개편
+
+- 한 페이지 홈을 `/`, `/projects/`, `/projects/[slug]/`, `/projects/open-source/`, `/experience/`, `/tech/`, `/about/`, `/contact/`로 나누고 사용자 시안(다크 네이비·바이올렛)을 적용했다. 결정은 [DESIGN_SPEC §16](DESIGN_SPEC.md)에 적었다. 새 의존성은 없다.
+- 히어로에 WebGL2 파티클 웨이브, 프로젝트마다 직접 렌더링한 장면 이미지, 페이지 전환과 등장 모션을 넣었다. 배경 움직임은 버튼으로 멈출 수 있다.
+- 승인 기록 중 바꾼 것은 홈 제목("채널은 8개, 방은 하나. / 초과 예약은 0건."), 소개 문장, 버튼 두 개의 이름·주소다. 제목과 소개는 사용자가 StayGate 중심으로 골랐고 버튼은 시안을 따랐으며 receipt를 갱신했다. 프로젝트 기록과 수치는 바꾸지 않았다. 시안의 99.9%, 131ms, "Aegis AI Security"는 근거 기록이 없어 쓰지 않았다.
+- 한 페이지 구조를 검사하던 E2E(`hero`, `phase5–7`, `project-card`)를 페이지별 검사로 바꿨다. CI 설정에서 쓰지 않는 `PHASE5/6/7_EVIDENCE_DIR` 세 줄을 지웠다.
+- 검증: `validate:content`, `lint`, `typecheck`, 단위 30/30, `build` 통과. E2E는 Chrome·GPU 없는 Chrome·Firefox 각 108 통과, WebKit 105 통과와 엔진 제약 3건. 히어로 60 FPS(1440·1920), 링크 310개 정상, Lighthouse 접근성 100. [화면 검증 보고서](visual-validation/2026-12-29-multipage/REPORT.md).
+- 모바일 LCP는 홈 1.1초에서 1.7초, StayGate 1.1초에서 2.0초로 늘었다.

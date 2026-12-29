@@ -1,0 +1,129 @@
+/* ───────────────────────── Hero ─────────────────────────
+   The wave layer (components/hero) fills the section. The text container lets the pointer through, so the chips on the wave stay clickable. */
+.hero{position:relative;isolation:isolate;display:grid;min-height:max(100svh,46rem);padding-top:var(--header-h);background:var(--bg)}
+.hero-stage{position:absolute;inset:0}
+.hero>.container{position:relative;z-index:2;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:var(--s6);padding-block:clamp(24px,5vh,56px) 88px;pointer-events:none}
+.hero-copy{align-self:center;max-width:39rem}
+.hero-copy>*,.hero-stats{pointer-events:auto}
+.hero-role{color:var(--text-2);font-size:var(--fs-lead);font-weight:400}
+.hero h1{margin-top:var(--s4);font-size:clamp(1.75rem,.55rem + 5.4vw,4.25rem);line-height:1.12;letter-spacing:-.05em}
+.hero h1 em{font-style:normal;color:var(--violet-bright);background:linear-gradient(100deg,#8f7bff,#c4b6ff);background-clip:text;-webkit-text-fill-color:transparent}
+.line{display:block}
+.hero-intro{max-width:32em;margin-top:var(--s5);color:var(--text-2);font-size:var(--fs-lead);line-height:1.75}
+.hero .actions{margin-top:var(--s6)}
+.hero-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
+.hero-stats>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;align-content:start}
+.hero-stats .icon{grid-row:1 / span 2;width:26px;height:26px;margin-top:4px;stroke-width:1;color:var(--violet-bright)}
+.hero-stats dd{grid-column:2;grid-row:1;font-size:1.75rem;font-weight:700;line-height:1.2;letter-spacing:-.03em;white-space:nowrap}
+.hero-stats dt{grid-column:2;grid-row:2}
+.stat-label{display:block;color:var(--text-2);font-size:var(--fs-small);line-height:1.5}
+.stat-scope{display:block;color:var(--muted);font-size:var(--fs-micro);line-height:1.6}
+.hero-next{position:absolute;z-index:2;left:50%;bottom:20px;display:grid;place-items:center;width:48px;height:48px;margin-left:-24px;border-radius:50%;color:var(--text-2)}
+.hero-next .icon{width:22px;height:22px}
+.hero-next:hover{color:var(--text)}
+@media(max-width:48rem){
+  /* The wave gets the first screen under the text; the figures follow right after it. */
+  .hero{--stage:max(100svh,43rem)}
+  .hero-stage{inset:0 0 auto;height:var(--stage)}
+  .hero>.container{grid-template-rows:minmax(calc(var(--stage) - var(--header-h) - 20px),auto) auto;gap:var(--s5);padding-block:20px 56px}
+  .hero-copy{align-self:start}
+  .hero-next{display:none}
+  .hero .actions{margin-top:var(--s5)}
+  .hero .action{flex:1 1 0;padding-inline:18px;white-space:nowrap}
+  .hero-stats .icon{width:22px;height:22px}
+  .hero-stats dd{font-size:1.5rem}
+}
+@media(min-width:48.01rem) and (max-width:64rem){.hero h1{font-size:5.6vw}.hero-intro{max-width:27em}}
+@media(min-width:64rem){.hero-stats{grid-template-columns:repeat(4,auto);justify-content:space-between;gap:32px}}
+
+/* ───────────────────────── Results ───────────────────────── */
+.result-grid{display:grid;gap:20px}
+.result-panel{display:grid;grid-template-rows:auto 1fr auto;gap:28px;padding:clamp(22px,2.6vw,36px);border:1px solid var(--border);border-radius:var(--radius-card);background:linear-gradient(180deg,var(--surface),var(--bg-2));box-shadow:var(--shadow)}
+.result-panel header h3{margin-bottom:4px}
+.result-panel footer{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:4px 24px;padding-top:20px;border-top:1px solid var(--border)}
+.result-value{display:flex;align-items:baseline;gap:12px;color:var(--text-2)}
+.result-value strong{font-size:var(--fs-figure);font-weight:700;line-height:1.1;letter-spacing:-.04em;color:var(--text);white-space:nowrap}
+/* Horizontal bars: grey = comparison, violet = final state. The value is always written next to the bar. */
+.hbars{display:grid;gap:14px;align-content:center}
+.hbars>div{display:grid;grid-template-columns:minmax(0,8.5rem) minmax(0,1fr);gap:16px;align-items:center;font-size:var(--fs-small)}
+.hbars dt{color:var(--text-2);line-height:1.4}
+.hbars dd{display:grid;grid-template-columns:minmax(0,1fr) 4.25rem;gap:12px;align-items:center;text-align:right;font-variant-numeric:tabular-nums}
+.bar{display:block;height:8px;overflow:hidden;border-radius:var(--radius-bar);background:var(--surface-3)}
+.bar>span{display:block;height:100%;border-radius:0 var(--radius-bar) var(--radius-bar) 0;background:var(--bar);transform:scaleX(var(--r,1));transform-origin:left}
+.is-final .bar>span{background:var(--violet)}
+.is-final .hbar-value{font-weight:600}
+.result-strip{display:grid;gap:20px 48px;align-items:center;margin-top:20px;padding:clamp(22px,2.6vw,36px);border:1px solid var(--border);border-radius:var(--radius-card)}
+.result-strip h3{margin-bottom:4px}
+.result-strip dl{display:flex;flex-wrap:wrap;gap:16px 40px}
+.result-strip dl>div{display:flex;flex-direction:column-reverse}
+.result-strip dt{color:var(--muted);font-size:var(--fs-caption)}
+.result-strip dd{font-size:1.75rem;font-weight:700;line-height:1.2;letter-spacing:-.03em}
+@media(min-width:60rem){.result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.result-strip{grid-template-columns:minmax(0,1fr) auto auto}}
+
+/* ───────────────────────── Featured projects ───────────────────────── */
+.feature-grid{display:grid;gap:24px}
+.feature-card{position:relative;isolation:isolate;display:grid;grid-template-rows:auto 1fr;overflow:hidden;border:1px solid var(--border);border-radius:var(--radius-card);background:var(--surface);transition:border-color var(--t-state) var(--ease-io),translate var(--t-state) var(--ease)}
+.feature-visual{overflow:hidden;aspect-ratio:16/9;background:var(--bg-2)}
+.feature-visual img{width:100%;height:100%;object-fit:cover;object-position:72% 50%;transition:scale 900ms var(--ease)}
+.feature-body{display:grid;align-content:start;justify-items:start;padding:clamp(22px,2.6vw,36px)}
+.feature-body h3{margin-top:var(--s4);font-size:clamp(1.625rem,1.3rem + 1vw,2.25rem);font-weight:700;letter-spacing:-.035em}
+.feature-title{margin-top:6px;font-size:var(--fs-lead);font-weight:600;line-height:1.55}
+.feature-lead{max-width:34rem;margin-top:10px;color:var(--muted);font-size:var(--fs-ui)}
+/* The title link covers the whole card, so the card is one target with one name. */
+.card-link{text-decoration:none}
+.card-link::after{content:'';position:absolute;inset:0;z-index:1;border-radius:var(--radius-card)}
+.card-link:focus-visible{outline:none}
+.card-link:focus-visible::after{outline:2px solid var(--violet-bright);outline-offset:3px}
+.card-more{display:inline-flex;align-items:center;gap:8px;margin-top:var(--s5);color:var(--tint);font-size:var(--fs-ui);font-weight:600}
+.card-more .icon{transition:transform var(--t-state) var(--ease)}
+.feature-card:has(.card-link:focus-visible) .card-more .icon{transform:translateX(5px)}
+@media(hover:hover){
+  .feature-card:hover{border-color:color-mix(in srgb,var(--tint) 70%,transparent);translate:0 -4px}
+  .feature-card:hover img{scale:1.035}
+  .feature-card:hover .card-more .icon{transform:translateX(5px)}
+}
+.feature-card:active{border-color:var(--tint)}
+@media(min-width:60rem){
+  .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .feature-card.is-wide{grid-column:1 / -1;grid-template:1fr / minmax(0,1fr);min-height:33rem;align-items:end}
+  .is-wide .feature-visual{position:absolute;inset:0;z-index:-1;aspect-ratio:auto}
+  .is-wide .feature-visual img{object-position:60% 50%}
+  .is-wide .feature-visual::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgb(6 7 14 / .92),rgb(6 7 14 / .74) 34rem,transparent 86%)}
+  .is-wide .feature-body{max-width:36rem;padding:48px}
+  .is-wide .feature-lead{color:var(--text-2)}
+}
+
+/* ───────────────────────── Experience + open source ───────────────────────── */
+.background-grid{display:grid;gap:var(--s8) 80px}
+.background-grid .section-heading{margin-bottom:var(--s5)}
+.background-grid .action{margin-top:var(--s4)}
+.rows{margin:0}
+.row-link{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:center;padding-block:20px;border-top:1px solid var(--border);text-decoration:none;transition:border-color var(--t-micro) var(--ease-io)}
+.rows li:last-child .row-link{border-bottom:1px solid var(--border)}
+.row-side{display:inline-flex;align-items:center;gap:8px;grid-column:1 / -1;color:var(--muted);font-size:var(--fs-small);font-variant-numeric:tabular-nums}
+.row-side .icon{color:var(--violet-bright)}
+.row-main{display:grid;gap:4px;min-width:0}
+.row-main strong{font-size:1.0625rem;line-height:1.5}
+.row-main span{color:var(--muted);font-size:var(--fs-ui);line-height:1.65}
+.row-link>.icon{color:var(--muted);transition:transform var(--t-state) var(--ease),color var(--t-micro) var(--ease-io)}
+.row-link:focus-visible{outline-offset:-2px}
+.row-link:focus-visible>.icon{transform:translateX(5px);color:var(--violet-bright)}
+@media(hover:hover){.row-link:hover>.icon{transform:translateX(5px);color:var(--violet-bright)}.row-link:hover strong{color:var(--violet-bright)}}
+@media(min-width:40rem){.rows-tight .row-link{grid-template-columns:5.5rem minmax(0,1fr) auto}.rows-tight .row-side{grid-column:auto}}
+@media(min-width:64rem){.background-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ───────────────────────── Working style ───────────────────────── */
+.principles{display:grid;gap:0;margin:0}
+.principles li{display:grid;gap:10px 48px;padding-block:28px;border-top:1px solid var(--border)}
+.principles li:last-child{border-bottom:1px solid var(--border)}
+.principle-rule{font-size:clamp(1.25rem,1.1rem + .7vw,1.75rem);font-weight:600;line-height:1.45;letter-spacing:-.025em}
+.principle-case{color:var(--muted)}
+@media(min-width:60rem){.principles li{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:baseline;padding-block:36px}}
+
+/* ───────────────────────── Contact band ───────────────────────── */
+.contact-band{position:relative;isolation:isolate;padding-block:clamp(112px,14vw,208px);border-top:1px solid var(--border);text-align:center;overflow:hidden}
+.contact-band::before{content:'';position:absolute;inset:auto 0 0;z-index:-1;height:70%;background:radial-gradient(50% 78% at 50% 112%,rgb(111 78 246 / .42),rgb(88 104 255 / .12) 55%,transparent 78%)}
+.contact-band .section-heading{justify-items:center;max-width:none;margin-bottom:var(--s4)}
+.contact-band h2{font-size:var(--fs-h1)}
+.contact-band .lead{max-width:38rem;margin-inline:auto;color:var(--text-2)}
+.contact-band .actions{justify-content:center;margin-top:var(--s6)}

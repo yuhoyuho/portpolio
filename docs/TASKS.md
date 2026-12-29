@@ -1,5 +1,14 @@
 # 작업 목록 및 잔여 조사
 
+## 여러 페이지 구조 전면 개편 이후 남은 일 — 2026-12-29
+
+구현과 검증 결과는 [PROGRESS](PROGRESS.md)와 [보고서](visual-validation/2026-12-29-multipage/REPORT.md)에 있다.
+
+- [ ] 사용자 확인 후 커밋·PR. `main` 병합은 운영 배포로 이어지므로 따로 승인받는다.
+- [ ] 실제 휴대폰(iOS Safari, Android Chrome)과 화면 낭독기(NVDA, VoiceOver)로 확인한다.
+- [ ] 검색 공개 전환: `noindex` 해제, canonical, sitemap, 공유용 이미지(아래 P08과 같은 일).
+- [ ] 시안의 99.9%, 131ms, "Aegis AI Security"는 근거 기록이 생기면 다시 검토한다.
+
 ## 현재 UI/UX 개선 결과 — 2026-11-01
 
 사용자 지정 프로젝트는 Murmur 하나다. [구현계획](PORTFOLIO_IMPLEMENTATION_PLAN.md)의 페이지 구현과 실제 정적 사이트 검증을 수행했다. [최종 보고서](visual-validation/2026-11-01-murmur/REPORT.md)가 이번 결과의 근거이며 아래 과거 Phase 기록의 차단 상태와 구별한다. 이전 프로젝트 자료와 기존 dirty 변경은 보존했다.
@@ -253,3 +262,12 @@ UI 구현 및 테스트 검증 증거는 [Phase 5 보고서](phase5-evidence/REP
 ## 2026-12-12 — TripRush 후속
 
 - [ ] TripRush 제품 API와 검증 결과가 공개되면 구현 단계, 실측 수치와 GitHub 링크를 업데이트한다.
+
+## 2026-12-29 — UI/UX 고도화 후속
+
+- [ ] 사용자 검토 후 `feat/ui-polish`를 PR로 올리고 배포 승인 받기. 승인 전에는 `main`에 병합하지 않는다.
+- [x] Firefox와 WebKit(Windows용) 확인: 다섯 폭 조작 통과. 200% 확대도 통과.
+- [ ] 실제 Safari(macOS, iOS)와 실기기 확인: 한글 굵기, 고정 헤더와 목차, 터치.
+- [ ] VoiceOver·NVDA로 장애 선택, 전송 재생의 상태 안내(`role="status"`)를 들어 보기.
+- [ ] 모바일 첫 화면 속도: Noto Sans KR 웹폰트 전송량이 크다. 글자 범위 축소나 시스템 한글 폰트 사용은 디자인이 바뀌므로 따로 결정한다.
+- [ ] 무채색·굵기 500 이하 원칙(§14)을 계속 유지할지 결정. 상태 색을 한 가지 더하면 장애와 복구를 더 빨리 구별할 수 있다.

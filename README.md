@@ -6,29 +6,29 @@ Java·Spring 기반 백엔드 개발자 이유호의 개인 포트폴리오입�
 
 ## 주요 내용
 
-| 섹션 | 내용 |
+| 페이지 | 내용 |
 | --- | --- |
-| Hero | 한 줄 소개, 핵심 측정값, StayGate 장애 주입 조건 |
-| Projects | **WE-TRADE** — 수입솔루션의 ERP 전표 연계 실무 프로젝트<br>**StayGate** — 여러 판매 채널의 숙박 재고를 맞추는 정합성 엔진 (Kotlin · Spring Boot · MongoDB)<br>**TripRush** — 제휴사 장애에도 버티는 숙소 상세·가격 재확인 API (Phase 0–6 완료, Java · Spring Boot · MySQL) |
-| Open Source | 병합된 외부 저장소 기여 |
-| Experience · About · Contact | 경력, 기술 스택과 활용처, 연락처 |
-| GitHub | 빌드 시점의 공개 기여 그래프 |
+| `/` | 첫 화면(반응형 파티클 웨이브), 핵심 결과 그래프, 프로젝트 미리보기, 경험·오픈소스 요약 |
+| `/projects/` | 프로젝트 목록과 분류 |
+| `/projects/<slug>/` | **StayGate** — 여러 판매 채널의 숙박 재고를 맞추는 정합성 엔진 (Kotlin · Spring Boot · MongoDB)<br>**TripRush** — 숙소 상세·가격 재확인 API<br>**WE-TRADE** — 수입솔루션의 ERP 전표 연계 실무 프로젝트 |
+| `/projects/open-source/` | 병합된 외부 저장소 기여 |
+| `/experience/` · `/tech/` · `/about/` · `/contact/` | 이력과 GitHub 기여 그래프, 기술과 쓴 방식, 소개, 연락처 |
 
-각 프로젝트는 `/projects/<slug>/` 상세 페이지에서 해결할 문제 → 제약과 판단 → 핵심 구현 또는 상세 설계 → 검증과 결과 → 회고 순서로 읽힙니다. 측정값에는 측정 시점·환경·방법·목표를 함께 적고, 목표에 못 미친 결과도 그대로 공개합니다.
+각 프로젝트는 `/projects/<slug>/` 상세 페이지에서 개요 → 문제 정의 → 아키텍처 → 기술 선택 → 문제 해결 → 검증과 성과 → 한계와 개선점 → 기술 스택 순서로 읽힙니다. 측정값에는 측정 시점·환경·방법·목표를 함께 적고, 목표에 못 미친 결과도 그대로 공개합니다.
 
 ## 디자인
 
-무채색 다크 화면 하나로 구성했습니다.
+거의 검은 네이비 바탕에 바이올렛 하나를 강조색으로 쓰는 다크 화면입니다. 결정과 이유는 [DESIGN_SPEC §16](docs/DESIGN_SPEC.md)에 있습니다.
 
-- 배경 `#0a0a0a`, 패널 `#111111`, 1px 구분선. 강조는 밝기 차이로만 하고 유채색은 쓰지 않음
-- 글자 굵기는 400과 500만 사용. 글꼴은 Geist와 Noto Sans KR(빌드할 때 받아 직접 호스팅)
-- 프로젝트마다 실제 동작이나 측정값을 보여 주는 큰 패널을 배치. StayGate 패널에서는 장애 상황을 골라 어느 단계가 처리하는지 볼 수 있음
-- 텍스트 투명도는 애니메이션하지 않음. `prefers-reduced-motion`과 JavaScript 없는 환경에서는 정적으로 표시
+- 첫 화면의 파티클 웨이브는 의존성 없이 WebGL2로 그립니다. 화면 밖에서는 멈추고, 동작 줄이기 설정이나 WebGL2가 없는 환경에서는 정지 화면으로 대체합니다
+- 프로젝트 이미지는 `scripts/scenes`의 GLSL로 직접 렌더링했습니다
+- 그래프는 측정값과 동작 설명용 그림을 구분해 표시하고, 목표에 못 미친 값도 그대로 적습니다
+- `prefers-reduced-motion`과 JavaScript가 없는 환경에서도 모든 내용과 메뉴를 쓸 수 있습니다
 
 ## 기술 스택
 
 - Next.js 16 (App Router, 정적 export) · React 19 · TypeScript
-- Tailwind CSS 4 (토큰과 컴포넌트 스타일은 `src/app/globals.css`)
+- Tailwind CSS 4 (토큰은 `src/app/styles/base.css`, 영역별 스타일은 `src/app/styles/`)
 - 테스트: Node test runner(콘텐츠·라우트) · Playwright(E2E, 데스크톱·모바일)
 - 배포: GitHub Actions → Vercel production
 
@@ -36,14 +36,17 @@ Java·Spring 기반 백엔드 개발자 이유호의 개인 포트폴리오입�
 
 ```text
 src/
-  app/                  라우트(홈, /projects/[slug], 404)와 전역 스타일
+  app/                  페이지와 404, 영역별 스타일(styles/)
   components/
-    sections/           홈 섹션
-    projects/           카드·상세, 핵심 흐름(flows.ts), 진행 단계(progress.ts)
-    enhancements/       선택적 모션·내비게이션(없어도 내용은 그대로 보임)
+    layout/             헤더·모바일 메뉴·푸터, 페이지 틀, 메뉴 목록(nav.ts)
+    home/               홈 구역
+    hero/               파티클 웨이브(WebGL2)
+    projects/           카드·상세, 분류(catalog.ts), 인용 수치(features.ts), 핵심 흐름(flows.ts)
+    open-source/        PR 목록
+    motion/             스크롤 등장과 버튼 반응(없어도 내용은 그대로 보임)
   content/              공개 콘텐츠 레코드(profile, projects, experience, skills, contributions)
-  lib/content/          스키마·검증·공개 셀렉터
-scripts/                콘텐츠 검증, 정적 export 서버
+  lib/                  콘텐츠 검증·공개 셀렉터, 페이지 메타데이터
+scripts/                콘텐츠 검증, 정적 export 서버, 장면 이미지 렌더링(scenes/)
 tests/                  단위 테스트, tests/e2e
 docs/                   설계·근거·진행 기록
 ```

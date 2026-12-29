@@ -1,0 +1,48 @@
+/* ───────────────────────── Hero particle wave (components/hero) ───────────────────────── */
+/* The root is not a stacking context on purpose: the wave sits below the hero text (-1) and the links above it (1),
+   wherever the page puts this component in the section. The section needs isolation: isolate. */
+.wave-root{position:absolute;inset:0;pointer-events:none}
+.wave-stage{position:absolute;z-index:-1;inset:0;overflow:hidden}
+.wave-stage>canvas,.wave-poster{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none}
+/* Same crop as FRAMES.wide in wave.ts */
+.wave-poster{object-fit:cover;object-position:40% 50%;-webkit-mask-image:linear-gradient(#0000,#000 14%,#000 72%,#0000);mask-image:linear-gradient(#0000,#000 14%,#000 72%,#0000)}
+.wave-canvas{opacity:0;transition:opacity .9s linear}
+.wave-canvas[data-on]{opacity:1}
+
+.wave-labels{position:absolute;z-index:1;inset:0;margin:0;padding:0;list-style:none}
+.wave-labels>li{position:absolute;margin:0;will-change:transform}
+.wave-labels>li:nth-child(1){left:59.5%;top:21%}
+.wave-labels>li:nth-child(2){right:7%;top:35%}
+.wave-labels>li:nth-child(3){left:58%;top:56%}
+.wave-labels>li:nth-child(4){right:4.5%;top:67%}
+.wave-label{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 13px;border:1px solid var(--border-hover);border-radius:var(--radius-control);background:rgb(12 14 28/.92);box-shadow:inset 0 1px 0 rgb(255 255 255/.045),0 10px 28px -12px rgb(3 4 10/.9);color:var(--text);font-size:.875rem;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap;pointer-events:auto;transition:border-color .24s var(--ease),background-color .24s var(--ease),translate .24s var(--ease)}
+.wave-icon{display:inline-flex;color:var(--violet-bright)}
+.wave-label:focus-visible{border-color:var(--violet-bright);background:var(--surface-2);translate:0 -2px;outline:2px solid var(--violet-bright);outline-offset:3px}
+.wave-label:active{translate:0 0}
+@media(hover:hover){.wave-label:hover{border-color:var(--violet);background:var(--surface-2);translate:0 -2px}}
+
+@media(max-width:64rem){
+  .wave-labels>li:nth-child(1){left:auto;right:13%}
+  .wave-labels>li:nth-child(3){left:auto;right:25%}
+}
+/* The renderer keeps clear of the text by itself; the poster needs help where the crop pushes the wave to the left. */
+@media(min-width:48.01rem) and (max-width:64rem){.wave-poster{-webkit-mask-composite:source-in;mask-composite:intersect;-webkit-mask-image:linear-gradient(#0000,#000 14%,#000 72%,#0000),linear-gradient(90deg,#0000 420px,#000 720px);mask-image:linear-gradient(#0000,#000 14%,#000 72%,#0000),linear-gradient(90deg,#0000 420px,#000 720px)}}
+
+/* Shown only while there is motion to stop. */
+.wave-toggle{position:absolute;z-index:3;right:max(var(--gutter),(100% - var(--container))/2);bottom:20px;display:none;place-items:center;width:44px;height:44px;margin-right:-14px;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer;pointer-events:auto;transition:color .16s linear}
+.wave-root[data-live] .wave-toggle{display:grid}
+.wave-toggle:active{color:var(--text)}
+@media(hover:hover){.wave-toggle:hover{color:var(--text)}}
+
+/* Phones and narrow tablets: the wave fills the lower part and the links close it as a 2 x 2 grid.
+   The page keeps about 25rem free below the hero text. */
+@media(max-width:48rem){
+  .wave-stage{top:auto;height:100%;max-height:153.85vw}
+  .wave-poster{object-position:50% 100%}
+  .wave-labels{inset:auto 20px 28px;display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:26rem;margin-inline:auto}
+  .wave-labels>li{position:static}
+  .wave-labels>li:nth-child(n){inset:auto}
+  .wave-label{display:flex;gap:8px;padding-inline:12px 8px}
+  .wave-toggle{bottom:134px}
+}
+@media(prefers-reduced-motion:reduce){.wave-canvas,.wave-label{transition-duration:.01s}.wave-label:hover,.wave-label:focus-visible{translate:none}}

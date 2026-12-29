@@ -6,7 +6,7 @@ import { fetchContributions, toWeeks } from '@/lib/github/contributions';
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const LEVELS = [0, 1, 2, 3, 4] as const;
 
-/** Last block of <main>: the public contribution calendar of the profile's GitHub account, fetched at build time. */
+/** Last block of the experience page: the public contribution calendar of the profile's GitHub account, fetched at build time. */
 export async function GitHubActivity({ profileUrl }: { profileUrl?: string }) {
     const username = profileUrl?.match(/^https:\/\/github\.com\/([A-Za-z0-9-]+)\/?$/)?.[1];
     const calendar = username ? await fetchContributions(username) : undefined;
@@ -23,11 +23,15 @@ export async function GitHubActivity({ profileUrl }: { profileUrl?: string }) {
         return (i === 0 ? Number(day.date.slice(8)) <= 7 : prev && Number(prev.date.slice(5, 7)) - 1 !== month) ? MONTHS[month] : '';
     });
 
-    return <section id="github" tabIndex={-1} aria-labelledby="github-title" className="section-frame">
+    // The same calendar for readers who cannot use its colours.
+    const monthly = new Map<string, number>();
+    for (const { date, count } of calendar.days) monthly.set(date.slice(0, 7), (monthly.get(date.slice(0, 7)) ?? 0) + count);
+
+    return <section id="github" tabIndex={-1} aria-labelledby="github-title" className="section section-line">
         <Container>
             <SectionHeading id="github-title" title="GitHub"/>
             <div className="gh-head">
-                <p className="gh-total"><strong>{calendar.total.toLocaleString('en-US')}</strong> contributions in the last year</p>
+                <p className="gh-total" lang="en"><strong>{calendar.total.toLocaleString('en-US')}</strong> contributions in the last year</p>
                 <ActionLink href={profileUrl} label={`@${calendar.username}`} newTab/>
             </div>
             <figure className="gh-calendar">
@@ -45,6 +49,7 @@ export async function GitHubActivity({ profileUrl }: { profileUrl?: string }) {
                         </div>
                     </div>
                 </div>
+                <ul className="sr-only" role="list" aria-label="월별 기여">{[...monthly].map(([month, count]) => <li key={month}>{month.replace('-', '년 ')}월 {count}회</li>)}</ul>
                 <figcaption className="gh-legend meta">
                     <span>{first} – {last} · 배포 시점 기준</span>
                     <span className="gh-scale" aria-hidden="true">Less{LEVELS.map(l => <span key={l} className="gh-day" data-level={l}/>)}More</span>

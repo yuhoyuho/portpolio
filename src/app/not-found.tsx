@@ -1,14 +1,12 @@
-import { Container } from '@/components/layout/Container';
+import { Page, PageHeader } from '@/components/layout/Page';
 import { ActionLink } from '@/components/ui/ActionLink';
 export default function NotFound() {
-    return <section className="section-frame not-found" aria-labelledby="not-found-title">
-        <Container>
-            <p className="meta not-found-code">404</p>
-            <h1 id="not-found-title">페이지를 찾을 수 없습니다</h1>
-            <div className="actions">
-                <ActionLink href="/#projects" label="View Projects" variant="primary"/>
-                <ActionLink href="/" label="Home"/>
+    return <Page>
+        <PageHeader eyebrow="404" title="페이지를 찾을 수 없습니다" lead="주소가 바뀌었거나 없는 페이지입니다.">
+            <div className="actions not-found-actions">
+                <ActionLink href="/" label="홈으로" variant="primary"/>
+                <ActionLink href="/projects/" label="프로젝트 보기" variant="secondary"/>
             </div>
-        </Container>
-    </section>;
+        </PageHeader>
+    </Page>;
 }
