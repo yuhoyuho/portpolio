@@ -1,13 +1,13 @@
 /**
- * Execution-flow diagrams shown beside each project summary (Inngest-style "explanation next to state").
+ * Execution-flow diagrams of the project pages.
  * Every step either quotes the approved project record (`content`, checked verbatim by tests/content.test.ts)
  * or names the code that implements it (`code`, checked by hand: docs/content-intake/2026-11-18/MURMUR_FLOW.md
  * and STAYGATE.md). No step may describe behaviour that neither source confirms.
  */
 export type FlowQuote = { path: string; text: string };
-export type FlowBranch = { kind: 'recover' | 'fail'; label: string; detail: string; preview?: string; content?: FlowQuote; code?: string };
-export type FlowStep = { title: string; detail: string; preview?: string; content?: FlowQuote; code?: string; branches?: FlowBranch[] };
-export type ProjectFlow = { caption: string; previewCaption?: string; steps: FlowStep[] };
+export type FlowBranch = { kind: 'recover' | 'fail'; label: string; detail: string; content?: FlowQuote; code?: string };
+export type FlowStep = { title: string; detail: string; content?: FlowQuote; code?: string; branches?: FlowBranch[] };
+export type ProjectFlow = { caption: string; steps: FlowStep[] };
 
 export const projectFlows: Record<string, ProjectFlow> = {
     // Company code is private: every step quotes the public record only (no internal class/table names).
@@ -15,17 +15,17 @@ export const projectFlows: Record<string, ProjectFlow> = {
         caption: '전표 ERP 전송 흐름 · Nexacro → Java → SQL Server → ERP · 회사 실무(코드 비공개)',
         steps: [
             { title: '선택', detail: 'Nexacro 화면에서 전송할 전표를 체크해 서버로 보냄', content: { path: 'roles.frontend.description', text: 'Nexacro 전송·결과 조회 화면' } },
-            { title: '그룹', preview: '그룹별 순서 고정', detail: '회사 · 전표 구분 · L/C 단위로 묶고, 그룹 안은 전송 차수 순으로 정렬', content: { path: 'constraintsAndDecisions.1.decision', text: '회사·전표 구분·L/C 단위로 전표를 묶어' } },
+            { title: '그룹', detail: '회사 · 전표 구분 · L/C 단위로 묶고, 그룹 안은 전송 차수 순으로 정렬', content: { path: 'constraintsAndDecisions.1.decision', text: '회사·전표 구분·L/C 단위로 전표를 묶어' } },
             {
-                title: '병렬 전송', preview: '스레드 풀 병렬 전송', detail: '전표 유형별 스레드 풀(코어·최대 10, 큐 100)에서 CompletableFuture로 그룹을 동시에 실행', content: { path: 'constraintsAndDecisions.0.decision', text: 'CompletableFuture로 병렬 전송' },
+                title: '병렬 전송', detail: '전표 유형별 스레드 풀(코어·최대 10, 큐 100)에서 CompletableFuture로 그룹을 동시에 실행', content: { path: 'constraintsAndDecisions.0.decision', text: 'CompletableFuture로 병렬 전송' },
                 branches: [{ kind: 'recover', label: '큐 포화', detail: '요청 스레드가 직접 처리해 작업을 버리지 않음', content: { path: 'constraintsAndDecisions.0.reason', text: 'CallerRunsPolicy로 요청 스레드가 직접 처리' } }],
             },
             {
-                title: '잠금', preview: '전표 단위 잠금', detail: '저장 프로시저가 전표 단위 애플리케이션 잠금을 대기 없이 획득', content: { path: 'constraintsAndDecisions.2.decision', text: '전표 단위 애플리케이션 잠금을 대기 없이 획득' },
-                branches: [{ kind: 'fail', label: '동시 전송', preview: '즉시 거절', detail: '같은 전표를 다른 사용자가 보내는 중이면 즉시 거절', content: { path: 'constraintsAndDecisions.2.decision', text: '동시 전송을 즉시 거절' } }],
+                title: '잠금', detail: '저장 프로시저가 전표 단위 애플리케이션 잠금을 대기 없이 획득', content: { path: 'constraintsAndDecisions.2.decision', text: '전표 단위 애플리케이션 잠금을 대기 없이 획득' },
+                branches: [{ kind: 'fail', label: '동시 전송', detail: '같은 전표를 다른 사용자가 보내는 중이면 즉시 거절', content: { path: 'constraintsAndDecisions.2.decision', text: '동시 전송을 즉시 거절' } }],
             },
             {
-                title: 'ERP 호출', preview: 'LINE → SUBMIT 호출', detail: 'LINE → SUBMIT 단계로 호출하고 단계별 연결 · 전송 · 수신 타임아웃 적용', content: { path: 'constraintsAndDecisions.3.decision', text: '연결·전송·수신 타임아웃을 단계별로 관리' },
+                title: 'ERP 호출', detail: 'LINE → SUBMIT 단계로 호출하고 단계별 연결 · 전송 · 수신 타임아웃 적용', content: { path: 'constraintsAndDecisions.3.decision', text: '연결·전송·수신 타임아웃을 단계별로 관리' },
                 branches: [
                     { kind: 'fail', label: '응답 불명확', detail: 'UNKNOWN으로 기록해 잘못된 재전송을 막음', content: { path: 'constraintsAndDecisions.3.decision', text: '응답이 불명확한 호출은 UNKNOWN으로 기록' } },
                     { kind: 'recover', label: '통신 실패 재시도', detail: '같은 회차는 관리번호를 유지해 ERP가 재시도로 인식', content: { path: 'constraintsAndDecisions.2.decision', text: '같은 회차의 통신 실패 재시도는 번호를 유지' } },
@@ -37,9 +37,9 @@ export const projectFlows: Record<string, ProjectFlow> = {
     staygate: {
         caption: '중앙 승인 모델(A) 채널 재고 흐름 · main 브랜치 기준 · 가상 채널',
         steps: [
-            { title: '견적', preview: '견적 확인', detail: '유효한 견적(Quote)으로만 HOLD해 가격 스냅샷을 고정', content: { path: 'constraintsAndDecisions.3.decision', text: 'HOLD는 견적에서만 가격을 가져와 스냅샷을 고정' }, code: 'ADR 0007, HoldQuoteValidationTest' },
+            { title: '견적', detail: '유효한 견적(Quote)으로만 HOLD해 가격 스냅샷을 고정', content: { path: 'constraintsAndDecisions.3.decision', text: 'HOLD는 견적에서만 가격을 가져와 스냅샷을 고정' }, code: 'ADR 0007, HoldQuoteValidationTest' },
             {
-                title: 'HOLD 트랜잭션', preview: 'HOLD 트랜잭션', detail: '날짜별 조건부 차감 · 예약 · 멱등 기록 · 원장 · Outbox를 한 트랜잭션으로', content: { path: 'constraintsAndDecisions.1.decision', text: '하나의 MongoDB 멀티 도큐먼트 트랜잭션' }, code: 'ADR 0001, HoldAtomicityTest',
+                title: 'HOLD 트랜잭션', detail: '날짜별 조건부 차감 · 예약 · 멱등 기록 · 원장 · Outbox를 한 트랜잭션으로', content: { path: 'constraintsAndDecisions.1.decision', text: '하나의 MongoDB 멀티 도큐먼트 트랜잭션' }, code: 'ADR 0001, HoldAtomicityTest',
                 branches: [
                     { kind: 'fail', label: '하루라도 매진', detail: '트랜잭션 전체를 abort해 앞 날짜 차감까지 남기지 않음', content: { path: 'implementation.0', text: '트랜잭션 전체를 abort' } },
                     { kind: 'fail', label: '쓰기 충돌 재시도 소진', detail: '매진(409)이 아니라 503 RETRY_LATER로 구분', content: { path: 'constraintsAndDecisions.1.reason', text: '503 RETRY_LATER를 돌려줘' } },
@@ -48,14 +48,14 @@ export const projectFlows: Record<string, ProjectFlow> = {
             },
             { title: '분배', detail: '트랜잭션 밖 디스패처가 대상별 작업으로 나누고 리소스당 최신 버전 1건으로 합침', content: { path: 'implementation.2', text: '리소스마다 최신 버전 하나로 합칩니다' }, code: 'ADR 0008, OutboxDispatcherTest' },
             {
-                title: '전송', preview: 'Outbox 전파', detail: '보내기 직전 최신 상태를 리소스 버전과 함께 전송', content: { path: 'constraintsAndDecisions.2.decision', text: '보내기 직전의 최신 상태를 리소스 버전과 함께' }, code: 'ADR 0003, DeliveryVersionTest',
+                title: '전송', detail: '보내기 직전 최신 상태를 리소스 버전과 함께 전송', content: { path: 'constraintsAndDecisions.2.decision', text: '보내기 직전의 최신 상태를 리소스 버전과 함께' }, code: 'ADR 0003, DeliveryVersionTest',
                 branches: [
                     { kind: 'recover', label: '오래된 버전 도착', detail: '수신 측이 거절해 최신 값 유지', content: { path: 'constraintsAndDecisions.2.decision', text: '수신 측은 같거나 낮은 버전을 거절' } },
                     { kind: 'fail', label: '한 채널 장애', detail: '채널별 워커 분리로 다른 채널 전파는 계속', content: { path: 'constraintsAndDecisions.2.reason', text: '한 채널의 장애가 다른 채널을 막지 않습니다' }, code: 'ChannelIsolationTest' },
                 ],
             },
             {
-                title: '대사', preview: '채널 재고 수렴', detail: '30초 주기로 core 재고와 채널 노출 재고를 비교해 수렴', content: { path: 'implementation.2', text: '30초 대사' }, code: 'ChannelReconcilerTest',
+                title: '대사', detail: '30초 주기로 core 재고와 채널 노출 재고를 비교해 수렴', content: { path: 'implementation.2', text: '30초 대사' }, code: 'ChannelReconcilerTest',
                 branches: [{ kind: 'recover', label: '재시도 소진', detail: '대사가 작업을 다시 엶', content: { path: 'constraintsAndDecisions.2.reason', text: '재시도가 소진된 작업은 주기적 대사' } }],
             },
             { title: '판정', detail: '독립 검사기가 같은 DB를 읽어 재고 · 원장 · 수렴 불변식을 판정', content: { path: 'implementation.6', text: '독립 검사기' }, code: 'checker 모듈, IndependentChecker' },
@@ -63,20 +63,19 @@ export const projectFlows: Record<string, ProjectFlow> = {
     },
     triprush: {
         caption: '숙소 상세 조회와 가격·재고 재확인 흐름 · main 기준 · 모의 제휴사',
-        previewCaption: '요청 흐름',
         steps: [
             {
-                title: '숙소 정보 조회', preview: '숙소 정보 확인', detail: '요청 시한 안에서 숙소 기본 정보를 필수로 먼저 조회(Caffeine 캐시)', content: { path: 'constraintsAndDecisions.3.decision', text: '숙소 기본 정보를 필수로 읽고' },
+                title: '숙소 정보 조회', detail: '요청 시한 안에서 숙소 기본 정보를 필수로 먼저 조회(Caffeine 캐시)', content: { path: 'constraintsAndDecisions.3.decision', text: '숙소 기본 정보를 필수로 읽고' },
                 branches: [{ kind: 'fail', label: 'DB 장애', detail: '제휴사를 부르지 않고 503으로 응답', content: { path: 'implementation.0', text: '제휴사를 부르지 않고 503을 반환' } }],
             },
             {
-                title: '객실·리뷰 조합', preview: '객실 요금·리뷰 조합', detail: '날짜·인원별 객실 요금과 판매 가능 여부, 리뷰 요약으로 상세 응답을 구성', content: { path: 'implementation.0', text: '객실 요금·판매 가능 여부와 리뷰 요약을 조합' },
+                title: '객실·리뷰 조합', detail: '날짜·인원별 객실 요금과 판매 가능 여부, 리뷰 요약으로 상세 응답을 구성', content: { path: 'implementation.0', text: '객실 요금·판매 가능 여부와 리뷰 요약을 조합' },
                 branches: [
-                    { kind: 'fail', label: '제휴사 장애', preview: '확인된 정보로 부분 응답', detail: '객실 상태를 UNKNOWN으로 표시하고 확인된 영역을 HTTP 200으로 반환', content: { path: 'implementation.0', text: 'HTTP 200 부분 응답' } },
+                    { kind: 'fail', label: '제휴사 장애', detail: '객실 상태를 UNKNOWN으로 표시하고 확인된 영역을 HTTP 200으로 반환', content: { path: 'implementation.0', text: 'HTTP 200 부분 응답' } },
                     { kind: 'recover', label: '서킷 OPEN', detail: '장애 중인 제휴사에 HTTP를 보내지 않고 바로 UNKNOWN으로 응답', content: { path: 'constraintsAndDecisions.5.reason', text: 'HTTP 없이 바로 UNKNOWN으로 끝나' } },
                 ],
             },
-            { title: '객실 선택 후 재확인', preview: '가격·재고 재확인', detail: '캐시를 우회해 로컬 판매 상태를 확인하고, 판매 가능할 때 최신 제휴사 응답과 표시 총액을 비교', content: { path: 'constraintsAndDecisions.4.decision', text: 'DB의 현재 판매 상태를 읽고' } },
+            { title: '객실 선택 후 재확인', detail: '캐시를 우회해 로컬 판매 상태를 확인하고, 판매 가능할 때 최신 제휴사 응답과 표시 총액을 비교', content: { path: 'constraintsAndDecisions.4.decision', text: 'DB의 현재 판매 상태를 읽고' } },
         ],
     },
 };

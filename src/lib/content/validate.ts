@@ -5,6 +5,8 @@ import { resolve, sep } from 'node:path';
 import type { Content, PublicRecord } from './types.ts';
 // Internal anchors a public link may target. Skills lives inside About, so #skills is not a target.
 export const sections = ['hero', 'projects', 'open-source', 'experience', 'about', 'contact'] as const;
+/** Top-level pages a public link may target, written with their trailing slash. */
+export const pages = ['/projects/', '/experience/', '/tech/', '/about/', '/contact/'] as const;
 export const contributionKinds = ['guide', 'code'] as const;
 export const projectCategories = ['work', 'personal'] as const;
 export function digest(value: unknown) { return createHash('sha256').update(JSON.stringify(value)).digest('hex'); }
@@ -42,7 +44,7 @@ export function validateContent(content: Content, release = true): string[] {
             const obj = value as Record<string, unknown>;
             if ('href' in obj) {
                 const href = String(obj.href);
-                if (!(href.startsWith('/#') && sections.includes(href.slice(2) as typeof sections[number])) && !/^https?:\/\/[^\s]+$/.test(href) && !/^mailto:[^\s@]+@[^\s@]+\.[^\s@]+$/.test(href))
+                if (!(href.startsWith('/#') && sections.includes(href.slice(2) as typeof sections[number])) && !pages.includes(href as typeof pages[number]) && !/^https?:\/\/[^\s]+$/.test(href) && !/^mailto:[^\s@]+@[^\s@]+\.[^\s@]+$/.test(href))
                     fail(path, 'unsafe/unknown URL');
             }
             if ('src' in obj) {

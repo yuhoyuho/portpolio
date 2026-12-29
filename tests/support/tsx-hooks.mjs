@@ -13,7 +13,9 @@ registerHooks({
         if (existsSync(fileURLToPath(url)) && /\.tsx?$/.test(url)) return { url, shortCircuit: true };
       }
     }
-    if (specifier === 'next/image' || specifier === 'next/link' || specifier === 'next/navigation') return next(`${specifier}.js`, context);
+    // Its CommonJS default is a namespace object in plain Node; unwrap it like the bundler does.
+    if (specifier === 'next/image') return { url: `data:text/javascript,${encodeURIComponent(`import m from ${JSON.stringify(next('next/image.js', context).url)};export default m.default;`)}`, format: 'module', shortCircuit: true };
+    if (specifier === 'next/link' || specifier === 'next/navigation') return next(`${specifier}.js`, context);
     return next(specifier, context);
   },
   load(url, context, next) {

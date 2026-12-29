@@ -26,18 +26,16 @@ test('runtime shape rejects pending editorial records and arbitrary extra data',
 test('malformed required blocks do not crash validator', () => { assert.ok(validateContent({ ...content, projects: [approved({ id: 'broken' })] } as unknown as Content, false).length); });
 
 test('fixture route params and cards share the validated project source for 1/3 records', async () => {
-    const { selectPublicProjectCards } = await import('../src/lib/content/public-selectors.ts');
+    const { selectPublicContent } = await import('../src/lib/content/public-selectors.ts');
+    const { projectCardData } = await import('../src/components/projects/cards.ts');
     for (const count of [1, 3]) {
         const data: Content = { ...content, profile: null, skills: [], projects: Array.from({ length: count }, (_, i) => approved({ ...structuredClone(project), id: `synthetic-${i}`, slug: `synthetic-${i}` })) };
         const params = selectStaticProjectParams(data);
-        const cards = selectPublicProjectCards(data);
+        const cards = selectPublicContent(data).projects.map(projectCardData);
         assert.equal(params.length, count);
-        assert.deepEqual(cards.map(card => card.slug), params.map(param => param.slug));
-        cards.forEach((card, i) => {
-            assert.equal(card.detailRef, data.projects[i].value.id);
-            assert.equal(card.outcomeSummary, data.projects[i].value.outcomeSummary);
-            assert.equal(card.thumbnail, undefined);
-        });
+        assert.deepEqual(cards.map(card => card.href), params.map(({ slug }) => `/projects/${slug}/`));
+        // A project without an editorial entry still gets a complete card, with no figures of its own.
+        cards.forEach(card => { assert.ok(card.headline && card.problem); assert.deepEqual(card.figures, []); });
         // A passing contract fixture is still not a complete publication dataset.
         assert.ok(validateContent(data).length > 0);
     }
@@ -137,16 +135,50 @@ test('every flow step quoting a project cites text that exists verbatim in that 
 });
 
 test('home feature blocks quote figures that exist verbatim in the approved record', async () => {
-    const { injectedFaults, latencySteps, projectFeatures } = await import('../src/components/projects/features.ts');
+    const { injectedFaults, latencyConditions, latencySteps, projectFeatures } = await import('../src/components/projects/features.ts');
     const at = (value: unknown, path: string) => path.split('.').reduce<unknown>((v, key) => (v as Record<string, unknown> | undefined)?.[key], value);
     for (const { value: p } of content.projects) {
         const feature = projectFeatures[p.slug];
         assert.ok(feature, `${p.slug} has no feature block`);
-        for (const quote of feature.quotes) assert.ok(String(at(p, quote.path)).includes(quote.text), `${p.slug}: "${quote.text}" not in ${quote.path}`);
+        const steps = p.slug === 'triprush' ? latencySteps.flatMap(step => step.quote ?? []) : [];
+        for (const quote of [...feature.quotes, ...feature.figures.map(figure => figure.quote), ...steps]) assert.ok(String(at(p, quote.path)).includes(quote.text), `${p.slug}: "${quote.text}" not in ${quote.path}`);
     }
     const record = (slug: string) => content.projects.find(p => p.value.slug === slug)!.value;
     for (const fault of injectedFaults) assert.ok(record('staygate').metrics![0].method.includes(`${fault.label} ${fault.percent}%`), fault.label);
     for (const step of latencySteps) assert.ok(record('triprush').metrics![1].baseline.includes(step.text), step.label);
+    assert.equal(record('triprush').metrics![1].method, latencyConditions);
+});
+
+test('result charts plot numbers that exist verbatim in the approved record', async () => {
+    const { cacheEffect, propagation } = await import('../src/components/projects/features.ts');
+    const at = (value: unknown, path: string) => String(path.split('.').reduce<unknown>((v, key) => (v as Record<string, unknown> | undefined)?.[key], value));
+    const record = (slug: string) => content.projects.find(p => p.value.slug === slug)!.value;
+    assert.ok(at(record('staygate'), propagation.targetQuote.path).includes(propagation.targetQuote.text));
+    assert.ok(propagation.targetQuote.text.includes(`${propagation.target}%`));
+    for (const row of propagation.rows) {
+        assert.ok(at(record('staygate'), row.quote.path).includes(row.quote.text), row.label);
+        assert.ok(row.quote.text.includes(`${row.from}~${row.to}%`), row.label);
+        // The chart says that every condition missed the target.
+        assert.ok(row.to < propagation.target, row.label);
+    }
+    for (const quote of [cacheEffect.quote, cacheEffect.condition]) assert.ok(at(record('triprush'), quote.path).includes(quote.text), quote.path);
+    for (const { off, on } of cacheEffect.groups) for (const value of [off, on]) assert.ok(cacheEffect.quote.text.includes(value.toLocaleString('en-US')), String(value));
+});
+
+test('every published project is filed, filterable and pictured, and links may target the new pages only', async () => {
+    const { catalog, filters, openSource, projectImage } = await import('../src/components/projects/catalog.ts');
+    const { existsSync } = await import('node:fs');
+    for (const slug of [...content.projects.map(p => p.value.slug), openSource.slug]) {
+        assert.ok(catalog[slug]?.filters.length, `${slug} is missing from every filter`);
+        catalog[slug].filters.forEach(name => assert.ok(filters.includes(name)));
+        const { full, card } = projectImage(slug)!;
+        for (const file of [full, card]) assert.ok(existsSync(`public${file}`), file);
+    }
+    for (const [href, allowed] of [['/projects/', true], ['/contact/', true], ['/admin/', false], ['/projects', false]] as const) {
+        const profile = structuredClone(content.profile!.value);
+        profile.hero.primaryCTA.href = href;
+        assert.equal(validateContent({ ...content, profile: approved(profile) }).length === 0, allowed, href);
+    }
 });
 
 test('every published project has a progress track ordered done → current → next with at most one current stage', async () => {
@@ -163,17 +195,20 @@ test('every published project has a progress track ordered done → current → 
     }
 });
 
-test('project cards derive the problem, decision and evidence rows from the approved record', async () => {
-    const { selectPublicContent, selectPublicProjectCards } = await import('../src/lib/content/public-selectors.ts');
-    const projects = selectPublicContent(content).projects;
-    selectPublicProjectCards(content).forEach((card, i) => {
-        const p = projects[i];
-        assert.equal(card.period, p.overview.periodLabel);
-        assert.deepEqual(card.problems, p.constraintsAndDecisions.map(d => d.constraint));
-        assert.deepEqual(card.decisions, p.constraintsAndDecisions.map(d => d.decision));
-        assert.deepEqual(card.evidence, p.verification.status === 'performed' ? { observations: p.verification.observations, conditions: p.verification.conditions } : { statement: p.verification.statement });
-        assert.deepEqual(card.links, p.links?.length ? p.links : undefined);
-    });
+test('cards take the problem and the counts from the approved records, and keep the condition of each measurement', async () => {
+    const { mergedChanges, selectPublicContent } = await import('../src/lib/content/public-selectors.ts');
+    const { contributionCardData, projectCardData } = await import('../src/components/projects/cards.ts');
+    const { projects, contributions: [contribution] } = selectPublicContent(content);
+    for (const p of projects) {
+        const card = projectCardData(p);
+        assert.ok(p.problem[0].startsWith(card.problem), p.slug);
+        assert.equal(card.figures.length, 2);
+        card.figures.forEach(figure => assert.ok(figure.condition, `${p.slug}: ${figure.label}`));
+    }
+    const card = contributionCardData(contribution);
+    assert.ok(contribution.summary.startsWith(card.problem));
+    assert.ok(card.headline.includes(`${mergedChanges(contribution).length}건`));
+    assert.equal(card.figures.reduce((sum, figure) => sum + Number(figure.value), 0), mergedChanges(contribution).length);
 });
 
 
@@ -186,7 +221,7 @@ test('public contact uses the supplied address and optional intro still requires
 });
 
 test('published ECC contribution: five merged PRs in display order, links derived from the same records', async () => {
-    const { mergedChanges, mergedLabel, selectPublicContent } = await import('../src/lib/content/public-selectors.ts');
+    const { mergedChanges, selectPublicContent } = await import('../src/lib/content/public-selectors.ts');
     const [ecc] = selectPublicContent(content).contributions;
     assert.equal(content.contributions.length, 1);
     assert.equal(ecc.repository.href, 'https://github.com/affaan-m/ECC');
@@ -195,7 +230,6 @@ test('published ECC contribution: five merged PRs in display order, links derive
     // Two guide/reproduction-SQL contributions and three runtime-code/test contributions.
     assert.deepEqual(ecc.changes.map(c => c.kind), ['code', 'code', 'code', 'guide', 'guide']);
     assert.equal(mergedChanges(ecc).length, 5);
-    assert.equal(mergedLabel(ecc), '5 PRs merged');
     assert.equal(ecc.allChangesLink.href, 'https://github.com/affaan-m/ECC/pulls?q=is%3Apr+is%3Amerged+author%3Ayuhoyuho');
     // No unverified outcome claims (incident reduction, performance rates, user counts, a full-suite pass).
     assert.doesNotMatch(JSON.stringify(ecc), /%(?!3A)|장애 감소|성능 개선|사용자 수|전체 테스트 통과/);

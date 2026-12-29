@@ -2,6 +2,14 @@
 
 작성일: 2026-10-24 KST. T0304 설계 결정 기록. 앱·패키지·설정 파일은 생성하지 않았다. 아래 경로는 미래 파일 구조다. A01/A02 승인으로 T0301/T0305 DONE, Phase 4 기반 착수 조건 충족. 승인 범위와 미승인 예외는 [TASKS.md](../TASKS.md) Phase 3을 따른다. 이번 실행에서는 구현하지 않는다.
 
+> **2026-12-29 갱신.** 한 페이지 홈을 여러 페이지로 나눴다. 아래 §2·§3의 "여섯 섹션", `/#projects` 복귀 링크, `components/sections` 중심 구조는 당시 설계 기록이다. 현재 구조는 다음과 같다.
+>
+> - 라우트: `/`, `/projects/`, `/projects/[slug]/`, `/projects/open-source/`, `/experience/`, `/tech/`, `/about/`, `/contact/`, 404. 모두 정적 export이며 페이지별 메타데이터는 `src/lib/metadata.ts`가 만든다.
+> - 콘텐츠의 내부 링크는 `src/lib/content/validate.ts`의 `pages` 목록에 있는 주소만 허용한다.
+> - Client Component: `SiteNav`(현재 위치·모바일 메뉴), `SiteMotion`(선택적 모션), `HeroWave`(WebGL2), `ProjectGrid`(분류), `SectionTabs`(목차), 상세의 조작 패널. 본문은 모두 서버에서 렌더링한다.
+> - 새 런타임 의존성은 없다. 페이지 전환은 React 19.3의 `ViewTransition`을 쓴다.
+> - Windows에서 빌드하면 Next.js 16.5.3이 링크 미리 불러오기 파일(`__next.*.txt`)을 폴더로 나눠 저장해 로컬에서만 404가 난다. `scripts/serve-export.py`가 이 경로를 보정한다. Linux 빌드는 해당하지 않는다. 같은 버전으로 배포된 사이트에서 점으로 이은 이름이 200으로 응답하는 것을 확인했다(2026-12-29).
+
 ## 1. 기술 결정과 대안
 
 | ADR | 선택 | 근거·대안·제약 |

@@ -1,0 +1,161 @@
+/* Panels: interactive explanations and measured charts. State is told by shape, fill and line style first; violet only repeats it. */
+.panel{container-type:inline-size;min-width:0;overflow:hidden;border:1px solid var(--border);border-radius:var(--radius-panel);background:linear-gradient(180deg,var(--surface),var(--bg-2));box-shadow:var(--shadow);font-size:var(--fs-ui);line-height:1.5;color:var(--text)}
+/* One side padding for every part of a panel, so chart axes can line up with their bars. */
+.panel>*{--pad:24px}
+.panel-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;padding:16px var(--pad);border-bottom:1px solid var(--border);font-size:var(--fs-ui);font-weight:600}
+.panel-tools{padding:18px var(--pad) 0}
+.panel-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 24px;padding:14px var(--pad);border-top:1px solid var(--border);color:var(--muted);font-size:var(--fs-caption);line-height:1.6}
+/* Every chart says whether it shows a measured result (filled mark) or explains behaviour (hollow mark). */
+.kind{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-size:var(--fs-caption);font-weight:400;white-space:nowrap}
+.kind::before{content:'';flex:none;width:8px;height:8px;border:1px solid var(--muted);border-radius:2px}
+.kind-measured::before{border:0;background:var(--violet)}
+.tag{display:inline-flex;flex:none;align-items:center;max-width:100%;padding:1px 0;border-radius:var(--radius-pill);color:var(--muted);font-size:var(--fs-micro);font-weight:400;line-height:1.5}
+.tag-solid,.is-hit .tag{padding-inline:9px;background:var(--violet-fill);color:#fff;font-weight:600}
+.is-recovered .tag{padding-inline:9px;box-shadow:inset 0 0 0 1px var(--violet-bright);color:var(--violet-bright)}
+/* Step node: check = normal · filled = the step that absorbs the failure · ring = recovery · dashed = not run */
+.node{position:relative;z-index:1;display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--border-hover);border-radius:50%;background:var(--surface);color:var(--muted)}
+.is-hit .node{border-color:var(--violet-fill);background:var(--violet-fill);color:#fff}
+.is-recovered .node{border-color:var(--violet-bright);color:var(--violet-bright);box-shadow:0 0 0 3px var(--surface),0 0 0 4px var(--violet)}
+.is-stopped .node{border-style:dashed;border-color:var(--border-strong)}
+
+/* StayGate console: five steps on a rail. Narrow panels run it down, wide ones across. */
+.console-steps{display:grid;margin:0;padding:24px var(--pad) 4px}
+.console-steps li{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 14px;padding-bottom:20px}
+.console-steps li:not(:last-child)::before{content:'';position:absolute;left:15px;top:30px;bottom:0;width:0;border-left:1px solid var(--border-strong);transform-origin:top}
+.console-steps .is-cut::before,.console-steps .is-stopped::before{border-left-style:dashed!important;border-color:var(--border-hover)!important}
+.console-name{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;min-height:30px;font-weight:600}
+.console-text{min-height:3em;color:var(--muted);font-size:var(--fs-small)}
+.is-hit .console-text,.is-recovered .console-text{color:var(--text)}
+.is-stopped .console-name{color:var(--muted)}
+.channels{display:grid;gap:8px 20px;align-items:center;padding:16px var(--pad);border-top:1px solid var(--border);font-size:var(--fs-caption);color:var(--muted)}
+.channel-list{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.channel{display:grid;place-items:center;height:28px;border:1px solid transparent;border-radius:5px;background:var(--surface-3);color:var(--text);font-size:var(--fs-micro);font-variant-numeric:tabular-nums}
+.channel.is-down{border:1px dashed var(--violet-bright);background:repeating-linear-gradient(135deg,transparent 0 4px,var(--border-hover) 4px 5px)}
+.channel.is-idle{border:1px dashed var(--border-hover);background:transparent;color:var(--muted)}
+@container(min-width:44rem){
+  .console-steps{grid-template-columns:repeat(5,minmax(0,1fr));padding:28px var(--pad) 8px}
+  .console-steps li{grid-template-columns:minmax(0,1fr);gap:12px 0;padding:0 20px 16px 0}
+  .console-steps li:not(:last-child)::before{left:30px;right:0;top:15px;bottom:auto;width:auto;border-left:0;border-top:1px solid var(--border-strong);transform-origin:left}
+  .console-steps .is-cut::before,.console-steps .is-stopped::before{border-top-style:dashed!important}
+  .console-text{min-height:4.5em}
+  .channels{grid-template-columns:auto minmax(0,22rem) minmax(0,1fr)}
+}
+@container(min-width:60rem){.console-text{min-height:3em}}
+
+/* TripRush latency: true linear scale. The zoom changes the axis, never the values. */
+.latency{display:grid;gap:18px;padding:24px var(--pad) 8px}
+.latency>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:end}
+.latency-label{display:block;font-weight:600}
+.latency-note{display:block;color:var(--muted);font-size:var(--fs-caption)}
+.latency dd{display:contents}
+.latency .bar{position:relative;grid-column:1 / -1;height:20px;background:repeating-linear-gradient(90deg,var(--border-hover) 0 1px,transparent 1px var(--tick)),var(--surface-2)}
+.latency .bar>span{transition:transform var(--t-state) var(--ease)}
+.latency .is-over .bar::after{content:'';position:absolute;inset:-2px 18px -2px auto;width:7px;background:var(--surface);transform:skewX(-20deg)}
+.latency-value{grid-row:1;grid-column:2;font-size:1.25rem;font-weight:600;letter-spacing:-.02em;line-height:1.3;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.is-final .latency-value{font-weight:700}
+.latency-axis{position:relative;height:20px;margin:0 var(--pad) 16px;color:var(--muted);font-size:var(--fs-micro);line-height:20px;font-variant-numeric:tabular-nums}
+.latency-axis span{position:absolute;left:min(var(--at),calc(100% + 20px - var(--chars)*.29em));white-space:nowrap}
+.latency-axis span:not(:first-child){transform:translateX(-50%)}
+@container(max-width:17rem){.latency-axis span:nth-child(even){display:none}}
+@container(min-width:44rem){
+  .latency{gap:14px;padding:28px var(--pad) 8px}
+  .latency>div{grid-template-columns:15rem minmax(0,1fr) 6rem;gap:0 24px;align-items:center}
+  .latency .bar{grid-column:2;grid-row:1;height:32px}
+  .latency-value{grid-column:3}
+  .latency-axis{margin:0 calc(24px + 6rem + 24px) 20px calc(24px + 15rem + 24px)}
+}
+
+/* StayGate propagation: measured ranges on a 0–100% axis, target as a vertical line through every row. */
+.range-rows{display:grid;gap:18px;padding:26px var(--pad) 8px}
+.range-rows>div{display:grid;gap:8px}
+.range-rows dt{font-weight:600}
+.range-rows dd{display:grid;grid-template-columns:minmax(0,1fr) 6.5rem;gap:16px;align-items:center}
+.range-track{position:relative;display:block;height:24px;border-radius:var(--radius-bar);background:repeating-linear-gradient(90deg,var(--border-hover) 0 1px,transparent 1px 25%),var(--surface-2)}
+.range-track::after{content:'';position:absolute;inset:-6px auto -6px var(--target);width:2px;margin-left:-1px;background:var(--text)}
+.range-span{position:absolute;inset:6px auto 6px var(--from);width:calc(var(--to) - var(--from));min-width:8px;border-radius:6px;background:var(--violet)}
+.range-value{font-weight:600;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.range-axis{position:relative;height:20px;margin:0 calc(var(--pad) + 6.5rem + 16px) 16px var(--pad);color:var(--muted);font-size:var(--fs-micro);line-height:20px}
+.range-axis span{position:absolute;left:var(--at);transform:translateX(-50%);white-space:nowrap}
+.range-axis span:first-child{transform:none}
+.range-axis span:last-child{transform:translateX(-100%)}
+@container(min-width:44rem){
+  .range-rows>div{grid-template-columns:13rem minmax(0,1fr);gap:0 24px;align-items:center}
+  .range-axis{margin-left:calc(24px + 13rem + 24px)}
+}
+.cache-groups{display:grid;gap:28px 48px;padding:24px var(--pad)}
+.cache-group{display:grid;gap:12px;align-content:start}
+.cache-title{font-weight:600}
+.cache-group dd{display:grid;grid-template-columns:4.75rem minmax(0,1fr) 5.25rem;gap:12px;align-items:center;font-size:var(--fs-small);font-variant-numeric:tabular-nums}
+.cache-label{color:var(--muted)}
+.cache-group .bar{height:16px}
+.cache-group .hbar-value{text-align:right}
+@container(min-width:44rem){.cache-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* WE-TRADE lanes: groups run side by side, rounds inside a group in order. */
+.lane-tools{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px}
+.lane-status{flex:1 1 14rem;color:var(--muted);font-size:var(--fs-small)}
+.lane-tools .icon-play{fill:currentColor;stroke:none}
+.lanes{display:grid;gap:8px;padding:16px var(--pad) 20px}
+.lane{display:grid;grid-template-columns:44px repeat(3,minmax(0,1fr));gap:8px;align-items:center}
+.lane-name{color:var(--muted);font-size:var(--fs-caption)}
+.lane-round{position:relative;display:grid;gap:0;min-width:0;overflow:hidden;padding:8px 10px 10px;border:1px solid var(--border-hover);border-radius:var(--radius-control);background:var(--surface-2);transition:background-color var(--t-state) var(--ease-io),border-color var(--t-state) var(--ease-io),color var(--t-state) var(--ease-io)}
+.lane-index{display:flex;align-items:center;gap:6px;font-weight:600}
+.lane-index .icon{width:14px;height:14px}
+.lane-state{color:var(--muted);font-size:var(--fs-micro);white-space:nowrap}
+.lane-round.is-running{border-color:var(--violet);background:var(--surface-3)}
+.lane-round.is-running .lane-state{color:var(--text)}
+.lane-round.is-waiting{border-style:dashed;background:transparent;color:var(--muted)}
+.lane-progress{position:absolute;inset:auto 0 0;height:2px;background:var(--violet);transform:scaleX(.5);transform-origin:left}
+.lane-reject{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;margin-top:8px;padding:10px 12px;border:1px dashed var(--border-strong);border-radius:var(--radius-control);background:repeating-linear-gradient(135deg,transparent 0 6px,var(--surface-2) 6px 7px);font-size:var(--fs-small)}
+.lane-reject>span:first-child{display:inline-flex;align-items:center;gap:8px}
+@container(min-width:44rem){
+  .lanes{gap:10px;padding:20px var(--pad) 24px}
+  .lane{grid-template-columns:72px repeat(3,minmax(0,1fr));gap:10px}
+  .lane-round{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:14px 16px}
+}
+@container(max-width:24rem){.panel>*{--pad:18px}.range-axis span:nth-child(even){display:none}}
+
+/* Architecture: nodes joined by labelled links */
+.architecture{display:grid;gap:0;padding:clamp(20px,2.6vw,32px);border:1px solid var(--border);border-radius:var(--radius-panel);background:radial-gradient(circle at 1px 1px,rgb(92 97 144 / .28) 1px,transparent 1.5px) 0 0/22px 22px,var(--bg-2)}
+.architecture figcaption,.exec-flow figcaption{margin-bottom:16px;color:var(--muted);font-size:var(--fs-caption)}
+.arch-row{display:grid;gap:12px}
+.arch-node{padding:18px 20px;border:1px solid var(--border-strong);border-radius:12px;background:var(--surface);box-shadow:var(--edge),0 16px 32px -24px #000}
+.arch-node h3{font-size:var(--fs-ui);letter-spacing:-.01em}
+.arch-node p{margin-top:4px;font-size:var(--fs-small);line-height:1.7;color:var(--muted)}
+.arch-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 40px;padding-block:14px;color:var(--text-2);font-size:var(--fs-caption);line-height:1.5}
+.arch-links>span{display:inline-flex;align-items:center;gap:8px}
+.arch-links .icon{width:22px;height:22px;color:var(--violet-bright)}
+.arch-down .icon,.arch-both .icon{rotate:90deg}
+.arch-up .icon{rotate:-90deg}
+@media(min-width:48rem){.arch-row{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}}
+
+/* Execution flow: numbered steps, branches always visible. Two columns when there is room. */
+.exec-flow{container-type:inline-size;padding:clamp(20px,2.6vw,32px);border:1px solid var(--border);border-radius:var(--radius-panel);background:linear-gradient(180deg,var(--surface),var(--bg-2))}
+.exec-flow-steps{display:grid;gap:0 56px;margin:0;padding:0;list-style:none}
+.exec-flow-step{position:relative;padding:0 0 26px 46px}
+.exec-flow-step::before{content:'';position:absolute;left:15px;top:32px;bottom:0;width:1px;background:var(--border-hover)}
+.exec-flow-step:last-child::before{display:none}
+.exec-flow-index{position:absolute;left:0;top:0;display:grid;place-items:center;width:31px;height:31px;border:1px solid var(--violet);border-radius:50%;background:var(--bg);color:var(--violet-bright);font-size:var(--fs-caption);font-weight:600;line-height:1}
+.exec-flow-title{font-weight:600;line-height:31px;color:var(--text)}
+.exec-flow-detail{font-size:var(--fs-ui);line-height:1.65}
+.exec-flow-branches{display:grid;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.exec-flow-branch{display:grid;grid-template-columns:16px minmax(0,1fr);gap:0 10px;font-size:var(--fs-small);line-height:1.6;color:var(--muted)}
+.exec-flow-branch .icon{margin-top:.22em}
+.exec-flow-recover .icon{color:var(--violet-bright)}
+.exec-flow-branch-label{margin-inline-end:4px;font-weight:600;color:var(--text-2)}
+@container(min-width:48rem){.exec-flow-steps{grid-template-rows:repeat(var(--rows),auto);grid-auto-columns:minmax(0,1fr);grid-auto-flow:column}.exec-flow-step.is-turn::before{display:none}}
+
+/* Project progress: a thin segment per stage; done = solid, current = bright, next = dashed */
+.progress{min-width:0}
+.progress-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px;margin-bottom:16px}
+.progress-title{color:var(--text);font-size:1.125rem;font-weight:600}
+.progress-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 6px;margin:0}
+.progress-step{display:grid;align-content:start;gap:1px;min-width:0}
+.progress-bar{display:block;height:3px;margin-bottom:10px;border-radius:2px;background:var(--violet)}
+.progress-step.is-current .progress-bar{background:var(--text)}
+.progress-step.is-next .progress-bar{height:0;margin-bottom:13px;border-top:1px dashed var(--border-strong);border-radius:0;background:none}
+.progress-name{font-size:var(--fs-small);line-height:1.45;color:var(--text)}
+.progress-step.is-current .progress-name{font-weight:600}
+.progress-step.is-next .progress-name{color:var(--muted)}
+.progress-date{font-size:var(--fs-micro);line-height:1.5;color:var(--muted);font-variant-numeric:tabular-nums}
+@media(min-width:48rem){.progress-track{grid-template-columns:repeat(var(--n),minmax(0,1fr))}}

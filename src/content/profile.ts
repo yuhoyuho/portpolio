@@ -4,15 +4,15 @@ export const profile: Content['profile'] = {
     "hero": {
       "displayName": "이유호",
       "role": "Backend Developer",
-      "headline": "외부 연동이 실패해도\n데이터가 맞는 서버",
-      "intro": "ERP 전표 전송과 숙박 재고 동기화를 만들면서 타임아웃, 중복 요청, 순서 역전을 테스트와 장애 주입으로 확인했습니다.",
+      "headline": "채널은 8개, 방은 하나.\n초과 예약은 0건.",
+      "intro": "확정 권한을 중앙에 모으면 채널이 흔들려도 초과 판매를 막을 수 있다고 봤습니다. 50\u00a0VU로 10분간 장애를 주입하고, 독립 검사기로 0건을 확인했습니다.",
       "primaryCTA": {
-        "label": "View Projects",
-        "href": "/#projects"
+        "label": "Projects 보기",
+        "href": "/projects/"
       },
       "secondaryCTA": {
-        "label": "Contact",
-        "href": "/#contact"
+        "label": "About me",
+        "href": "/about/"
       }
     },
     "about": {
@@ -46,7 +46,7 @@ export const profile: Content['profile'] = {
     }
   },
   "receipt": {
-    "digest": "eca17e8cc5573f62ec8b499cd6beab5d69cbe92b3810711899bccf6501c21c35",
+    "digest": "e468109cdd41dca6483869d7b050c923a4fe341a265ecaa7408d9fb7dd05f4ac",
     "approvedPaths": [
       "hero.displayName",
       "hero.role",
@@ -97,6 +97,6 @@ export const profile: Content['profile'] = {
       "contact.channels.1.label",
       "contact.channels.1.href"
     ],
-    "version": "user-requested-2026-12-13-tone-v1+dark-humanize-2026-12-26"
+    "version": "user-requested-2026-12-13-tone-v1+dark-humanize-2026-12-26+multipage-hero-2026-12-29+staygate-headline"
   }
 };

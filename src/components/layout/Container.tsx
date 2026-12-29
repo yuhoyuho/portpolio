@@ -1,5 +1,2 @@
 import type { ReactNode } from 'react';
-export function Container({ children, variant = 'default' }: {
-    children: ReactNode;
-    variant?: 'default' | 'readable';
-}) { return <div className={`container${variant === 'readable' ? ' container-readable' : ''}`}>{children}</div>; }
+export function Container({ children }: { children: ReactNode }) { return <div className="container">{children}</div>; }

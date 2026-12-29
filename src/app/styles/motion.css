@@ -1,0 +1,59 @@
+/* ───────────────────────── Motion ─────────────────────────
+   Hidden states exist only while SiteMotion is waiting to reveal a block, so no-JS, print and reduced-motion pages are complete. */
+[data-wait]{opacity:0}
+@media print{[data-wait]{opacity:1}}
+
+/* Hero copy: one staggered rise on first load, CSS only. */
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@media(prefers-reduced-motion:no-preference){
+  .hero-copy>*,.hero-stats>div{animation:rise 900ms var(--ease) backwards}
+  .hero-copy>:nth-child(2){animation-delay:70ms}.hero-copy>:nth-child(3){animation-delay:140ms}.hero-copy>:nth-child(4){animation-delay:210ms}
+  .hero-stats>div:nth-child(1){animation-delay:320ms}.hero-stats>div:nth-child(2){animation-delay:380ms}.hero-stats>div:nth-child(3){animation-delay:440ms}.hero-stats>div:nth-child(4){animation-delay:500ms}
+  .hero-next .icon{animation:nudge 2.4s var(--ease-io) 1.2s 2}
+}
+@keyframes nudge{0%,55%,100%{transform:none}28%{transform:translateY(6px)}}
+
+/* Charts and rails draw once when they come into view (SiteMotion adds .motion-draw). */
+@keyframes draw-x{from{transform:scaleX(0)}}
+@keyframes draw-y{from{transform:scaleY(0)}}
+@keyframes draw-dot{from{transform:scale(0)}}
+@keyframes draw-bar{from{transform:scaleX(0)}to{transform:scaleX(var(--r,1))}}
+@keyframes grow-range{from{opacity:0;clip-path:inset(0 50%)}to{opacity:1;clip-path:inset(0)}}
+@keyframes run-lane{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.motion-draw .bar>span{animation:draw-bar 900ms var(--ease) backwards;animation-delay:calc(var(--i,0)*var(--stagger) + 200ms)}
+.motion-draw .range-span{animation:grow-range 900ms var(--ease) backwards;animation-delay:calc(var(--i,0)*120ms + 200ms)}
+.motion-draw .progress-bar{transform-origin:left;animation:draw-x var(--t-draw) var(--ease) backwards;animation-delay:calc(var(--i,0)*var(--stagger) + 150ms)}
+.motion-draw .console-steps li::before,.console-steps.is-played li::before{animation:draw-y var(--t-state) var(--ease-io) both;animation-delay:calc(var(--i,0)*110ms + 60ms)}
+.motion-draw .node,.console-steps.is-played .node{animation:draw-dot var(--t-state) var(--ease) both;animation-delay:calc(var(--i,0)*110ms)}
+@container(min-width:44rem){.motion-draw .console-steps li::before,.console-steps.is-played li::before{animation-name:draw-x}}
+.lane-round.is-timed .lane-progress{animation:run-lane var(--run) linear both}
+
+/* Parallax: the opening picture drifts slower than the page. Native scroll timeline, so it costs no script and is skipped where unsupported. */
+@keyframes drift{to{transform:translateY(14%) scale(1.04)}}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+  .case-visual picture{animation:drift linear both;animation-timeline:scroll(root);animation-range:0 90svh}
+}}
+
+/* ───────────────────────── Page transitions ─────────────────────────
+   React ViewTransition classes (components/layout/Page.tsx, ProjectVisual, ProjectGrid, SiteNav). Leaving is shorter than arriving. */
+::view-transition{pointer-events:none}
+.site-header{view-transition-name:site-header}
+::view-transition-group(site-header){z-index:10;animation:none}
+::view-transition-old(site-header){display:none}
+::view-transition-new(site-header){animation:none}
+@keyframes page-out{to{opacity:0}}
+@keyframes page-in{from{opacity:0;transform:translateY(16px)}}
+::view-transition-old(.page-exit){animation:page-out 160ms var(--ease-io) both}
+::view-transition-new(.page-enter){animation:page-in 480ms var(--ease) 90ms both}
+::view-transition-group(.morph){animation-duration:560ms;animation-timing-function:var(--ease);z-index:5}
+::view-transition-image-pair(.morph){isolation:auto}
+::view-transition-old(.morph),::view-transition-new(.morph){height:100%;width:100%;object-fit:cover;animation-duration:560ms;animation-timing-function:var(--ease)}
+::view-transition-group(.nav-line){z-index:11;animation-duration:420ms;animation-timing-function:var(--ease)}
+::view-transition-old(.card-exit){animation:page-out 160ms var(--ease-io) both}
+::view-transition-new(.card-enter){animation:page-in 420ms var(--ease) 80ms both}
+::view-transition-group(.card-move){animation-duration:420ms;animation-timing-function:var(--ease)}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:0s!important;animation-delay:0s!important}
+}
