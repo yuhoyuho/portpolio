@@ -507,3 +507,9 @@ ECC(`affaan-m/ECC`) 기여를 정적 콘텐츠로 추가했다. PR 4건(#3926·#
 - 홈 문구의 수치가 승인 기록과 같은지 검사하는 단위 테스트를 추가했다. 없어진 화면의 E2E(theme, project-disclosure)는 지우고 project-card와 색·굵기 검사를 추가했다.
 - 검증: `validate:content`, `lint`, `typecheck`, 단위 28/28, `build` 통과. 정적 export E2E 56 passed / 2 skipped(데스크톱 전용 검사의 모바일 실행). [화면 검증 보고서](visual-validation/2026-12-26-dark/REPORT.md).
 - `next build`는 Next.js 16.4.3 보안 취약점 안내로 첫 실행이 멈추고 재실행하면 통과한다. 업그레이드는 하지 않았다.
+
+## 2026-12-29 — Next.js 16.5.3 보안 업그레이드
+
+- `next`와 `eslint-config-next`를 16.4.3에서 16.5.3으로 올리고 `npm audit fix`로 하위 의존성(`cross-spawn`, `minimatch`, `semver`, `typescript-eslint` 등)을 갱신했다. `npm audit`는 0건이다. 앱 코드와 `next.config.ts`는 바꾸지 않았다.
+- 검증: `lint`, `typecheck`, 단위 28/28, `build` 통과. 보안 안내로 첫 빌드가 멈추던 문제가 사라졌다. 정적 export E2E 56 passed / 2 skipped(로컬 python3 부재로 `serve-export.py`와 같은 동작의 임시 Node 서버 사용). `next dev`에서 홈과 상세 3개가 200을 반환했고, 1440px 홈 캡처를 눈으로 확인했다.
+- 16.5.3의 `next dev`는 `AGENTS.md`에 업그레이드 안내 지침 블록(`nextjs-agent-upgrade`)을 추가한다. 이번 커밋에는 넣지 않았다.
